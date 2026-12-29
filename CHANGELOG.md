@@ -11,6 +11,7 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 - **openspecs-core 0.2.0**: the order of article codes (`openspecs-core/order`, `compareCodes` and `inOrder`).
 - **openspecs-import 0.2.0**: `pack` copies `order` to the manifest and refuses one that is no list of different codes; the CCTB import writes it, with tome A first.
 - **openspecs-export 0.2.0**: `articleBlocks` prints one article, for a program that builds the document itself; `renderArticle` is exported, and every module except the program `cli` can be imported by its path (`openspecs-export/template/fields`).
+- **Format 1.0**: the outline of a project, `_project.yaml` (section 11.2), with the codes `E-PROJECT`, `E-PROJECT-DEPTH`, `E-PROJECT-FORMAT` and `E-PROJECT-LEVEL1`, and conformance cases in `project/`.
 
 ### Changed
 

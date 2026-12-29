@@ -1,0 +1,29 @@
+spec_format: '1.0'
+x-first: before the code
+code: CONF
+title: Demonstration
+phase: tender
+languages:
+- fr
+x-list:
+- a: 1
+  b:
+  - '1.10'
+  - true
+  - null
+lots:
+- key: lot-01
+  x-colour: red
+  code: '1'
+  title:
+    fr: Toitures
+  children:
+  - x-by: ann
+    title:
+      fr: Toitures plates
+    x-note:
+      text: to discuss
+    children:
+    - article: demo:1
+      x-checked: false
+x-last: 0.5

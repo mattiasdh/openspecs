@@ -1,0 +1,22 @@
+spec_format: '1.0'
+code: CONF
+languages:
+- fr
+- nl
+lots:
+- key: lot-01
+  code: '10'
+  title:
+    fr: Lot
+  children:
+  - code: '1.10'
+    article: cctb:9
+  - code: '3'
+    title:
+      fr: Acier
+    children:
+    - code: '31'
+      title:
+        fr: Profilés
+      children:
+      - article: cctb:7

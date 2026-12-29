@@ -1,0 +1,27 @@
+spec_format: '1.0'
+code: CONF
+languages:
+- fr
+- nl
+lots:
+- key: lot-01
+  code: '4'
+  title:
+    fr: Gros œuvre
+  article: cctb:4
+  children:
+  - code: '43'
+    title:
+      fr: Maçonnerie
+    children:
+    - code: '43.5'
+      article: cctb:435
+      children:
+      - code: 43.5.1
+        article: cctb:4351
+      - code: 43.5.2
+        article: cctb:4352
+  - title:
+      fr: Ajouts
+    children:
+    - article: x:1

@@ -1,0 +1,14 @@
+spec_format: '1.0'
+code: CONF
+languages:
+- fr
+- nl
+lots:
+- key: lot-01
+  code: '4'
+  title:
+    fr: Gros œuvre
+  article: cctb:T4
+  children:
+  - code: '41'
+    article: cctb:41

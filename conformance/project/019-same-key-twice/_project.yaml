@@ -1,0 +1,11 @@
+spec_format: '1.0'
+code: CONF
+languages:
+- fr
+lots:
+- key: lot-01
+  title:
+    fr: Toitures
+- key: lot-01
+  title:
+    fr: Façades

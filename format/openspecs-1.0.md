@@ -612,8 +612,11 @@ The plugin gives no decision on `{=+text+=}`: there it only colours the text. Op
 | Translations: other ids than the original, out of date | `E-TRANSL-IDS`, `W-TRANSL-STALE` |
 | Language files that disagree on a number set by hand (`project_number_manual`) | `W-MANUAL` |
 | Decisions still open in a project | `W-OPEN` |
+| The outline of a project: its form, more than 8 levels, its version, a measurement at level 1 | `E-PROJECT`, `E-PROJECT-DEPTH`, `E-PROJECT-FORMAT`, `E-PROJECT-LEVEL1` |
 
 `W-OPEN` is given once for each article of a project, with the number of open decisions: a choice, property or fill without answer, a group of variants without `sel`, an optional part without `keep` or `drop`, several measurements of which none is selected or follows from a selection. A default is a proposal and not a decision. An article is in a project when its front matter has `project`.
+
+The codes of the outline concern the project as a whole (section 11.2). A program that gets one article alone does not give them.
 
 ## 10. Profiles
 
@@ -672,9 +675,10 @@ An article can stand alone. Programs that work on many expect:
 |---|---|
 | `_scheme.yaml` | `scheme`, `edition`, `title`, `order`, and what the library adds to its profile |
 | `_references.yaml` | the documents that `{ref#…}` names: `code`, `title`, `date`, `publisher`, `link` |
+| `_project.yaml` | in a project: its outline, see section 11.2 |
 | `<name>.<lang>.md` | the articles. The language files of one article share their `id` |
 
-In a translation the ids of constructs, variants and measurements are those of the original. So are those of its blocks: they are written in both files when the translation is made. The project outline and the quantity files of the reference implementation are outside this version of the text.
+In a translation the ids of constructs, variants and measurements are those of the original. So are those of its blocks: they are written in both files when the translation is made. The quantity files that the reference implementation reads are outside this version of the text.
 
 `_scheme.yaml` may hold `order`: the list of the codes of the top level, the articles without a parent, in the order in which the publisher prints them. Codes that are not in the list follow, in code order. Below the top level, and without `order`, articles stand in code order: part by part, the parts being separated by dots, numbers by value, digits before letters, the shorter code first. A program that prints a library follows this order. Where two numbers have the same value, the one with fewer leading zeros comes first (`0` before `00`); letters compare by code point, so upper case comes before lower case.
 
@@ -745,6 +749,61 @@ A program that reads one
 A reader ignores an `order` in the manifest that is not a list of different codes, as if the package had none; the package stays readable.
 
 The checksums show damage. They do not prove who made the package. A package for a project under way is outside this version of the text.
+
+### 11.2 The outline of a project
+
+The file `_project.yaml` says which articles a project holds, in which order and under which titles:
+
+```yaml
+spec_format: '1.0'
+code: DEMO
+title: Demonstration project
+languages: [fr, nl]
+lots:
+- key: lot-01
+  code: '1'
+  title: {fr: Toitures, nl: Daken}
+  children:
+  - title: {fr: Toitures plates, nl: Platte daken}
+    children:
+    - article: cctb:147355
+```
+
+| Key | Meaning |
+|---|---|
+| `spec_format` | version of this format, required |
+| `code`, `title` | code and title of the project, each a text |
+| `languages` | the languages in which the project is written |
+| `lots` | the nodes of level 1, required: lots, chapters or tomes. The list may be empty |
+
+A node holds:
+
+| Key | Meaning |
+|---|---|
+| `key` | at level 1 only, and required there: the name of the folder, beside `_project.yaml`, with the article files of the lot |
+| `code` | a code of its own, such as that of the published model |
+| `title` | the title per language |
+| `article` | the `id` of an article: the text of the node |
+| `children` | the nodes below it |
+
+- **Order.** The order in the file is the order of the project. A program never sorts it.
+- **Level 1.** Every lot has a `key` and a `title`. No two lots have the same key. A key is the name of one folder: it holds no `/` or `\`, and does not start with `_` or `.`.
+- **Below level 1** a node has a title, an article or both. Without a title it takes that of its article. The text of a node comes before its children.
+- **Depth.** The outline has at most 8 levels; the lot is level 1.
+- **Numbers** follow from the position: `1.2.3` is the third node in the second node of the first lot. Every node counts, with or without text. An article with `project_number_manual: true` keeps the number of its front matter, and still counts for its neighbours.
+- **Text at level 1** may hold every rubric, but no measurement: what is measured starts at level 2.
+- **Other keys**, at the top or in a node, are kept with their values, in their place.
+
+A code, a key, an `id` or a title that YAML would read as a number is written between quotes. A program that reads one without quotes takes the characters as they stand: `1.10` is the text 1.10. A program that writes the file may lay out the YAML anew, and need not keep its comments.
+
+| Code | Given for |
+|---|---|
+| `E-PROJECT` | a file that is no valid YAML, a value of the wrong kind, a missing or repeated `key`, a node without title or article |
+| `E-PROJECT-DEPTH` | a node below level 8 |
+| `E-PROJECT-FORMAT` | no `spec_format`, or another version than 1.x. Nothing else of the file is then judged |
+| `E-PROJECT-LEVEL1` | a measurement in the text of a node of level 1 |
+
+A program does not read an outline that has one of the first three.
 
 ## 12. Printing
 
