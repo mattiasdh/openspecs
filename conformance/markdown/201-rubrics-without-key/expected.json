@@ -1,0 +1,24 @@
+{
+  "rubrics": [
+    {"key": null, "title": "Titre libre", "level": 2, "classes": []},
+    {"key": null, "title": "Sous-titre", "level": 3, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Un.", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "para", "raw": "Deux.", "rubric": 1, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Titre libre", ""]],
+    [["Sous-titre", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Un.", ""]],
+    [["Deux.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": ["E-RUBRIC"]
+}

@@ -1,0 +1,46 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "{choice#c1: o1=a\\<sub>b | o2=C:\\dir | o3=a\\|b<sub>c</sub> | o4=\\*<sub>c</sub>\\*}",
+      "quote": [],
+      "spans": [],
+      "open": 0,
+      "values": [
+        {
+          "plain": "a<sub>b",
+          "spans": [],
+          "open": 0
+        },
+        {
+          "plain": "C:\\dir",
+          "spans": [],
+          "open": 0
+        },
+        {
+          "plain": "a|bc",
+          "spans": [
+            [
+              "sub",
+              "c"
+            ]
+          ],
+          "open": 0
+        },
+        {
+          "plain": "*c*",
+          "spans": [
+            [
+              "sub",
+              "c"
+            ]
+          ],
+          "open": 0
+        }
+      ]
+    }
+  ],
+  "issues": []
+}

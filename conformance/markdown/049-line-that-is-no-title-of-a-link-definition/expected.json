@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": null, "kind": "linkdef", "raw": "[a]: https://exemple.be/a", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b1", "kind": "para", "raw": "\"Titre\" et texte sur [a].", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    null,
+    [["\"Titre\" et texte sur ", ""], ["a", "link"], [".", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

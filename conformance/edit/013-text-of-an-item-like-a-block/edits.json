@@ -1,0 +1,5 @@
+[
+  {"op": "replace", "at": 0, "set": {"raw": "[x] a"}},
+  {"op": "replace", "at": 1, "set": {"raw": "- b"}},
+  {"op": "replace", "at": 2, "set": {"raw": "# c\n- d"}}
+]

@@ -1,0 +1,11 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["[variante à choisir : Béton / Bois *massif*]", ""]]]
+  ],
+  "gaps": [],
+  "unselected": ["W-VARIANT-UNSELECTED article None rubric scope: no variant selected and no default among v1, v2"]
+}

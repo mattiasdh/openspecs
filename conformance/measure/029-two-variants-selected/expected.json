@@ -1,0 +1,20 @@
+{
+  "measures": [
+    {"id": "m1", "method": "Surface nette", "unit": "m2", "nature": "QF", "when": [], "default": false, "sel": false, "attrs": {}},
+    {"id": "m2", "method": "Volume net", "unit": "m3", "nature": "QP", "when": ["v2"], "default": false, "sel": false, "attrs": {}},
+    {"id": "m3", "method": "Longueur", "unit": "m", "nature": "QF", "when": ["v1"], "default": false, "sel": false, "attrs": {}}
+  ],
+  "in_use": null,
+  "print_base": {
+    "fr": ["Unité de mesure : m²\nCode de mesurage : Surface nette\nNature du marché : QF", "Unité de mesure : m³\nCode de mesurage : Volume net\nNature du marché : QP", "Unité de mesure : m\nCode de mesurage : Longueur\nNature du marché : QF"],
+    "nl": ["Meeteenheid: m²\nMeetcode: Surface nette\nAard van de overeenkomst: FH", "Meeteenheid: m³\nMeetcode: Volume net\nAard van de overeenkomst: VH", "Meeteenheid: m\nMeetcode: Longueur\nAard van de overeenkomst: FH"],
+    "en": ["Unit: m²\nMethod: Surface nette\nContract type: FH", "Unit: m³\nMethod: Volume net\nContract type: VH", "Unit: m\nMethod: Longueur\nContract type: FH"]
+  },
+  "print_project": {
+    "fr": [],
+    "nl": [],
+    "en": []
+  },
+  "error": null,
+  "ready": []
+}

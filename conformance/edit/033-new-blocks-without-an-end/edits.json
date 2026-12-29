@@ -1,0 +1,5 @@
+[
+  {"op": "insert", "at": 1, "block": {"kind": "math", "raw": "$$\nx", "id": "b2"}, "quote_of": 0},
+  {"op": "insert", "at": 2, "block": {"kind": "html", "raw": "<style>\np {}"}},
+  {"op": "insert", "at": 3, "block": {"kind": "code", "raw": "~~~\ncode", "id": "b4"}}
+]

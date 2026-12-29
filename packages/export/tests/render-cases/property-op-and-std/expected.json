@@ -1,0 +1,15 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["item", [["Conductivité λ", ""], ["D", "sub"], [" ≤ 0,25 W/(m.K) (NBN EN 12667)", ""]]],
+    ["item", [["Masse ≥ 1.500 kg", ""]]],
+    ["item", [["Classe B", ""], ["fl", "sub"], ["-s1 (NBN *x*)", ""]]],
+    ["item", [["Teinte = noir", ""]]],
+    ["para", [["Valeur : ≤ 0,25 W/(m.K) (NBN EN 12667), B", ""], ["fl", "sub"], ["-s1 (NBN *x*) et p9.", ""]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

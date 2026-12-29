@@ -1,0 +1,102 @@
+{
+  "format": 2,
+  "status": "reference",
+  "title": "Mini library 1.0",
+  "scheme": "MINI",
+  "edition": "1.0",
+  "languages": [
+    "fr",
+    "nl"
+  ],
+  "created": "2026-12-15T09:00:00Z",
+  "created_by": "openspecs-import",
+  "files": [
+    {
+      "path": "31/31-1-1.fr.md",
+      "sha256": "466e1f646505c4662608e68f02168f548f7027eb9a5c5055755888df997144f5",
+      "size": 205
+    },
+    {
+      "path": "31/31-1.fr.md",
+      "sha256": "13855a6e8125d658635100006f41ec3b7f2ec76ed1e3ab50de9c771c423c31f8",
+      "size": 192
+    },
+    {
+      "path": "31/31.fr.md",
+      "sha256": "3a77e3d78378d111253ae9a4b72763499e34e351c50db7779f45bb15bd025d49",
+      "size": 176
+    },
+    {
+      "path": "32/32-1.nl.md",
+      "sha256": "f58885297bde743f8c9e79609feb9e476368636c33f0fe269493bf21c12acb2b",
+      "size": 193
+    },
+    {
+      "path": "32/32.fr.md",
+      "sha256": "6e40a97490ba74d9075713b07af9db6acb6b540259d66420468658a409498e0d",
+      "size": 173
+    },
+    {
+      "path": "_index.csv",
+      "sha256": "14f4ce0a34a1c2c2f9567d11f307f074f8ea97733d9e9c925d0dde22eabab4b6",
+      "size": 277
+    },
+    {
+      "path": "_scheme.yaml",
+      "sha256": "096e4be694f259d9c120bb7ec00473a7dbf4481136fabe36dc95061639d8ec39",
+      "size": 66
+    },
+    {
+      "path": "media/plan.txt",
+      "sha256": "1b4025dc7b8d27cf38df85e77b20ed44a00851a2c28b338560560d85deded8e3",
+      "size": 5
+    }
+  ],
+  "articles": [
+    {
+      "path": "31/31-1-1.fr.md",
+      "code": "31.1.1",
+      "id": "mini:3",
+      "parent": "31.1",
+      "kind": "article",
+      "lang": "fr",
+      "title": "Béton de propreté"
+    },
+    {
+      "path": "31/31-1.fr.md",
+      "code": "31.1",
+      "id": "mini:2",
+      "parent": "31",
+      "kind": "chapter",
+      "lang": "fr",
+      "title": "Fondations"
+    },
+    {
+      "path": "31/31.fr.md",
+      "code": "31",
+      "id": "mini:1",
+      "parent": null,
+      "kind": "chapter",
+      "lang": "fr",
+      "title": "Gros oeuvre"
+    },
+    {
+      "path": "32/32-1.nl.md",
+      "code": "32.1",
+      "id": "mini:5",
+      "parent": "32",
+      "kind": "article",
+      "lang": "nl",
+      "title": "Dakisolatie"
+    },
+    {
+      "path": "32/32.fr.md",
+      "code": "32",
+      "id": "mini:4",
+      "parent": null,
+      "kind": "chapter",
+      "lang": "fr",
+      "title": "Toitures"
+    }
+  ]
+}

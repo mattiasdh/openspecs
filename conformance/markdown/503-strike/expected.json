@@ -1,0 +1,20 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "~~barré **gras**~~ et a~~b", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["barré ", "strike"], ["gras", "bold strike"], [" et a~~b", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

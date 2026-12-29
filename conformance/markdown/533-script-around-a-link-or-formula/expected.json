@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Voir<sub>[[CCTB 31.12.2]]</sub> et x<sup>$n$</sup>.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Voir", ""], ["CCTB 31.12.2", "sub"], [" et x", ""], ["$n$", "sup"], [".", ""]]
+  ],
+  "gaps": [
+    {"block": 0, "kind": "math"}
+  ],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

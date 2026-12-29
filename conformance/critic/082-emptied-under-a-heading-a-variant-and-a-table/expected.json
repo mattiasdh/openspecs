@@ -1,0 +1,37 @@
+{
+  "marks": [
+    {
+      "line": 2,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++Un++}",
+      "text": "Un",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 5,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++Deux++}",
+      "text": "Deux",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 14,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++Trois++}",
+      "text": "Trois",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 3,
+  "accept": "### Finitions {#materials.finish}\nUn ^b1\n\n:::variant#v1 label=\"A\"\nDeux ^b2\n:::\n\n| a |\n|---|\n| b |\n\n^b4\n\nTrois ^b3\n",
+  "reject": "### Finitions {#materials.finish}\n\n:::variant#v1 label=\"A\"\n:::\n\n| a |\n|---|\n| b |\n\n^b4\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

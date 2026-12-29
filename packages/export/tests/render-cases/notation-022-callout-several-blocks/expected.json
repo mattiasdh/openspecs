@@ -1,0 +1,16 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["callout", [["Réaction au feu B", ""], ["fl", "sub"]], {"quote": ["warning"]}],
+    ["para", [["Un\nsuite.", ""]], {"quote": ["warning"]}],
+    ["item", [["point", ""]], {"quote": ["warning"]}],
+    ["item", [["autre", ""]], {"quote": ["warning"]}],
+    ["table", [[[["a", ""]], [["b", ""]]], [[["c", ""]], [["d", ""]]]], {"quote": ["warning"]}],
+    ["para", [["Après.", ""]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

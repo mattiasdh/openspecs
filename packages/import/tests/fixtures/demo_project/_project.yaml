@@ -1,0 +1,20 @@
+spec_format: '1.0'
+code: DEMO
+languages:
+- fr
+- nl
+lots:
+- key: lot-01
+  title:
+    fr: Parachèvements
+    nl: Binnenafwerking
+  children:
+  - title:
+      fr: Plafonds et parois
+      nl: Plafonds en wanden
+    children:
+    - article: demo:203
+    - article: demo:202
+    - article: demo:201
+    - article: demo:101
+    - article: demo:103

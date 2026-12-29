@@ -1,0 +1,20 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Classe B<sub>fl-s1", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Classe B<sub>fl-s1", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": ["E-SCRIPT"]
+}

@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~a \\~> b~>c~~}",
+      "text": "a \\~> b",
+      "new": "c",
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++a \\~> b++}",
+      "text": "a \\~> b",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "Avec c puis une flèche \\~> seule et a \\~> b. ^b1\n",
+  "reject": "Avec a \\~> b puis une flèche \\~> seule et . ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "code", "raw": "```mermaid\ngraph TD; A-->B\n```", "rubric": 0, "div": null, "depth": 0, "info": "mermaid", "quote": []},
+    {"id": "b2", "kind": "code", "raw": "```dataview\nLIST\n```", "rubric": 0, "div": null, "depth": 0, "info": "dataview", "quote": []},
+    {"id": "b3", "kind": "code", "raw": "```dataviewjs\ndv.list()\n```", "rubric": 0, "div": null, "depth": 0, "info": "dataviewjs", "quote": []},
+    {"id": "b4", "kind": "code", "raw": "```query\nbéton\n```", "rubric": 0, "div": null, "depth": 0, "info": "query", "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "gaps": [
+    {"block": 0, "kind": "code"},
+    {"block": 1, "kind": "code"},
+    {"block": 2, "kind": "code"},
+    {"block": 3, "kind": "code"}
+  ],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

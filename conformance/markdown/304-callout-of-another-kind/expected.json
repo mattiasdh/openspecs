@@ -1,0 +1,24 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Texte.", "rubric": 0, "div": null, "depth": 0, "quote": [0]}
+  ],
+  "quotes": [
+    {"callout": "danger", "fold": null, "title": "Titre *deux*"}
+  ],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [
+    [["Titre ", ""], ["deux", "italic"]]
+  ],
+  "runs": [
+    [["Texte.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": ["W-CALLOUT-KIND"]
+}

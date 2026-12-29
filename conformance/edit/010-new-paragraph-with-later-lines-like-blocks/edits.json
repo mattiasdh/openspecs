@@ -1,0 +1,3 @@
+[
+  {"op": "insert", "at": 1, "block": {"kind": "para", "raw": "a\n- b\n---\n2. c\n# d\n---", "id": "b2"}}
+]

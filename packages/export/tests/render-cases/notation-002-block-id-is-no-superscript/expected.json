@@ -1,0 +1,13 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["Aire en m", ""], ["2", "sup"]]],
+    ["para", [["Texte simple", ""]]],
+    ["para", [["Un ^x", ""]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

@@ -1,0 +1,21 @@
+{
+  "measures": [
+    {"id": "m1", "method": "Surface nette", "unit": "m2", "nature": null, "when": [], "default": false, "sel": false, "attrs": {}},
+    {"id": "m2", "method": "", "unit": null, "nature": "PM", "when": [], "default": false, "sel": false, "attrs": {}},
+    {"id": "m3", "method": "Surface nette", "unit": null, "nature": null, "when": [], "default": false, "sel": false, "attrs": {}},
+    {"id": "m4", "method": "Surface nette", "unit": null, "nature": "SAJ", "when": [], "default": false, "sel": false, "attrs": {}}
+  ],
+  "in_use": "m1",
+  "print_base": {
+    "fr": ["Unité de mesure : m²\nCode de mesurage : Surface nette", "Unité de mesure : -\nNature du marché : PM", "Code de mesurage : Surface nette", "Code de mesurage : Surface nette\nNature du marché : SAJ"],
+    "nl": ["Meeteenheid: m²\nMeetcode: Surface nette", "Meeteenheid: -\nAard van de overeenkomst: PM", "Meetcode: Surface nette", "Meetcode: Surface nette\nAard van de overeenkomst: TVS"],
+    "en": ["Unit: m²\nMethod: Surface nette", "Unit: -\nContract type: PM", "Method: Surface nette", "Method: Surface nette\nContract type: TVS"]
+  },
+  "print_project": {
+    "fr": ["Unité de mesure : m²\nCode de mesurage : Surface nette"],
+    "nl": ["Meeteenheid: m²\nMeetcode: Surface nette"],
+    "en": ["Unit: m²\nMethod: Surface nette"]
+  },
+  "error": null,
+  "ready": ["E-NATURE", "E-UNIT"]
+}

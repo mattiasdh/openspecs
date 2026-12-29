@@ -1,0 +1,22 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {
+        "Author": "Editor",
+        "DATE": "2026-12-24"
+      },
+      "raw": "{ Author=\"Editor\"  DATE=\"2026-12-24\" ++x++}",
+      "text": "x",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Un x fin. ^b1\n",
+  "reject": "Un  fin. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

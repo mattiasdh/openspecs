@@ -1,0 +1,90 @@
+{
+  "damaged-absolute-name.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-changed-byte.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-compressed-mimetype.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-corrupt-manifest.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-corrupt-stream.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-drive-name.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-duplicate-entry.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-empty-component.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-entry-backslash.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-entry-dotdot.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-extra-entry.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-format-1.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-format-float.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-manifest-not-second.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-mimetype-second.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-missing-entry.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-not-a-zip.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-nul-name.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-truncated.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-uppercase-sha.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "damaged-wrong-mimetype.spec": {
+    "valid": false,
+    "articles": 0
+  },
+  "valid.spec": {
+    "valid": true,
+    "articles": 5
+  }
+}

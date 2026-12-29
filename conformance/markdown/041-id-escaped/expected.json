@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": null, "kind": "para", "raw": "Classe 10 \\^3", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b1", "kind": "para", "raw": "Dalle \\^b2", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Classe 10 ^3", ""]],
+    [["Dalle ^b2", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

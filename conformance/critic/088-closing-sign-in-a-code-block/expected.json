@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--Un ^b1\n\n```\nx --} y\n```\n\n^b2\n\n    z --} z\n\n^b3\n\ndeux--}",
+      "text": "Un ^b1\n\n```\nx --} y\n```\n\n^b2\n\n    z --} z\n\n^b3\n\ndeux",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": " trois. ^b4\n",
+  "reject": "Un ^b1\n\n```\nx --} y\n```\n\n^b2\n\n    z --} z\n\n^b3\n\ndeux trois. ^b4\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

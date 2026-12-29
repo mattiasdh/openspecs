@@ -1,0 +1,19 @@
+{
+  "measures": [
+    {"id": "m1", "method": "Surface nette", "unit": "m2", "nature": "QF", "when": [], "default": false, "sel": false, "attrs": {}},
+    {"id": "m2", "method": "Volume net", "unit": "m3", "nature": "QP", "when": ["v1"], "default": false, "sel": false, "attrs": {}}
+  ],
+  "in_use": "m2",
+  "print_base": {
+    "fr": ["Unité de mesure : m²\nCode de mesurage : Surface nette\nNature du marché : QF", "Unité de mesure : m³\nCode de mesurage : Volume net\nNature du marché : QP"],
+    "nl": ["Meeteenheid: m²\nMeetcode: Surface nette\nAard van de overeenkomst: FH", "Meeteenheid: m³\nMeetcode: Volume net\nAard van de overeenkomst: VH"],
+    "en": ["Unit: m²\nMethod: Surface nette\nContract type: FH", "Unit: m³\nMethod: Volume net\nContract type: VH"]
+  },
+  "print_project": {
+    "fr": ["Unité de mesure : m³\nCode de mesurage : Volume net\nNature du marché : QP"],
+    "nl": ["Meeteenheid: m³\nMeetcode: Volume net\nAard van de overeenkomst: VH"],
+    "en": ["Unit: m³\nMethod: Volume net\nContract type: VH"]
+  },
+  "error": null,
+  "ready": ["W-OPEN"]
+}

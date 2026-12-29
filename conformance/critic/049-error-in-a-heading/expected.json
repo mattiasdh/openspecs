@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 3,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++ ajouté++}",
+      "text": " ajouté",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "### Pose {==soignée des tuiles {#materials.general}\n\nTexte ajouté. ^b1\n",
+  "reject": "### Pose {==soignée des tuiles {#materials.general}\n\nTexte. ^b1\n",
+  "issues": [
+    "E-CRITIC"
+  ]
+}

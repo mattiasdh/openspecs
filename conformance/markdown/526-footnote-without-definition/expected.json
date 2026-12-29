@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Texte[^1] et a[^2].", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": null, "kind": "footnote", "raw": "Note.", "rubric": 0, "div": null, "depth": 0, "label": "2", "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Texte[^1] et a", ""], ["2", "sup"], [".", ""]],
+    [["2", "sup"], [" Note.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

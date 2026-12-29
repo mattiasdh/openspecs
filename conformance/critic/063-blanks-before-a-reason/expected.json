@@ -1,0 +1,37 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~a~>b~~}",
+      "text": "a",
+      "new": "b",
+      "rationale": "pourquoi"
+    },
+    {
+      "line": 3,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++c++}",
+      "text": "c",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 4,
+      "kind": "comment",
+      "meta": {},
+      "raw": "{>>seul<<}",
+      "text": "seul",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 3,
+  "accept": "Un b fin. ^b1\n\nDeux c\n fin. ^b2\n",
+  "reject": "Un a fin. ^b1\n\nDeux \n fin. ^b2\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

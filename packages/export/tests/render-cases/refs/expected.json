@@ -1,0 +1,11 @@
+{
+  "lang": "fr",
+  "refs": {"NBN-EN-13055": "NBN EN 13055", "NIT-280": "NIT 280 *(2022)*", "VIDE": ""},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["Selon NBN EN 13055, NIT 280 *(2022)*, VIDE et INCONNUE.", ""]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

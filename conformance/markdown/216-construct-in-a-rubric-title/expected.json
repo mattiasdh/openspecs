@@ -1,0 +1,24 @@
+{
+  "rubrics": [
+    {"key": "execution", "title": "Épaisseur {fill#f1: épaisseur}", "level": 2, "classes": []},
+    {"key": null, "title": "Contrôles", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Un.", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "para", "raw": "Deux.", "rubric": 1, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Épaisseur {fill#f1: épaisseur}", ""]],
+    [["Contrôles", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Un.", ""]],
+    [["Deux.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": ["E-RUBRIC"],
+  "ready": []
+}

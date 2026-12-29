@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++**de** béton++}",
+      "text": "**de** béton",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~*lisse*~>*brute*~~}",
+      "text": "*lisse*",
+      "new": "*brute*",
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "**Une dalle** **de** béton **armé**, *brute* *au toucher*. ^b1\n",
+  "reject": "**Une dalle**  **armé**, *lisse* *au toucher*. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

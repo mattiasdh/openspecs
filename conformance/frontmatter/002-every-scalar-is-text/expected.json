@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "spec_format": "1.0",
+    "id": "aa:1",
+    "scheme": "AA",
+    "edition": "1",
+    "code": "01.10",
+    "title": "Porte",
+    "lang": "fr",
+    "main_lang": "fr",
+    "x-a": "1e3",
+    "x-b": "2026-12-24",
+    "x-c": "yes",
+    "x-d": "12",
+    "x-e": "0.25",
+    "x-f": "No"
+  },
+  "old": false,
+  "readable": [],
+  "ready": [],
+  "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\nx-a: '1e3'\nx-b: '2026-12-24'\nx-c: 'yes'\nx-d: '12'\nx-e: '0.25'\nx-f: 'No'\n---\n"
+}

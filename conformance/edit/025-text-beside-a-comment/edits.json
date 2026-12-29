@@ -1,0 +1,4 @@
+[
+  {"op": "replace", "at": 1, "set": {"raw": "Neuf."}},
+  {"op": "delete", "at": 2}
+]

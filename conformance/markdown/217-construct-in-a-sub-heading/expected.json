@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "execution", "title": "Exécution", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "heading", "raw": "Épaisseur {fill#f1: épaisseur | unit=mm}", "rubric": 0, "div": null, "depth": 0, "level": 4, "quote": []},
+    {"id": "b2", "kind": "para", "raw": "Un.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Exécution", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Épaisseur … mm", ""]],
+    [["Un.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": ["W-OPEN"]
+}

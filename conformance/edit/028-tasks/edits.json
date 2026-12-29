@@ -1,0 +1,5 @@
+[
+  {"op": "replace", "at": 0, "set": {"task": "x"}},
+  {"op": "replace", "at": 1, "set": {"task": " "}},
+  {"op": "insert", "at": 2, "block": {"kind": "item", "raw": "c", "task": " ", "id": "b3"}}
+]

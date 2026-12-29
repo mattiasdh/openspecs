@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Texte.", "rubric": 0, "div": "variant#v1", "depth": 0, "quote": []},
+    {"id": "b2", "kind": "heading", "raw": "Titre", "rubric": 0, "div": "variant#v1", "depth": 0, "level": 3, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["A : Texte.", ""]],
+    [["Titre", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

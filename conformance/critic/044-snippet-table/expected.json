@@ -1,0 +1,39 @@
+{
+  "marks": [
+    {
+      "line": 3,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~30°~>35°~~}",
+      "text": "30°",
+      "new": "35°",
+      "rationale": null
+    },
+    {
+      "line": 3,
+      "kind": "ins",
+      "meta": {
+        "author": "Editor"
+      },
+      "raw": "{author=\"Editor\"++tuiles de réemploi++}",
+      "text": "tuiles de réemploi",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 4,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--provisoire--}",
+      "text": "provisoire",
+      "new": null,
+      "rationale": "à confirmer"
+    }
+  ],
+  "count": 3,
+  "accept": "| Élément | Pente | Remarque |\n| --- | --- | --- |\n| Toiture principale | 35° | tuiles de réemploi |\n| Annexe | {choice#c1: o1=15°* \\| o2=20°} |  |\n\n^b1\n",
+  "reject": "| Élément | Pente | Remarque |\n| --- | --- | --- |\n| Toiture principale | 30° |  |\n| Annexe | {choice#c1: o1=15°* \\| o2=20°} | provisoire |\n\n^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

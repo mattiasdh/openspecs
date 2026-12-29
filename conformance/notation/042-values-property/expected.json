@@ -1,0 +1,71 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "{prop#p1=C<sub>fl</sub>: λ<sub>D</sub> déclaré | op=<= | value=x<sub>1</sub> | std=NBN<sub>a</sub>} {prop#p2 sel=o1: Classe | o1=B<sub>fl</sub>-s1 | o2=m<sup>2</sup>*} {prop#p1}",
+      "quote": [],
+      "spans": [],
+      "open": 0,
+      "values": [
+        {
+          "plain": "Cfl",
+          "spans": [
+            [
+              "sub",
+              "fl"
+            ]
+          ],
+          "open": 0
+        },
+        {
+          "plain": "λD déclaré",
+          "spans": [
+            [
+              "sub",
+              "D"
+            ]
+          ],
+          "open": 0
+        },
+        {
+          "plain": "x1",
+          "spans": [
+            [
+              "sub",
+              "1"
+            ]
+          ],
+          "open": 0
+        },
+        {
+          "plain": "Classe",
+          "spans": [],
+          "open": 0
+        },
+        {
+          "plain": "Bfl-s1",
+          "spans": [
+            [
+              "sub",
+              "fl"
+            ]
+          ],
+          "open": 0
+        },
+        {
+          "plain": "m2",
+          "spans": [
+            [
+              "sup",
+              "2"
+            ]
+          ],
+          "open": 0
+        }
+      ]
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,26 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []},
+    {"key": "materials.finish", "title": "Finitions", "level": 3, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Texte un.", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "para", "raw": "Texte deux.", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b3", "kind": "para", "raw": "Texte trois.", "rubric": 1, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]],
+    [["Finitions", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Texte un.", ""]],
+    [["Texte deux.", ""]],
+    [["Texte trois.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

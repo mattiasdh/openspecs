@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openspecs-import"
+version = "0.1.0"
+description = "Import the Flemish BBW and the Walloon CCTB specifications as OpenSpecs articles, check them and pack them."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MPL-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Mattias D'Hooghe (architectesassoc+)" }]
+dependencies = ["PyYAML>=6", "openpyxl>=3.1"]
+
+[project.urls]
+Repository = "https://github.com/mattiasdh/openspecs"
+
+[project.scripts]
+openspecs-import = "openspecs_import.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openspecs_import"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

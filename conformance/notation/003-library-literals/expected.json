@@ -1,0 +1,54 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Réseau 1~230 V, 50 Hz ou 3~230/400 V.",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b2",
+      "kind": "item",
+      "raw": "(~1m²), λ ~ 0,05 W/m.K",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b3",
+      "kind": "item",
+      "raw": "lorsque (n/(n-1)~2) robinets",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b4",
+      "kind": "para",
+      "raw": "Finition à spécifier ^par l'entrepreneur.",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b5",
+      "kind": "para",
+      "raw": "\\> 400 mm : (-0,5;+1) %",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b6",
+      "kind": "para",
+      "raw": "Si x < 5 mm ou y <3 mm.",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    }
+  ],
+  "issues": []
+}

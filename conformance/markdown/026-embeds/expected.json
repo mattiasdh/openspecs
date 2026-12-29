@@ -1,0 +1,25 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "embed", "raw": "![[Note liée]]", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "embed", "raw": "![[Note liée#Partie]]", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    null,
+    null
+  ],
+  "gaps": [
+    {"block": 0, "kind": "embed"},
+    {"block": 1, "kind": "embed"}
+  ],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

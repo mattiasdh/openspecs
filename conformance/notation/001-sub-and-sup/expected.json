@@ -1,0 +1,39 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Classe B<sub>fl</sub>-s1 ou C<sub>fl</sub>, CO<sub>2</sub>, 10<sup>3</sup> kg/m<sup>3</sup>, x<sup>-1</sup>.",
+      "quote": [],
+      "spans": [
+        [
+          "sub",
+          "<sub>fl</sub>"
+        ],
+        [
+          "sub",
+          "<sub>fl</sub>"
+        ],
+        [
+          "sub",
+          "<sub>2</sub>"
+        ],
+        [
+          "sup",
+          "<sup>3</sup>"
+        ],
+        [
+          "sup",
+          "<sup>3</sup>"
+        ],
+        [
+          "sup",
+          "<sup>-1</sup>"
+        ]
+      ],
+      "open": 0
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--a. ^b1\n\n### Finitions {#materials.finish}\n\nb--}",
+      "text": "a. ^b1\n\n### Finitions {#materials.finish}\n\nb",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Un  deux. ^b2\n",
+  "reject": "Un a. ^b1\n\n### Finitions {#materials.finish}\n\nb deux. ^b2\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "{++B<sub>fl</sub>++} {~~a<sub>b~>c<sub>d</sub>~~} {--x<sup>2</sup>--}.",
+      "quote": [],
+      "spans": [
+        [
+          "sub",
+          "<sub>fl</sub>"
+        ],
+        [
+          "sub",
+          "<sub>d</sub>"
+        ],
+        [
+          "sup",
+          "<sup>2</sup>"
+        ]
+      ],
+      "open": 1
+    }
+  ],
+  "issues": [
+    "E-SCRIPT"
+  ]
+}

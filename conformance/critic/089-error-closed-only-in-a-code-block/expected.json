@@ -1,0 +1,9 @@
+{
+  "marks": [],
+  "count": 0,
+  "accept": "Un {++deux ^b1\n\n```\nx ++}\n```\n\n^b2\n",
+  "reject": "Un {++deux ^b1\n\n```\nx ++}\n```\n\n^b2\n",
+  "issues": [
+    "E-CRITIC"
+  ]
+}

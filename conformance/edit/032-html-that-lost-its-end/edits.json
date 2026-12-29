@@ -1,0 +1,6 @@
+[
+  {"op": "replace", "at": 0, "set": {"raw": "<pre>\nun"}},
+  {"op": "replace", "at": 1, "set": {"raw": "<!-- deux"}},
+  {"op": "replace", "at": 2, "set": {"raw": "<div>\ntrois"}},
+  {"op": "replace", "at": 3, "set": {"raw": "<?php quatre"}}
+]

@@ -1,0 +1,23 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {
+        "author": "Anne Dupont",
+        "date": "2026-12-15",
+        "status": "à revoir"
+      },
+      "raw": "{author=\"Anne Dupont\" date=\"2026-12-15\" status=\"à revoir\"++x++}",
+      "text": "x",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Texte x fin. ^b1\n",
+  "reject": "Texte  fin. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Béton {choice#c1 sel=o2: o1=léger* | o2=lourd} de {fill#f1=20: épaisseur | unit=mm}.", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "item", "raw": "{prop#p1=25: Densité | op=>= | unit=kg}", "rubric": 0, "div": null, "depth": 0, "marker": "-", "number": null, "task": null, "quote": []},
+    {"id": "b3", "kind": "item", "raw": "{prop#p2 sel=o1: Classe | o1=A | o2=B}", "rubric": 0, "div": null, "depth": 0, "marker": "-", "number": null, "task": null, "quote": []},
+    {"id": "b4", "kind": "para", "raw": "Un.", "rubric": 0, "div": "variant#v1", "depth": 0, "quote": []},
+    {"id": "b5", "kind": "para", "raw": "Deux.", "rubric": 0, "div": "variant#v2", "depth": 0, "quote": []},
+    {"id": "b6", "kind": "para", "raw": "Trois.", "rubric": 0, "div": "optional#x1", "depth": 0, "quote": []},
+    {"id": "b7", "kind": "para", "raw": "Quatre.", "rubric": 0, "div": "optional#x2", "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Béton léger (par défaut) / lourd de … mm.", ""]],
+    [["Densité ≥ 25 kg", ""]],
+    [["Classe A / B", ""]],
+    [["Collée : Un.", ""]],
+    [["Clouée : Deux.", ""]],
+    [["Trois.", ""]],
+    [["Quatre.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

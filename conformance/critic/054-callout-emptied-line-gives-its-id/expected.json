@@ -1,0 +1,37 @@
+{
+  "marks": [
+    {
+      "line": 3,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++ajout++}",
+      "text": "ajout",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 6,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--retiré--}",
+      "text": "retiré",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 7,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~a~>b~~}",
+      "text": "a",
+      "new": "b",
+      "rationale": null
+    }
+  ],
+  "count": 3,
+  "accept": "> [!note] Titre\n> Texte\n> ajout ^b1\n\n> [!important]\n> -  gardé ^b2\n> - b ^b3\n",
+  "reject": "> [!note] Titre\n> Texte ^b1\n\n> [!important]\n> - retiré gardé ^b2\n> - a ^b3\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "comment",
+      "meta": {},
+      "raw": "{>>premier<<}",
+      "text": "premier",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "comment",
+      "meta": {},
+      "raw": "{>>second<<}",
+      "text": "second",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "Texte  suite. ^b1\n",
+  "reject": "Texte  suite. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

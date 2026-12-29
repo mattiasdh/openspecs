@@ -1,0 +1,12 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["a ", ""], ["gras", "bold"], [" ", ""], ["italique", "italic"], [" ", ""], ["les deux", "bold italic"], [" ", ""], ["gras ", "bold"], ["dedans", "bold italic"], [" fin", "bold"], [" 3 * 4 ", ""], ["ouvert mixte fin", "italic"], [" **** a", ""], ["b", "italic"], ["c *non* ", ""], ["x", "italic"], [" _y_ \\q.", ""]]],
+    ["para", [["a **x**  b", "bold"], [" ", ""], ["c\nd", "italic"]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

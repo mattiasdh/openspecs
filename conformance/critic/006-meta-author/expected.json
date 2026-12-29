@@ -1,0 +1,21 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {
+        "author": "Editor"
+      },
+      "raw": "{author=\"Editor\"++ouvert à la diffusion et ++}",
+      "text": "ouvert à la diffusion et ",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Le pare-pluie est ouvert à la diffusion et collé. ^b1\n",
+  "reject": "Le pare-pluie est collé. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

@@ -1,0 +1,18 @@
+== base
+heading2: [('Description', False, False, '', '')]
+para: [('1. Classe B', False, False, '', ''), ('fl', False, False, 'sub', ''), ('-s1 (par défaut) / C', False, False, '', ''), ('fl', False, False, 'sub', ''), (', 10', False, False, '', ''), ('3', False, False, 'sup', ''), (' kg/m', False, False, '', ''), ('3', False, False, 'sup', ''), (' et ', False, False, '', ''), ('x', True, False, '', ''), ('2', True, False, 'sub', ''), ('.', False, False, '', '')]
+item: [('Réseau 1~230 V, voir ', False, False, '', ''), ('https://exemple.be/a', False, False, '', 'https://exemple.be/a'), ('.', False, False, '', '')]
+item: [('{littéral}, CCTB 31.12.2 et NBN.', False, False, '', '')]
+callout: [('Attention\xa0: Réaction au feu', False, False, '', '')]
+callout-para: [('Ligne une\nligne deux.', False, False, '', '')]
+callout-item: [('… mm', False, False, '', '')]
+table: '| Classe | Poids |\n| --- | --- |\n| B~fl~ | 10 |'
+== project
+heading2: [('Description', False, False, '', '')]
+para: [('1. Classe B', False, False, '', ''), ('fl', False, False, 'sub', ''), ('-s1, 10', False, False, '', ''), ('3', False, False, 'sup', ''), (' kg/m', False, False, '', ''), ('3', False, False, 'sup', ''), (' et ', False, False, '', ''), ('x', True, False, '', ''), ('2', True, False, 'sub', ''), ('.', False, False, '', '')]
+item: [('Réseau 1~230 V, voir ', False, False, '', ''), ('https://exemple.be/a', False, False, '', 'https://exemple.be/a'), ('.', False, False, '', '')]
+item: [('{littéral}, CCTB 31.12.2 et NBN.', False, False, '', '')]
+callout: [('Attention\xa0: Réaction au feu', False, False, '', '')]
+callout-para: [('Ligne une\nligne deux.', False, False, '', '')]
+callout-item: [('… mm', False, False, '', '')]
+table: '| Classe | Poids |\n| --- | --- |\n| B~fl~ | 10 |'

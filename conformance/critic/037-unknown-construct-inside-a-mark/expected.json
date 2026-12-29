@@ -1,0 +1,20 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++{choice#c1 sel=o9: o1=a* | o2=b}++}",
+      "text": "{choice#c1 sel=o9: o1=a* | o2=b}",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Texte {choice#c1 sel=o9: o1=a* | o2=b}. ^b1\n",
+  "reject": "Texte . ^b1\n",
+  "issues": [
+    "E-SEL",
+    "W-CRITIC"
+  ]
+}

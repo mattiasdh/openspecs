@@ -1,0 +1,37 @@
+{
+  "marks": [
+    {
+      "line": 2,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--Deux--}",
+      "text": "Deux",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 4,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--Quatre--}",
+      "text": "Quatre",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 7,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--Six--}",
+      "text": "Six",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 3,
+  "accept": "- Un ^b1\n- \n    - Trois ^b3\n- \n  Cinq. ^b5\n- sept ^b6\n",
+  "reject": "- Un ^b1\n- Deux ^b2\n    - Trois ^b3\n- Quatre ^b4\n\n  Cinq. ^b5\n- Six\n  sept ^b6\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

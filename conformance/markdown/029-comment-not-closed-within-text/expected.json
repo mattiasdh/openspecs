@@ -1,0 +1,21 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": null, "kind": "para", "raw": "Un.%%caché. ^b1\n\nDeux. ^b2\n\n## Matériaux {#materials}", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Un.", ""]]
+  ],
+  "gaps": [],
+  "open_comment": 3,
+  "error": null,
+  "readable": ["W-COMMENT"],
+  "ready": []
+}

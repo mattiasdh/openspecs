@@ -1,0 +1,48 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++𝑦 ajouté 😀++}",
+      "text": "𝑦 ajouté 😀",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~😀~>𝑥~~}",
+      "text": "😀",
+      "new": "𝑥",
+      "rationale": "pourquoi 𝑦"
+    },
+    {
+      "line": 3,
+      "kind": "del",
+      "meta": {
+        "author": "Editor"
+      },
+      "raw": "{author=\"Editor\"--😀--}",
+      "text": "😀",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 3,
+      "kind": "hl",
+      "meta": {},
+      "raw": "{==𝑦==}",
+      "text": "𝑦",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 4,
+  "accept": "𝑥 = 2 et 😀 𝑦 ajouté 😀 puis 𝑥. ^b1\n\n𝑥 𝑦 ^b2\n",
+  "reject": "𝑥 = 2 et 😀  puis 😀. ^b1\n\n😀𝑥 𝑦 ^b2\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

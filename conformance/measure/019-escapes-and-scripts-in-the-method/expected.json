@@ -1,0 +1,18 @@
+{
+  "measures": [
+    {"id": "m1", "method": "Surface | nette {A} en m<sup>2</sup> : tout", "unit": "kg", "nature": "PG", "when": [], "default": false, "sel": false, "attrs": {}}
+  ],
+  "in_use": "m1",
+  "print_base": {
+    "fr": ["Unité de mesure : kg\nCode de mesurage : Surface | nette {A} en m2 : tout\nNature du marché : PG"],
+    "nl": ["Meeteenheid: kg\nMeetcode: Surface | nette {A} en m2 : tout\nAard van de overeenkomst: GP"],
+    "en": ["Unit: kg\nMethod: Surface | nette {A} en m2 : tout\nContract type: GP"]
+  },
+  "print_project": {
+    "fr": ["Unité de mesure : kg\nCode de mesurage : Surface | nette {A} en m2 : tout\nNature du marché : PG"],
+    "nl": ["Meeteenheid: kg\nMeetcode: Surface | nette {A} en m2 : tout\nAard van de overeenkomst: GP"],
+    "en": ["Unit: kg\nMethod: Surface | nette {A} en m2 : tout\nContract type: GP"]
+  },
+  "error": null,
+  "ready": []
+}

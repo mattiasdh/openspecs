@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 3,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++valide++}",
+      "text": "valide",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Texte. ^b1\n\nvalide ^b2\n\n{--pas fermé ^b3\n",
+  "reject": "Texte. ^b1\n\n{--pas fermé ^b3\n",
+  "issues": [
+    "E-CRITIC"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--| a |\n| b |--}",
+      "text": "| a |\n| b |",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Un. ^b2\n",
+  "reject": "| a |\n| b |\n\n^b1\n\nUn. ^b2\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

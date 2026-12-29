@@ -1,0 +1,3 @@
+[
+  {"op": "insert", "at": 1, "block": {"kind": "item", "raw": "a", "id": "b2"}}
+]

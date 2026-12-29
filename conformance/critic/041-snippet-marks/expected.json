@@ -1,0 +1,102 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++à joint croisé ++}",
+      "text": "à joint croisé ",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 3,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--soigneusement --}",
+      "text": "soigneusement ",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 5,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~acier galvanisé~>acier inoxydable A2~~}",
+      "text": "acier galvanisé",
+      "new": "acier inoxydable A2",
+      "rationale": null
+    },
+    {
+      "line": 7,
+      "kind": "comment",
+      "meta": {},
+      "raw": "{>>vérifier le volume avec le bureau d'études<<}",
+      "text": "vérifier le volume avec le bureau d'études",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 9,
+      "kind": "hl",
+      "meta": {},
+      "raw": "{==15 %==}",
+      "text": "15 %",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 11,
+      "kind": "ins",
+      "meta": {
+        "author": "Editor"
+      },
+      "raw": "{author=\"Editor\"++ouvert à la diffusion et ++}",
+      "text": "ouvert à la diffusion et ",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 13,
+      "kind": "sub",
+      "meta": {
+        "author": "Editor",
+        "date": "2026-12-12"
+      },
+      "raw": "{author=\"Editor\" date=\"2026-12-12\"~~fixée~>agrafée puis contre-lattée~~}",
+      "text": "fixée",
+      "new": "agrafée puis contre-lattée",
+      "rationale": null
+    },
+    {
+      "line": 15,
+      "kind": "del",
+      "meta": {
+        "author": "ann",
+        "date": "2026-12-11"
+      },
+      "raw": "{author=\"ann\" date=\"2026-12-11\"--entièrement --}",
+      "text": "entièrement ",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 17,
+      "kind": "comment",
+      "meta": {
+        "author": "Editor",
+        "date": "2026-12-12"
+      },
+      "raw": "{author=\"Editor\" date=\"2026-12-12\">>Phrase ajoutée d'après la fiche technique.<<}",
+      "text": "Phrase ajoutée d'après la fiche technique.",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 9,
+  "accept": "Les tuiles sont posées à joint croisé sur liteaux. ^b1\n\nLe support est dépoussiéré avant la pose. ^b2\n\nLes fixations sont en acier inoxydable A2. ^b3\n\nLes eaux pluviales sont évacuées vers la citerne. ^b4\n\nLa pente minimale est de 15 % sous tuiles. ^b5\n\nLe pare-pluie est ouvert à la diffusion et collé aux raccords. ^b6\n\nLa sous-toiture est agrafée puis contre-lattée sur les chevrons. ^b7\n\nLe faîtage est ventilé. ^b8\n",
+  "reject": "Les tuiles sont posées sur liteaux. ^b1\n\nLe support est soigneusement dépoussiéré avant la pose. ^b2\n\nLes fixations sont en acier galvanisé. ^b3\n\nLes eaux pluviales sont évacuées vers la citerne. ^b4\n\nLa pente minimale est de 15 % sous tuiles. ^b5\n\nLe pare-pluie est collé aux raccords. ^b6\n\nLa sous-toiture est fixée sur les chevrons. ^b7\n\nLe faîtage est entièrement ventilé. ^b8\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

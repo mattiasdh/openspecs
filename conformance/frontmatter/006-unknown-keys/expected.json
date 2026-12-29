@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "spec_format": "1.0",
+    "id": "aa:1",
+    "scheme": "AA",
+    "edition": "1",
+    "code": "01.10",
+    "title": "Porte",
+    "lang": "fr",
+    "main_lang": "fr",
+    "tags": ["dalle"],
+    "cssclasses": "large",
+    "auteur": "Anne"
+  },
+  "old": false,
+  "readable": [],
+  "ready": [],
+  "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\ntags:\n- dalle\ncssclasses: large\nauteur: Anne\n---\n"
+}

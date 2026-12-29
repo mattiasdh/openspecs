@@ -1,0 +1,22 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "del",
+      "meta": {
+        "author": "ann",
+        "date": "2026-12-11"
+      },
+      "raw": "{author=\"ann\" date=\"2026-12-11\"--entièrement --}",
+      "text": "entièrement ",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Le faîtage est ventilé. ^b1\n",
+  "reject": "Le faîtage est entièrement ventilé. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {
+        "author": "Anne"
+      },
+      "raw": "{author=\"Anne\" author=\"Bert\"++a++}",
+      "text": "a",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Un a fin. ^b1\n",
+  "reject": "Un  fin. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

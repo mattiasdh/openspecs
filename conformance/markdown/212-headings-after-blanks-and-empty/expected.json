@@ -1,0 +1,28 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []},
+    {"key": null, "title": "", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "heading", "raw": "Titre", "rubric": 0, "div": null, "depth": 0, "level": 4, "quote": []},
+    {"id": "b2", "kind": "code", "raw": "    ## Pas un titre", "rubric": 0, "div": null, "depth": 0, "info": null, "quote": []},
+    {"id": "b3", "kind": "heading", "raw": "", "rubric": 0, "div": null, "depth": 0, "level": 4, "quote": []},
+    {"id": "b4", "kind": "para", "raw": "Texte.", "rubric": 1, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]],
+    []
+  ],
+  "callouts": [],
+  "runs": [
+    [["Titre", ""]],
+    [["## Pas un titre", "code"]],
+    [],
+    [["Texte.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": ["E-RUBRIC"]
+}

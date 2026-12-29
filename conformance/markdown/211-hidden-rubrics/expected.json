@@ -1,0 +1,28 @@
+{
+  "rubrics": [
+    {"key": "help", "title": "Aide", "level": 2, "classes": []},
+    {"key": "scope", "title": "Description", "level": 2, "classes": ["noprint"]},
+    {"key": "materials", "title": "Matériaux", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Un.", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "para", "raw": "Deux.", "rubric": 1, "div": null, "depth": 0, "quote": []},
+    {"id": "b3", "kind": "para", "raw": "Trois.", "rubric": 2, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    null,
+    null,
+    [["Matériaux", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    null,
+    null,
+    [["Trois.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

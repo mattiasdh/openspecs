@@ -1,0 +1,28 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "item", "raw": "st", "rubric": 0, "div": "variant#v1", "depth": 0, "marker": "1.", "number": 1, "task": null, "quote": []},
+    {"id": "b2", "kind": "item", "raw": "pc", "rubric": 0, "div": "variant#v2", "depth": 0, "marker": "2.", "number": 2, "task": null, "quote": []},
+    {"id": "b3", "kind": "para", "raw": "Un.", "rubric": 0, "div": "optional#x1", "depth": 0, "quote": []},
+    {"id": "b4", "kind": "item", "raw": "a", "rubric": 0, "div": "optional#x1", "depth": 0, "marker": "-", "number": null, "task": null, "quote": []},
+    {"id": "b5", "kind": "para", "raw": "Deux.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Fourniture : st", ""]],
+    [["Forfait : pc", ""]],
+    [["Un.", ""]],
+    [["a", ""]],
+    [["Deux.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

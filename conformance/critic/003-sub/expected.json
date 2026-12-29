@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~acier galvanisé~>acier inoxydable A2~~}",
+      "text": "acier galvanisé",
+      "new": "acier inoxydable A2",
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Les fixations sont en acier inoxydable A2. ^b1\n",
+  "reject": "Les fixations sont en acier galvanisé. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

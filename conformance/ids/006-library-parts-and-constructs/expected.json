@@ -1,0 +1,14 @@
+{
+  "used": [],
+  "blocks": [
+    "b5"
+  ],
+  "measure": "m1",
+  "others": {
+    "variant": "v3",
+    "optional": "x2",
+    "choice": "c2",
+    "fill": "f3",
+    "prop": "p8"
+  }
+}

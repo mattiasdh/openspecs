@@ -1,0 +1,46 @@
+{
+  "marks": [
+    {
+      "line": 3,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++Première ligne ajoutée++}",
+      "text": "Première ligne ajoutée",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 4,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++seconde ligne ajoutée.++}",
+      "text": "seconde ligne ajoutée.",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 6,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--Paragraphe supprimé--}",
+      "text": "Paragraphe supprimé",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 7,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--sur deux lignes.--}",
+      "text": "sur deux lignes.",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 4,
+  "accept": "Texte conservé. ^b1\n\nPremière ligne ajoutée\nseconde ligne ajoutée. ^b2\n\nTexte final. ^b4\n",
+  "reject": "Texte conservé. ^b1\n\nParagraphe supprimé\nsur deux lignes. ^b3\n\nTexte final. ^b4\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

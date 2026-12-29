@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "spec_format": "1.0",
+    "id": "aa:1",
+    "scheme": "AA",
+    "edition": "1",
+    "code": "01.10",
+    "lang": "fr",
+    "main_lang": "fr"
+  },
+  "old": false,
+  "readable": [],
+  "ready": ["E-FRONT"],
+  "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\nlang: fr\nmain_lang: fr\n---\n"
+}

@@ -1,0 +1,4 @@
+[
+  {"op": "replace", "at": 1, "set": {"raw": "%%internes%%", "id": null}},
+  {"op": "replace", "at": 2, "set": {"raw": "<!-- interne"}}
+]

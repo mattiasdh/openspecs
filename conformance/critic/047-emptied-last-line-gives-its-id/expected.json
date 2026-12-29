@@ -1,0 +1,39 @@
+{
+  "marks": [
+    {
+      "line": 2,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--et dépoussiéré--}",
+      "text": "et dépoussiéré",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 5,
+      "kind": "ins",
+      "meta": {
+        "author": "Editor"
+      },
+      "raw": "{author=\"Editor\"++A2++}",
+      "text": "A2",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 8,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++suite ajoutée++}",
+      "text": "suite ajoutée",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 3,
+  "accept": "Le support est sec ^b3\n\nLes fixations sont en inox\nA2 ^b4\n\n- Première ligne de l'élément\nsuite ajoutée ^b5\n",
+  "reject": "Le support est sec\net dépoussiéré ^b3\n\nLes fixations sont en inox ^b4\n\n- Première ligne de l'élément ^b5\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

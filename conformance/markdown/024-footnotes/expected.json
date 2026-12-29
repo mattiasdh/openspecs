@@ -1,0 +1,24 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Texte[^1] et fin[^note].", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": null, "kind": "footnote", "raw": "Première *note*.", "rubric": 0, "div": null, "depth": 0, "label": "1", "quote": []},
+    {"id": null, "kind": "footnote", "raw": "Seconde note\nsur deux lignes.", "rubric": 0, "div": null, "depth": 0, "label": "note", "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Texte", ""], ["1", "sup"], [" et fin", ""], ["note", "sup"], [".", ""]],
+    [["1", "sup"], [" Première ", ""], ["note", "italic"], [".", ""]],
+    [["note", "sup"], [" Seconde note\nsur deux lignes.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

@@ -1,0 +1,16 @@
+{
+  "measures": [],
+  "in_use": null,
+  "print_base": {
+    "fr": ["Unité de mesure : m² ; m", "Code de mesurage : surface nette", "Nature du marché : QF"],
+    "nl": ["Unité de mesure : m² ; m", "Code de mesurage : surface nette", "Nature du marché : QF"],
+    "en": ["Unité de mesure : m² ; m", "Code de mesurage : surface nette", "Nature du marché : QF"]
+  },
+  "print_project": {
+    "fr": ["Unité de mesure : m² ; m", "Code de mesurage : surface nette", "Nature du marché : QF"],
+    "nl": ["Unité de mesure : m² ; m", "Code de mesurage : surface nette", "Nature du marché : QF"],
+    "en": ["Unité de mesure : m² ; m", "Code de mesurage : surface nette", "Nature du marché : QF"]
+  },
+  "error": null,
+  "ready": ["E-MEASURE"]
+}

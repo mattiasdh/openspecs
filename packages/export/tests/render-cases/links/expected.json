@@ -1,0 +1,12 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["Voir ", ""], ["le ", "", "https://exemple.be/a_(b)?x=1"], ["guide", "bold", "https://exemple.be/a_(b)?x=1"], [" technique", "", "https://exemple.be/a_(b)?x=1"], [", ", ""], ["https://exemple.be/a~b~c", "", "https://exemple.be/a~b~c"], [". Et (", ""], ["https://exemple.be/x", "", "https://exemple.be/x"], ["), ", ""], ["https://exemple.be/y", "", "https://exemple.be/y"], [", ", ""], ["mailto:info@exemple.be", "", "mailto:info@exemple.be"], [", note, ![x](https://exemple.be/z.png), ", ""], ["HTTP://EXEMPLE.BE", "", "HTTP://EXEMPLE.BE"], [", xhttps://non.be, ", ""], ["https://exemple.be/fin", "", "https://exemple.be/fin"], [".", ""]]],
+    ["para", [["https://exemple.be/a*b", "", "https://exemple.be/a*b"], ["c", "italic"], [" et 31.12.1, 31.2.", ""]]]
+  ],
+  "gaps": [["image", "![x](https://exemple.be/z.png)"]],
+  "unselected": []
+}

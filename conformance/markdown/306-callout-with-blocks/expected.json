@@ -1,0 +1,36 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "item", "raw": "a", "rubric": 0, "div": null, "depth": 0, "marker": "-", "number": null, "task": null, "quote": [0]},
+    {"id": "b2", "kind": "item", "raw": "b", "rubric": 0, "div": null, "depth": 1, "marker": "-", "number": null, "task": null, "quote": [0]},
+    {"id": "b3", "kind": "item", "raw": "c", "rubric": 0, "div": null, "depth": 0, "marker": "1.", "number": 1, "task": null, "quote": [0]},
+    {"id": "b4", "kind": "table", "raw": "| x |\n| --- |", "rubric": 0, "div": null, "depth": 0, "quote": [0]},
+    {"id": "b5", "kind": "code", "raw": "```\nd\n```", "rubric": 0, "div": null, "depth": 0, "info": null, "quote": [0]},
+    {"id": null, "kind": "rule", "raw": "---", "rubric": 0, "div": null, "depth": 0, "quote": [0]},
+    {"id": null, "kind": "comment", "raw": "%% e %%", "rubric": 0, "div": null, "depth": 0, "quote": [0]}
+  ],
+  "quotes": [
+    {"callout": "note", "fold": null, "title": ""}
+  ],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [
+    [["Note", ""]]
+  ],
+  "runs": [
+    [["a", ""]],
+    [["b", ""]],
+    [["c", ""]],
+    [[[["x", ""]]]],
+    [["d", "code"]],
+    null,
+    null
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

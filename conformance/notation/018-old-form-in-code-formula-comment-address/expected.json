@@ -1,0 +1,14 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Un `a~b~`, $x^2^$,%%c~d~%% [f](https://exemple.be/~f~).",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    }
+  ],
+  "issues": []
+}

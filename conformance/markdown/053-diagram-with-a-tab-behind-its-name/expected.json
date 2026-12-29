@@ -1,0 +1,20 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "code", "raw": "```mermaid\tx\na\n```", "rubric": 0, "div": null, "depth": 0, "info": "mermaid\tx", "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    null
+  ],
+  "gaps": [{"block": 0, "kind": "code"}],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

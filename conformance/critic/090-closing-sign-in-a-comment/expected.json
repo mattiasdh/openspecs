@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++deux %%trois++}",
+      "text": "deux %%trois",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Un deux %%trois%% quatre. ^b1\n",
+  "reject": "Un %% quatre. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

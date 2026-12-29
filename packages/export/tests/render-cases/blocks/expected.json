@@ -1,0 +1,24 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["item", [["un", ""]], {"label": "1."}],
+    ["item", [["fait", ""]], {"task": "x", "depth": 1}],
+    ["para", [["suite", ""]], {"depth": 2}],
+    ["item", [["à faire", ""]], {"task": " ", "depth": 1}],
+    ["item", [["deux", ""]], {"label": "2)"}],
+    ["para", [["cité", ""]], {"quote": [null]}],
+    ["callout", [["Plié", ""]], {"quote": [null, "tip"]}],
+    ["para", [["dedans", ""]], {"quote": [null, "tip"]}],
+    ["heading", [["Sous-titre", ""]], {"level": 4}],
+    ["code", [["a  {b}", "code"]]],
+    ["rule", []],
+    ["para", [["marqué", "highlight"], [" ", ""], ["barré", "strike"], [" ", ""], ["code", "code"], [" $x$ ", ""], ["1", "sup"], [" ![i](i.png).", ""]]],
+    ["footnote", [["1", "sup"], [" Une note.", ""]]],
+    ["figure", {"src": "plan.png", "alt": "", "width": 300}]
+  ],
+  "gaps": [["math", "$x$"], ["image", "![i](i.png)"], ["code", "```mermaid graph ```"]],
+  "unselected": []
+}

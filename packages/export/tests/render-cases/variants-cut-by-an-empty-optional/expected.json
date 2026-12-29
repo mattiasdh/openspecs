@@ -1,0 +1,12 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["Un.", ""]]],
+    ["para", [["[variante à choisir : v2]", ""]]]
+  ],
+  "gaps": [],
+  "unselected": ["W-VARIANT-UNSELECTED article None rubric scope: no variant selected and no default among v2"]
+}

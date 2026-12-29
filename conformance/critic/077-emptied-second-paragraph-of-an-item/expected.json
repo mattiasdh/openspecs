@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 3,
+      "kind": "comment",
+      "meta": {},
+      "raw": "{>>Note seule<<}",
+      "text": "Note seule",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "- Un. ^b1\n\n- Deux. ^b3\n",
+  "reject": "- Un. ^b1\n\n- Deux. ^b3\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

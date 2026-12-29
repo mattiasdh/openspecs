@@ -1,0 +1,14 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["Un.", ""]]],
+    ["heading2", [["Mesurage", ""]]],
+    ["para", [["Principe.", ""]]],
+    ["item", [["Unité de mesure : m³\nCode de mesurage : volume net\nNature du marché : QP", ""]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

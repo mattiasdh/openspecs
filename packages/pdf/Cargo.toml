@@ -1,0 +1,26 @@
+[package]
+name = "openspecs-pdf"
+version = "0.1.0"
+description = "The PDF of a Word file, made by Microsoft Word or by a built-in converter"
+authors = ["Mattias D'Hooghe (architectesassoc+)"]
+license = "MPL-2.0"
+repository = "https://github.com/mattiasdh/openspecs"
+edition = "2024"
+rust-version = "1.100"
+# Not published on crates.io.
+publish = false
+
+[features]
+# `serde::Serialize` for the result and error types.
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"], optional = true }
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+uuid = { version = "1", features = ["v4"] }
+roxmltree = "0.21"
+docxide-pdf = { version = "=0.23.3", default-features = false }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"

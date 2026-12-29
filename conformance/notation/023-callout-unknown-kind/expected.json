@@ -1,0 +1,24 @@
+{
+  "quotes": [
+    {
+      "callout": "danger",
+      "fold": null,
+      "title": "Titre"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Texte.",
+      "quote": [
+        0
+      ],
+      "spans": [],
+      "open": 0
+    }
+  ],
+  "issues": [
+    "W-CALLOUT-KIND"
+  ]
+}

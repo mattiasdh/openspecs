@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "hl",
+      "meta": {},
+      "raw": "{==15 %==}",
+      "text": "15 %",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "La pente minimale est de 15 % sous tuiles. ^b1\n",
+  "reject": "La pente minimale est de 15 % sous tuiles. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

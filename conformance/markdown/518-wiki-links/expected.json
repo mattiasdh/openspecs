@@ -1,0 +1,20 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "[[Note]], [[Note|texte]], [[Note#Partie]], [[Note#Partie|autre]], [[CCTB 31.12.2]], [[CCTB 31.12.2#^b2]], [[CCTB 31.12.2#^b2|le détail]]", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Note, texte, Note > Partie, autre, CCTB 31.12.2, CCTB 31.12.2, le détail", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

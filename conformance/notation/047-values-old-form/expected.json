@@ -1,0 +1,28 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "{choice#c1: o1=B~fl~-s1* | o2=m^2}",
+      "quote": [],
+      "spans": [],
+      "open": 0,
+      "values": [
+        {
+          "plain": "B~fl~-s1",
+          "spans": [],
+          "open": 0
+        },
+        {
+          "plain": "m^2",
+          "spans": [],
+          "open": 0
+        }
+      ]
+    }
+  ],
+  "issues": [
+    "W-SCRIPT-OLD"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "a\\<sub>b\\</sub> et B<sub>a\\*b</sub>",
+      "quote": [],
+      "spans": [
+        [
+          "sub",
+          "<sub>a\\*b</sub>"
+        ]
+      ],
+      "open": 0
+    }
+  ],
+  "issues": []
+}

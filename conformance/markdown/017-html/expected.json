@@ -1,0 +1,34 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "html", "raw": "<div class=\"x\">\nTexte {choice#\n</div>", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "html", "raw": "<pre>\na\n\nb\n</pre>", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b3", "kind": "html", "raw": "<!DOCTYPE html>", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b4", "kind": "html", "raw": "<![CDATA[\nx\n]]>", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b5", "kind": "html", "raw": "<abbr title=\"x\">\ntexte\n</abbr>", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "gaps": [
+    {"block": 0, "kind": "html"},
+    {"block": 1, "kind": "html"},
+    {"block": 2, "kind": "html"},
+    {"block": 3, "kind": "html"},
+    {"block": 4, "kind": "html"}
+  ],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

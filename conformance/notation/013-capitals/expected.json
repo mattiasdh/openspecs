@@ -1,0 +1,23 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "H<SUB>2</SUB>O et m<Sup>2</sUP>.",
+      "quote": [],
+      "spans": [
+        [
+          "sub",
+          "<SUB>2</SUB>"
+        ],
+        [
+          "sup",
+          "<Sup>2</sUP>"
+        ]
+      ],
+      "open": 0
+    }
+  ],
+  "issues": []
+}

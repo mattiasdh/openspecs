@@ -1,0 +1,32 @@
+{
+  "quotes": [
+    {
+      "callout": "note",
+      "fold": null,
+      "title": "Titre"
+    }
+  ],
+  "blocks": [
+    {
+      "id": null,
+      "kind": "para",
+      "raw": "",
+      "quote": [
+        0
+      ],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Après.",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    }
+  ],
+  "issues": [
+    "W-CALLOUT"
+  ]
+}

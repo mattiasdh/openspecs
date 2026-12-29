@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++{prop#p1: Conductivité thermique | op=<= | value=0.25 | unit=W/(m.K) | std=NBN EN 12667}++}",
+      "text": "{prop#p1: Conductivité thermique | op=<= | value=0.25 | unit=W/(m.K) | std=NBN EN 12667}",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "La conductivité est {prop#p1: Conductivité thermique | op=<= | value=0.25 | unit=W/(m.K) | std=NBN EN 12667} au plus. ^b1\n",
+  "reject": "La conductivité est  au plus. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

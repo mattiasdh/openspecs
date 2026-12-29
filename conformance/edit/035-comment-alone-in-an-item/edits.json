@@ -1,0 +1,5 @@
+[
+  {"op": "replace", "at": 1, "set": {"raw": "%%internes%%"}},
+  {"op": "replace", "at": 2, "set": {"raw": "<!-- interne -->"}},
+  {"op": "insert", "at": 3, "block": {"kind": "item", "raw": "%%note%%", "id": "b4"}}
+]

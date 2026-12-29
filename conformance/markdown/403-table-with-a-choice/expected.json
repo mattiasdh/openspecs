@@ -1,0 +1,20 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "table", "raw": "| Élément | Classe |\n| --- | --- |\n| Dalle | {choice#c1: o1=A* \\| o2=B} |", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [[[["Élément", ""]], [["Classe", ""]]], [[["Dalle", ""]], [["A (par défaut) / B", ""]]]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

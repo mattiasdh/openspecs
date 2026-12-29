@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 4,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++Ajout.++}",
+      "text": "Ajout.",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 7,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++Seul.++}",
+      "text": "Seul.",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "> [!warning] Feu\n> Premier. ^b1\n>\n> Ajout. ^b2\n\n> [!note]\n> Seul. ^b3\n>\n> Dernier. ^b4\n",
+  "reject": "> [!warning] Feu\n> Premier. ^b1\n\n> [!note]\n>\n> Dernier. ^b4\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

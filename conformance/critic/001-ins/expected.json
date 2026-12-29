@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++à joint croisé ++}",
+      "text": "à joint croisé ",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Les tuiles sont posées à joint croisé sur liteaux. ^b1\n",
+  "reject": "Les tuiles sont posées sur liteaux. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

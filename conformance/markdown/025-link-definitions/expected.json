@@ -1,0 +1,24 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": null, "kind": "linkdef", "raw": "[ibo]: https://exemple.be/ibo \"Titre\"", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": null, "kind": "linkdef", "raw": "[Fiche Technique]: <https://exemple.be/f>", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b1", "kind": "para", "raw": "Voir [la page][ibo], [ibo][], [fiche technique] et [rien].", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    null,
+    null,
+    [["Voir ", ""], ["la page", "link"], [", ", ""], ["ibo", "link"], [", ", ""], ["fiche technique", "link"], [" et [rien].", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

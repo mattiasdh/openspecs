@@ -1,0 +1,30 @@
+{
+  "rubrics": [
+    {"key": "materials", "title": "Matériaux", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "item", "raw": "fft", "rubric": 0, "div": "variant#v1", "depth": 0, "task": null, "marker": "1.", "number": 1, "quote": []},
+    {"id": "b2", "kind": "item", "raw": "autre", "rubric": 0, "div": "variant#v1", "depth": 0, "task": null, "marker": "2.", "number": 2, "quote": []},
+    {"id": "b3", "kind": "item", "raw": "pc", "rubric": 0, "div": "variant#v2", "depth": 0, "task": null, "marker": "2.", "number": 2, "quote": []},
+    {"id": "b4", "kind": "item", "raw": "m2", "rubric": 0, "div": "variant#v3", "depth": 0, "task": null, "marker": "3.", "number": 3, "quote": []},
+    {"id": "b5", "kind": "item", "raw": "bloc", "rubric": 0, "div": "variant#v4", "depth": 0, "task": null, "marker": "4.", "number": 4, "quote": []},
+    {"id": "b6", "kind": "para", "raw": "texte", "rubric": 0, "div": "variant#v5", "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Matériaux", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["fft : fft", ""]],
+    [["autre", ""]],
+    [["pc : pc", ""]],
+    [["m2 : m2", ""]],
+    [["1. bloc : bloc", ""]],
+    [["5. texte : texte", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

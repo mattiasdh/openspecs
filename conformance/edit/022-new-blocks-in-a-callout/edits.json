@@ -1,0 +1,4 @@
+[
+  {"op": "insert", "at": 1, "quote_of": 0, "block": {"kind": "para", "raw": "- a"}},
+  {"op": "insert", "at": 2, "quote_of": 0, "block": {"kind": "item", "raw": "b", "id": "b3"}}
+]

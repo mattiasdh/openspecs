@@ -1,0 +1,37 @@
+{
+  "marks": [
+    {
+      "line": 3,
+      "kind": "comment",
+      "meta": {},
+      "raw": "{>>Note seule<<}",
+      "text": "Note seule",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 6,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--Ligne supprimée--}",
+      "text": "Ligne supprimée",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 10,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++ajout++}",
+      "text": "ajout",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 3,
+  "accept": "Texte conservé. ^b1\r\n\r\nLigne une\r\nLigne trois ^b3\r\n\r\nTexte\r\najout ^b4\r\n",
+  "reject": "Texte conservé. ^b1\r\n\r\nLigne une\r\nLigne supprimée\r\nLigne trois ^b3\r\n\r\nTexte ^b4\r\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

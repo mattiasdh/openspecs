@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "spec_format": "1.0",
+    "id": "aa:1",
+    "scheme": "AA",
+    "edition": "1",
+    "code": "01.10",
+    "title": "Porte",
+    "lang": "fr",
+    "main_lang": "fr",
+    "x-a": "Porte : type A # 1",
+    "x-b": "- tiret",
+    "x-c": "L'huisserie d'été",
+    "x-d": "a: b",
+    "x-e": "(27)",
+    "x-f": "[[Note]]",
+    "x-g": "0x1F"
+  },
+  "old": false,
+  "readable": [],
+  "ready": [],
+  "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\nx-a: 'Porte : type A # 1'\nx-b: '- tiret'\nx-c: L'huisserie d'été\nx-d: 'a: b'\nx-e: (27)\nx-f: '[[Note]]'\nx-g: '0x1F'\n---\n"
+}

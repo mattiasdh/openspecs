@@ -1,0 +1,46 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "{choice#c1: o1=monophasé (~ 230 V, 50 Hz) | o2=Triphasée 3~400 V ± 10 %, 50 Hz | o3=1~230 V, 50 Hz | o4=3~230/400 V, 50 Hz | o5=klasse P3A (+ beglazing P3A ~ 44.3) | o6=x < 5 mm}.",
+      "quote": [],
+      "spans": [],
+      "open": 0,
+      "values": [
+        {
+          "plain": "monophasé (~ 230 V, 50 Hz)",
+          "spans": [],
+          "open": 0
+        },
+        {
+          "plain": "Triphasée 3~400 V ± 10 %, 50 Hz",
+          "spans": [],
+          "open": 0
+        },
+        {
+          "plain": "1~230 V, 50 Hz",
+          "spans": [],
+          "open": 0
+        },
+        {
+          "plain": "3~230/400 V, 50 Hz",
+          "spans": [],
+          "open": 0
+        },
+        {
+          "plain": "klasse P3A (+ beglazing P3A ~ 44.3)",
+          "spans": [],
+          "open": 0
+        },
+        {
+          "plain": "x < 5 mm",
+          "spans": [],
+          "open": 0
+        }
+      ]
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,22 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "sub",
+      "meta": {
+        "author": "Editor",
+        "date": "2026-12-12"
+      },
+      "raw": "{author=\"Editor\" date=\"2026-12-12\"~~fixée~>agrafée puis contre-lattée~~}",
+      "text": "fixée",
+      "new": "agrafée puis contre-lattée",
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "La sous-toiture est agrafée puis contre-lattée sur chevrons. ^b1\n",
+  "reject": "La sous-toiture est fixée sur chevrons. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

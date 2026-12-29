@@ -1,0 +1,19 @@
+{
+  "measures": [
+    {"id": "m1", "method": "", "unit": null, "nature": "PM", "when": [], "default": true, "sel": false, "attrs": {}},
+    {"id": "m2", "method": "", "unit": "st", "nature": "QF", "when": [], "default": false, "sel": false, "attrs": {}}
+  ],
+  "in_use": "m1",
+  "print_base": {
+    "fr": ["Unité de mesure : - (par défaut)\nNature du marché : PM", "Unité de mesure : p\nNature du marché : QF"],
+    "nl": ["Meeteenheid: - (standaard)\nAard van de overeenkomst: PM", "Meeteenheid: st\nAard van de overeenkomst: FH"],
+    "en": ["Unit: - (par défaut)\nContract type: PM", "Unit: st\nContract type: FH"]
+  },
+  "print_project": {
+    "fr": ["Unité de mesure : -\nNature du marché : PM"],
+    "nl": ["Meeteenheid: -\nAard van de overeenkomst: PM"],
+    "en": ["Unit: -\nContract type: PM"]
+  },
+  "error": null,
+  "ready": []
+}

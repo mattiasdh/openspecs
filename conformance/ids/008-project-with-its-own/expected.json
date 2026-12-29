@@ -1,0 +1,19 @@
+{
+  "used": [
+    "pv3",
+    "pc1",
+    "px2",
+    "v9"
+  ],
+  "blocks": [
+    "p2"
+  ],
+  "measure": "pm1",
+  "others": {
+    "variant": "pv4",
+    "optional": "px3",
+    "choice": "pc2",
+    "fill": "pf5",
+    "prop": "pp2"
+  }
+}

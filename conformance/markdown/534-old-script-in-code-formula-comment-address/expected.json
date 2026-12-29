@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Un `a~b~`, $x^2^$,%%c~d~%% <https://exemple.be/~f~>.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Un ", ""], ["a~b~", "code"], [", $x^2^$, ", ""], ["https://exemple.be/~f~", "link"], [".", ""]]
+  ],
+  "gaps": [
+    {"block": 0, "kind": "math"}
+  ],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

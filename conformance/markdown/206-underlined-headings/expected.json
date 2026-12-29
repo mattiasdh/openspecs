@@ -1,0 +1,26 @@
+{
+  "rubrics": [
+    {"key": null, "title": "", "level": 0, "classes": []},
+    {"key": null, "title": "Titre deux", "level": 2, "classes": []},
+    {"key": "materials", "title": "Matériaux", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": null, "kind": "heading", "raw": "Titre un", "rubric": 0, "div": null, "depth": 0, "level": 1, "quote": []},
+    {"id": "b1", "kind": "para", "raw": "Texte.", "rubric": 2, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    null,
+    [["Titre deux", ""]],
+    [["Matériaux", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Titre un", ""]],
+    [["Texte.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": ["E-RUBRIC"]
+}

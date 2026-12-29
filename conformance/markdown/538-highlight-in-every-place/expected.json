@@ -1,0 +1,34 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Portée ==du lot==", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "item", "raw": "un ==point *léger*== et H<sub>==2==</sub>O", "rubric": 0, "div": null, "depth": 0, "marker": "-", "number": null, "task": null, "quote": []},
+    {"id": "b2", "kind": "item", "raw": "==deux {choice#c1: o1=Bois* | o2=Acier}== fin", "rubric": 0, "div": null, "depth": 1, "marker": "1.", "number": 1, "task": null, "quote": []},
+    {"id": "b3", "kind": "para", "raw": "Texte ==du cadre==", "rubric": 0, "div": null, "depth": 0, "quote": [0]},
+    {"id": "b4", "kind": "table", "raw": "| ==a== | b |\n| --- | --- |\n| c | `d` ==`e`== |", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b5", "kind": "para", "raw": "==Texte== de **la ==variante==**", "rubric": 0, "div": "variant#v1", "depth": 0, "quote": []},
+    {"id": "b6", "kind": "para", "raw": "==[lien](https://a.be)== et == a ==, \\==b\\==, ==c", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [
+    {"callout": "note", "fold": null, "title": "Titre ==marqué=="}
+  ],
+  "titles": [
+    [["Portée ", ""], ["du lot", "highlight"]]
+  ],
+  "callouts": [
+    [["Titre ", ""], ["marqué", "highlight"]]
+  ],
+  "runs": [
+    [["un ", ""], ["point ", "highlight"], ["léger", "highlight italic"], [" et H", ""], ["2", "highlight sub"], ["O", ""]],
+    [["deux Bois (par défaut) / Acier", "highlight"], [" fin", ""]],
+    [["Texte ", ""], ["du cadre", "highlight"]],
+    [[[["a", "highlight"]], [["b", ""]]], [[["c", ""]], [["d", "code"], [" ", ""], ["e", "code highlight"]]]],
+    [["Avec : ", ""], ["Texte", "highlight"], [" de ", ""], ["la ", "bold"], ["variante", "bold highlight"]],
+    [["lien", "highlight link"], [" et == a ==, ==b==, ==c", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

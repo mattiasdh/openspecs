@@ -1,0 +1,46 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Poids {fill#f1=10<sup>3</sup>: valeur en kg/m<sup>3</sup> | unit=kg} et {fill#f2: classe B<sub>fl</sub>}.",
+      "quote": [],
+      "spans": [],
+      "open": 0,
+      "values": [
+        {
+          "plain": "103",
+          "spans": [
+            [
+              "sup",
+              "3"
+            ]
+          ],
+          "open": 0
+        },
+        {
+          "plain": "valeur en kg/m3",
+          "spans": [
+            [
+              "sup",
+              "3"
+            ]
+          ],
+          "open": 0
+        },
+        {
+          "plain": "classe Bfl",
+          "spans": [
+            [
+              "sub",
+              "fl"
+            ]
+          ],
+          "open": 0
+        }
+      ]
+    }
+  ],
+  "issues": []
+}

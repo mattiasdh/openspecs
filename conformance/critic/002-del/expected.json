@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--soigneusement --}",
+      "text": "soigneusement ",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Le support est dépoussiéré. ^b1\n",
+  "reject": "Le support est soigneusement dépoussiéré. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

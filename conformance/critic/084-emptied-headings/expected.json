@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 2,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++Titre++}",
+      "text": "Titre",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 5,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--Autre--}",
+      "text": "Autre",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "Un. ^b1\n#### Titre ^b2\nDeux. ^b3\n\nTrois. ^b4\n",
+  "reject": "Un. ^b1\n\nDeux. ^b3\n\n##### Autre ^b5\n\nTrois. ^b4\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

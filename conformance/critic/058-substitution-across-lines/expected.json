@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~sec\net propre~>dépoussiéré\net sec~~}",
+      "text": "sec\net propre",
+      "new": "dépoussiéré\net sec",
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Le support est dépoussiéré\net sec. ^b1\n",
+  "reject": "Le support est sec\net propre. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

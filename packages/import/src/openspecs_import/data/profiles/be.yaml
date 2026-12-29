@@ -1,0 +1,287 @@
+# Belgian practice: the rubrics of the CCTB and the BBW, the units and natures of e-Procurement, the
+# classification systems of both, and what every article says about itself.
+name: be
+main_lang: fr
+required_front_matter: [spec_format, id, scheme, edition, code, title, lang, main_lang]
+rubrics:
+  scope:
+    fr: Description – Définition / Comprend
+    nl: Omschrijving
+  scope.remarks:
+    fr: Remarques importantes
+    nl: Belangrijke opmerkingen
+  location:
+    fr: Localisation
+    nl: Toepassing
+  materials:
+    fr: Matériaux
+    nl: Materiaal
+  materials.general:
+    fr: Caractéristiques générales
+    nl: Specificaties
+  materials.finish:
+    fr: Finitions
+    nl: Afwerking
+  materials.extra:
+    fr: Prescriptions complémentaires
+    nl: Aanvullende specificaties
+  materials.performance:
+    fr: Critères de performance
+    nl: Prestatiecriteria
+  execution:
+    fr: Exécution / mise en œuvre
+    nl: Uitvoering
+  execution.general:
+    fr: Prescriptions générales
+    nl: Algemene voorschriften
+  execution.extra:
+    fr: Notes d'exécution complémentaires
+    nl: Aanvullende uitvoeringsvoorschriften
+  execution.samples:
+    fr: Échantillons
+    nl: Stalen
+  controls:
+    fr: Contrôles particuliers
+    nl: Keuring
+  maintenance:
+    fr: Entretien
+    nl: Onderhoud
+  references:
+    fr: Documents de référence complémentaires
+    nl: Referentiedocumenten
+  references.materials:
+    fr: Matériau
+    nl: Materiaal
+  references.execution:
+    fr: Exécution
+    nl: Uitvoering
+  special:
+    fr: Prescriptions spéciales
+    nl: Bijzondere voorschriften
+  measure:
+    fr: Mesurage
+    nl: Meting
+  help:
+    fr: Aide (non imprimée)
+    nl: Hulp (niet afgedrukt)
+    print: false
+  special.misc:
+    fr: Divers
+    nl: Varia
+# what stands before the three lines of a measurement
+measure_labels:
+  unit: {fr: Unité de mesure, nl: Meeteenheid, en: Unit}
+  method: {fr: Code de mesurage, nl: Meetcode, en: Method}
+  nature: {fr: Nature du marché, nl: Aard van de overeenkomst, en: Contract type}
+# The units are those of table 2 of the manual for the e-Procurement Excel (2009),
+# which allows no others. A lump sum (forfait) is no unit: it is PG in EUR, quantity 1.
+units:
+  bu:
+    nl: bu
+    fr: tu
+    nl_label: Buis
+    fr_label: Tuyau
+  cm:
+    nl: cm
+    fr: cm
+    nl_label: Centimeter
+    fr_label: Centimètre
+  d:
+    nl: d
+    fr: j
+    nl_label: Dag
+    fr_label: Jour
+  dm:
+    nl: dm
+    fr: dm
+    nl_label: Decimeter
+    fr_label: Décimètre
+  dm2:
+    nl: dm²
+    fr: dm²
+    nl_label: Vierkante decimeter
+    fr_label: Décimètre carré
+  dm3:
+    nl: dm³
+    fr: dm³
+    nl_label: Kubieke decimeter
+    fr_label: Décimètre cube
+  EUR:
+    nl: EUR
+    fr: EUR
+    nl_label: Euro
+    fr_label: Euro
+  gr:
+    nl: gr
+    fr: gr
+    nl_label: Gram
+    fr_label: Gramme
+  u:
+    nl: u
+    fr: h
+    nl_label: Uur
+    fr_label: Heure
+  ha:
+    nl: ha
+    fr: ha
+    nl_label: Hectare
+    fr_label: Hectare
+  hl:
+    nl: hl
+    fr: hl
+    nl_label: Hectoliter
+    fr_label: Hectolitre
+  kg:
+    nl: kg
+    fr: kg
+    nl_label: Kilogram
+    fr_label: Kilogramme
+  km:
+    nl: km
+    fr: km
+    nl_label: Kilometer
+    fr_label: Kilomètre
+  l:
+    nl: l
+    fr: l
+    nl_label: Liter
+    fr_label: Litre
+  lm:
+    nl: lm
+    fr: mc
+    nl_label: Lopende meter
+    fr_label: Mètre courant
+  ma:
+    nl: ma
+    fr: mo
+    nl_label: Maand
+    fr_label: Mois
+  m:
+    nl: m
+    fr: m
+    nl_label: Meter
+    fr_label: Mètre
+  m/week:
+    nl: m/week
+    fr: m/semaine
+    nl_label: Meter per week
+    fr_label: Mètre par semaine
+  m/maand:
+    nl: m/maand
+    fr: m/mois
+    nl_label: Meter per maand
+    fr_label: Mètre par mois
+  m2:
+    nl: m²
+    fr: m²
+    nl_label: Vierkante meter
+    fr_label: Mètre carré
+  m2/cm:
+    nl: m²/cm
+    fr: m²/cm
+    nl_label: Vierkante meter per centimeter
+    fr_label: Mètre carré par centimètre
+  m2/week:
+    nl: m²/week
+    fr: m²/semaine
+    nl_label: Vierkante meter per week
+    fr_label: Mètre carré par semaine
+  m2/maand:
+    nl: m²/maand
+    fr: m²/mois
+    nl_label: Vierkante meter per maand
+    fr_label: Mètre carré par mois
+  m3:
+    nl: m³
+    fr: m³
+    nl_label: Kubieke meter
+    fr_label: Mètre cube
+  st:
+    nl: st
+    fr: p
+    nl_label: Stuk
+    fr_label: Pièce
+  st/week:
+    nl: st/week
+    fr: p/semaine
+    nl_label: Stuk per week
+    fr_label: Pièce par semaine
+  st/maand:
+    nl: st/maand
+    fr: p/mois
+    nl_label: Stuk per maand
+    fr_label: Pièce par mois
+  t:
+    nl: t
+    fr: t
+    nl_label: Ton
+    fr_label: Tonne
+  Wa:
+    nl: Wa
+    fr: Wa
+    nl_label: Watt
+    fr_label: Watt
+  w:
+    nl: w
+    fr: s
+    nl_label: Week
+    fr_label: Semaine
+natures:
+  QF:
+    nl: FH
+    fr: QF
+    nl_label: Forfaitaire hoeveelheid
+    fr_label: Quantité forfaitaire
+  PG:
+    nl: GP
+    fr: PG
+    nl_label: Globale prijs
+    fr_label: Prix Global
+  PM:
+    nl: PM
+    fr: PM
+    nl_label: Pro memorie
+    fr_label: Pour mémoire
+  QP:
+    nl: VH
+    fr: QP
+    nl_label: Vermoedelijke hoeveelheid
+    fr_label: Quantité présumée
+  SAJ:
+    nl: TVS
+    fr: SAJ
+    nl_label: Te verantwoorden som
+    fr_label: Somme à justifier
+# Other codes of a unit, as the libraries write them and as they print in French.
+unit_aliases:
+  m²: m2
+  m³: m3
+  dm²: dm2
+  dm³: dm3
+  p: st
+  pc: st
+  pce: st
+  mc: lm
+  ml: lm
+  h: u
+  j: d
+  mo: ma
+  s: w
+  tu: bu
+  ton: t
+# Other codes of a nature, as the libraries and the e-Procurement forms write them.
+nature_aliases:
+  FH: QF
+  GP: PG
+  SOG: PG
+  VH: QP
+  TVS: SAJ
+classification_systems:
+- SfB
+- bSDD-CCTB
+- bSDD-VMSW
+- ETIM
+callouts:
+  note: {fr: Note, nl: Opmerking, en: Note}
+  important: {fr: Important, nl: Belangrijk, en: Important}
+  warning: {fr: Attention, nl: Let op, en: Warning}

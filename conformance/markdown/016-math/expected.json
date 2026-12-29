@@ -1,0 +1,25 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "math", "raw": "$$\nx + y\n$$", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "math", "raw": "$$a = b$$", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    null,
+    null
+  ],
+  "gaps": [
+    {"block": 0, "kind": "math"},
+    {"block": 1, "kind": "math"}
+  ],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

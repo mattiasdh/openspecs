@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 3,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++Premier. ^b2\n\nDeuxième.++}",
+      "text": "Premier. ^b2\n\nDeuxième.",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Avant. ^b1\n\nPremier. ^b2\n\nDeuxième. ^b3\n\nAprès. ^b4\n",
+  "reject": "Avant. ^b1\n\nAprès. ^b4\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

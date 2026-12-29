@@ -1,0 +1,42 @@
+{
+  "quotes": [
+    {
+      "callout": "note",
+      "fold": null,
+      "title": ""
+    }
+  ],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Texte {choice#c1: o1=a | o2=b}.",
+      "quote": [
+        0
+      ],
+      "spans": [],
+      "open": 0,
+      "values": [
+        {
+          "plain": "a",
+          "spans": [],
+          "open": 0
+        },
+        {
+          "plain": "b",
+          "spans": [],
+          "open": 0
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "kind": "para",
+      "raw": "Texte.",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    }
+  ],
+  "issues": []
+}

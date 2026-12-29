@@ -1,0 +1,11 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["Un ", ""], ["a~b~", "code"], [", $x^2^$, ", ""], ["f", "", "https://exemple.be/~f~"], [".", ""]]]
+  ],
+  "gaps": [["math", "$x^2^$"]],
+  "unselected": []
+}

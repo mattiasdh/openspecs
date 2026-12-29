@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "La formule $a*b*c$ et 5 $ ou 10 $.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["La formule $a*b*c$ et 5 $ ou 10 $.", ""]]
+  ],
+  "gaps": [
+    {"block": 0, "kind": "math"}
+  ],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

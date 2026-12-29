@@ -1,0 +1,18 @@
+{
+  "measures": [
+    {"id": "m1", "method": "", "unit": "m3", "nature": "QP", "when": [], "default": false, "sel": false, "attrs": {}}
+  ],
+  "in_use": "m1",
+  "print_base": {
+    "fr": ["Unité de mesure : m³\nNature du marché : QP"],
+    "nl": ["Meeteenheid: m³\nAard van de overeenkomst: VH"],
+    "en": ["Unit: m³\nContract type: VH"]
+  },
+  "print_project": {
+    "fr": ["Unité de mesure : m³\nNature du marché : QP"],
+    "nl": ["Meeteenheid: m³\nAard van de overeenkomst: VH"],
+    "en": ["Unit: m³\nContract type: VH"]
+  },
+  "error": null,
+  "ready": []
+}

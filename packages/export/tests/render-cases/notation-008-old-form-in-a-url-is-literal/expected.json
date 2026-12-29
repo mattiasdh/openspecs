@@ -1,0 +1,11 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["Voir ", ""], ["https://exemple.be/a~b", "", "https://exemple.be/a~b"], [" et www.exemple.be/~x.", ""]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

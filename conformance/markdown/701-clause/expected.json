@@ -1,0 +1,48 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []},
+    {"key": "materials", "title": "Matériaux", "level": 2, "classes": []},
+    {"key": "materials.general", "title": "Caractéristiques générales", "level": 3, "classes": []},
+    {"key": "execution", "title": "Exécution / mise en œuvre", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Fourniture et pose d'une chape.", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "para", "raw": "Le liant est {choice#c1: o1=du ciment* | o2=du sulfate de calcium}.", "rubric": 2, "div": null, "depth": 0, "quote": []},
+    {"id": "b3", "kind": "para", "raw": "La chape adhère à la dalle.", "rubric": 2, "div": "variant#v1", "depth": 0, "quote": []},
+    {"id": "b4", "kind": "para", "raw": "La chape repose sur un isolant de {fill#f1: épaisseur | unit=mm}.", "rubric": 2, "div": "variant#v2", "depth": 0, "quote": []},
+    {"id": "b5", "kind": "item", "raw": "{prop#p1: Résistance | op=>= | value=20 | unit=N/mm² | std=NBN EN 13813}", "rubric": 2, "div": null, "depth": 0, "marker": "-", "number": null, "task": null, "quote": []},
+    {"id": "b6", "kind": "item", "raw": "Réaction au feu : A1<sub>fl</sub>.", "rubric": 2, "div": null, "depth": 0, "marker": "-", "number": null, "task": null, "quote": []},
+    {"id": "b7", "kind": "table", "raw": "| Local | Épaisseur |\n| --- | --- |\n| Hall | {fill#f2: épaisseur \\| unit=mm} |", "rubric": 2, "div": null, "depth": 0, "quote": []},
+    {"id": "b8", "kind": "figure", "raw": "![Coupe](media/coupe.png)", "rubric": 2, "div": null, "depth": 0, "quote": []},
+    {"id": "b9", "kind": "para", "raw": "Voir [[CCTB 31.12.2#^b2]].", "rubric": 3, "div": null, "depth": 0, "quote": [0]},
+    {"id": "b10", "kind": "para", "raw": "Un treillis est posé.", "rubric": 3, "div": "optional#x1", "depth": 0, "quote": []}
+  ],
+  "quotes": [
+    {"callout": "warning", "fold": null, "title": "Séchage"}
+  ],
+  "titles": [
+    [["Description", ""]],
+    [["Matériaux", ""]],
+    [["Caractéristiques générales", ""]],
+    [["Exécution / mise en œuvre", ""]]
+  ],
+  "callouts": [
+    [["Séchage", ""]]
+  ],
+  "runs": [
+    [["Fourniture et pose d'une chape.", ""]],
+    [["Le liant est du ciment (par défaut) / du sulfate de calcium.", ""]],
+    [["Adhérente : La chape adhère à la dalle.", ""]],
+    [["Flottante : La chape repose sur un isolant de … mm.", ""]],
+    [["Résistance ≥ 20 N/mm² (NBN EN 13813)", ""]],
+    [["Réaction au feu : A1", ""], ["fl", "sub"], [".", ""]],
+    [[[["Local", ""]], [["Épaisseur", ""]]], [[["Hall", ""]], [["… mm", ""]]]],
+    null,
+    [["Voir CCTB 31.12.2.", ""]],
+    [["Un treillis est posé.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

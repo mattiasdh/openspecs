@@ -1,0 +1,20 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "a<br>b <u>c</u> <strong>d</strong> <em>e</em> <b>f</b> <i>g</i> <span class=\"x\">h</span> <mark>i</mark> <s>j</s> <del>k</del> <kbd>l</kbd>", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["a\nb c ", ""], ["d", "bold"], [" ", ""], ["e", "italic"], [" ", ""], ["f", "bold"], [" ", ""], ["g", "italic"], [" h i j k l", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

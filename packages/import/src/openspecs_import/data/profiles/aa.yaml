@@ -1,0 +1,12 @@
+# The profile aa: what it adds to the Belgian practice of be.
+name: aa
+extends: be
+# b12; m1 for the block that the conversion made of measurement m1; in a project p1 for a new block, pm1 for a new measurement
+block_id: b[0-9]+|m[0-9]+|pm?[0-9]+
+rubrics:
+  environment:
+    fr: Environnement et circularité
+    nl: Milieu en circulariteit
+classification_systems:
+- NL-SfB
+- Uniclass

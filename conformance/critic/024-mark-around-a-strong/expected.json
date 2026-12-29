@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--provisoirement--}",
+      "text": "provisoirement",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "hl",
+      "meta": {},
+      "raw": "{==*des lattes*==}",
+      "text": "*des lattes*",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "La membrane est **** maintenue par *des lattes*. ^b1\n",
+  "reject": "La membrane est **provisoirement** maintenue par *des lattes*. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["figure", {"src": "media/coupe%20a.png", "alt": "Coupe A Bfl"}],
+    ["figure", {"src": "media/x.png", "alt": ""}],
+    ["figure", {"src": "![a\\](<b c.png>)", "alt": ""}]
+  ],
+  "gaps": [],
+  "unselected": []
+}

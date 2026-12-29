@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": ":::note", "rubric": 0, "div": "variant#v1", "depth": 0, "quote": []},
+    {"id": "b2", "kind": "para", "raw": "Hors.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["A : :::note", ""]],
+    [["Hors.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": ["W-DIV"],
+  "ready": []
+}

@@ -1,0 +1,5 @@
+[
+  {"op": "insert", "at": 1, "block": {"kind": "para", "raw": ":::variant#v1"}},
+  {"op": "insert", "at": 2, "block": {"kind": "para", "raw": "a\n:::optional#x1"}},
+  {"op": "insert", "at": 3, "block": {"kind": "para", "raw": ":::note"}}
+]

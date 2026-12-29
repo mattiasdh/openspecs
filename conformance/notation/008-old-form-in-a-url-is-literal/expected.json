@@ -1,0 +1,14 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Voir https://exemple.be/a~b et www.exemple.be/~x.",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    }
+  ],
+  "issues": []
+}

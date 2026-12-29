@@ -1,0 +1,21 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {
+        "Author": "x"
+      },
+      "raw": "{Author=\"x\"++g++}",
+      "text": "g",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Un {author=\"Editor ++a++} b, {author=Editor++c++} d, { ++e++} f, g h. ^b1\n",
+  "reject": "Un {author=\"Editor ++a++} b, {author=Editor++c++} d, { ++e++} f,  h. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["Classe B", ""], ["fl", "sub"], ["-s1, CO~2~, 10^3^ kg/m", ""], ["3", "sup"], [", ", ""], ["m", "bold"], ["2", "bold sup"], [", a", ""], ["b", "bold sub"], [", 1~230 V, a<sub>b</sub>, {x", ""], ["a", "sub"], ["}, x", ""], ["22", "sup"], [", ", ""], ["c", "sub"], [", <sub>ouvert.", ""]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

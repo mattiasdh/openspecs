@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "spec_format": "1.0",
+    "id": "aa:1",
+    "scheme": "AA",
+    "edition": "1",
+    "code": "01.10",
+    "parent": "01",
+    "title": "Porte",
+    "kind": "article",
+    "lang": "fr",
+    "main_lang": "fr",
+    "project": "P1",
+    "project_lot": "lot-01",
+    "project_status": "wip",
+    "base_scheme": "CCTB",
+    "base_edition": "01.13",
+    "base_code": "31.12.2",
+    "base_id": "cctb:147355",
+    "source_tome": "T3",
+    "source_doca_node": "147355",
+    "x-b": "b",
+    "x-a": "a"
+  },
+  "old": false,
+  "readable": [],
+  "ready": [],
+  "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\nparent: '01'\ntitle: Porte\nkind: article\nlang: fr\nmain_lang: fr\nproject: P1\nproject_lot: lot-01\nproject_status: wip\nbase_scheme: CCTB\nbase_edition: '01.13'\nbase_code: 31.12.2\nbase_id: cctb:147355\nsource_tome: T3\nsource_doca_node: '147355'\nx-b: b\nx-a: a\n---\n"
+}

@@ -1,0 +1,46 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++un ajout++}",
+      "text": "un ajout",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 9,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++ajout avec \\{ et \\} échappées++}",
+      "text": "ajout avec \\{ et \\} échappées",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 9,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~a \\~> b~>c~~}",
+      "text": "a \\~> b",
+      "new": "c",
+      "rationale": null
+    },
+    {
+      "line": 11,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++a \\~> b++}",
+      "text": "a \\~> b",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 4,
+  "accept": "Accolade \\{ avant un ajout et \\} après. ^b1\n\nUne marque échappée \\{++reste du texte++\\} littéral. ^b2\n\nPréfixe sans guillemet fermant \\{author=\"Editor ++texte++\\} : texte. ^b3\n\nPréfixe avec espace avant la marque \\{author=\"Editor\" ++texte++\\} : texte. ^b4\n\nAvec ajout avec \\{ et \\} échappées et c. ^b5\n\nUne flèche \\~> hors substitution et a \\~> b. ^b6\n",
+  "reject": "Accolade \\{ avant  et \\} après. ^b1\n\nUne marque échappée \\{++reste du texte++\\} littéral. ^b2\n\nPréfixe sans guillemet fermant \\{author=\"Editor ++texte++\\} : texte. ^b3\n\nPréfixe avec espace avant la marque \\{author=\"Editor\" ++texte++\\} : texte. ^b4\n\nAvec  et a \\~> b. ^b5\n\nUne flèche \\~> hors substitution et . ^b6\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

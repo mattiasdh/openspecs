@@ -1,0 +1,13 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["item", [["Conductivité ≤ … W/(m.K)", ""]]],
+    ["item", [["Classe …", ""]]],
+    ["para", [["Valeur : ≤ … W/(m.K).", ""]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

@@ -1,0 +1,35 @@
+# Every code, with its check and level. A change here changes what existing files and programs expect.
+
+| `E-PARSE` | readable | error |
+| `E-CRITIC` | readable | error |
+| `E-FORMAT` | readable | error |
+| `W-DIV` | readable | warning |
+| `W-COMMENT` | readable | warning |
+| `W-FRONT-NESTED` | readable | warning |
+| `E-FRONT` | ready | error |
+| `W-FRONT-TYPO` | ready | warning |
+| `E-CLASS` | ready | error |
+| `E-RUBRIC` | ready | error |
+| `E-BLOCKID-DUP` | ready | error |
+| `W-BLOCKID-FORM` | ready | warning |
+| `E-SEL` | ready | error |
+| `E-DEFAULT` | ready | error |
+| `E-PROPREF` | ready | error |
+| `E-REF` | ready | error |
+| `W-LINK` | ready | warning |
+| `E-SCRIPT` | ready | error |
+| `W-SCRIPT-OLD` | ready | warning |
+| `E-CALLOUT` | ready | error |
+| `W-CALLOUT` | ready | warning |
+| `W-CALLOUT-KIND` | ready | warning |
+| `W-CRITIC` | ready | warning |
+| `W-OPEN` | ready | warning |
+| `E-TRANSL-IDS` | ready | error |
+| `W-TRANSL-STALE` | ready | warning |
+| `W-MANUAL` | ready | warning |
+| `E-MEASURE` | ready | error |
+| `E-MEASURE-LANG` | ready | error |
+| `E-MEASURE-TEXT` | ready | error |
+| `E-UNIT` | ready | error |
+| `E-NATURE` | ready | error |
+| `W-VARIANT-UNSELECTED` | ready | warning |

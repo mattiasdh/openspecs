@@ -1,0 +1,16 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["Réseau 1~230 V, 50 Hz ou 3~230/400 V.", ""]]],
+    ["item", [["(~1m²), λ ~ 0,05 W/m.K", ""]]],
+    ["item", [["lorsque (n/(n-1)~2) robinets", ""]]],
+    ["para", [["Finition à spécifier ^par l'entrepreneur.", ""]]],
+    ["para", [["> 400 mm : (-0,5;+1) %", ""]]],
+    ["para", [["Si x < 5 mm ou y <3 mm.", ""]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

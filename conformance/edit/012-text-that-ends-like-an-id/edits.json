@@ -1,0 +1,5 @@
+[
+  {"op": "replace", "at": 0, "set": {"raw": "10 ^3", "id": null}},
+  {"op": "replace", "at": 1, "set": {"raw": "10 ^3"}},
+  {"op": "replace", "at": 2, "set": {"raw": "10 ^3", "id": null}}
+]

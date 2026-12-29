@@ -1,0 +1,60 @@
+{
+  "quotes": [
+    {
+      "callout": "warning",
+      "fold": null,
+      "title": "Réaction au feu B<sub>fl</sub>"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Un\nsuite.",
+      "quote": [
+        0
+      ],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b2",
+      "kind": "item",
+      "raw": "point",
+      "quote": [
+        0
+      ],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b3",
+      "kind": "item",
+      "raw": "autre",
+      "quote": [
+        0
+      ],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b4",
+      "kind": "table",
+      "raw": "| a | b |\n| --- | --- |\n| c | d |",
+      "quote": [
+        0
+      ],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b5",
+      "kind": "para",
+      "raw": "Après.",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    }
+  ],
+  "issues": []
+}

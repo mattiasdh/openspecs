@@ -1,0 +1,21 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Eau H<sub>2<sub>3</sub>O.",
+      "quote": [],
+      "spans": [
+        [
+          "sub",
+          "<sub>2<sub>3</sub>"
+        ]
+      ],
+      "open": 1
+    }
+  ],
+  "issues": [
+    "E-SCRIPT"
+  ]
+}

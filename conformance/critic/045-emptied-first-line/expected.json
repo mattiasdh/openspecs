@@ -1,0 +1,31 @@
+{
+  "marks": [
+    {
+      "line": 3,
+      "kind": "ins",
+      "meta": {
+        "author": "Editor",
+        "date": "2026-12-15"
+      },
+      "raw": "{author=\"Editor\" date=\"2026-12-15\"++Le mesurage suit les règles du marché.++}",
+      "text": "Le mesurage suit les règles du marché.",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 6,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--Ancienne phrase supprimée.--}",
+      "text": "Ancienne phrase supprimée.",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "Le support est propre et sec. ^b6\n\nLe mesurage suit les règles du marché.\nLes quantités sont établies au mètre carré. ^b7\n\nLes joints sont remplis au mortier. ^b8\n",
+  "reject": "Le support est propre et sec. ^b6\n\nLes quantités sont établies au mètre carré. ^b7\n\nAncienne phrase supprimée.\nLes joints sont remplis au mortier. ^b8\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

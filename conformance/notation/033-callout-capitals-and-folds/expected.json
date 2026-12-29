@@ -1,0 +1,39 @@
+{
+  "quotes": [
+    {
+      "callout": "NOTE",
+      "fold": "-",
+      "title": "Titre"
+    },
+    {
+      "callout": "Tip",
+      "fold": "+",
+      "title": ""
+    }
+  ],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Un.",
+      "quote": [
+        0
+      ],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b2",
+      "kind": "para",
+      "raw": "Deux.",
+      "quote": [
+        1
+      ],
+      "spans": [],
+      "open": 0
+    }
+  ],
+  "issues": [
+    "W-CALLOUT-KIND"
+  ]
+}

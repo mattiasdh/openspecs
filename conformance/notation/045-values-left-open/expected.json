@@ -1,0 +1,48 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "{choice#c1: o1=B<sub>fl-s1 | o2=m<sup>2} {fill#f1=10<sup>3: x</sub>2} {prop#p1: m<sup>2 | value=a<sub>b}",
+      "quote": [],
+      "spans": [],
+      "open": 0,
+      "values": [
+        {
+          "plain": "B<sub>fl-s1",
+          "spans": [],
+          "open": 1
+        },
+        {
+          "plain": "m<sup>2",
+          "spans": [],
+          "open": 1
+        },
+        {
+          "plain": "10<sup>3",
+          "spans": [],
+          "open": 1
+        },
+        {
+          "plain": "x</sub>2",
+          "spans": [],
+          "open": 1
+        },
+        {
+          "plain": "m<sup>2",
+          "spans": [],
+          "open": 1
+        },
+        {
+          "plain": "a<sub>b",
+          "spans": [],
+          "open": 1
+        }
+      ]
+    }
+  ],
+  "issues": [
+    "E-SCRIPT"
+  ]
+}

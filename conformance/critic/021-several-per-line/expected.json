@@ -1,0 +1,55 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++a++}",
+      "text": "a",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--b--}",
+      "text": "b",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "hl",
+      "meta": {},
+      "raw": "{==c==}",
+      "text": "c",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~d~>e~~}",
+      "text": "d",
+      "new": "e",
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++f++}",
+      "text": "f",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 5,
+  "accept": "ace et f. ^b1\n",
+  "reject": "bcd et . ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "execution", "title": "Exécution", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "**Une** {choice#c1: o1=dalle* | o2=chape} **de** {fill#f1: épaisseur | unit=mm} *au* ***plus***.", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "para", "raw": "**Une {fill#f2: largeur | unit=mm} nette.**", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Exécution", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Une", "bold"], [" dalle (par défaut) / chape ", ""], ["de", "bold"], [" … mm ", ""], ["au", "italic"], [" ", ""], ["plus", "bold italic"], [".", ""]],
+    [["Une … mm nette.", "bold"]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

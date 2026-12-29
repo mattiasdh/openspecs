@@ -1,0 +1,16 @@
+{
+  "measures": [],
+  "in_use": null,
+  "print_base": {
+    "fr": ["Compris dans le prix."],
+    "nl": ["Compris dans le prix."],
+    "en": ["Compris dans le prix."]
+  },
+  "print_project": {
+    "fr": ["Compris dans le prix."],
+    "nl": ["Compris dans le prix."],
+    "en": ["Compris dans le prix."]
+  },
+  "error": null,
+  "ready": []
+}

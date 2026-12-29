@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 3,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~30°~>35°~~}",
+      "text": "30°",
+      "new": "35°",
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "| Élément | Pente |\n| --- | --- |\n| Toiture | 35° |\n| Annexe | {++15° |\n\n^b1\n",
+  "reject": "| Élément | Pente |\n| --- | --- |\n| Toiture | 30° |\n| Annexe | {++15° |\n\n^b1\n",
+  "issues": [
+    "E-CRITIC"
+  ]
+}

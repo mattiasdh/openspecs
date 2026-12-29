@@ -1,0 +1,6046 @@
+[
+ {
+  "style": "project",
+  "data": {
+   "k": "plain"
+  },
+  "text": "k: plain\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "plain"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "plain"
+       },
+       "articles": [
+        "plain",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: plain\n  headings:\n  - title:\n      fr: plain\n    articles:\n    - plain\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "plain",
+    "plain"
+   ],
+   {
+    "a": [
+     "plain"
+    ]
+   }
+  ],
+  "text": "- - plain\n  - plain\n- a:\n  - plain\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "plain",
+   "project": {
+    "number": "plain"
+   }
+  },
+  "text": "title: plain\nproject:\n  number: plain\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": ""
+  },
+  "text": "k: ''\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": ""
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": ""
+       },
+       "articles": [
+        "",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: ''\n  headings:\n  - title:\n      fr: ''\n    articles:\n    - ''\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "",
+    ""
+   ],
+   {
+    "a": [
+     ""
+    ]
+   }
+  ],
+  "text": "- - ''\n  - ''\n- a:\n  - ''\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "",
+   "project": {
+    "number": ""
+   }
+  },
+  "text": "title: ''\nproject:\n  number: ''\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": " lead"
+  },
+  "text": "k: ' lead'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": " lead"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": " lead"
+       },
+       "articles": [
+        " lead",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: ' lead'\n  headings:\n  - title:\n      fr: ' lead'\n    articles:\n    - ' lead'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    " lead",
+    " lead"
+   ],
+   {
+    "a": [
+     " lead"
+    ]
+   }
+  ],
+  "text": "- - ' lead'\n  - ' lead'\n- a:\n  - ' lead'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": " lead",
+   "project": {
+    "number": " lead"
+   }
+  },
+  "text": "title: ' lead'\nproject:\n  number: ' lead'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "trail "
+  },
+  "text": "k: 'trail '\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "trail "
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "trail "
+       },
+       "articles": [
+        "trail ",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'trail '\n  headings:\n  - title:\n      fr: 'trail '\n    articles:\n    - 'trail '\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "trail ",
+    "trail "
+   ],
+   {
+    "a": [
+     "trail "
+    ]
+   }
+  ],
+  "text": "- - 'trail '\n  - 'trail '\n- a:\n  - 'trail '\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "trail ",
+   "project": {
+    "number": "trail "
+   }
+  },
+  "text": "title: 'trail '\nproject:\n  number: 'trail '\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "*star"
+  },
+  "text": "k: '*star'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "*star"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "*star"
+       },
+       "articles": [
+        "*star",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '*star'\n  headings:\n  - title:\n      fr: '*star'\n    articles:\n    - '*star'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "*star",
+    "*star"
+   ],
+   {
+    "a": [
+     "*star"
+    ]
+   }
+  ],
+  "text": "- - '*star'\n  - '*star'\n- a:\n  - '*star'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "*star",
+   "project": {
+    "number": "*star"
+   }
+  },
+  "text": "title: '*star'\nproject:\n  number: '*star'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "&amp"
+  },
+  "text": "k: '&amp'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "&amp"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "&amp"
+       },
+       "articles": [
+        "&amp",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '&amp'\n  headings:\n  - title:\n      fr: '&amp'\n    articles:\n    - '&amp'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "&amp",
+    "&amp"
+   ],
+   {
+    "a": [
+     "&amp"
+    ]
+   }
+  ],
+  "text": "- - '&amp'\n  - '&amp'\n- a:\n  - '&amp'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "&amp",
+   "project": {
+    "number": "&amp"
+   }
+  },
+  "text": "title: '&amp'\nproject:\n  number: '&amp'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "!bang"
+  },
+  "text": "k: '!bang'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "!bang"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "!bang"
+       },
+       "articles": [
+        "!bang",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '!bang'\n  headings:\n  - title:\n      fr: '!bang'\n    articles:\n    - '!bang'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "!bang",
+    "!bang"
+   ],
+   {
+    "a": [
+     "!bang"
+    ]
+   }
+  ],
+  "text": "- - '!bang'\n  - '!bang'\n- a:\n  - '!bang'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "!bang",
+   "project": {
+    "number": "!bang"
+   }
+  },
+  "text": "title: '!bang'\nproject:\n  number: '!bang'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "|pipe"
+  },
+  "text": "k: '|pipe'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "|pipe"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "|pipe"
+       },
+       "articles": [
+        "|pipe",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '|pipe'\n  headings:\n  - title:\n      fr: '|pipe'\n    articles:\n    - '|pipe'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "|pipe",
+    "|pipe"
+   ],
+   {
+    "a": [
+     "|pipe"
+    ]
+   }
+  ],
+  "text": "- - '|pipe'\n  - '|pipe'\n- a:\n  - '|pipe'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "|pipe",
+   "project": {
+    "number": "|pipe"
+   }
+  },
+  "text": "title: '|pipe'\nproject:\n  number: '|pipe'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": ">gt"
+  },
+  "text": "k: '>gt'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": ">gt"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": ">gt"
+       },
+       "articles": [
+        ">gt",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '>gt'\n  headings:\n  - title:\n      fr: '>gt'\n    articles:\n    - '>gt'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    ">gt",
+    ">gt"
+   ],
+   {
+    "a": [
+     ">gt"
+    ]
+   }
+  ],
+  "text": "- - '>gt'\n  - '>gt'\n- a:\n  - '>gt'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": ">gt",
+   "project": {
+    "number": ">gt"
+   }
+  },
+  "text": "title: '>gt'\nproject:\n  number: '>gt'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "'q"
+  },
+  "text": "k: '''q'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "'q"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "'q"
+       },
+       "articles": [
+        "'q",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '''q'\n  headings:\n  - title:\n      fr: '''q'\n    articles:\n    - '''q'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "'q",
+    "'q"
+   ],
+   {
+    "a": [
+     "'q"
+    ]
+   }
+  ],
+  "text": "- - '''q'\n  - '''q'\n- a:\n  - '''q'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "'q",
+   "project": {
+    "number": "'q"
+   }
+  },
+  "text": "title: '''q'\nproject:\n  number: '''q'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "\"dq"
+  },
+  "text": "k: '\"dq'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "\"dq"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "\"dq"
+       },
+       "articles": [
+        "\"dq",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '\"dq'\n  headings:\n  - title:\n      fr: '\"dq'\n    articles:\n    - '\"dq'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "\"dq",
+    "\"dq"
+   ],
+   {
+    "a": [
+     "\"dq"
+    ]
+   }
+  ],
+  "text": "- - '\"dq'\n  - '\"dq'\n- a:\n  - '\"dq'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "\"dq",
+   "project": {
+    "number": "\"dq"
+   }
+  },
+  "text": "title: '\"dq'\nproject:\n  number: '\"dq'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "%pc"
+  },
+  "text": "k: '%pc'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "%pc"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "%pc"
+       },
+       "articles": [
+        "%pc",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '%pc'\n  headings:\n  - title:\n      fr: '%pc'\n    articles:\n    - '%pc'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "%pc",
+    "%pc"
+   ],
+   {
+    "a": [
+     "%pc"
+    ]
+   }
+  ],
+  "text": "- - '%pc'\n  - '%pc'\n- a:\n  - '%pc'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "%pc",
+   "project": {
+    "number": "%pc"
+   }
+  },
+  "text": "title: '%pc'\nproject:\n  number: '%pc'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "@at"
+  },
+  "text": "k: '@at'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "@at"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "@at"
+       },
+       "articles": [
+        "@at",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '@at'\n  headings:\n  - title:\n      fr: '@at'\n    articles:\n    - '@at'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "@at",
+    "@at"
+   ],
+   {
+    "a": [
+     "@at"
+    ]
+   }
+  ],
+  "text": "- - '@at'\n  - '@at'\n- a:\n  - '@at'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "@at",
+   "project": {
+    "number": "@at"
+   }
+  },
+  "text": "title: '@at'\nproject:\n  number: '@at'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "`bt"
+  },
+  "text": "k: '`bt'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "`bt"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "`bt"
+       },
+       "articles": [
+        "`bt",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '`bt'\n  headings:\n  - title:\n      fr: '`bt'\n    articles:\n    - '`bt'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "`bt",
+    "`bt"
+   ],
+   {
+    "a": [
+     "`bt"
+    ]
+   }
+  ],
+  "text": "- - '`bt'\n  - '`bt'\n- a:\n  - '`bt'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "`bt",
+   "project": {
+    "number": "`bt"
+   }
+  },
+  "text": "title: '`bt'\nproject:\n  number: '`bt'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "#hash"
+  },
+  "text": "k: '#hash'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "#hash"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "#hash"
+       },
+       "articles": [
+        "#hash",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '#hash'\n  headings:\n  - title:\n      fr: '#hash'\n    articles:\n    - '#hash'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "#hash",
+    "#hash"
+   ],
+   {
+    "a": [
+     "#hash"
+    ]
+   }
+  ],
+  "text": "- - '#hash'\n  - '#hash'\n- a:\n  - '#hash'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "#hash",
+   "project": {
+    "number": "#hash"
+   }
+  },
+  "text": "title: '#hash'\nproject:\n  number: '#hash'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "a #b"
+  },
+  "text": "k: 'a #b'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "a #b"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "a #b"
+       },
+       "articles": [
+        "a #b",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'a #b'\n  headings:\n  - title:\n      fr: 'a #b'\n    articles:\n    - 'a #b'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "a #b",
+    "a #b"
+   ],
+   {
+    "a": [
+     "a #b"
+    ]
+   }
+  ],
+  "text": "- - 'a #b'\n  - 'a #b'\n- a:\n  - 'a #b'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "a #b",
+   "project": {
+    "number": "a #b"
+   }
+  },
+  "text": "title: 'a #b'\nproject:\n  number: 'a #b'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "a#b"
+  },
+  "text": "k: a#b\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "a#b"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "a#b"
+       },
+       "articles": [
+        "a#b",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: a#b\n  headings:\n  - title:\n      fr: a#b\n    articles:\n    - a#b\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "a#b",
+    "a#b"
+   ],
+   {
+    "a": [
+     "a#b"
+    ]
+   }
+  ],
+  "text": "- - a#b\n  - a#b\n- a:\n  - a#b\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "a#b",
+   "project": {
+    "number": "a#b"
+   }
+  },
+  "text": "title: a#b\nproject:\n  number: a#b\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "a: b"
+  },
+  "text": "k: 'a: b'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "a: b"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "a: b"
+       },
+       "articles": [
+        "a: b",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'a: b'\n  headings:\n  - title:\n      fr: 'a: b'\n    articles:\n    - 'a: b'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "a: b",
+    "a: b"
+   ],
+   {
+    "a": [
+     "a: b"
+    ]
+   }
+  ],
+  "text": "- - 'a: b'\n  - 'a: b'\n- a:\n  - 'a: b'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "a: b",
+   "project": {
+    "number": "a: b"
+   }
+  },
+  "text": "title: 'a: b'\nproject:\n  number: 'a: b'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "a:b"
+  },
+  "text": "k: a:b\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "a:b"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "a:b"
+       },
+       "articles": [
+        "a:b",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: a:b\n  headings:\n  - title:\n      fr: a:b\n    articles:\n    - a:b\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "a:b",
+    "a:b"
+   ],
+   {
+    "a": [
+     "a:b"
+    ]
+   }
+  ],
+  "text": "- - a:b\n  - a:b\n- a:\n  - a:b\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "a:b",
+   "project": {
+    "number": "a:b"
+   }
+  },
+  "text": "title: a:b\nproject:\n  number: a:b\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "key:"
+  },
+  "text": "k: 'key:'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "key:"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "key:"
+       },
+       "articles": [
+        "key:",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'key:'\n  headings:\n  - title:\n      fr: 'key:'\n    articles:\n    - 'key:'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "key:",
+    "key:"
+   ],
+   {
+    "a": [
+     "key:"
+    ]
+   }
+  ],
+  "text": "- - 'key:'\n  - 'key:'\n- a:\n  - 'key:'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "key:",
+   "project": {
+    "number": "key:"
+   }
+  },
+  "text": "title: 'key:'\nproject:\n  number: 'key:'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "- dash"
+  },
+  "text": "k: '- dash'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "- dash"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "- dash"
+       },
+       "articles": [
+        "- dash",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '- dash'\n  headings:\n  - title:\n      fr: '- dash'\n    articles:\n    - '- dash'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "- dash",
+    "- dash"
+   ],
+   {
+    "a": [
+     "- dash"
+    ]
+   }
+  ],
+  "text": "- - '- dash'\n  - '- dash'\n- a:\n  - '- dash'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "- dash",
+   "project": {
+    "number": "- dash"
+   }
+  },
+  "text": "title: '- dash'\nproject:\n  number: '- dash'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "-dash"
+  },
+  "text": "k: -dash\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "-dash"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "-dash"
+       },
+       "articles": [
+        "-dash",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: -dash\n  headings:\n  - title:\n      fr: -dash\n    articles:\n    - -dash\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "-dash",
+    "-dash"
+   ],
+   {
+    "a": [
+     "-dash"
+    ]
+   }
+  ],
+  "text": "- - -dash\n  - -dash\n- a:\n  - -dash\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "-dash",
+   "project": {
+    "number": "-dash"
+   }
+  },
+  "text": "title: -dash\nproject:\n  number: -dash\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "-"
+  },
+  "text": "k: '-'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "-"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "-"
+       },
+       "articles": [
+        "-",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '-'\n  headings:\n  - title:\n      fr: '-'\n    articles:\n    - '-'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "-",
+    "-"
+   ],
+   {
+    "a": [
+     "-"
+    ]
+   }
+  ],
+  "text": "- - '-'\n  - '-'\n- a:\n  - '-'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "-",
+   "project": {
+    "number": "-"
+   }
+  },
+  "text": "title: '-'\nproject:\n  number: '-'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "? q"
+  },
+  "text": "k: '? q'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "? q"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "? q"
+       },
+       "articles": [
+        "? q",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '? q'\n  headings:\n  - title:\n      fr: '? q'\n    articles:\n    - '? q'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "? q",
+    "? q"
+   ],
+   {
+    "a": [
+     "? q"
+    ]
+   }
+  ],
+  "text": "- - '? q'\n  - '? q'\n- a:\n  - '? q'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "? q",
+   "project": {
+    "number": "? q"
+   }
+  },
+  "text": "title: '? q'\nproject:\n  number: '? q'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "?q"
+  },
+  "text": "k: ?q\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "?q"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "?q"
+       },
+       "articles": [
+        "?q",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: ?q\n  headings:\n  - title:\n      fr: ?q\n    articles:\n    - ?q\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "?q",
+    "?q"
+   ],
+   {
+    "a": [
+     "?q"
+    ]
+   }
+  ],
+  "text": "- - ?q\n  - ?q\n- a:\n  - ?q\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "?q",
+   "project": {
+    "number": "?q"
+   }
+  },
+  "text": "title: ?q\nproject:\n  number: ?q\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": ":colon"
+  },
+  "text": "k: :colon\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": ":colon"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": ":colon"
+       },
+       "articles": [
+        ":colon",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: :colon\n  headings:\n  - title:\n      fr: :colon\n    articles:\n    - :colon\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    ":colon",
+    ":colon"
+   ],
+   {
+    "a": [
+     ":colon"
+    ]
+   }
+  ],
+  "text": "- - :colon\n  - :colon\n- a:\n  - :colon\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": ":colon",
+   "project": {
+    "number": ":colon"
+   }
+  },
+  "text": "title: :colon\nproject:\n  number: :colon\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "yes"
+  },
+  "text": "k: 'yes'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "yes"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "yes"
+       },
+       "articles": [
+        "yes",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'yes'\n  headings:\n  - title:\n      fr: 'yes'\n    articles:\n    - 'yes'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "yes",
+    "yes"
+   ],
+   {
+    "a": [
+     "yes"
+    ]
+   }
+  ],
+  "text": "- - 'yes'\n  - 'yes'\n- a:\n  - 'yes'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "yes",
+   "project": {
+    "number": "yes"
+   }
+  },
+  "text": "title: 'yes'\nproject:\n  number: 'yes'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "No"
+  },
+  "text": "k: 'No'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "No"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "No"
+       },
+       "articles": [
+        "No",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'No'\n  headings:\n  - title:\n      fr: 'No'\n    articles:\n    - 'No'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "No",
+    "No"
+   ],
+   {
+    "a": [
+     "No"
+    ]
+   }
+  ],
+  "text": "- - 'No'\n  - 'No'\n- a:\n  - 'No'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "No",
+   "project": {
+    "number": "No"
+   }
+  },
+  "text": "title: 'No'\nproject:\n  number: 'No'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "on"
+  },
+  "text": "k: 'on'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "on"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "on"
+       },
+       "articles": [
+        "on",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'on'\n  headings:\n  - title:\n      fr: 'on'\n    articles:\n    - 'on'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "on",
+    "on"
+   ],
+   {
+    "a": [
+     "on"
+    ]
+   }
+  ],
+  "text": "- - 'on'\n  - 'on'\n- a:\n  - 'on'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "on",
+   "project": {
+    "number": "on"
+   }
+  },
+  "text": "title: 'on'\nproject:\n  number: 'on'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "OFF"
+  },
+  "text": "k: 'OFF'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "OFF"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "OFF"
+       },
+       "articles": [
+        "OFF",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'OFF'\n  headings:\n  - title:\n      fr: 'OFF'\n    articles:\n    - 'OFF'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "OFF",
+    "OFF"
+   ],
+   {
+    "a": [
+     "OFF"
+    ]
+   }
+  ],
+  "text": "- - 'OFF'\n  - 'OFF'\n- a:\n  - 'OFF'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "OFF",
+   "project": {
+    "number": "OFF"
+   }
+  },
+  "text": "title: 'OFF'\nproject:\n  number: 'OFF'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "true"
+  },
+  "text": "k: 'true'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "true"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "true"
+       },
+       "articles": [
+        "true",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'true'\n  headings:\n  - title:\n      fr: 'true'\n    articles:\n    - 'true'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "true",
+    "true"
+   ],
+   {
+    "a": [
+     "true"
+    ]
+   }
+  ],
+  "text": "- - 'true'\n  - 'true'\n- a:\n  - 'true'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "true",
+   "project": {
+    "number": "true"
+   }
+  },
+  "text": "title: 'true'\nproject:\n  number: 'true'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "null"
+  },
+  "text": "k: 'null'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "null"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "null"
+       },
+       "articles": [
+        "null",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'null'\n  headings:\n  - title:\n      fr: 'null'\n    articles:\n    - 'null'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "null",
+    "null"
+   ],
+   {
+    "a": [
+     "null"
+    ]
+   }
+  ],
+  "text": "- - 'null'\n  - 'null'\n- a:\n  - 'null'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "null",
+   "project": {
+    "number": "null"
+   }
+  },
+  "text": "title: 'null'\nproject:\n  number: 'null'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "~"
+  },
+  "text": "k: '~'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "~"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "~"
+       },
+       "articles": [
+        "~",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '~'\n  headings:\n  - title:\n      fr: '~'\n    articles:\n    - '~'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "~",
+    "~"
+   ],
+   {
+    "a": [
+     "~"
+    ]
+   }
+  ],
+  "text": "- - '~'\n  - '~'\n- a:\n  - '~'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "~",
+   "project": {
+    "number": "~"
+   }
+  },
+  "text": "title: '~'\nproject:\n  number: '~'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "1"
+  },
+  "text": "k: '1'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "1"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "1"
+       },
+       "articles": [
+        "1",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '1'\n  headings:\n  - title:\n      fr: '1'\n    articles:\n    - '1'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "1",
+    "1"
+   ],
+   {
+    "a": [
+     "1"
+    ]
+   }
+  ],
+  "text": "- - '1'\n  - '1'\n- a:\n  - '1'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "1",
+   "project": {
+    "number": "1"
+   }
+  },
+  "text": "title: '1'\nproject:\n  number: '1'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "1.0"
+  },
+  "text": "k: '1.0'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "1.0"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "1.0"
+       },
+       "articles": [
+        "1.0",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '1.0'\n  headings:\n  - title:\n      fr: '1.0'\n    articles:\n    - '1.0'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "1.0",
+    "1.0"
+   ],
+   {
+    "a": [
+     "1.0"
+    ]
+   }
+  ],
+  "text": "- - '1.0'\n  - '1.0'\n- a:\n  - '1.0'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "1.0",
+   "project": {
+    "number": "1.0"
+   }
+  },
+  "text": "title: '1.0'\nproject:\n  number: '1.0'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "1.10"
+  },
+  "text": "k: '1.10'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "1.10"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "1.10"
+       },
+       "articles": [
+        "1.10",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '1.10'\n  headings:\n  - title:\n      fr: '1.10'\n    articles:\n    - '1.10'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "1.10",
+    "1.10"
+   ],
+   {
+    "a": [
+     "1.10"
+    ]
+   }
+  ],
+  "text": "- - '1.10'\n  - '1.10'\n- a:\n  - '1.10'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "1.10",
+   "project": {
+    "number": "1.10"
+   }
+  },
+  "text": "title: '1.10'\nproject:\n  number: '1.10'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "1.9"
+  },
+  "text": "k: '1.9'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "1.9"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "1.9"
+       },
+       "articles": [
+        "1.9",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '1.9'\n  headings:\n  - title:\n      fr: '1.9'\n    articles:\n    - '1.9'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "1.9",
+    "1.9"
+   ],
+   {
+    "a": [
+     "1.9"
+    ]
+   }
+  ],
+  "text": "- - '1.9'\n  - '1.9'\n- a:\n  - '1.9'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "1.9",
+   "project": {
+    "number": "1.9"
+   }
+  },
+  "text": "title: '1.9'\nproject:\n  number: '1.9'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "1.1.3"
+  },
+  "text": "k: 1.1.3\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "1.1.3"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "1.1.3"
+       },
+       "articles": [
+        "1.1.3",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 1.1.3\n  headings:\n  - title:\n      fr: 1.1.3\n    articles:\n    - 1.1.3\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "1.1.3",
+    "1.1.3"
+   ],
+   {
+    "a": [
+     "1.1.3"
+    ]
+   }
+  ],
+  "text": "- - 1.1.3\n  - 1.1.3\n- a:\n  - 1.1.3\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "1.1.3",
+   "project": {
+    "number": "1.1.3"
+   }
+  },
+  "text": "title: 1.1.3\nproject:\n  number: 1.1.3\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "12"
+  },
+  "text": "k: '12'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "12"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "12"
+       },
+       "articles": [
+        "12",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '12'\n  headings:\n  - title:\n      fr: '12'\n    articles:\n    - '12'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "12",
+    "12"
+   ],
+   {
+    "a": [
+     "12"
+    ]
+   }
+  ],
+  "text": "- - '12'\n  - '12'\n- a:\n  - '12'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "12",
+   "project": {
+    "number": "12"
+   }
+  },
+  "text": "title: '12'\nproject:\n  number: '12'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "0777"
+  },
+  "text": "k: '0777'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "0777"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "0777"
+       },
+       "articles": [
+        "0777",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '0777'\n  headings:\n  - title:\n      fr: '0777'\n    articles:\n    - '0777'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "0777",
+    "0777"
+   ],
+   {
+    "a": [
+     "0777"
+    ]
+   }
+  ],
+  "text": "- - '0777'\n  - '0777'\n- a:\n  - '0777'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "0777",
+   "project": {
+    "number": "0777"
+   }
+  },
+  "text": "title: '0777'\nproject:\n  number: '0777'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "0x1F"
+  },
+  "text": "k: '0x1F'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "0x1F"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "0x1F"
+       },
+       "articles": [
+        "0x1F",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '0x1F'\n  headings:\n  - title:\n      fr: '0x1F'\n    articles:\n    - '0x1F'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "0x1F",
+    "0x1F"
+   ],
+   {
+    "a": [
+     "0x1F"
+    ]
+   }
+  ],
+  "text": "- - '0x1F'\n  - '0x1F'\n- a:\n  - '0x1F'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "0x1F",
+   "project": {
+    "number": "0x1F"
+   }
+  },
+  "text": "title: '0x1F'\nproject:\n  number: '0x1F'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "1_000"
+  },
+  "text": "k: '1_000'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "1_000"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "1_000"
+       },
+       "articles": [
+        "1_000",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '1_000'\n  headings:\n  - title:\n      fr: '1_000'\n    articles:\n    - '1_000'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "1_000",
+    "1_000"
+   ],
+   {
+    "a": [
+     "1_000"
+    ]
+   }
+  ],
+  "text": "- - '1_000'\n  - '1_000'\n- a:\n  - '1_000'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "1_000",
+   "project": {
+    "number": "1_000"
+   }
+  },
+  "text": "title: '1_000'\nproject:\n  number: '1_000'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "1:30"
+  },
+  "text": "k: '1:30'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "1:30"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "1:30"
+       },
+       "articles": [
+        "1:30",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '1:30'\n  headings:\n  - title:\n      fr: '1:30'\n    articles:\n    - '1:30'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "1:30",
+    "1:30"
+   ],
+   {
+    "a": [
+     "1:30"
+    ]
+   }
+  ],
+  "text": "- - '1:30'\n  - '1:30'\n- a:\n  - '1:30'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "1:30",
+   "project": {
+    "number": "1:30"
+   }
+  },
+  "text": "title: '1:30'\nproject:\n  number: '1:30'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": ".5"
+  },
+  "text": "k: '.5'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": ".5"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": ".5"
+       },
+       "articles": [
+        ".5",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '.5'\n  headings:\n  - title:\n      fr: '.5'\n    articles:\n    - '.5'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    ".5",
+    ".5"
+   ],
+   {
+    "a": [
+     ".5"
+    ]
+   }
+  ],
+  "text": "- - '.5'\n  - '.5'\n- a:\n  - '.5'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": ".5",
+   "project": {
+    "number": ".5"
+   }
+  },
+  "text": "title: '.5'\nproject:\n  number: '.5'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "1e3"
+  },
+  "text": "k: 1e3\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "1e3"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "1e3"
+       },
+       "articles": [
+        "1e3",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 1e3\n  headings:\n  - title:\n      fr: 1e3\n    articles:\n    - 1e3\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "1e3",
+    "1e3"
+   ],
+   {
+    "a": [
+     "1e3"
+    ]
+   }
+  ],
+  "text": "- - 1e3\n  - 1e3\n- a:\n  - 1e3\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "1e3",
+   "project": {
+    "number": "1e3"
+   }
+  },
+  "text": "title: '1e3'\nproject:\n  number: '1e3'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "1.5e+3"
+  },
+  "text": "k: '1.5e+3'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "1.5e+3"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "1.5e+3"
+       },
+       "articles": [
+        "1.5e+3",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '1.5e+3'\n  headings:\n  - title:\n      fr: '1.5e+3'\n    articles:\n    - '1.5e+3'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "1.5e+3",
+    "1.5e+3"
+   ],
+   {
+    "a": [
+     "1.5e+3"
+    ]
+   }
+  ],
+  "text": "- - '1.5e+3'\n  - '1.5e+3'\n- a:\n  - '1.5e+3'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "1.5e+3",
+   "project": {
+    "number": "1.5e+3"
+   }
+  },
+  "text": "title: '1.5e+3'\nproject:\n  number: '1.5e+3'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": ".inf"
+  },
+  "text": "k: '.inf'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": ".inf"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": ".inf"
+       },
+       "articles": [
+        ".inf",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '.inf'\n  headings:\n  - title:\n      fr: '.inf'\n    articles:\n    - '.inf'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    ".inf",
+    ".inf"
+   ],
+   {
+    "a": [
+     ".inf"
+    ]
+   }
+  ],
+  "text": "- - '.inf'\n  - '.inf'\n- a:\n  - '.inf'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": ".inf",
+   "project": {
+    "number": ".inf"
+   }
+  },
+  "text": "title: '.inf'\nproject:\n  number: '.inf'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "2026-12-14"
+  },
+  "text": "k: '2026-12-14'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "2026-12-14"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "2026-12-14"
+       },
+       "articles": [
+        "2026-12-14",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '2026-12-14'\n  headings:\n  - title:\n      fr: '2026-12-14'\n    articles:\n    - '2026-12-14'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "2026-12-14",
+    "2026-12-14"
+   ],
+   {
+    "a": [
+     "2026-12-14"
+    ]
+   }
+  ],
+  "text": "- - '2026-12-14'\n  - '2026-12-14'\n- a:\n  - '2026-12-14'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "2026-12-14",
+   "project": {
+    "number": "2026-12-14"
+   }
+  },
+  "text": "title: '2026-12-14'\nproject:\n  number: '2026-12-14'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "2026-12-14T10:00:00Z"
+  },
+  "text": "k: '2026-12-14T10:00:00Z'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "2026-12-14T10:00:00Z"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "2026-12-14T10:00:00Z"
+       },
+       "articles": [
+        "2026-12-14T10:00:00Z",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '2026-12-14T10:00:00Z'\n  headings:\n  - title:\n      fr: '2026-12-14T10:00:00Z'\n    articles:\n    - '2026-12-14T10:00:00Z'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "2026-12-14T10:00:00Z",
+    "2026-12-14T10:00:00Z"
+   ],
+   {
+    "a": [
+     "2026-12-14T10:00:00Z"
+    ]
+   }
+  ],
+  "text": "- - '2026-12-14T10:00:00Z'\n  - '2026-12-14T10:00:00Z'\n- a:\n  - '2026-12-14T10:00:00Z'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "2026-12-14T10:00:00Z",
+   "project": {
+    "number": "2026-12-14T10:00:00Z"
+   }
+  },
+  "text": "title: '2026-12-14T10:00:00Z'\nproject:\n  number: '2026-12-14T10:00:00Z'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "2026-12-14 10:00:00"
+  },
+  "text": "k: '2026-12-14 10:00:00'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "2026-12-14 10:00:00"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "2026-12-14 10:00:00"
+       },
+       "articles": [
+        "2026-12-14 10:00:00",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '2026-12-14 10:00:00'\n  headings:\n  - title:\n      fr: '2026-12-14 10:00:00'\n    articles:\n    - '2026-12-14 10:00:00'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "2026-12-14 10:00:00",
+    "2026-12-14 10:00:00"
+   ],
+   {
+    "a": [
+     "2026-12-14 10:00:00"
+    ]
+   }
+  ],
+  "text": "- - '2026-12-14 10:00:00'\n  - '2026-12-14 10:00:00'\n- a:\n  - '2026-12-14 10:00:00'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "2026-12-14 10:00:00",
+   "project": {
+    "number": "2026-12-14 10:00:00"
+   }
+  },
+  "text": "title: '2026-12-14 10:00:00'\nproject:\n  number: '2026-12-14 10:00:00'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "="
+  },
+  "text": "k: '='\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "="
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "="
+       },
+       "articles": [
+        "=",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '='\n  headings:\n  - title:\n      fr: '='\n    articles:\n    - '='\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "=",
+    "="
+   ],
+   {
+    "a": [
+     "="
+    ]
+   }
+  ],
+  "text": "- - '='\n  - '='\n- a:\n  - '='\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "=",
+   "project": {
+    "number": "="
+   }
+  },
+  "text": "title: '='\nproject:\n  number: '='\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "<<"
+  },
+  "text": "k: '<<'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "<<"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "<<"
+       },
+       "articles": [
+        "<<",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '<<'\n  headings:\n  - title:\n      fr: '<<'\n    articles:\n    - '<<'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "<<",
+    "<<"
+   ],
+   {
+    "a": [
+     "<<"
+    ]
+   }
+  ],
+  "text": "- - '<<'\n  - '<<'\n- a:\n  - '<<'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "<<",
+   "project": {
+    "number": "<<"
+   }
+  },
+  "text": "title: '<<'\nproject:\n  number: '<<'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "y"
+  },
+  "text": "k: y\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "y"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "y"
+       },
+       "articles": [
+        "y",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: y\n  headings:\n  - title:\n      fr: y\n    articles:\n    - y\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "y",
+    "y"
+   ],
+   {
+    "a": [
+     "y"
+    ]
+   }
+  ],
+  "text": "- - y\n  - y\n- a:\n  - y\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "y",
+   "project": {
+    "number": "y"
+   }
+  },
+  "text": "title: 'y'\nproject:\n  number: 'y'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "n"
+  },
+  "text": "k: n\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "n"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "n"
+       },
+       "articles": [
+        "n",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: n\n  headings:\n  - title:\n      fr: n\n    articles:\n    - n\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "n",
+    "n"
+   ],
+   {
+    "a": [
+     "n"
+    ]
+   }
+  ],
+  "text": "- - n\n  - n\n- a:\n  - n\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "n",
+   "project": {
+    "number": "n"
+   }
+  },
+  "text": "title: 'n'\nproject:\n  number: 'n'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "N"
+  },
+  "text": "k: N\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "N"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "N"
+       },
+       "articles": [
+        "N",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: N\n  headings:\n  - title:\n      fr: N\n    articles:\n    - N\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "N",
+    "N"
+   ],
+   {
+    "a": [
+     "N"
+    ]
+   }
+  ],
+  "text": "- - N\n  - N\n- a:\n  - N\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "N",
+   "project": {
+    "number": "N"
+   }
+  },
+  "text": "title: 'N'\nproject:\n  number: 'N'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "é"
+  },
+  "text": "k: é\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "é"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "é"
+       },
+       "articles": [
+        "é",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: é\n  headings:\n  - title:\n      fr: é\n    articles:\n    - é\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "é",
+    "é"
+   ],
+   {
+    "a": [
+     "é"
+    ]
+   }
+  ],
+  "text": "- - é\n  - é\n- a:\n  - é\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "é",
+   "project": {
+    "number": "é"
+   }
+  },
+  "text": "title: é\nproject:\n  number: é\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "Formes de pente liées au ciment"
+  },
+  "text": "k: Formes de pente liées au ciment\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "Formes de pente liées au ciment"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "Formes de pente liées au ciment"
+       },
+       "articles": [
+        "Formes de pente liées au ciment",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: Formes de pente liées au ciment\n  headings:\n  - title:\n      fr: Formes de pente liées au ciment\n    articles:\n    - Formes de pente liées au ciment\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "Formes de pente liées au ciment",
+    "Formes de pente liées au ciment"
+   ],
+   {
+    "a": [
+     "Formes de pente liées au ciment"
+    ]
+   }
+  ],
+  "text": "- - Formes de pente liées au ciment\n  - Formes de pente liées au ciment\n- a:\n  - Formes de pente liées au ciment\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "Formes de pente liées au ciment",
+   "project": {
+    "number": "Formes de pente liées au ciment"
+   }
+  },
+  "text": "title: Formes de pente liées au ciment\nproject:\n  number: Formes de pente liées au ciment\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "ç"
+  },
+  "text": "k: ç\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "ç"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "ç"
+       },
+       "articles": [
+        "ç",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: ç\n  headings:\n  - title:\n      fr: ç\n    articles:\n    - ç\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "ç",
+    "ç"
+   ],
+   {
+    "a": [
+     "ç"
+    ]
+   }
+  ],
+  "text": "- - ç\n  - ç\n- a:\n  - ç\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "ç",
+   "project": {
+    "number": "ç"
+   }
+  },
+  "text": "title: ç\nproject:\n  number: ç\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "l’isolant"
+  },
+  "text": "k: l’isolant\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "l’isolant"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "l’isolant"
+       },
+       "articles": [
+        "l’isolant",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: l’isolant\n  headings:\n  - title:\n      fr: l’isolant\n    articles:\n    - l’isolant\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "l’isolant",
+    "l’isolant"
+   ],
+   {
+    "a": [
+     "l’isolant"
+    ]
+   }
+  ],
+  "text": "- - l’isolant\n  - l’isolant\n- a:\n  - l’isolant\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "l’isolant",
+   "project": {
+    "number": "l’isolant"
+   }
+  },
+  "text": "title: l’isolant\nproject:\n  number: l’isolant\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "« guillemets »"
+  },
+  "text": "k: « guillemets »\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "« guillemets »"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "« guillemets »"
+       },
+       "articles": [
+        "« guillemets »",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: « guillemets »\n  headings:\n  - title:\n      fr: « guillemets »\n    articles:\n    - « guillemets »\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "« guillemets »",
+    "« guillemets »"
+   ],
+   {
+    "a": [
+     "« guillemets »"
+    ]
+   }
+  ],
+  "text": "- - « guillemets »\n  - « guillemets »\n- a:\n  - « guillemets »\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "« guillemets »",
+   "project": {
+    "number": "« guillemets »"
+   }
+  },
+  "text": "title: « guillemets »\nproject:\n  number: « guillemets »\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "Façade, étanchéité: « ok »"
+  },
+  "text": "k: 'Façade, étanchéité: « ok »'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "Façade, étanchéité: « ok »"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "Façade, étanchéité: « ok »"
+       },
+       "articles": [
+        "Façade, étanchéité: « ok »",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'Façade, étanchéité: « ok »'\n  headings:\n  - title:\n      fr: 'Façade, étanchéité: « ok »'\n    articles:\n    - 'Façade, étanchéité: « ok »'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "Façade, étanchéité: « ok »",
+    "Façade, étanchéité: « ok »"
+   ],
+   {
+    "a": [
+     "Façade, étanchéité: « ok »"
+    ]
+   }
+  ],
+  "text": "- - 'Façade, étanchéité: « ok »'\n  - 'Façade, étanchéité: « ok »'\n- a:\n  - 'Façade, étanchéité: « ok »'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "Façade, étanchéité: « ok »",
+   "project": {
+    "number": "Façade, étanchéité: « ok »"
+   }
+  },
+  "text": "title: 'Façade, étanchéité: « ok »'\nproject:\n  number: 'Façade, étanchéité: « ok »'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "tab\there"
+  },
+  "text": "k: \"tab\\there\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "tab\there"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "tab\there"
+       },
+       "articles": [
+        "tab\there",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: \"tab\\there\"\n  headings:\n  - title:\n      fr: \"tab\\there\"\n    articles:\n    - \"tab\\there\"\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "tab\there",
+    "tab\there"
+   ],
+   {
+    "a": [
+     "tab\there"
+    ]
+   }
+  ],
+  "text": "- - \"tab\\there\"\n  - \"tab\\there\"\n- a:\n  - \"tab\\there\"\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "tab\there",
+   "project": {
+    "number": "tab\there"
+   }
+  },
+  "text": "title: \"tab\\there\"\nproject:\n  number: \"tab\\there\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "line\nbreak"
+  },
+  "text": "k: 'line\n\n  break'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "line\nbreak"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "line\nbreak"
+       },
+       "articles": [
+        "line\nbreak",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'line\n\n      break'\n  headings:\n  - title:\n      fr: 'line\n\n        break'\n    articles:\n    - 'line\n\n      break'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "line\nbreak",
+    "line\nbreak"
+   ],
+   {
+    "a": [
+     "line\nbreak"
+    ]
+   }
+  ],
+  "text": "- - 'line\n\n    break'\n  - 'line\n\n    break'\n- a:\n  - 'line\n\n    break'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "line\nbreak",
+   "project": {
+    "number": "line\nbreak"
+   }
+  },
+  "text": "title: 'line\n\n  break'\nproject:\n  number: 'line\n\n    break'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "two\n\nbreaks"
+  },
+  "text": "k: 'two\n\n\n  breaks'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "two\n\nbreaks"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "two\n\nbreaks"
+       },
+       "articles": [
+        "two\n\nbreaks",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'two\n\n\n      breaks'\n  headings:\n  - title:\n      fr: 'two\n\n\n        breaks'\n    articles:\n    - 'two\n\n\n      breaks'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "two\n\nbreaks",
+    "two\n\nbreaks"
+   ],
+   {
+    "a": [
+     "two\n\nbreaks"
+    ]
+   }
+  ],
+  "text": "- - 'two\n\n\n    breaks'\n  - 'two\n\n\n    breaks'\n- a:\n  - 'two\n\n\n    breaks'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "two\n\nbreaks",
+   "project": {
+    "number": "two\n\nbreaks"
+   }
+  },
+  "text": "title: 'two\n\n\n  breaks'\nproject:\n  number: 'two\n\n\n    breaks'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "sp \nx"
+  },
+  "text": "k: \"sp \\nx\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "sp \nx"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "sp \nx"
+       },
+       "articles": [
+        "sp \nx",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: \"sp \\nx\"\n  headings:\n  - title:\n      fr: \"sp \\nx\"\n    articles:\n    - \"sp \\nx\"\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "sp \nx",
+    "sp \nx"
+   ],
+   {
+    "a": [
+     "sp \nx"
+    ]
+   }
+  ],
+  "text": "- - \"sp \\nx\"\n  - \"sp \\nx\"\n- a:\n  - \"sp \\nx\"\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "sp \nx",
+   "project": {
+    "number": "sp \nx"
+   }
+  },
+  "text": "title: \"sp \\nx\"\nproject:\n  number: \"sp \\nx\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "\nlead"
+  },
+  "text": "k: '\n\n  lead'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "\nlead"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "\nlead"
+       },
+       "articles": [
+        "\nlead",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '\n\n      lead'\n  headings:\n  - title:\n      fr: '\n\n        lead'\n    articles:\n    - '\n\n      lead'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "\nlead",
+    "\nlead"
+   ],
+   {
+    "a": [
+     "\nlead"
+    ]
+   }
+  ],
+  "text": "- - '\n\n    lead'\n  - '\n\n    lead'\n- a:\n  - '\n\n    lead'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "\nlead",
+   "project": {
+    "number": "\nlead"
+   }
+  },
+  "text": "title: '\n\n  lead'\nproject:\n  number: '\n\n    lead'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "x\n"
+  },
+  "text": "k: 'x\n\n  '\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "x\n"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "x\n"
+       },
+       "articles": [
+        "x\n",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'x\n\n      '\n  headings:\n  - title:\n      fr: 'x\n\n        '\n    articles:\n    - 'x\n\n      '\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "x\n",
+    "x\n"
+   ],
+   {
+    "a": [
+     "x\n"
+    ]
+   }
+  ],
+  "text": "- - 'x\n\n    '\n  - 'x\n\n    '\n- a:\n  - 'x\n\n    '\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "x\n",
+   "project": {
+    "number": "x\n"
+   }
+  },
+  "text": "title: 'x\n\n  '\nproject:\n  number: 'x\n\n    '\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "a\n b"
+  },
+  "text": "k: \"a\\n b\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "a\n b"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "a\n b"
+       },
+       "articles": [
+        "a\n b",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: \"a\\n b\"\n  headings:\n  - title:\n      fr: \"a\\n b\"\n    articles:\n    - \"a\\n b\"\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "a\n b",
+    "a\n b"
+   ],
+   {
+    "a": [
+     "a\n b"
+    ]
+   }
+  ],
+  "text": "- - \"a\\n b\"\n  - \"a\\n b\"\n- a:\n  - \"a\\n b\"\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "a\n b",
+   "project": {
+    "number": "a\n b"
+   }
+  },
+  "text": "title: \"a\\n b\"\nproject:\n  number: \"a\\n b\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "nbsp x"
+  },
+  "text": "k: nbsp x\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "nbsp x"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "nbsp x"
+       },
+       "articles": [
+        "nbsp x",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: nbsp x\n  headings:\n  - title:\n      fr: nbsp x\n    articles:\n    - nbsp x\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "nbsp x",
+    "nbsp x"
+   ],
+   {
+    "a": [
+     "nbsp x"
+    ]
+   }
+  ],
+  "text": "- - nbsp x\n  - nbsp x\n- a:\n  - nbsp x\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "nbsp x",
+   "project": {
+    "number": "nbsp x"
+   }
+  },
+  "text": "title: nbsp x\nproject:\n  number: nbsp x\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "bom﻿x"
+  },
+  "text": "k: \"bom\\uFEFFx\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "bom﻿x"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "bom﻿x"
+       },
+       "articles": [
+        "bom﻿x",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: \"bom\\uFEFFx\"\n  headings:\n  - title:\n      fr: \"bom\\uFEFFx\"\n    articles:\n    - \"bom\\uFEFFx\"\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "bom﻿x",
+    "bom﻿x"
+   ],
+   {
+    "a": [
+     "bom﻿x"
+    ]
+   }
+  ],
+  "text": "- - \"bom\\uFEFFx\"\n  - \"bom\\uFEFFx\"\n- a:\n  - \"bom\\uFEFFx\"\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "bom﻿x",
+   "project": {
+    "number": "bom﻿x"
+   }
+  },
+  "text": "title: \"bom\\uFEFFx\"\nproject:\n  number: \"bom\\uFEFFx\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "ctl\u0007"
+  },
+  "text": "k: \"ctl\\a\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "ctl\u0007"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "ctl\u0007"
+       },
+       "articles": [
+        "ctl\u0007",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: \"ctl\\a\"\n  headings:\n  - title:\n      fr: \"ctl\\a\"\n    articles:\n    - \"ctl\\a\"\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "ctl\u0007",
+    "ctl\u0007"
+   ],
+   {
+    "a": [
+     "ctl\u0007"
+    ]
+   }
+  ],
+  "text": "- - \"ctl\\a\"\n  - \"ctl\\a\"\n- a:\n  - \"ctl\\a\"\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "ctl\u0007",
+   "project": {
+    "number": "ctl\u0007"
+   }
+  },
+  "text": "title: \"ctl\\a\"\nproject:\n  number: \"ctl\\a\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "del"
+  },
+  "text": "k: \"del\\x7F\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "del"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "del"
+       },
+       "articles": [
+        "del",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: \"del\\x7F\"\n  headings:\n  - title:\n      fr: \"del\\x7F\"\n    articles:\n    - \"del\\x7F\"\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "del",
+    "del"
+   ],
+   {
+    "a": [
+     "del"
+    ]
+   }
+  ],
+  "text": "- - \"del\\x7F\"\n  - \"del\\x7F\"\n- a:\n  - \"del\\x7F\"\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "del",
+   "project": {
+    "number": "del"
+   }
+  },
+  "text": "title: \"del\\x7F\"\nproject:\n  number: \"del\\x7F\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "emoji 😀"
+  },
+  "text": "k: emoji 😀\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "emoji 😀"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "emoji 😀"
+       },
+       "articles": [
+        "emoji 😀",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: emoji 😀\n  headings:\n  - title:\n      fr: emoji 😀\n    articles:\n    - emoji 😀\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "emoji 😀",
+    "emoji 😀"
+   ],
+   {
+    "a": [
+     "emoji 😀"
+    ]
+   }
+  ],
+  "text": "- - emoji 😀\n  - emoji 😀\n- a:\n  - emoji 😀\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "emoji 😀",
+   "project": {
+    "number": "emoji 😀"
+   }
+  },
+  "text": "title: emoji 😀\nproject:\n  number: emoji 😀\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "astral 𐍈"
+  },
+  "text": "k: astral 𐍈\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "astral 𐍈"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "astral 𐍈"
+       },
+       "articles": [
+        "astral 𐍈",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: astral 𐍈\n  headings:\n  - title:\n      fr: astral 𐍈\n    articles:\n    - astral 𐍈\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "astral 𐍈",
+    "astral 𐍈"
+   ],
+   {
+    "a": [
+     "astral 𐍈"
+    ]
+   }
+  ],
+  "text": "- - astral 𐍈\n  - astral 𐍈\n- a:\n  - astral 𐍈\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "astral 𐍈",
+   "project": {
+    "number": "astral 𐍈"
+   }
+  },
+  "text": "title: astral 𐍈\nproject:\n  number: astral 𐍈\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "---"
+  },
+  "text": "k: '---'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "---"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "---"
+       },
+       "articles": [
+        "---",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '---'\n  headings:\n  - title:\n      fr: '---'\n    articles:\n    - '---'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "---",
+    "---"
+   ],
+   {
+    "a": [
+     "---"
+    ]
+   }
+  ],
+  "text": "- - '---'\n  - '---'\n- a:\n  - '---'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "---",
+   "project": {
+    "number": "---"
+   }
+  },
+  "text": "title: '---'\nproject:\n  number: '---'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "..."
+  },
+  "text": "k: '...'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "..."
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "..."
+       },
+       "articles": [
+        "...",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '...'\n  headings:\n  - title:\n      fr: '...'\n    articles:\n    - '...'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "...",
+    "..."
+   ],
+   {
+    "a": [
+     "..."
+    ]
+   }
+  ],
+  "text": "- - '...'\n  - '...'\n- a:\n  - '...'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "...",
+   "project": {
+    "number": "..."
+   }
+  },
+  "text": "title: '...'\nproject:\n  number: '...'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "--- x"
+  },
+  "text": "k: '--- x'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "--- x"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "--- x"
+       },
+       "articles": [
+        "--- x",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '--- x'\n  headings:\n  - title:\n      fr: '--- x'\n    articles:\n    - '--- x'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "--- x",
+    "--- x"
+   ],
+   {
+    "a": [
+     "--- x"
+    ]
+   }
+  ],
+  "text": "- - '--- x'\n  - '--- x'\n- a:\n  - '--- x'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "--- x",
+   "project": {
+    "number": "--- x"
+   }
+  },
+  "text": "title: '--- x'\nproject:\n  number: '--- x'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "a, b"
+  },
+  "text": "k: a, b\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "a, b"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "a, b"
+       },
+       "articles": [
+        "a, b",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: a, b\n  headings:\n  - title:\n      fr: a, b\n    articles:\n    - a, b\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "a, b",
+    "a, b"
+   ],
+   {
+    "a": [
+     "a, b"
+    ]
+   }
+  ],
+  "text": "- - a, b\n  - a, b\n- a:\n  - a, b\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "a, b",
+   "project": {
+    "number": "a, b"
+   }
+  },
+  "text": "title: a, b\nproject:\n  number: a, b\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "[x]"
+  },
+  "text": "k: '[x]'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "[x]"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "[x]"
+       },
+       "articles": [
+        "[x]",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '[x]'\n  headings:\n  - title:\n      fr: '[x]'\n    articles:\n    - '[x]'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "[x]",
+    "[x]"
+   ],
+   {
+    "a": [
+     "[x]"
+    ]
+   }
+  ],
+  "text": "- - '[x]'\n  - '[x]'\n- a:\n  - '[x]'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "[x]",
+   "project": {
+    "number": "[x]"
+   }
+  },
+  "text": "title: '[x]'\nproject:\n  number: '[x]'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "{x}"
+  },
+  "text": "k: '{x}'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "{x}"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "{x}"
+       },
+       "articles": [
+        "{x}",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '{x}'\n  headings:\n  - title:\n      fr: '{x}'\n    articles:\n    - '{x}'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "{x}",
+    "{x}"
+   ],
+   {
+    "a": [
+     "{x}"
+    ]
+   }
+  ],
+  "text": "- - '{x}'\n  - '{x}'\n- a:\n  - '{x}'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "{x}",
+   "project": {
+    "number": "{x}"
+   }
+  },
+  "text": "title: '{x}'\nproject:\n  number: '{x}'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "a [b]"
+  },
+  "text": "k: a [b]\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "a [b]"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "a [b]"
+       },
+       "articles": [
+        "a [b]",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: a [b]\n  headings:\n  - title:\n      fr: a [b]\n    articles:\n    - a [b]\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "a [b]",
+    "a [b]"
+   ],
+   {
+    "a": [
+     "a [b]"
+    ]
+   }
+  ],
+  "text": "- - a [b]\n  - a [b]\n- a:\n  - a [b]\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "a [b]",
+   "project": {
+    "number": "a [b]"
+   }
+  },
+  "text": "title: a [b]\nproject:\n  number: a [b]\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "a {b}"
+  },
+  "text": "k: a {b}\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "a {b}"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "a {b}"
+       },
+       "articles": [
+        "a {b}",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: a {b}\n  headings:\n  - title:\n      fr: a {b}\n    articles:\n    - a {b}\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "a {b}",
+    "a {b}"
+   ],
+   {
+    "a": [
+     "a {b}"
+    ]
+   }
+  ],
+  "text": "- - a {b}\n  - a {b}\n- a:\n  - a {b}\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "a {b}",
+   "project": {
+    "number": "a {b}"
+   }
+  },
+  "text": "title: a {b}\nproject:\n  number: a {b}\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "it's"
+  },
+  "text": "k: it's\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "it's"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "it's"
+       },
+       "articles": [
+        "it's",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: it's\n  headings:\n  - title:\n      fr: it's\n    articles:\n    - it's\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "it's",
+    "it's"
+   ],
+   {
+    "a": [
+     "it's"
+    ]
+   }
+  ],
+  "text": "- - it's\n  - it's\n- a:\n  - it's\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "it's",
+   "project": {
+    "number": "it's"
+   }
+  },
+  "text": "title: it's\nproject:\n  number: it's\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "xy"
+  },
+  "text": "k: 'x  y'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "xy"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "xy"
+       },
+       "articles": [
+        "xy",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'x      y'\n  headings:\n  - title:\n      fr: 'x        y'\n    articles:\n    - 'x      y'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "xy",
+    "xy"
+   ],
+   {
+    "a": [
+     "xy"
+    ]
+   }
+  ],
+  "text": "- - 'x    y'\n  - 'x    y'\n- a:\n  - 'x    y'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "xy",
+   "project": {
+    "number": "xy"
+   }
+  },
+  "text": "title: 'x  y'\nproject:\n  number: 'x    y'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "u x"
+  },
+  "text": "k: 'u   x'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "u x"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "u x"
+       },
+       "articles": [
+        "u x",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'u       x'\n  headings:\n  - title:\n      fr: 'u         x'\n    articles:\n    - 'u       x'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "u x",
+    "u x"
+   ],
+   {
+    "a": [
+     "u x"
+    ]
+   }
+  ],
+  "text": "- - 'u     x'\n  - 'u     x'\n- a:\n  - 'u     x'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "u x",
+   "project": {
+    "number": "u x"
+   }
+  },
+  "text": "title: 'u   x'\nproject:\n  number: 'u     x'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "back\\slash"
+  },
+  "text": "k: back\\slash\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "back\\slash"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "back\\slash"
+       },
+       "articles": [
+        "back\\slash",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: back\\slash\n  headings:\n  - title:\n      fr: back\\slash\n    articles:\n    - back\\slash\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "back\\slash",
+    "back\\slash"
+   ],
+   {
+    "a": [
+     "back\\slash"
+    ]
+   }
+  ],
+  "text": "- - back\\slash\n  - back\\slash\n- a:\n  - back\\slash\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "back\\slash",
+   "project": {
+    "number": "back\\slash"
+   }
+  },
+  "text": "title: back\\slash\nproject:\n  number: back\\slash\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "q\"in"
+  },
+  "text": "k: q\"in\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "q\"in"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "q\"in"
+       },
+       "articles": [
+        "q\"in",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: q\"in\n  headings:\n  - title:\n      fr: q\"in\n    articles:\n    - q\"in\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "q\"in",
+    "q\"in"
+   ],
+   {
+    "a": [
+     "q\"in"
+    ]
+   }
+  ],
+  "text": "- - q\"in\n  - q\"in\n- a:\n  - q\"in\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "q\"in",
+   "project": {
+    "number": "q\"in"
+   }
+  },
+  "text": "title: q\"in\nproject:\n  number: q\"in\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "soft­hy"
+  },
+  "text": "k: soft­hy\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "soft­hy"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "soft­hy"
+       },
+       "articles": [
+        "soft­hy",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: soft­hy\n  headings:\n  - title:\n      fr: soft­hy\n    articles:\n    - soft­hy\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "soft­hy",
+    "soft­hy"
+   ],
+   {
+    "a": [
+     "soft­hy"
+    ]
+   }
+  ],
+  "text": "- - soft­hy\n  - soft­hy\n- a:\n  - soft­hy\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "soft­hy",
+   "project": {
+    "number": "soft­hy"
+   }
+  },
+  "text": "title: soft­hy\nproject:\n  number: soft­hy\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "cr\rx"
+  },
+  "text": "k: \"cr\\rx\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "cr\rx"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "cr\rx"
+       },
+       "articles": [
+        "cr\rx",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: \"cr\\rx\"\n  headings:\n  - title:\n      fr: \"cr\\rx\"\n    articles:\n    - \"cr\\rx\"\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "cr\rx",
+    "cr\rx"
+   ],
+   {
+    "a": [
+     "cr\rx"
+    ]
+   }
+  ],
+  "text": "- - \"cr\\rx\"\n  - \"cr\\rx\"\n- a:\n  - \"cr\\rx\"\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "cr\rx",
+   "project": {
+    "number": "cr\rx"
+   }
+  },
+  "text": "title: \"cr\\rx\"\nproject:\n  number: \"cr\\rx\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "a  b"
+  },
+  "text": "k: a  b\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "a  b"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "a  b"
+       },
+       "articles": [
+        "a  b",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: a  b\n  headings:\n  - title:\n      fr: a  b\n    articles:\n    - a  b\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "a  b",
+    "a  b"
+   ],
+   {
+    "a": [
+     "a  b"
+    ]
+   }
+  ],
+  "text": "- - a  b\n  - a  b\n- a:\n  - a  b\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "a  b",
+   "project": {
+    "number": "a  b"
+   }
+  },
+  "text": "title: a  b\nproject:\n  number: a  b\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "a\tb"
+  },
+  "text": "k: \"a\\tb\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "a\tb"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "a\tb"
+       },
+       "articles": [
+        "a\tb",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: \"a\\tb\"\n  headings:\n  - title:\n      fr: \"a\\tb\"\n    articles:\n    - \"a\\tb\"\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "a\tb",
+    "a\tb"
+   ],
+   {
+    "a": [
+     "a\tb"
+    ]
+   }
+  ],
+  "text": "- - \"a\\tb\"\n  - \"a\\tb\"\n- a:\n  - \"a\\tb\"\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "a\tb",
+   "project": {
+    "number": "a\tb"
+   }
+  },
+  "text": "title: \"a\\tb\"\nproject:\n  number: \"a\\tb\"\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "%"
+  },
+  "text": "k: '%'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "%"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "%"
+       },
+       "articles": [
+        "%",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '%'\n  headings:\n  - title:\n      fr: '%'\n    articles:\n    - '%'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "%",
+    "%"
+   ],
+   {
+    "a": [
+     "%"
+    ]
+   }
+  ],
+  "text": "- - '%'\n  - '%'\n- a:\n  - '%'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "%",
+   "project": {
+    "number": "%"
+   }
+  },
+  "text": "title: '%'\nproject:\n  number: '%'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "*"
+  },
+  "text": "k: '*'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "*"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "*"
+       },
+       "articles": [
+        "*",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '*'\n  headings:\n  - title:\n      fr: '*'\n    articles:\n    - '*'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "*",
+    "*"
+   ],
+   {
+    "a": [
+     "*"
+    ]
+   }
+  ],
+  "text": "- - '*'\n  - '*'\n- a:\n  - '*'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "*",
+   "project": {
+    "number": "*"
+   }
+  },
+  "text": "title: '*'\nproject:\n  number: '*'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "&"
+  },
+  "text": "k: '&'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "&"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "&"
+       },
+       "articles": [
+        "&",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '&'\n  headings:\n  - title:\n      fr: '&'\n    articles:\n    - '&'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "&",
+    "&"
+   ],
+   {
+    "a": [
+     "&"
+    ]
+   }
+  ],
+  "text": "- - '&'\n  - '&'\n- a:\n  - '&'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "&",
+   "project": {
+    "number": "&"
+   }
+  },
+  "text": "title: '&'\nproject:\n  number: '&'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "!"
+  },
+  "text": "k: '!'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "!"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "!"
+       },
+       "articles": [
+        "!",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '!'\n  headings:\n  - title:\n      fr: '!'\n    articles:\n    - '!'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "!",
+    "!"
+   ],
+   {
+    "a": [
+     "!"
+    ]
+   }
+  ],
+  "text": "- - '!'\n  - '!'\n- a:\n  - '!'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "!",
+   "project": {
+    "number": "!"
+   }
+  },
+  "text": "title: '!'\nproject:\n  number: '!'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "?"
+  },
+  "text": "k: '?'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "?"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "?"
+       },
+       "articles": [
+        "?",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: '?'\n  headings:\n  - title:\n      fr: '?'\n    articles:\n    - '?'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "?",
+    "?"
+   ],
+   {
+    "a": [
+     "?"
+    ]
+   }
+  ],
+  "text": "- - '?'\n  - '?'\n- a:\n  - '?'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "?",
+   "project": {
+    "number": "?"
+   }
+  },
+  "text": "title: '?'\nproject:\n  number: '?'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": ":"
+  },
+  "text": "k: ':'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": ":"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": ":"
+       },
+       "articles": [
+        ":",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: ':'\n  headings:\n  - title:\n      fr: ':'\n    articles:\n    - ':'\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    ":",
+    ":"
+   ],
+   {
+    "a": [
+     ":"
+    ]
+   }
+  ],
+  "text": "- - ':'\n  - ':'\n- a:\n  - ':'\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": ":",
+   "project": {
+    "number": ":"
+   }
+  },
+  "text": "title: ':'\nproject:\n  number: ':'\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "a: "
+  },
+  "text": "k: 'a: '\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "a: "
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "a: "
+       },
+       "articles": [
+        "a: ",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: 'a: '\n  headings:\n  - title:\n      fr: 'a: '\n    articles:\n    - 'a: '\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "a: ",
+    "a: "
+   ],
+   {
+    "a": [
+     "a: "
+    ]
+   }
+  ],
+  "text": "- - 'a: '\n  - 'a: '\n- a:\n  - 'a: '\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "a: ",
+   "project": {
+    "number": "a: "
+   }
+  },
+  "text": "title: 'a: '\nproject:\n  number: 'a: '\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "a :b"
+  },
+  "text": "k: a :b\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "a :b"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "a :b"
+       },
+       "articles": [
+        "a :b",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: a :b\n  headings:\n  - title:\n      fr: a :b\n    articles:\n    - a :b\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "a :b",
+    "a :b"
+   ],
+   {
+    "a": [
+     "a :b"
+    ]
+   }
+  ],
+  "text": "- - a :b\n  - a :b\n- a:\n  - a :b\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "a :b",
+   "project": {
+    "number": "a :b"
+   }
+  },
+  "text": "title: a :b\nproject:\n  number: a :b\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "http://x.be/a#b"
+  },
+  "text": "k: http://x.be/a#b\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "http://x.be/a#b"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "http://x.be/a#b"
+       },
+       "articles": [
+        "http://x.be/a#b",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: http://x.be/a#b\n  headings:\n  - title:\n      fr: http://x.be/a#b\n    articles:\n    - http://x.be/a#b\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "http://x.be/a#b",
+    "http://x.be/a#b"
+   ],
+   {
+    "a": [
+     "http://x.be/a#b"
+    ]
+   }
+  ],
+  "text": "- - http://x.be/a#b\n  - http://x.be/a#b\n- a:\n  - http://x.be/a#b\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "http://x.be/a#b",
+   "project": {
+    "number": "http://x.be/a#b"
+   }
+  },
+  "text": "title: http://x.be/a#b\nproject:\n  number: http://x.be/a#b\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "C:\\dir"
+  },
+  "text": "k: C:\\dir\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "C:\\dir"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "C:\\dir"
+       },
+       "articles": [
+        "C:\\dir",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: C:\\dir\n  headings:\n  - title:\n      fr: C:\\dir\n    articles:\n    - C:\\dir\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "C:\\dir",
+    "C:\\dir"
+   ],
+   {
+    "a": [
+     "C:\\dir"
+    ]
+   }
+  ],
+  "text": "- - C:\\dir\n  - C:\\dir\n- a:\n  - C:\\dir\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "C:\\dir",
+   "project": {
+    "number": "C:\\dir"
+   }
+  },
+  "text": "title: C:\\dir\nproject:\n  number: C:\\dir\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "lot-01"
+  },
+  "text": "k: lot-01\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "lot-01"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "lot-01"
+       },
+       "articles": [
+        "lot-01",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: lot-01\n  headings:\n  - title:\n      fr: lot-01\n    articles:\n    - lot-01\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "lot-01",
+    "lot-01"
+   ],
+   {
+    "a": [
+     "lot-01"
+    ]
+   }
+  ],
+  "text": "- - lot-01\n  - lot-01\n- a:\n  - lot-01\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "lot-01",
+   "project": {
+    "number": "lot-01"
+   }
+  },
+  "text": "title: lot-01\nproject:\n  number: lot-01\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "cctb:147353"
+  },
+  "text": "k: cctb:147353\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "cctb:147353"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "cctb:147353"
+       },
+       "articles": [
+        "cctb:147353",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: cctb:147353\n  headings:\n  - title:\n      fr: cctb:147353\n    articles:\n    - cctb:147353\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "cctb:147353",
+    "cctb:147353"
+   ],
+   {
+    "a": [
+     "cctb:147353"
+    ]
+   }
+  ],
+  "text": "- - cctb:147353\n  - cctb:147353\n- a:\n  - cctb:147353\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "cctb:147353",
+   "project": {
+    "number": "cctb:147353"
+   }
+  },
+  "text": "title: cctb:147353\nproject:\n  number: cctb:147353\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "k": "bbw:30.13.100"
+  },
+  "text": "k: bbw:30.13.100\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "lots": [
+    {
+     "key": "lot-01",
+     "title": {
+      "fr": "bbw:30.13.100"
+     },
+     "headings": [
+      {
+       "title": {
+        "fr": "bbw:30.13.100"
+       },
+       "articles": [
+        "bbw:30.13.100",
+        "z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "lots:\n- key: lot-01\n  title:\n    fr: bbw:30.13.100\n  headings:\n  - title:\n      fr: bbw:30.13.100\n    articles:\n    - bbw:30.13.100\n    - z\n"
+ },
+ {
+  "style": "project",
+  "data": [
+   [
+    "bbw:30.13.100",
+    "bbw:30.13.100"
+   ],
+   {
+    "a": [
+     "bbw:30.13.100"
+    ]
+   }
+  ],
+  "text": "- - bbw:30.13.100\n  - bbw:30.13.100\n- a:\n  - bbw:30.13.100\n"
+ },
+ {
+  "style": "meta",
+  "data": {
+   "title": "bbw:30.13.100",
+   "project": {
+    "number": "bbw:30.13.100"
+   }
+  },
+  "text": "title: bbw:30.13.100\nproject:\n  number: bbw:30.13.100\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "x-note": "v"
+  },
+  "text": "x-note: v\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "a b": "v"
+  },
+  "text": "a b: v\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "1": "v"
+  },
+  "text": "'1': v\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "yes": "v"
+  },
+  "text": "'yes': v\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "": "v"
+  },
+  "text": "? ''\n: v\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "é-clé": "v"
+  },
+  "text": "é-clé: v\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "a: b": "v"
+  },
+  "text": "'a: b': v\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "*k": "v"
+  },
+  "text": "'*k': v\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "a\nb": "v"
+  },
+  "text": "? 'a\n\n  b'\n: v\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL": "v"
+  },
+  "text": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL: v\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL": "v"
+  },
+  "text": "? LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL\n: v\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "a": {
+    "": {
+     "x": 1,
+     "y": 2
+    },
+    "k": 1,
+    "a\nb": [
+     1,
+     2
+    ],
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL": "v"
+   }
+  },
+  "text": "a:\n  ? ''\n  : x: 1\n    y: 2\n  k: 1\n  ? 'a\n\n    b'\n  : - 1\n    - 2\n  ? LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL\n  : v\n"
+ },
+ {
+  "style": "project",
+  "data": {
+   "n": null,
+   "t": true,
+   "f": false,
+   "i": 5,
+   "neg": -3,
+   "fl": 1.5,
+   "e": [],
+   "m": {},
+   "deep": [
+    {
+     "a": [],
+     "b": {}
+    },
+    []
+   ]
+  },
+  "text": "n: null\nt: true\nf: false\ni: 5\nneg: -3\nfl: 1.5\ne: []\nm: {}\ndeep:\n- a: []\n  b: {}\n- []\n"
+ }
+]

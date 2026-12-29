@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "comment",
+      "meta": {},
+      "raw": "{>>vérifier le volume<<}",
+      "text": "vérifier le volume",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Les eaux pluviales vont à la citerne. ^b1\n",
+  "reject": "Les eaux pluviales vont à la citerne. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

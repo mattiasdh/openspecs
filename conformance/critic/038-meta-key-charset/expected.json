@@ -1,0 +1,22 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {
+        "my-key_2": "v",
+        "a1": ""
+      },
+      "raw": "{my-key_2=\"v\" a1=\"\"++x++}",
+      "text": "x",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Texte x fin. ^b1\n",
+  "reject": "Texte  fin. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

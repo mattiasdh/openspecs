@@ -1,0 +1,11 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["table", [[[["Classe", ""]], [["Poids", "bold"], [" ", ""], ["net", "italic"]]], [[["B", ""], ["fl", "sub"], ["-s1", ""]], [["10", ""], ["3", "sup"], [" | a", ""]]], [[["gras", "bold"], [" et ", ""], ["italique", "italic"]], [["lien", "", "https://exemple.be"]], [["en trop", ""]]], [[["R < 0,24", ""]], [["{{x}} * …", ""]]], [[], []]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

@@ -1,0 +1,22 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "sub",
+      "meta": {
+        "author": "Editor",
+        "date": "2026-12-12"
+      },
+      "raw": "{author=\"Editor\" date=\"2026-12-12\"~~dosé à 250 kg~>dosé à 300 kg~~}",
+      "text": "dosé à 250 kg",
+      "new": "dosé à 300 kg",
+      "rationale": "Dosage de la NIT 240."
+    }
+  ],
+  "count": 1,
+  "accept": "Le mortier est dosé à 300 kg pour les solins. ^b1\n",
+  "reject": "Le mortier est dosé à 250 kg pour les solins. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

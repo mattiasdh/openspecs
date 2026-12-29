@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++ajout avec \\{ et \\} échappées++}",
+      "text": "ajout avec \\{ et \\} échappées",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Avec ajout avec \\{ et \\} échappées ensuite. ^b1\n",
+  "reject": "Avec  ensuite. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

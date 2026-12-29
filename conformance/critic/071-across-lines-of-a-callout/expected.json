@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 2,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++deux\n> trois++}",
+      "text": "deux\n> trois",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "> [!note] Titre\n> Un deux\n> trois fin. ^b1\n",
+  "reject": "> [!note] Titre\n> Un  fin. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

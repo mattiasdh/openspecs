@@ -1,0 +1,48 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "{fill#f1: aire | unit=mm}<sup>2</sup>, {choice#c1: o1=1~230 V* | o2=x<sub>y</sub>}, x<sub>{fill#f2: a}</sub>.",
+      "quote": [],
+      "spans": [
+        [
+          "sup",
+          "<sup>2</sup>"
+        ]
+      ],
+      "open": 2,
+      "values": [
+        {
+          "plain": "aire",
+          "spans": [],
+          "open": 0
+        },
+        {
+          "plain": "1~230 V",
+          "spans": [],
+          "open": 0
+        },
+        {
+          "plain": "xy",
+          "spans": [
+            [
+              "sub",
+              "y"
+            ]
+          ],
+          "open": 0
+        },
+        {
+          "plain": "a",
+          "spans": [],
+          "open": 0
+        }
+      ]
+    }
+  ],
+  "issues": [
+    "E-SCRIPT"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "rubrics": [
+    {"key": null, "title": "", "level": 0, "classes": []},
+    {"key": null, "title": "À faire", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": null, "kind": "heading", "raw": "Mercredi 24 décembre", "rubric": 0, "div": null, "depth": 0, "level": 1, "quote": []},
+    {"id": null, "kind": "item", "raw": "Appeler l'entreprise #chantier", "rubric": 1, "div": null, "depth": 0, "marker": "-", "number": null, "task": " ", "quote": []},
+    {"id": null, "kind": "item", "raw": "Relire la [[Note de calcul|note]]", "rubric": 1, "div": null, "depth": 0, "marker": "-", "number": null, "task": "x", "quote": []},
+    {"id": null, "kind": "item", "raw": "avec ==Anne==", "rubric": 1, "div": null, "depth": 1, "marker": "-", "number": null, "task": " ", "quote": []},
+    {"id": null, "kind": "para", "raw": "Voir ![[Plan général]] et {à compléter}.", "rubric": 1, "div": null, "depth": 0, "quote": [0]},
+    {"id": null, "kind": "comment", "raw": "%% privé %%", "rubric": 1, "div": null, "depth": 0, "quote": []},
+    {"id": null, "kind": "para", "raw": "Réunion à 10 h, _au bureau_ :", "rubric": 1, "div": null, "depth": 0, "quote": []},
+    {"id": null, "kind": "item", "raw": "point 1", "rubric": 1, "div": null, "depth": 0, "marker": "-", "number": null, "task": null, "quote": []},
+    {"id": null, "kind": "rule", "raw": "* * *", "rubric": 1, "div": null, "depth": 0, "quote": []},
+    {"id": null, "kind": "code", "raw": "```dataview\nLIST FROM #chantier\n```", "rubric": 1, "div": null, "depth": 0, "info": "dataview", "quote": []}
+  ],
+  "quotes": [
+    {"callout": "todo", "fold": "-", "title": "Plus tard"}
+  ],
+  "titles": [
+    null,
+    [["À faire", ""]]
+  ],
+  "callouts": [
+    [["Plus tard", ""]]
+  ],
+  "runs": [
+    [["Mercredi 24 décembre", ""]],
+    [["Appeler l'entreprise #chantier", ""]],
+    [["Relire la note", ""]],
+    [["avec ", ""], ["Anne", "highlight"]],
+    [["Voir ![[Plan général]] et {à compléter}.", ""]],
+    null,
+    [["Réunion à 10 h, ", ""], ["au bureau", "italic"], [" :", ""]],
+    [["point 1", ""]],
+    null,
+    null
+  ],
+  "gaps": [
+    {"block": 4, "kind": "embed"},
+    {"block": 9, "kind": "code"}
+  ],
+  "error": null,
+  "readable": [],
+  "ready": ["E-RUBRIC", "W-CALLOUT-KIND"]
+}

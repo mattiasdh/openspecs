@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++Un++}",
+      "text": "Un",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 5,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--trois--}",
+      "text": "trois",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "%% Note. %% Un ^b1\n\n%%\nNote.\n%% Deux  ^b2\n",
+  "reject": "%% Note. %%\n\n%%\nNote.\n%% Deux trois ^b2\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

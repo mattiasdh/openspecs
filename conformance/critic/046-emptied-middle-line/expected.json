@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 2,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++à joint croisé et++}",
+      "text": "à joint croisé et",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 6,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--soigneusement--}",
+      "text": "soigneusement",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "Les tuiles sont posées\nà joint croisé et\nsur liteaux. ^b1\n\nLe support est\ndépoussiéré. ^b2\n",
+  "reject": "Les tuiles sont posées\nsur liteaux. ^b1\n\nLe support est\nsoigneusement\ndépoussiéré. ^b2\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

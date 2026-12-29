@@ -1,0 +1,5 @@
+scheme: DEMO
+edition: '1.0'
+title: OpenSpecs example library
+profile: be
+classification_systems: [Type]

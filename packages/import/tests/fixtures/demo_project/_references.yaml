@@ -1,0 +1,64 @@
+DEMO-CDC:
+  code: Carnet DEMO
+  date: '2026-01-01'
+  doca_record: '990001'
+  link: https://example.org/carnet
+  publisher: DEMO
+  title: Carnet imaginaire des finitions intérieures
+DEMO-N-101:
+  code: DEMO N 101
+  date: '2024'
+  doca_record: '990002'
+  link: ''
+  publisher: DEMO
+  title: 'Dalles de plafond en matière minérale : règles inventées pour les essais'
+DEMO-N-102:
+  code: DEMO N 102
+  date: '2023'
+  doca_record: '990003'
+  link: ''
+  publisher: DEMO
+  title: 'Ossatures apparentes en acier : règles inventées pour les essais'
+  remark: +DEMO N 102/A1:2025
+DEMO-N-103:
+  code: DEMO N 103
+  date: '2022'
+  doca_record: '990004'
+  link: ''
+  publisher: DEMO
+  title: 'Suspentes et chevilles : règles inventées pour les essais'
+DEMO-N-104:
+  code: DEMO N 104
+  date: '2025'
+  doca_record: '990005'
+  link: ''
+  publisher: DEMO
+  title: 'Aspect des bois apparents : règles inventées pour les essais'
+DEMO-N-105:
+  code: DEMO N 105
+  date: '2021'
+  doca_record: '990006'
+  link: ''
+  publisher: DEMO
+  title: 'Panneaux à base de bois : règles inventées pour les essais'
+DEMO-N-106:
+  code: DEMO N 106
+  date: '2024'
+  doca_record: '990007'
+  link: ''
+  publisher: DEMO
+  title: 'Comportement au feu : règles inventées pour les essais'
+DEMO-TG-12:
+  code: DEMO TG 12
+  date: '2025'
+  doca_record: '990008'
+  link: ''
+  publisher: DEMO
+  title: Guide imaginaire des parements en bois
+DEMO-TG-14:
+  code: DEMO TG 14
+  date: '2026'
+  doca_record: '990009'
+  link: ''
+  publisher: DEMO
+  title: Guide imaginaire de pose des plafonds et lambris

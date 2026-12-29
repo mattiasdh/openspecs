@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ai",
+      "meta": {},
+      "raw": "{=+a+=}",
+      "text": "a",
+      "new": null,
+      "rationale": "pourquoi"
+    }
+  ],
+  "count": 1,
+  "accept": "Un a fin. ^b1\n",
+  "reject": "Un  fin. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

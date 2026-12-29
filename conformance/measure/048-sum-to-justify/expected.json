@@ -1,0 +1,18 @@
+{
+  "measures": [
+    {"id": "m1", "method": "Réserve", "unit": "st", "nature": "SAJ", "when": [], "default": false, "sel": false, "attrs": {}}
+  ],
+  "in_use": "m1",
+  "print_base": {
+    "fr": ["Unité de mesure : EUR\nCode de mesurage : Réserve\nNature du marché : SAJ"],
+    "nl": ["Meeteenheid: EUR\nMeetcode: Réserve\nAard van de overeenkomst: TVS"],
+    "en": ["Unit: EUR\nMethod: Réserve\nContract type: TVS"]
+  },
+  "print_project": {
+    "fr": ["Unité de mesure : EUR\nCode de mesurage : Réserve\nNature du marché : SAJ"],
+    "nl": ["Meeteenheid: EUR\nMeetcode: Réserve\nAard van de overeenkomst: TVS"],
+    "en": ["Unit: EUR\nMethod: Réserve\nContract type: TVS"]
+  },
+  "error": null,
+  "ready": []
+}

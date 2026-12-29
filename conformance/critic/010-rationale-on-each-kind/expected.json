@@ -1,0 +1,37 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++a++}",
+      "text": "a",
+      "new": null,
+      "rationale": "pourquoi a"
+    },
+    {
+      "line": 1,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--b--}",
+      "text": "b",
+      "new": null,
+      "rationale": "pourquoi b"
+    },
+    {
+      "line": 1,
+      "kind": "hl",
+      "meta": {},
+      "raw": "{==c==}",
+      "text": "c",
+      "new": null,
+      "rationale": "pourquoi c"
+    }
+  ],
+  "count": 3,
+  "accept": "A a B  C c D. ^b1\n",
+  "reject": "A  B b C c D. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

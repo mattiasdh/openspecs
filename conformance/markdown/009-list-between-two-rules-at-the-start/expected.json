@@ -1,0 +1,26 @@
+{
+  "rubrics": [
+    {"key": null, "title": "", "level": 0, "classes": []}
+  ],
+  "blocks": [
+    {"id": null, "kind": "rule", "raw": "---", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b1", "kind": "item", "raw": "a", "rubric": 0, "div": null, "depth": 0, "marker": "-", "number": null, "task": null, "quote": []},
+    {"id": "b2", "kind": "item", "raw": "b", "rubric": 0, "div": null, "depth": 0, "marker": "-", "number": null, "task": null, "quote": []},
+    {"id": null, "kind": "rule", "raw": "---", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    null
+  ],
+  "callouts": [],
+  "runs": [
+    null,
+    [["a", ""]],
+    [["b", ""]],
+    null
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": ["E-RUBRIC"]
+}

@@ -1,0 +1,14 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["x ", ""], ["﻿a", "italic"], [" b", ""]]],
+    ["para", [["u [v](", ""], ["https://exemple.be", "", "https://exemple.be"], [") ", ""], ["https://exemple.be/a﻿b", "", "https://exemple.be/a﻿b"], [" ", ""], ["https://exemple.be/c", "", "https://exemple.be/c"], ["d", ""]]],
+    ["table", [[[["﻿", ""]], [["e", ""]]]]],
+    ["figure", {"src": "a.png", "alt": "﻿f"}]
+  ],
+  "gaps": [],
+  "unselected": []
+}

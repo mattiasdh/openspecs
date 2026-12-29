@@ -1,0 +1,19 @@
+{
+  "measures": [
+    {"id": "m1", "method": "Surface nette, y compris : <br>- les relevés ;<BR/> - les chutes.", "unit": "m2", "nature": "QF", "when": [], "default": true, "sel": false, "attrs": {}},
+    {"id": "m2", "method": "Signe \\<br> comme texte, m<sup>2</sup>", "unit": "m3", "nature": "QP", "when": [], "default": false, "sel": false, "attrs": {}}
+  ],
+  "in_use": "m1",
+  "print_base": {
+    "fr": ["Unité de mesure : m² (par défaut)\nCode de mesurage : Surface nette, y compris :\n- les relevés ;\n- les chutes.\nNature du marché : QF", "Unité de mesure : m³\nCode de mesurage : Signe <br> comme texte, m2\nNature du marché : QP"],
+    "nl": ["Meeteenheid: m² (standaard)\nMeetcode: Surface nette, y compris :\n- les relevés ;\n- les chutes.\nAard van de overeenkomst: FH", "Meeteenheid: m³\nMeetcode: Signe <br> comme texte, m2\nAard van de overeenkomst: VH"],
+    "en": ["Unit: m² (par défaut)\nMethod: Surface nette, y compris :\n- les relevés ;\n- les chutes.\nContract type: FH", "Unit: m³\nMethod: Signe <br> comme texte, m2\nContract type: VH"]
+  },
+  "print_project": {
+    "fr": ["Unité de mesure : m²\nCode de mesurage : Surface nette, y compris :\n- les relevés ;\n- les chutes.\nNature du marché : QF"],
+    "nl": ["Meeteenheid: m²\nMeetcode: Surface nette, y compris :\n- les relevés ;\n- les chutes.\nAard van de overeenkomst: FH"],
+    "en": ["Unit: m²\nMethod: Surface nette, y compris :\n- les relevés ;\n- les chutes.\nContract type: FH"]
+  },
+  "error": null,
+  "ready": []
+}

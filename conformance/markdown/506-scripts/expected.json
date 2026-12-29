@@ -1,0 +1,20 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "B<sub>fl</sub>-s1, **10<sup>3</sup>** et x<SUB>*a* b</SUB>", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["B", ""], ["fl", "sub"], ["-s1, ", ""], ["10", "bold"], ["3", "bold sup"], [" et x", ""], ["a", "italic sub"], [" b", "sub"]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

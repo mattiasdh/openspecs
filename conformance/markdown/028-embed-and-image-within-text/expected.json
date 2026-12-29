@@ -1,0 +1,25 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Voir ![[Note]] ici.", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "para", "raw": "Voir ![a](b.png) et ![[c.png]].", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Voir ![[Note]] ici.", ""]],
+    [["Voir ![a](b.png) et ![[c.png]].", ""]]
+  ],
+  "gaps": [
+    {"block": 0, "kind": "embed"},
+    {"block": 1, "kind": "image"}
+  ],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

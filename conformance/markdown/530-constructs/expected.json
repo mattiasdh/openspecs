@@ -1,0 +1,20 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Classe {choice#c1: o1=LAC 2* | o2=LAC 4}, **{fill#f1: épaisseur | unit=mm}**, {prop#p1: Densité | op=<= | value=0.25 | unit=kg} et {prop#p1}.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Classe LAC 2 (par défaut) / LAC 4, ", ""], ["… mm", "bold"], [", Densité ≤ 0,25 kg et ≤ 0,25 kg.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

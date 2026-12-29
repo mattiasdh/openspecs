@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++a++}",
+      "text": "a",
+      "new": null,
+      "rationale": "seul"
+    }
+  ],
+  "count": 1,
+  "accept": "Texte a suite. ^b1\n",
+  "reject": "Texte  suite. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

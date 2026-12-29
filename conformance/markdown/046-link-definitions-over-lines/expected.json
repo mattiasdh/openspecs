@@ -1,0 +1,26 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": null, "kind": "linkdef", "raw": "[a]:\nhttps://exemple.be/a", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": null, "kind": "linkdef", "raw": "[b]:\nhttps://exemple.be/b\n\"Titre b\"", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": null, "kind": "linkdef", "raw": "[c]: https://exemple.be/c\n'Titre c'", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b1", "kind": "para", "raw": "Voir [a], [b] et [c].", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    null,
+    null,
+    null,
+    [["Voir ", ""], ["a", "link"], [", ", ""], ["b", "link"], [" et ", ""], ["c", "link"], [".", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

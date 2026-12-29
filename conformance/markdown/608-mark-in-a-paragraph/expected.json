@@ -1,0 +1,16 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Texte {++ajouté\nici++} fin.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": null,
+  "callouts": null,
+  "runs": null,
+  "gaps": null,
+  "error": null,
+  "readable": [],
+  "ready": ["W-CRITIC"]
+}

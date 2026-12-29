@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 3,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++Paragraphe ajouté.++}",
+      "text": "Paragraphe ajouté.",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 5,
+      "kind": "comment",
+      "meta": {},
+      "raw": "{>>Note seule<<}",
+      "text": "Note seule",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "Texte conservé. ^b1\n\nParagraphe ajouté. ^b2\n\nTexte final. ^b4\n",
+  "reject": "Texte conservé. ^b1\n\nTexte final. ^b4\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

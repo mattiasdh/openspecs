@@ -1,0 +1,24 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "figure", "raw": "![Plan](media/plan.png)", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "figure", "raw": "![[plan.png|300]]", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b3", "kind": "figure", "raw": "![[media/coupe.svg]]", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    null,
+    null,
+    null
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

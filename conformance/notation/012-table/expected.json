@@ -1,0 +1,25 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "table",
+      "raw": "| Classe | Poids |\n| --- | --- |\n| B<sub>fl</sub>-s1 | 10<sup>3</sup> \\| a<sub>b |",
+      "quote": [],
+      "spans": [
+        [
+          "sub",
+          "<sub>fl</sub>"
+        ],
+        [
+          "sup",
+          "<sup>3</sup>"
+        ]
+      ],
+      "open": 1
+    }
+  ],
+  "issues": [
+    "E-SCRIPT"
+  ]
+}

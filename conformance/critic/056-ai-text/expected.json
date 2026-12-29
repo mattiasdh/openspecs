@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ai",
+      "meta": {},
+      "raw": "{=+sec et +=}",
+      "text": "sec et ",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "ai",
+      "meta": {},
+      "raw": "{=++=}",
+      "text": "",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "Le support est sec et dépoussiéré, propre. ^b1\n",
+  "reject": "Le support est dépoussiéré, propre. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

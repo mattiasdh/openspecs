@@ -1,0 +1,313 @@
+[
+ {
+  "name": "text and data agree",
+  "rubric": "Unité de mesure : m²\n\nCode de mesurage : surface nette.\n\nNature du marché : QF\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "another unit",
+  "rubric": "Unité de mesure : m³\n\nCode de mesurage : surface nette.\n\nNature du marché : QF\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {
+   "unit": [
+    "m³",
+    "m2"
+   ]
+  }
+ },
+ {
+  "name": "another nature",
+  "rubric": "Unité de mesure : m²\n\nCode de mesurage : surface nette.\n\nNature du marché : QP\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {
+   "nature": [
+    "QP",
+    "QF"
+   ]
+  }
+ },
+ {
+  "name": "another unit and nature",
+  "rubric": "Unité de mesure : pc\n\nCode de mesurage : surface nette.\n\nNature du marché : PM\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {
+   "unit": [
+    "pc",
+    "m2"
+   ],
+   "nature": [
+    "PM",
+    "QF"
+   ]
+  }
+ },
+ {
+  "name": "a lump sum is counted in euro, with the nature PG",
+  "rubric": "Unité de mesure : fft\n\nCode de mesurage : surface nette.\n\nNature du marché : PG\n\n- {measure#m1: A | unit=EUR | nature=PG} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a lump sum with its own nature",
+  "rubric": "Unité de mesure : Fft.\n\nCode de mesurage : surface nette.\n\nNature du marché : QF\n\n- {measure#m1: A | unit=EUR | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "the data are changed to square metres, the text still says lump sum",
+  "rubric": "Unité de mesure : fft\n\nCode de mesurage : surface nette.\n\nNature du marché : QF\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {
+   "unit": [
+    "fft",
+    "m2"
+   ]
+  }
+ },
+ {
+  "name": "unit and nature are separate choices: square metres and QF",
+  "rubric": "Unité de mesure :\n\n:::variant#v1 label=\"1. m²\" default sel\n\n1. m²\n\n:::\n\n:::variant#v2 label=\"2. fft\"\n\n2. fft\n\n:::\n\nNature du marché :\n\n:::variant#v3 label=\"1. QF\" default sel\n\n1. QF\n\n:::\n\n:::variant#v4 label=\"2. PG\"\n\n2. PG\n\n:::\n\n- {measure#m1: | unit=m2 | nature=QF | when=v1} ^m1\n- {measure#m2: | unit=EUR | nature=PG | when=v2} ^m2",
+  "differs": {}
+ },
+ {
+  "name": "unit and nature are separate choices: square metres and PG",
+  "rubric": "Unité de mesure :\n\n:::variant#v1 label=\"1. m²\" default sel\n\n1. m²\n\n:::\n\n:::variant#v2 label=\"2. fft\"\n\n2. fft\n\n:::\n\nNature du marché :\n\n:::variant#v3 label=\"1. QF\" default\n\n1. QF\n\n:::\n\n:::variant#v4 label=\"2. PG\" sel\n\n2. PG\n\n:::\n\n- {measure#m1: | unit=m2 | nature=QF | when=v1} ^m1\n- {measure#m2: | unit=EUR | nature=PG | when=v2} ^m2",
+  "differs": {
+   "nature": [
+    "PG",
+    "QF"
+   ]
+  }
+ },
+ {
+  "name": "unit and nature are separate choices: lump sum and QF",
+  "rubric": "Unité de mesure :\n\n:::variant#v1 label=\"1. m²\" default\n\n1. m²\n\n:::\n\n:::variant#v2 label=\"2. fft\" sel\n\n2. fft\n\n:::\n\nNature du marché :\n\n:::variant#v3 label=\"1. QF\" default sel\n\n1. QF\n\n:::\n\n:::variant#v4 label=\"2. PG\"\n\n2. PG\n\n:::\n\n- {measure#m1: | unit=m2 | nature=QF | when=v1} ^m1\n- {measure#m2: | unit=EUR | nature=PG | when=v2} ^m2",
+  "differs": {
+   "nature": [
+    "QF",
+    "PG"
+   ]
+  }
+ },
+ {
+  "name": "unit and nature are separate choices: lump sum and PG",
+  "rubric": "Unité de mesure :\n\n:::variant#v1 label=\"1. m²\" default\n\n1. m²\n\n:::\n\n:::variant#v2 label=\"2. fft\" sel\n\n2. fft\n\n:::\n\nNature du marché :\n\n:::variant#v3 label=\"1. QF\" default\n\n1. QF\n\n:::\n\n:::variant#v4 label=\"2. PG\" sel\n\n2. PG\n\n:::\n\n- {measure#m1: | unit=m2 | nature=QF | when=v1} ^m1\n- {measure#m2: | unit=EUR | nature=PG | when=v2} ^m2",
+  "differs": {}
+ },
+ {
+  "name": "nothing selected: the defaults print",
+  "rubric": "Unité de mesure :\n\n:::variant#v1 label=\"1. m²\" default\n\n1. m²\n\n:::\n\n:::variant#v2 label=\"2. fft\"\n\n2. fft\n\n:::\n\nNature du marché :\n\n:::variant#v3 label=\"1. QF\" default\n\n1. QF\n\n:::\n\n:::variant#v4 label=\"2. PG\"\n\n2. PG\n\n:::\n\n- {measure#m1: | unit=m2 | nature=QF | when=v1} ^m1\n- {measure#m2: | unit=EUR | nature=PG | when=v2} ^m2",
+  "differs": {}
+ },
+ {
+  "name": "two units selected: open",
+  "rubric": "Unité de mesure :\n\n:::variant#v1 label=\"1. m²\" default sel\n\n1. m²\n\n:::\n\n:::variant#v2 label=\"2. fft\" sel\n\n2. fft\n\n:::\n\nNature du marché :\n\n:::variant#v3 label=\"1. QF\" default sel\n\n1. QF\n\n:::\n\n:::variant#v4 label=\"2. PG\"\n\n2. PG\n\n:::\n\n- {measure#m1: | unit=m2 | nature=QF | when=v1} ^m1\n- {measure#m2: | unit=EUR | nature=PG | when=v2} ^m2\n- {measure#m3 sel: | unit=kg | nature=QF} ^m3",
+  "differs": {}
+ },
+ {
+  "name": "no variant selected and no default: open",
+  "rubric": "Unité de mesure :\n\n:::variant#v1 label=\"A\"\n\nm²\n\n:::\n\n:::variant#v2 label=\"B\"\n\nm³\n\n:::\n\n- {measure#m1: A | unit=kg | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a choice that is decided",
+  "rubric": "Unité de mesure : {choice#c1 sel=o2: o1=m² | o2=m³}\n\nCode de mesurage : surface nette.\n\nNature du marché : QF\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {
+   "unit": [
+    "m³",
+    "m2"
+   ]
+  }
+ },
+ {
+  "name": "a choice that is open",
+  "rubric": "Unité de mesure : {choice#c1: o1=pc | o2=m³}\n\nCode de mesurage : surface nette.\n\nNature du marché : QF\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a blank to fill in",
+  "rubric": "Unité de mesure : …\n\nCode de mesurage : surface nette.\n\nNature du marché : QF …\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "alternatives on one line",
+  "rubric": "Unité de mesure : m³ / pc\n\nCode de mesurage : surface nette.\n\nNature du marché : QF / QP\n\n- {measure#m1: A | unit=kg | nature=PM} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "alternatives below the line",
+  "rubric": "Unité de mesure : m³\n\n2. pc\n\nNature du marché : QP\n\n[à choisir]\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a dash is no unit",
+  "rubric": "Unité de mesure : -\n\nCode de mesurage : surface nette.\n\nNature du marché : PM\n\n- {measure#m1: A | unit=m2 | nature=PM} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a unit for a part of the work",
+  "rubric": "Unité de mesure : m³ pour le béton\n\nCode de mesurage : surface nette.\n\nNature du marché : QF pour le béton\n\n- {measure#m1: A | unit=kg | nature=QP} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a second unit in a remark",
+  "rubric": "Unité de mesure : m³ (ou kg)\n\nCode de mesurage : surface nette.\n\nNature du marché : QP (dallage), PM (sciage)\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a remark in brackets",
+  "rubric": "Unité de mesure : m³ (selon l'épaisseur)\n\nCode de mesurage : surface nette.\n\nNature du marché : QP (selon le cas).\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {
+   "unit": [
+    "m³",
+    "m2"
+   ],
+   "nature": [
+    "QP",
+    "QF"
+   ]
+  }
+ },
+ {
+  "name": "a word that is not known",
+  "rubric": "Unité de mesure : palette\n\nCode de mesurage : surface nette.\n\nNature du marché : au bordereau\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a title before the value",
+  "rubric": "Unité de mesure : Charpente\n\nCode de mesurage : surface nette.\n\nNature du marché : Charpente : PG\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a unit that prose explains",
+  "rubric": "Unité de mesure : m³\n\nLes vides sont déduits.\n\nNature du marché : QF\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {
+   "unit": [
+    "m³",
+    "m2"
+   ]
+  }
+ },
+ {
+  "name": "two parts with their own unit",
+  "rubric": "Unité de mesure : m³\n\nUnité de mesure : pc\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "the numbers of the text",
+  "rubric": "Unité de mesure :\n\n1. m³\n\nNature du marché :\n\n1. 2. QP\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {
+   "unit": [
+    "m³",
+    "m2"
+   ],
+   "nature": [
+    "QP",
+    "QF"
+   ]
+  }
+ },
+ {
+  "name": "a running metre is a metre",
+  "rubric": "Unité de mesure : mc\n\nCode de mesurage : surface nette.\n\nNature du marché : QF\n\n- {measure#m1: A | unit=m | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "Dutch, names in full",
+  "rubric": "meeteenheid: per stuk\n\nmeetcode: netto oppervlakte\n\naard van de overeenkomst: Vermoedelijke Hoeveelheid (VH)\n\n- {measure#m1: A | unit=m2 | nature=FH} ^m1",
+  "differs": {
+   "unit": [
+    "stuk",
+    "m2"
+   ],
+   "nature": [
+    "Vermoedelijke Hoeveelheid",
+    "QF"
+   ]
+  }
+ },
+ {
+  "name": "Dutch, the same in other words",
+  "rubric": "meeteenheid: per lopende meter, gemeten in de as\n\nmeetcode: netto oppervlakte\n\naard van de overeenkomst: Forfaitaire Hoeveelheid (FH)\n\n- {measure#m1: A | unit=lm | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "Dutch, name and code contradict each other",
+  "rubric": "meeteenheid: per m2\n\nmeetcode: netto oppervlakte\n\naard van de overeenkomst: Vermoedelijke Hoeveelheid (FH)\n\n- {measure#m1: A | unit=m2 | nature=PM} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "Dutch, a word for what is not measured",
+  "rubric": "meeteenheid: m2\n\nmeetcode: netto oppervlakte\n\naard van de overeenkomst: Pro Memorie (PM) Inbegrepen in de prijs van de wanden.\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {
+   "nature": [
+    "Pro Memorie",
+    "QF"
+   ]
+  }
+ },
+ {
+  "name": "Dutch, an earlier name of a nature",
+  "rubric": "meeteenheid: m2\n\nmeetcode: netto oppervlakte\n\naard van de overeenkomst: Som over Geheel (SOG)\n\n- {measure#m1: A | unit=m2 | nature=PG} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a unit in one language is no unit in the other",
+  "rubric": "Unité de mesure : u\n\nCode de mesurage : surface nette.\n\nNature du marché : QF\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "an alias in the data",
+  "rubric": "Unité de mesure : pc\n\nCode de mesurage : surface nette.\n\nNature du marché : QF\n\n- {measure#m1: A | unit=pce | nature=FH} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a unit in the data that is not known",
+  "rubric": "Unité de mesure : pc\n\nCode de mesurage : surface nette.\n\nNature du marché : XX\n\n- {measure#m1: A | unit=palette | nature=ZZ} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a sum to justify is counted in euro",
+  "rubric": "Unité de mesure : EUR\n\nCode de mesurage : surface nette.\n\nNature du marché : SAJ\n\n- {measure#m1: A | unit=m2 | nature=SAJ} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a PM without unit",
+  "rubric": "Unité de mesure : m²\n\nCode de mesurage : surface nette.\n\nNature du marché : PM\n\n- {measure#m1: A | nature=PM} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a mark to review",
+  "rubric": "Unité de mesure : m³\n\nCode de mesurage : surface nette.\n\nNature du marché : {++QP++}\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "a comment does not count",
+  "rubric": "Unité de mesure : m² %% m³ %%\n\nCode de mesurage : surface nette.\n\nNature du marché : QF\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "several measurements and none chosen",
+  "rubric": "Unité de mesure : m²\n\n- {measure#m1: A | unit=st | nature=QF} ^m1\n- {measure#m2: B | unit=m2 | nature=QF} ^m2",
+  "differs": {}
+ },
+ {
+  "name": "several measurements, one is the default",
+  "rubric": "Unité de mesure : m²\n\n- {measure#m1: A | unit=st | nature=QF | default} ^m1\n- {measure#m2: B | unit=m2 | nature=QF} ^m2",
+  "differs": {
+   "unit": [
+    "m²",
+    "st"
+   ]
+  }
+ },
+ {
+  "name": "a part that is dropped",
+  "rubric": ":::optional#x1 drop\n\nUnité de mesure : pc\n\n:::\n\nUnité de mesure : m²\n\n- {measure#m1: A | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "the measurement prints its own data",
+  "rubric": "- {measure#m1: | unit=m2 | nature=QF} ^m1",
+  "differs": {}
+ },
+ {
+  "name": "no measurement",
+  "rubric": "Unité de mesure : m²\n\nNature du marché : QF",
+  "differs": {}
+ }
+]

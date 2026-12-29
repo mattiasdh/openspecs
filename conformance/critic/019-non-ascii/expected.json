@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~« béton »~>« béton léger » de 0,25 m²~~}",
+      "text": "« béton »",
+      "new": "« béton léger » de 0,25 m²",
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "hl",
+      "meta": {},
+      "raw": "{==épaisseur 30 cm²==}",
+      "text": "épaisseur 30 cm²",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "Isolation « béton léger » de 0,25 m² réalisée à l'été, élément épaisseur 30 cm². ^b1\n",
+  "reject": "Isolation « béton » réalisée à l'été, élément épaisseur 30 cm². ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

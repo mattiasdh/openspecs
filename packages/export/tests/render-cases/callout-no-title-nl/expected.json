@@ -1,0 +1,14 @@
+{
+  "lang": "nl",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["callout", [["Belangrijk", ""]], {"quote": ["important"]}],
+    ["para", [["Tekst.", ""]], {"quote": ["important"]}],
+    ["callout", [["danger", ""]], {"quote": ["danger"]}],
+    ["para", [["Tekst.", ""]], {"quote": ["danger"]}]
+  ],
+  "gaps": [],
+  "unselected": []
+}

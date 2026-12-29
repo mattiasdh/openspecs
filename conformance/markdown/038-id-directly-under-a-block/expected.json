@@ -1,0 +1,40 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "code", "raw": "```\na\n```", "rubric": 0, "div": null, "depth": 0, "info": null, "quote": []},
+    {"id": "b2", "kind": "math", "raw": "$$\nx\n$$", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b3", "kind": "html", "raw": "<div>\na\n</div>", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b4", "kind": "html", "raw": "<?php\n\necho 1;\n?>", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b5", "kind": "para", "raw": "Un.", "rubric": 0, "div": null, "depth": 0, "quote": [0]},
+    {"id": "b7", "kind": "para", "raw": "Deux.", "rubric": 0, "div": null, "depth": 0, "quote": [1]}
+  ],
+  "quotes": [
+    {"callout": null, "fold": null, "title": "", "id": "b6"},
+    {"callout": "note", "fold": null, "title": "", "id": "b8"}
+  ],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [
+    null,
+    [["Note", ""]]
+  ],
+  "runs": [
+    [["a", "code"]],
+    null,
+    null,
+    null,
+    [["Un.", ""]],
+    [["Deux.", ""]]
+  ],
+  "gaps": [
+    {"block": 1, "kind": "math"},
+    {"block": 2, "kind": "html"},
+    {"block": 3, "kind": "html"}
+  ],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

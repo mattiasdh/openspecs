@@ -1,0 +1,46 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~B<sub>fl</sub>-s1~>C<sub>fl</sub>-s1~~}",
+      "text": "B<sub>fl</sub>-s1",
+      "new": "C<sub>fl</sub>-s1",
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++10<sup>3</sup> kg++}",
+      "text": "10<sup>3</sup> kg",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--CO<sub>2</sub>--}",
+      "text": "CO<sub>2</sub>",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 3,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~1~230 V~>3~400 V~~}",
+      "text": "1~230 V",
+      "new": "3~400 V",
+      "rationale": null
+    }
+  ],
+  "count": 4,
+  "accept": "Classe C<sub>fl</sub>-s1, 10<sup>3</sup> kg et . ^b1\n\nTension 3~400 V ^b2\n",
+  "reject": "Classe B<sub>fl</sub>-s1,  et CO<sub>2</sub>. ^b1\n\nTension 1~230 V ^b2\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

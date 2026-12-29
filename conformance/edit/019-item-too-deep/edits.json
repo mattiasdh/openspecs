@@ -1,0 +1,4 @@
+[
+  {"op": "insert", "at": 1, "block": {"kind": "item", "raw": "b", "id": "b3", "depth": 3}},
+  {"op": "insert", "at": 2, "block": {"kind": "item", "raw": "c", "id": "b4", "depth": 3}}
+]

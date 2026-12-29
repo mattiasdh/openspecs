@@ -1,0 +1,5 @@
+[
+  {"op": "insert", "at": 1, "block": {"kind": "para", "raw": "^b8"}},
+  {"op": "insert", "at": 3, "block": {"kind": "para", "raw": "^b9"}},
+  {"op": "insert", "at": 5, "block": {"kind": "para", "raw": "^b10"}}
+]

@@ -1,0 +1,13 @@
+{
+  "lang": "nl",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["callout", [["Brand", ""]], {"quote": ["warning"]}],
+    ["para", [["Tekst.", ""]], {"quote": ["warning"]}],
+    ["callout", [["Leeg", ""]], {"quote": ["note"]}]
+  ],
+  "gaps": [],
+  "unselected": []
+}

@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 2,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++deux++}",
+      "text": "deux",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 3,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++Trois++}",
+      "text": "Trois",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "- Un\r\n  deux ^b1\r\n- Trois ^b2\r\n\r\nQuatre. ^b3\r\n",
+  "reject": "- Un ^b1\r\n\r\nQuatre. ^b3\r\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

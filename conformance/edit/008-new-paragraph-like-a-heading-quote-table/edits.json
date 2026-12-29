@@ -1,0 +1,7 @@
+[
+  {"op": "insert", "at": 1, "block": {"kind": "para", "raw": "# T"}},
+  {"op": "insert", "at": 2, "block": {"kind": "para", "raw": "> q"}},
+  {"op": "insert", "at": 3, "block": {"kind": "para", "raw": "| a | b |"}},
+  {"op": "insert", "at": 4, "block": {"kind": "para", "raw": "#T"}},
+  {"op": "insert", "at": 5, "block": {"kind": "para", "raw": "a | b"}}
+]

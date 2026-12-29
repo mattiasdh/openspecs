@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++Un.++}",
+      "text": "Un.",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Un. ^b1\n\nDeux. ^b2\n",
+  "reject": "Deux. ^b2\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

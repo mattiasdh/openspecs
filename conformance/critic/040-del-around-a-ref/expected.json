@@ -1,0 +1,20 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--{ref#NBN-EN-13163}--}",
+      "text": "{ref#NBN-EN-13163}",
+      "new": null,
+      "rationale": "Norme remplacée."
+    }
+  ],
+  "count": 1,
+  "accept": "L'isolant respecte  pour les panneaux. ^b1\n",
+  "reject": "L'isolant respecte {ref#NBN-EN-13163} pour les panneaux. ^b1\n",
+  "issues": [
+    "E-REF",
+    "W-CRITIC"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {
+        "author": "Editor"
+      },
+      "raw": "{author=\"Editor\"++en {choice#c1: o1=sapin* | o2=épicéa} traité ++}",
+      "text": "en {choice#c1: o1=sapin* | o2=épicéa} traité ",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 3,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~{fill#f1: épaisseur | unit=mm}~>{fill#f2=22: épaisseur | unit=mm}~~}",
+      "text": "{fill#f1: épaisseur | unit=mm}",
+      "new": "{fill#f2=22: épaisseur | unit=mm}",
+      "rationale": null
+    },
+    {
+      "line": 5,
+      "kind": "ins",
+      "meta": {
+        "author": "Editor",
+        "date": "2026-12-12"
+      },
+      "raw": "{author=\"Editor\" date=\"2026-12-12\"++et vissés++}",
+      "text": "et vissés",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 7,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--provisoirement--}",
+      "text": "provisoirement",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 7,
+      "kind": "hl",
+      "meta": {},
+      "raw": "{==*des lattes*==}",
+      "text": "*des lattes*",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 9,
+      "kind": "sub",
+      "meta": {
+        "author": "Editor",
+        "date": "2026-12-12"
+      },
+      "raw": "{author=\"Editor\" date=\"2026-12-12\"~~dosé à 250 kg~>dosé à 300 kg de ciment par m³~~}",
+      "text": "dosé à 250 kg",
+      "new": "dosé à 300 kg de ciment par m³",
+      "rationale": "Dosage de la NIT 240."
+    },
+    {
+      "line": 11,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++fixées mécaniquement et ++}",
+      "text": "fixées mécaniquement et ",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 12,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~zinc~>cuivre~~}",
+      "text": "zinc",
+      "new": "cuivre",
+      "rationale": null
+    }
+  ],
+  "count": 8,
+  "accept": "Le liteau est en {choice#c1: o1=sapin* | o2=épicéa} traité de section suffisante. ^b1\n\nL'épaisseur est de {fill#f2=22: épaisseur | unit=mm} au minimum. ^b2\n\nLes crochets sont posés au droit de chaque chevron et vissés ^b3\n\nLa membrane est **** maintenue par *des lattes*. ^b4\n\nLe mortier est dosé à 300 kg de ciment par m³ pour les solins. ^b5\n\n- Les rives sont fixées mécaniquement et ventilées. ^b6\n- Les noues sont en cuivre. ^b7\n",
+  "reject": "Le liteau est de section suffisante. ^b1\n\nL'épaisseur est de {fill#f1: épaisseur | unit=mm} au minimum. ^b2\n\nLes crochets sont posés au droit de chaque chevron  ^b3\n\nLa membrane est **provisoirement** maintenue par *des lattes*. ^b4\n\nLe mortier est dosé à 250 kg pour les solins. ^b5\n\n- Les rives sont ventilées. ^b6\n- Les noues sont en zinc. ^b7\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

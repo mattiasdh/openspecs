@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []},
+    {"key": null, "title": "Le C#", "level": 3, "classes": []}
+  ],
+  "blocks": [
+    {"id": null, "kind": "heading", "raw": "Petit titre", "rubric": 1, "div": null, "depth": 0, "level": 4, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]],
+    [["Le C#", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Petit titre", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": ["E-RUBRIC"]
+}

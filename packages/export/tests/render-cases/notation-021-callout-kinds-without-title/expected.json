@@ -1,0 +1,16 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["callout", [["Note", ""]], {"quote": ["note"]}],
+    ["para", [["Un.", ""]], {"quote": ["note"]}],
+    ["callout", [["Important", ""]], {"quote": ["important"]}],
+    ["para", [["Deux.", ""]], {"quote": ["important"]}],
+    ["callout", [["Attention", ""]], {"quote": ["warning"]}],
+    ["para", [["Trois.", ""]], {"quote": ["warning"]}]
+  ],
+  "gaps": [],
+  "unselected": []
+}

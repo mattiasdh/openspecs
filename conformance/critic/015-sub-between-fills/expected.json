@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~{fill#f1: épaisseur | unit=mm}~>{fill#f2=22: épaisseur | unit=mm}~~}",
+      "text": "{fill#f1: épaisseur | unit=mm}",
+      "new": "{fill#f2=22: épaisseur | unit=mm}",
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "L'épaisseur est de {fill#f2=22: épaisseur | unit=mm} au minimum. ^b1\n",
+  "reject": "L'épaisseur est de {fill#f1: épaisseur | unit=mm} au minimum. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

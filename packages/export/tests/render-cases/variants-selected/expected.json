@@ -1,0 +1,13 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["Bois.", ""]]],
+    ["para", [["Texte entre les groupes.", ""]]],
+    ["para", [["Trois.", ""]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

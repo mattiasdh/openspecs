@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "code", "raw": "```python\na = 1\n\nb = {choice#\n```", "rubric": 0, "div": null, "depth": 0, "info": "python", "quote": []},
+    {"id": "b2", "kind": "code", "raw": "~~~\n```\n~~~", "rubric": 0, "div": null, "depth": 0, "info": null, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["a = 1\n\nb = {choice#", "code"]],
+    [["```", "code"]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

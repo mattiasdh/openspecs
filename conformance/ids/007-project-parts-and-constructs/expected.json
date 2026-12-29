@@ -1,0 +1,14 @@
+{
+  "used": [],
+  "blocks": [
+    "p1"
+  ],
+  "measure": "pm1",
+  "others": {
+    "variant": "pv1",
+    "optional": "px1",
+    "choice": "pc1",
+    "fill": "pf1",
+    "prop": "pp1"
+  }
+}

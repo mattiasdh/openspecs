@@ -1,0 +1,28 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++fixées mécaniquement et ++}",
+      "text": "fixées mécaniquement et ",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 2,
+      "kind": "sub",
+      "meta": {},
+      "raw": "{~~zinc~>cuivre~~}",
+      "text": "zinc",
+      "new": "cuivre",
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "- Les rives sont fixées mécaniquement et ventilées. ^b1\n- Les noues sont en cuivre. ^b2\n",
+  "reject": "- Les rives sont ventilées. ^b1\n- Les noues sont en zinc. ^b2\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

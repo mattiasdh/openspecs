@@ -1,0 +1,18 @@
+{
+  "measures": [
+    {"id": "m1", "method": "Surface nette", "unit": "m2", "nature": "QF", "when": [], "default": false, "sel": false, "attrs": {}}
+  ],
+  "in_use": "m1",
+  "print_base": {
+    "fr": [],
+    "nl": [],
+    "en": []
+  },
+  "print_project": {
+    "fr": [],
+    "nl": [],
+    "en": []
+  },
+  "error": null,
+  "ready": ["E-MEASURE"]
+}

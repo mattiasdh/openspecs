@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "comment",
+      "meta": {},
+      "raw": "{>>a {==b==} c<<}",
+      "text": "a {==b==} c",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Texte  fin. ^b1\n",
+  "reject": "Texte  fin. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "rubrics": [
+    {"key": null, "title": "Un {#1x}", "level": 2, "classes": []},
+    {"key": null, "title": "Deux {key}", "level": 2, "classes": []},
+    {"key": null, "title": "Trois {#a b}", "level": 3, "classes": []}
+  ],
+  "blocks": [],
+  "quotes": [],
+  "titles": [
+    [["Un {#1x}", ""]],
+    [["Deux {key}", ""]],
+    [["Trois {#a b}", ""]]
+  ],
+  "callouts": [],
+  "runs": [],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": ["E-RUBRIC"]
+}

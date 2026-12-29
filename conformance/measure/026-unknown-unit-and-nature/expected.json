@@ -1,0 +1,18 @@
+{
+  "measures": [
+    {"id": "m1", "method": "Surface nette", "unit": "coudée", "nature": "ZZ", "when": [], "default": false, "sel": false, "attrs": {}}
+  ],
+  "in_use": "m1",
+  "print_base": {
+    "fr": ["Unité de mesure : coudée\nCode de mesurage : Surface nette\nNature du marché : ZZ"],
+    "nl": ["Meeteenheid: coudée\nMeetcode: Surface nette\nAard van de overeenkomst: ZZ"],
+    "en": ["Unit: coudée\nMethod: Surface nette\nContract type: ZZ"]
+  },
+  "print_project": {
+    "fr": ["Unité de mesure : coudée\nCode de mesurage : Surface nette\nNature du marché : ZZ"],
+    "nl": ["Meeteenheid: coudée\nMeetcode: Surface nette\nAard van de overeenkomst: ZZ"],
+    "en": ["Unit: coudée\nMethod: Surface nette\nContract type: ZZ"]
+  },
+  "error": null,
+  "ready": ["E-NATURE", "E-UNIT"]
+}

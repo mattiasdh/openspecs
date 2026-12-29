@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": [], "id": "b1"},
+    {"key": null, "title": "Titre libre", "level": 2, "classes": [], "id": "b3"}
+  ],
+  "blocks": [
+    {"id": "b2", "kind": "para", "raw": "Texte.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]],
+    [["Titre libre", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Texte.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": ["E-RUBRIC"]
+}

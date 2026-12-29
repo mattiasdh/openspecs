@@ -1,0 +1,50 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Classe {choice#c1 sel=o2: o1=B<sub>fl</sub>-s1* | o2=C<sub>fl</sub> | o3+=A2<sub>fl</sub>-s1, 10<sup>3</sup>}.",
+      "quote": [],
+      "spans": [],
+      "open": 0,
+      "values": [
+        {
+          "plain": "Bfl-s1",
+          "spans": [
+            [
+              "sub",
+              "fl"
+            ]
+          ],
+          "open": 0
+        },
+        {
+          "plain": "Cfl",
+          "spans": [
+            [
+              "sub",
+              "fl"
+            ]
+          ],
+          "open": 0
+        },
+        {
+          "plain": "A2fl-s1, 103",
+          "spans": [
+            [
+              "sub",
+              "fl"
+            ],
+            [
+              "sup",
+              "3"
+            ]
+          ],
+          "open": 0
+        }
+      ]
+    }
+  ],
+  "issues": []
+}

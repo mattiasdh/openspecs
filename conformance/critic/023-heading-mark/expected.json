@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++soignée ++}",
+      "text": "soignée ",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "### Pose soignée des tuiles {#materials.general}\n\nTexte. ^b1\n",
+  "reject": "### Pose des tuiles {#materials.general}\n\nTexte. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

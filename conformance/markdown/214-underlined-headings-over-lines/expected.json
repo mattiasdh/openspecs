@@ -1,0 +1,24 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []},
+    {"key": "materials", "title": "Matériaux et produits", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "heading", "raw": "Titre sur trois lignes", "rubric": 0, "div": null, "depth": 0, "level": 1, "quote": []},
+    {"id": "b2", "kind": "para", "raw": "Texte.", "rubric": 1, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]],
+    [["Matériaux et produits", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Titre sur trois lignes", ""]],
+    [["Texte.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

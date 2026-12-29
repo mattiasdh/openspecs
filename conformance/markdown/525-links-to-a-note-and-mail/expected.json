@@ -1,0 +1,20 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Voir [le détail](note.md), [x](dossier/note.md \"Titre\"), [écrire](mailto:info@exemple.be) et <mailto:info@exemple.be>.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Voir le détail, x, ", ""], ["écrire", "link"], [" et ", ""], ["mailto:info@exemple.be", "link"], [".", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

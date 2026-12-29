@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 2,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--Deux--}",
+      "text": "Deux",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "- Un ^b2\n\n    - \n        - Trois ^b1\n",
+  "reject": "- Un ^b2\n    - Deux ^b3\n        - Trois ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

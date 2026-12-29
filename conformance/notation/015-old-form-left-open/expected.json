@@ -1,0 +1,16 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Classe B~fl-s1.",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    }
+  ],
+  "issues": [
+    "W-SCRIPT-OLD"
+  ]
+}

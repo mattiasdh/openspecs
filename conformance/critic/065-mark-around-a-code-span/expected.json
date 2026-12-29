@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++appel de `foo` ici++}",
+      "text": "appel de `foo` ici",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Un appel de `foo` ici. ^b1\n",
+  "reject": "Un . ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

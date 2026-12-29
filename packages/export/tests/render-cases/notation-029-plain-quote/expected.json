@@ -1,0 +1,11 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["Remarque : texte.", ""]], {"quote": [null]}]
+  ],
+  "gaps": [],
+  "unselected": []
+}

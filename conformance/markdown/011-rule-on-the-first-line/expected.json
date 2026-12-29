@@ -1,0 +1,22 @@
+{
+  "rubrics": [
+    {"key": null, "title": "", "level": 0, "classes": []}
+  ],
+  "blocks": [
+    {"id": null, "kind": "rule", "raw": "---", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b1", "kind": "para", "raw": "Texte.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    null
+  ],
+  "callouts": [],
+  "runs": [
+    null,
+    [["Texte.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": ["E-RUBRIC"]
+}

@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {},
+      "raw": "{++ligne un\nligne deux++}",
+      "text": "ligne un\nligne deux",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Début ligne un\nligne deux fin. ^b1\n",
+  "reject": "Début  fin. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

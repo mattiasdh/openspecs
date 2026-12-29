@@ -1,0 +1,9 @@
+{
+  "marks": [],
+  "count": 0,
+  "accept": "Autre {~~a~~} fin. ^b1\n",
+  "reject": "Autre {~~a~~} fin. ^b1\n",
+  "issues": [
+    "E-CRITIC"
+  ]
+}

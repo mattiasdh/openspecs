@@ -1,0 +1,35 @@
+{
+  "quotes": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Aire en m<sup>2</sup>",
+      "quote": [],
+      "spans": [
+        [
+          "sup",
+          "<sup>2</sup>"
+        ]
+      ],
+      "open": 0
+    },
+    {
+      "id": "b2",
+      "kind": "para",
+      "raw": "Texte simple",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b3",
+      "kind": "para",
+      "raw": "Un ^x",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    }
+  ],
+  "issues": []
+}

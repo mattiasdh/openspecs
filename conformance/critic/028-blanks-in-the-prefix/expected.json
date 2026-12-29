@@ -1,0 +1,33 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {
+        "author": "a",
+        "date": "b"
+      },
+      "raw": "{author=\"a\"  date=\"b\"++x++}",
+      "text": "x",
+      "new": null,
+      "rationale": null
+    },
+    {
+      "line": 1,
+      "kind": "ins",
+      "meta": {
+        "author": "Editor"
+      },
+      "raw": "{author=\"Editor\" ++y++}",
+      "text": "y",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 2,
+  "accept": "Un x et y. ^b1\n",
+  "reject": "Un  et . ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

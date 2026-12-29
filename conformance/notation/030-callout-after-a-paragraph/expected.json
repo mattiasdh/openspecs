@@ -1,0 +1,30 @@
+{
+  "quotes": [
+    {
+      "callout": "note",
+      "fold": null,
+      "title": ""
+    }
+  ],
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "para",
+      "raw": "Texte.",
+      "quote": [],
+      "spans": [],
+      "open": 0
+    },
+    {
+      "id": "b2",
+      "kind": "para",
+      "raw": "Encadré.",
+      "quote": [
+        0
+      ],
+      "spans": [],
+      "open": 0
+    }
+  ],
+  "issues": []
+}

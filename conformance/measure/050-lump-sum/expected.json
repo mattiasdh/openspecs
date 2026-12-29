@@ -1,0 +1,22 @@
+{
+  "measures": [
+    {"id": "m1", "method": "Pour l'ensemble", "unit": "EUR", "nature": "PG", "when": [], "default": true, "sel": false, "attrs": {}},
+    {"id": "m2", "method": "Par mois", "unit": "ma", "nature": "QP", "when": [], "default": false, "sel": false, "attrs": {}},
+    {"id": "m3", "method": "Montant fixe", "unit": "EUR", "nature": "QF", "when": [], "default": false, "sel": false, "attrs": {}},
+    {"id": "m4", "method": "Par lot", "unit": "EUR", "nature": "GP", "when": [], "default": false, "sel": false, "attrs": {}}
+  ],
+  "in_use": "m1",
+  "lump_sums": ["m1", "m4"],
+  "print_base": {
+    "fr": ["Unité de mesure : EUR (par défaut)\nCode de mesurage : Pour l'ensemble\nNature du marché : PG", "Unité de mesure : mo\nCode de mesurage : Par mois\nNature du marché : QP", "Unité de mesure : EUR\nCode de mesurage : Montant fixe\nNature du marché : QF", "Unité de mesure : EUR\nCode de mesurage : Par lot\nNature du marché : PG"],
+    "nl": ["Meeteenheid: EUR (standaard)\nMeetcode: Pour l'ensemble\nAard van de overeenkomst: GP", "Meeteenheid: ma\nMeetcode: Par mois\nAard van de overeenkomst: VH", "Meeteenheid: EUR\nMeetcode: Montant fixe\nAard van de overeenkomst: FH", "Meeteenheid: EUR\nMeetcode: Par lot\nAard van de overeenkomst: GP"],
+    "en": ["Unit: EUR (par défaut)\nMethod: Pour l'ensemble\nContract type: GP", "Unit: ma\nMethod: Par mois\nContract type: VH", "Unit: EUR\nMethod: Montant fixe\nContract type: FH", "Unit: EUR\nMethod: Par lot\nContract type: GP"]
+  },
+  "print_project": {
+    "fr": ["Unité de mesure : EUR\nCode de mesurage : Pour l'ensemble\nNature du marché : PG"],
+    "nl": ["Meeteenheid: EUR\nMeetcode: Pour l'ensemble\nAard van de overeenkomst: GP"],
+    "en": ["Unit: EUR\nMethod: Pour l'ensemble\nContract type: GP"]
+  },
+  "error": null,
+  "ready": []
+}

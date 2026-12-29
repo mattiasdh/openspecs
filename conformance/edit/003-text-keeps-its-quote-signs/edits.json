@@ -1,0 +1,4 @@
+[
+  {"op": "replace", "at": 0, "set": {"raw": "Neuf\nsur deux lignes."}},
+  {"op": "replace", "at": 1, "set": {"raw": "Autre."}}
+]

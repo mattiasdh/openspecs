@@ -1,0 +1,7 @@
+{
+  "marks": [],
+  "count": 0,
+  "accept": "Une marque échappée \\{++reste du texte++\\} littéral. ^b1\n",
+  "reject": "Une marque échappée \\{++reste du texte++\\} littéral. ^b1\n",
+  "issues": []
+}

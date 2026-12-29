@@ -1,0 +1,26 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Livré en\n2024. Suite.", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b2", "kind": "para", "raw": "-a", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b3", "kind": "para", "raw": "1.a", "rubric": 0, "div": null, "depth": 0, "quote": []},
+    {"id": "b4", "kind": "para", "raw": "1234567890. b", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Livré en\n2024. Suite.", ""]],
+    [["-a", ""]],
+    [["1.a", ""]],
+    [["1234567890. b", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

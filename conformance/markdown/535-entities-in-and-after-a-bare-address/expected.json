@@ -1,0 +1,20 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Description", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Voir https://a.be&nbsp;: suite, http://a.be/a&nbsp;b, https://a.be/?a=1&amp;b=2, https://a.be/&lt; et https://&nbsp;c.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Description", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Voir ", ""], ["https://a.be", "link"], [" : suite, ", ""], ["http://a.be/a", "link"], [" b, ", ""], ["https://a.be/?a=1&b=2", "link"], [", ", ""], ["https://a.be/", "link"], ["< et https:// c.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

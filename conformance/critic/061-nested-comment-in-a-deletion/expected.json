@@ -1,0 +1,19 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "kind": "del",
+      "meta": {},
+      "raw": "{--a {>>b<<} c--}",
+      "text": "a {>>b<<} c",
+      "new": null,
+      "rationale": null
+    }
+  ],
+  "count": 1,
+  "accept": "Dehors  fin. ^b1\n",
+  "reject": "Dehors a {>>b<<} c fin. ^b1\n",
+  "issues": [
+    "W-CRITIC"
+  ]
+}

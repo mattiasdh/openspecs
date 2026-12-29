@@ -1,0 +1,11 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["table", [[[["Classe", ""]], [["Poids", ""]]], [[["B", ""], ["fl", "sub"], ["-s1", ""]], [["10", ""], ["3", "sup"], [" | a<sub>b", ""]]]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

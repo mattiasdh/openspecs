@@ -1,0 +1,14 @@
+{
+  "lang": "fr",
+  "refs": {},
+  "article": null,
+  "blocks": [
+    ["heading2", [["Description", ""]]],
+    ["para", [["Un.", ""]]],
+    ["heading2", [["Mesurage ", ""], ["net", "bold"], [" m", ""], ["2", "sup"]]],
+    ["heading3", [["Détail", ""]]],
+    ["para", [["Masse : 5 kg.", ""]]]
+  ],
+  "gaps": [],
+  "unselected": []
+}

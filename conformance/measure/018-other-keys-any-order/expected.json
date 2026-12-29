@@ -1,0 +1,18 @@
+{
+  "measures": [
+    {"id": "surf_1", "method": "Surface nette", "unit": "m2", "nature": "QF", "when": [], "default": true, "sel": false, "attrs": {"x-note": "vides non déduits", "ifc": "NetArea"}}
+  ],
+  "in_use": "surf_1",
+  "print_base": {
+    "fr": ["Unité de mesure : m² (par défaut)\nCode de mesurage : Surface nette\nNature du marché : QF"],
+    "nl": ["Meeteenheid: m² (standaard)\nMeetcode: Surface nette\nAard van de overeenkomst: FH"],
+    "en": ["Unit: m² (par défaut)\nMethod: Surface nette\nContract type: FH"]
+  },
+  "print_project": {
+    "fr": ["Unité de mesure : m²\nCode de mesurage : Surface nette\nNature du marché : QF"],
+    "nl": ["Meeteenheid: m²\nMeetcode: Surface nette\nAard van de overeenkomst: FH"],
+    "en": ["Unit: m²\nMethod: Surface nette\nContract type: FH"]
+  },
+  "error": null,
+  "ready": []
+}
