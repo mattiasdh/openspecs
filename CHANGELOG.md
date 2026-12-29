@@ -15,6 +15,8 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 - **openspecs-project 0.1.0** (TypeScript): a new package for the outline of a project: reading and writing it, moving and numbering nodes, the index of its article files, changes to front matter, copying from a library and pairing the articles of two sources.
 - **openspecs-project 0.1.0**: quantity files and the checks of a project (`quantities`, `checks`, with `E-QTY-ORPHAN`, `E-QTY-WHEN`, `E-QTY-UNIT`, `W-QTY-MISSING` and `I-QTY-UNSELECTED`), the comparison of a project article with two editions of its base (`compare`), and the lock of an article in a shared folder (`openspecs-project/locks`, for Node).
 - **openspecs-core 0.2.0**: `selectedIds` (`openspecs-core/measure`), the variants and options that a project prints.
+- **openspecs-export 0.3.0**: a whole project to Word (`projectDocument`), and its bill of quantities (`billOfQuantities`) to Excel in the layout of the Belgian e-Procurement platform (`eprocurementXlsx`). The layout follows the manual of 2009 and has not been tried with the platform. The package now depends on openspecs-project.
+- **openspecs-export 0.3.0**: whether the text of a measurement names another unit or nature than its data (`openspecs-export/measure-text`, `E-MEASURE-TEXT`).
 
 ### Changed
 

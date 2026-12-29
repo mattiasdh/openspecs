@@ -59,7 +59,7 @@ This repository contains the format description, test cases, reference libraries
 | Core library: reads and writes articles | [`packages/core/`](packages/core/) | TypeScript |
 | Project library: reads, writes and changes the outline of a project | [`packages/project/`](packages/project/) | TypeScript |
 | Import library: BBW (Word) and CCTB (DOCA); also validates articles and creates `.spec` packages | [`packages/import/`](packages/import/) | Python |
-| Export library: Word documents based on an office template | [`packages/export/`](packages/export/) | TypeScript |
+| Export library: Word documents based on an office template, and the bill of quantities of a project as Excel | [`packages/export/`](packages/export/) | TypeScript |
 | PDF conversion of the exported documents | [`packages/pdf/`](packages/pdf/) | Rust |
 | Obsidian plugin and test vault | [`openspecs-obsidian`](https://github.com/mattiasdh/openspecs-obsidian) | TypeScript |
 
@@ -70,6 +70,7 @@ OpenSpecs is a beta version. The format and the libraries have not yet been used
 - **BBW import:** verified on the complete 2025.0 edition: 6,996 articles, without reading errors. Passages that the importer had to interpret are listed for review in a separate file.
 - **CCTB import:** tested on synthetic files only, not yet on the complete official edition.
 - **Word and PDF export:** verified with LibreOffice, not yet in Microsoft Word on Windows or macOS.
+- **Excel export for e-Procurement:** verified with LibreOffice, not yet in Microsoft Excel or on the platform.
 - **Obsidian plugin:** tested on Linux, and by hand on Android in an earlier build.
 
 ## Getting started
@@ -84,7 +85,7 @@ Cloning this repository requires Git 2.30 or later, because it uses SHA-256 obje
 uv run openspecs-import bbw <zip> <xlsx> <folder> --edition 2025.0
 ```
 
-**Exporting to Word.** After building the core library (`npm ci && npm run build` in `packages/core`), in `packages/export`:
+**Exporting to Word.** After building the core and the project library (`npm ci && npm run build` in `packages/core`, then in `packages/project`), in `packages/export`:
 
 ```
 npm ci && npm run build

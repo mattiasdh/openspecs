@@ -1,11 +1,12 @@
 # openspecs-export
 
 The export library of [OpenSpecs](https://github.com/mattiasdh/openspecs), the Open Construction
-Specifications format. It writes articles into a Word file made from a template. By Mattias D'Hooghe
-(architectesassoc+), under the Mozilla Public License 2.0 (`LICENSE`).
+Specifications format. It writes articles, or a whole project, into a Word file made from a template,
+and the bill of quantities of a project into Excel. By Mattias D'Hooghe (architectesassoc+), under
+the Mozilla Public License 2.0 (`LICENSE`).
 
 It is written in TypeScript and compiled to ES modules with types. It depends on `openspecs-core`,
-`docx`, `fflate` and `yaml`, and needs Node 22.12 or later for the program.
+`openspecs-project`, `docx`, `fflate` and `yaml`, and needs Node 22.12 or later for the program.
 
 ## What it does
 
@@ -25,6 +26,9 @@ It is written in TypeScript and compiled to ES modules with types. It depends on
 The output has been checked with LibreOffice and by reading the XML of the files. **It has not yet
 been opened in Microsoft Word on Windows or macOS.**
 
+**The e-Procurement layout has not been tried with the platform or opened in Microsoft Excel.** It is
+based on the manual of the platform of 2009, and has been checked with LibreOffice and openpyxl.
+
 Word works out the page numbers of a contents list. When the template has one, Word asks at opening
 whether to update the fields.
 
@@ -34,6 +38,7 @@ The package is not published to a registry, so the program is run from a clone o
 
 ```
 cd packages/core && npm ci && npm run build
+cd ../project && npm ci && npm run build
 cd ../export && npm ci && npm run build
 npx openspecs-export <folder or files…> -o out.docx
 ```
@@ -71,6 +76,9 @@ profile included, is not read.
 
 `--title` is the name of the folder without it, and `--code` is empty. The template is the neutral
 one of the package unless `--template` names another.
+
+A project with its `_project.yaml` is not read as such: the program takes its articles as any other. The
+library writes a project (below).
 
 The program prints the gaps and exits with code 0 when it has written the file. It exits with code 1
 when nothing was written: no article in the language, open review marks, a template that cannot be
@@ -123,16 +131,85 @@ console.log([...doc.gaps, ...gaps]);
 | `articleBlocks(input)` | one article to its blocks and gaps, for a program that builds the document itself; `null` when it cannot be read. `input` holds `text`, `path`, `level` (1 to 9) and `lang`, and if wanted `id`, `number`, `mark` (printed between number and title), `heading` (runs printed in place of number, mark and title), `refs` and `codes` |
 | `renderArticle(text, options)` | the text of one article to blocks and gaps, without its heading; with `mode: 'base'` every option, variant and measurement, as a library shows them |
 | `openMarks(files)` | the article files that hold open or broken review marks |
+| `projectDocument(input)`, `projectDocumentSteps(input)` | a whole project to a list of blocks and gaps, at once or node by node |
+| `projectMarks(files)` | as `openMarks`, for the article files of a project |
+| `billOfQuantities(outline, index, read, lines, codes)` | a project to the rows of its bill of quantities, and what is wrong or missing |
+| `eprocurementXlsx(bill, lang)`, `eprocurementRows(bill, lang)` | the bill in the e-Procurement layout: the Excel file, or its cells |
+| `writeSheet(name, rows, { numberFormat })` | rows of texts and numbers as an Excel file with one sheet. A text stays text, also `=SUM(A1)` or `1.10` |
+| `textDiffers(text, use, codes)`, `isUnsettled(text)` | whether the text of a measurement names another unit or nature than its data (`E-MEASURE-TEXT`), and whether it stands in text alone |
 | `checkTemplate(bytes)` | why a Word file cannot be a template (`blocking`), and the styles it lacks |
 | `writeDocx(doc, template, images, { date, askUpdate })` | the Word file and the gaps found while writing it. The same input gives the same bytes |
 | `readImage(bytes)` | type and size of a PNG, JPEG, GIF or BMP image, else `null` |
 
-`buildDocument`, `articleBlocks` and `renderArticle` throw `OpenMarkError` for an open mark. Every
+`buildDocument`, `projectDocument`, `articleBlocks`, `renderArticle` and `billOfQuantities` throw
+`OpenMarkError` for an open mark: `article` is the `id` of its article, `title` says whose title it is. Every
 other module, except the program `cli`, can be imported by its path, such as
 `openspecs-export/template/fields`.
 
 `codes` comes from `codesWith(units, natures)` of `openspecs-core/office`, each an object from alias
 to key, as `unit_aliases` and `nature_aliases` in a `_scheme.yaml`.
+
+## A project
+
+A project is an outline, `_project.yaml` (section 11.2 of the format), with its article files beside it.
+`openspecs-project` reads the outline, the index of the files and the quantities.
+
+```js
+import { indexArticles, latestQuantities, parseOutline, readQuantityFile } from 'openspecs-project';
+import { billOfQuantities, eprocurementXlsx, projectDocument, projectMarks } from 'openspecs-export';
+
+// files: a Map from the path in the project (`lot-01/31-1.fr.md`) to the text, for every language
+if (projectMarks(files).length) throw new Error('marks to review');
+const outline = parseOutline(projectYaml);
+
+const doc = projectDocument({ outline, files, lang: 'fr' }); // then writeDocx, as above
+
+const lines = latestQuantities(quantityFiles.map(({ name, text }) => ({ name, lines: readQuantityFile(name, text) })));
+const index = indexArticles([...files].map(([rel, text]) => ({ rel, text })));
+const bill = billOfQuantities(outline, index, (rel) => files.get(rel) ?? null, lines);
+writeFileSync('bill.xlsx', eprocurementXlsx(bill, 'fr'));
+console.log(bill.issues); // [{ code: 'E-QTY-UNIT', level: 'error', message, article, file }]
+```
+
+`projectDocument` prints lots, sections and articles in the order of the outline, with their numbers.
+What has no text in `lang` is printed in the main language, with a mark before its title and the gap
+`LANG_MISSING`. `input` may also hold `refs`, `codes`, and `lotLabels`: from the key of a lot to
+what is printed before its title in place of its code.
+
+## The bill of quantities
+
+`billOfQuantities` gives a row for each lot, section and article, with number, level, code of the base
+article, title and description per language, and nature, unit, quantity and unit price. The description of an
+article is its title, then its properties and its choices. The bill knows nothing of Excel: the layout of
+another country or platform is another function on the same rows.
+
+An article counts by its measurement in use (section 7 of the format). The quantity is the sum of its lines,
+to 4 decimals; a lump sum (`PG` in `EUR`) without lines counts as 1. What is not certain is left empty, with an issue:
+
+| Code | Level | Meaning |
+|---|---|---|
+| `E-ARTICLE-MISSING` | error | an article without a file, or one that cannot be read |
+| `E-MEASURE` | error | the selections lead to several measurements, and none is in use |
+| `E-MEASURE-LANG` | error | the languages of an article lead to different measurements |
+| `E-EPROC-NATURE`, `E-EPROC-UNIT` | error | a nature or unit that is missing or not in the table; an unknown unit is printed as written |
+| `E-QTY-UNIT` | error | a quantity line in another unit than the measurement; left out |
+| `E-QTY-WHEN` | error | a quantity line that does not say for which measurement it is, or names one that is not there; left out |
+| `W-EPROC-NOMEASURE` | warning | an article without a measurement |
+| `W-LANG-MISSING` | warning | a title or article without one of the languages of the project |
+| `W-PROP-UNFILLED` | warning | a property or choice in the description that prints « … » |
+| `W-VARIANT-UNSELECTED` | warning | variants of which none is selected or the default |
+| `W-QTY-MISSING` | warning | a fixed quantity (`QF`) in `EUR` without a line |
+| `I-QTY-UNSELECTED` | info | a quantity line for what is not in use, or for memory (`PM`); left out |
+
+Other articles without a quantity line, and lines for an article that is not in the project, are told by
+`projectChecks` of `openspecs-project`.
+
+`eprocurementXlsx` writes the layout of the Belgian e-Procurement platform: one sheet, « Métré », with the
+columns Article, Référence, Récapitulatif NL, Descriptif NL, Récapitulatif FR, Descriptif FR, TVA, Nature,
+Unité, Quantité and Prix unitaire. It shows French and Dutch only; `lang` is the language of the codes of natures and
+units. TVA stays empty. An article for memory has a dash for unit, quantity and price; a sum to
+justify (`SAJ`) has its amount as quantity and 1 as price. A text of more than 32767 characters, which no cell
+holds, throws a `RangeError`. The same bill gives the same bytes.
 
 ## Making a template
 
@@ -199,7 +276,7 @@ SIL Open Font License 1.1 (`templates/inter/LICENSE.txt`). `scripts/make-neutral
 
 ## Working on it
 
-Build `packages/core` first (`npm ci && npm run build` there). Then, in this folder, run `npm ci` and
+Build `packages/core` first, then `packages/project` (`npm ci && npm run build` in each). Then, in this folder, run `npm ci` and
 `npm run check`: types, build, tests, and the packed package used by plain Node.
 
 The package is private and is not published to a registry.
