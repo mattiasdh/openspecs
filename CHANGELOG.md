@@ -13,6 +13,8 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 - **openspecs-export 0.2.0**: `articleBlocks` prints one article, for a program that builds the document itself; `renderArticle` is exported, and every module except the program `cli` can be imported by its path (`openspecs-export/template/fields`).
 - **Format 1.0**: the outline of a project, `_project.yaml` (section 11.2), with the codes `E-PROJECT`, `E-PROJECT-DEPTH`, `E-PROJECT-FORMAT` and `E-PROJECT-LEVEL1`, and conformance cases in `project/`.
 - **openspecs-project 0.1.0** (TypeScript): a new package for the outline of a project: reading and writing it, moving and numbering nodes, the index of its article files, changes to front matter, copying from a library and pairing the articles of two sources.
+- **openspecs-project 0.1.0**: quantity files and the checks of a project (`quantities`, `checks`, with `E-QTY-ORPHAN`, `E-QTY-WHEN`, `E-QTY-UNIT`, `W-QTY-MISSING` and `I-QTY-UNSELECTED`), the comparison of a project article with two editions of its base (`compare`), and the lock of an article in a shared folder (`openspecs-project/locks`, for Node).
+- **openspecs-core 0.2.0**: `selectedIds` (`openspecs-core/measure`), the variants and options that a project prints.
 
 ### Changed
 

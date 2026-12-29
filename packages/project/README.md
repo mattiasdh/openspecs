@@ -2,11 +2,13 @@
 
 The project library of [OpenSpecs](https://github.com/mattiasdh/openspecs), the Open Construction
 Specifications format. It reads, writes and changes the outline of a project, `_project.yaml`
-(section 11.2 of the format), and the front matter that ties an article to it. By Mattias D'Hooghe
-(architectesassoc+), under the Mozilla Public License 2.0 (`LICENSE`).
+(section 11.2 of the format), and the front matter that ties an article to it; it checks quantities,
+compares an article with a new edition of its base, and locks an article in a shared folder. By Mattias
+D'Hooghe (architectesassoc+), under the Mozilla Public License 2.0 (`LICENSE`).
 
 It is written in TypeScript and compiled to ES modules with types. It depends on `openspecs-core` and
-`yaml`, has no DOM, reads no files and uses no network: the program that uses it passes the text.
+`yaml`, has no DOM, reads no files and uses no network: the program that uses it passes the text. Only
+`locks` needs Node: it works on the lock files themselves.
 
 ```js
 import { computeNumbers, moveArticle, parseOutline, writeOutline } from 'openspecs-project';
@@ -29,6 +31,10 @@ Every module can be imported by its path:
 | `copy` | copying from a library or another project: the selection, the plan, the place of a new node |
 | `pairing` | which articles of two sources belong together |
 | `scheme` | the other names of units and natures in a `_scheme.yaml` |
+| `quantities` | the quantity files of a project, their latest lines, and the check of these |
+| `checks`, `issues` | what does not fit between the outline, the articles and the quantities; the codes and their levels |
+| `compare` | an article of a project against the old and the new edition of its base, and a report in Markdown |
+| `locks` | taking, reading and releasing the lock of an article; by its path only (`openspecs-project/locks`) |
 | `keys`, `yaml` | the place of a key among others; YAML as typed values |
 
 ## Keys of your own
@@ -50,6 +56,66 @@ own keeps those.
 A file laid out as this library or PyYAML writes it comes back byte for byte. Another layout is
 written anew, without its comments. A number in `extra` that would lose its spelling (`1.10`) is
 read as text and written between quotes.
+
+## Quantities
+
+A project may hold quantity files, `quantities/<YYYY-MM-DD>_<source>.csv`, with commas or semicolons:
+
+```csv
+article_id,line,label,quantity,unit,measure,source,element_ref,date
+demo:4711,1,Roof zone A,412.30,m2,m1,model,zone:A-R1,2026-12-11
+```
+
+`measure` is the `id` of the measurement. It may stay empty when the article has one, or one that is selected, and
+may be the `id` of a variant or option that leads to it. The latest file of each source counts. The
+form of these files is not part of the format and may still change.
+
+```js
+import { indexArticles, latestQuantities, projectChecks, readQuantityFile } from 'openspecs-project';
+
+const lines = latestQuantities(files.map(({ name, text }) => ({ name, lines: readQuantityFile(name, text) })));
+projectChecks(outline, indexArticles(articles), (rel) => textOf(rel), lines);
+// [{ code: 'E-QTY-UNIT', level: 'error', message, article, file, quantity, measures }]
+```
+
+| Code | Level | Meaning |
+|---|---|---|
+| `E-PROJECT-LEVEL1` | error | a measurement in the text of a level 1 node, or a quantity line for it |
+| `E-RUBRIC` | error | notation in the title of a rubric |
+| `E-MEASURE` | error | the selections lead to several measurements, and none is in use |
+| `E-MEASURE-LANG` | error | the languages of an article lead to different measurements |
+| `E-QTY-ORPHAN` | error | a quantity line for an article that is not in the project |
+| `E-QTY-WHEN` | error | a quantity line that does not say for which measurement it is, or names one that is not there |
+| `E-QTY-UNIT` | error | a quantity line in another unit than its measurement |
+| `W-QTY-MISSING` | warning | a measured article without a quantity line; not for memory (`PM`) or a lump sum |
+| `I-QTY-UNSELECTED` | info | `whyExcluded`, for a bill of quantities: a line for what is not selected |
+
+## Comparing with a new edition
+
+```js
+import { readRejected, reportMarkdown, threeWay } from 'openspecs-project';
+
+const changes = threeWay(readRejected(oldBase), readRejected(newBase), readRejected(article));
+// [{ path: 'block:b1', status: 'base_only', old, new, project }]
+reportMarkdown(changes, '26.41');
+```
+
+Blocks belong together by `id`, else by their text. What a project selects or fills in is no change. The
+statuses: `same`; `base_only` (offer it), `project_only` (keep it), `both` (decide); `new_in_base`,
+`removed_in_base`, `new_in_project`.
+
+## Locks
+
+```js
+import { acquire, LockHeld, release } from 'openspecs-project/locks';
+
+const { session } = acquire('lot-01/26-41.fr.md', 'Ann'); // throws LockHeld: e.holder.user, e.holder.expires
+release('lot-01/26-41.fr.md', 'Ann', { session });
+```
+
+`<main-language file>.lock` holds an article for half an hour, in all its languages; taking it again renews it. A
+lock belongs to a user, or, when `session` is given, to that session only. Locks are advisory: a program
+has to ask.
 
 ## Working on it
 
