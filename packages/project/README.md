@@ -84,6 +84,7 @@ projectChecks(outline, indexArticles(articles), (rel) => textOf(rel), lines);
 | `E-RUBRIC` | error | notation in the title of a rubric |
 | `E-MEASURE` | error | the selections lead to several measurements, and none is in use |
 | `E-MEASURE-LANG` | error | the languages of an article lead to different measurements |
+| `W-MEASURE-OPEN` | warning | several measurements, and nothing says which counts: the first does |
 | `E-QTY-ORPHAN` | error | a quantity line for an article that is not in the project |
 | `E-QTY-WHEN` | error | a quantity line that does not say for which measurement it is, or names one that is not there |
 | `E-QTY-UNIT` | error | a quantity line in another unit than its measurement |

@@ -116,7 +116,7 @@ export interface ProjectIssue extends Issue {
   line?: number;
   /** The quantity line it is about. */
   quantity?: QtyLine;
-  /** E-QTY-UNIT: the measurement; E-MEASURE: those that are left to choose from. */
+  /** E-QTY-UNIT: the measurement; E-MEASURE and W-MEASURE-OPEN: those that are left to choose from. */
   measures?: MeasureModel[];
   /** E-MEASURE-LANG: per language the measurement in use. */
   used?: { lang: string; measure: MeasureModel | null }[];

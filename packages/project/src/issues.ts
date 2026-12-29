@@ -12,7 +12,7 @@ export type IssueLevel = 'error' | 'warning' | 'info';
 /** The codes that this library and the exports of a project give, with their level. */
 export const LEVELS = {
   'E-PROJECT': 'error', 'E-PROJECT-DEPTH': 'error', 'E-PROJECT-FORMAT': 'error', 'E-PROJECT-LEVEL1': 'error',
-  'E-RUBRIC': 'error', 'E-MEASURE': 'error', 'E-MEASURE-LANG': 'error',
+  'E-RUBRIC': 'error', 'E-MEASURE': 'error', 'E-MEASURE-LANG': 'error', 'W-MEASURE-OPEN': 'warning',
   'E-QTY-ORPHAN': 'error', 'E-QTY-WHEN': 'error', 'E-QTY-UNIT': 'error', 'W-QTY-MISSING': 'warning', 'I-QTY-UNSELECTED': 'info',
   'E-ARTICLE-MISSING': 'error', 'W-LANG-MISSING': 'warning', 'W-PROP-UNFILLED': 'warning', 'W-VARIANT-UNSELECTED': 'warning',
   'W-EPROC-NOMEASURE': 'warning', 'E-EPROC-NATURE': 'error', 'E-EPROC-UNIT': 'error',

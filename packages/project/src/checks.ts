@@ -23,7 +23,8 @@ const HEADING = new RegExp(`^ {0,3}#{1,6}[ \\t].*${HELD}|^.*${HELD}.*\\r?\\n {0,
 
 /**
  * The issues of a project. A measurement in the text of a level 1 node (E-PROJECT-LEVEL1); notation in the title
- * of a rubric (E-RUBRIC); several measurements to which the selections lead (E-MEASURE); languages that
+ * of a rubric (E-RUBRIC); several measurements to which the selections lead (E-MEASURE), or of which nothing says
+ * which counts, so that the first does (W-MEASURE-OPEN); languages that
  * lead to different ones (E-MEASURE-LANG); and `checkQuantities`. `read` gives the text of an article
  * file, null when it cannot be read.
  */
@@ -43,10 +44,13 @@ export function projectChecks(p: Tree, index: ArticleIndex, read: (rel: string) 
       }
     }
     if (level1.has(article)) continue;
-    const { clash } = measured(entry.mainRel);
+    const { clash, open, used: first, list } = measured(entry.mainRel);
     if (clash.length) {
       const measures = [...new Map(clash.map((m) => [m.id, m])).values()];
       out.push({ ...issue('E-MEASURE', `${article}: what is selected leads to several measurements, ${measures.map((m) => m.id).join(', ')}: none is in use`, { article, file: entry.mainRel! }), measures });
+    } else if (open && first) {
+      const others = list.filter((m) => m.id !== first.id).map((m) => m.id).join(', ');
+      out.push({ ...issue('W-MEASURE-OPEN', `${article}: nothing says which measurement counts: '${first.id}', the first, and not ${others}`, { article, file: entry.mainRel! }), measures: list });
     }
     const used = entry.files.map(({ rel, lang }) => ({ lang, measure: measured(rel).used }));
     const said = used.map(({ measure: m }) => (m ? [m.id, ...Object.values(keysOf(m, codes)).filter(Boolean)].join(' ') : 'none'));

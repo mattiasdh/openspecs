@@ -138,6 +138,16 @@ describe('projectChecks', () => {
     expect(project({ fr: fr.replace('#m1:', '#m1 sel:') }).checks(line({ measure: 'm1' }))).toEqual([]);
   });
 
+  it('several measurements of which nothing says which counts: the first does, with a warning', () => {
+    const fr = (more = '') => measures('m1: a | unit=m2 | nature=QF', `m2${more}: b | unit=m3 | nature=QF`);
+    const open = (body: string) => project({ fr: body }).checks(line({ measure: 'm1' })).map((i) => [i.code, i.level, i.file]);
+    expect(open(fr())).toEqual([['W-MEASURE-OPEN', 'warning', 'lot-01/1.fr.md']]);
+    expect(project({ fr: fr() }).checks(line({ measure: 'm1' }))[0]).toMatchObject({ measures: [{ id: 'm1' }, { id: 'm2' }] });
+    expect(open(fr(' sel'))).toEqual([]);
+    expect(open(measures('m1: a | unit=m2 | nature=QF', 'm2 default: b | unit=m2 | nature=QF'))).toEqual([]);
+    expect(open(measures('m1: a | unit=m2 | nature=QF'))).toEqual([]);
+  });
+
   it('languages that lead to different measurements', () => {
     const check = (fr: string, nl: string) => project({ fr, nl }).checks(line({ unit: 'st' })).filter((i) => i.code === 'E-MEASURE-LANG').map((i) => i.message);
     const fr = measures('m1: a | unit=pc | nature=FH');
