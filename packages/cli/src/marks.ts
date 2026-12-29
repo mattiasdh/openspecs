@@ -52,7 +52,7 @@ export const marks: Command = {
   usage: '<article file or folder>',
   about: 'list the review marks of articles',
   help: `A line for each mark: file:line, its kind (ins, del, sub, comment, hl, ai), author, date and text; for a
-broken one, why it is broken.`,
+broken one, why it is broken. Ends with 1 when a mark is broken: it has to be repaired by hand.`,
   options: {},
   takes: [1, 1],
   run([path]) {
@@ -73,7 +73,7 @@ broken one, why it is broken.`,
       }
     }
     console.log(reviewLabel(open) + (broken ? ` and ${brokenLabel(broken)}` : ''));
-    return 0;
+    return broken ? 1 : 0;
   },
 };
 

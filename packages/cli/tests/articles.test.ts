@@ -52,8 +52,14 @@ describe('marks and resolve', () => {
     edit(ARTICLE, "d'ossature\"", "d'ossature {++neuve++}\"");
     const line = (text: string): number => read(ARTICLE).split('\n').findIndex((l) => l.includes(text)) + 1;
     const lines = [`${line('neuve')} ins - - neuve`, `${line('Bot')} sub Bot 2026-12-15 a -> b (why)`, `${line('{==x')} hl - - x`, `${line('{==x')} broken a substitution needs '~>'`];
-    expect(run('marks', 'p')).toEqual({ status: 0, stderr: '', stdout: `${lines.map((l) => `${ARTICLE}:${l}\n`).join('')}3 marks to review and 1 broken mark\n` });
+    expect(run('marks', 'p')).toEqual({ status: 1, stderr: '', stdout: `${lines.map((l) => `${ARTICLE}:${l}\n`).join('')}3 marks to review and 1 broken mark\n` });
     expect(run('marks', 'none')).toEqual({ status: 2, stdout: '', stderr: 'error: none: file or folder does not exist\n' });
+  });
+
+  it('ends with 0 when no mark is broken, also with marks to review', () => {
+    project();
+    edit(ARTICLE, ' ^b1', ' {++a++} ^b1');
+    expect(run('marks', 'p').status).toBe(0);
   });
 
   it('accepts and rejects, for one author too, and leaves every other byte', () => {

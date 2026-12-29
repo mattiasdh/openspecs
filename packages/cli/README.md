@@ -48,7 +48,7 @@ format).
 | Exit code | Meaning |
 |---|---|
 | 0 | done |
-| 1 | done, but there are errors in the text: an issue of level `error`, or an article that cannot be read |
+| 1 | done, but there are errors in the text: an issue of level `error`, an article that cannot be read, or a broken review mark (`marks`) |
 | 2 | refused, and nothing is written: a wrong option, a project file that cannot be read, open review marks, the lock of somebody else |
 
 Results are on stdout. A refusal is one line on stderr that starts with `error: `. An issue is a line
