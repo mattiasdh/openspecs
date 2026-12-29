@@ -28,6 +28,8 @@ Every module can be imported by its path:
 | `notation/constructs`, `notation/notation`, `notation/scan` | `{choice…}`, `{fill…}`, `{prop…}`, `{ref…}`, `{measure…}` |
 | `notation/div`, `notation/callout`, `notation/script` | `:::variant`, `:::optional`, callouts, `<sub>` and `<sup>` |
 | `critic` | review marks (CriticMarkup) |
+| `meta`, `readable` | the front matter as data; whether the notation of an article is well formed, and at which line it is not |
+| `order` | the order of article codes, and of the top level by the `order` of a `_scheme.yaml` |
 | `measure` | the measurements of an article and the one in use |
 | `rubrics`, `office` | the Belgian profile: rubrics, units and contract types in French and Dutch. The rubrics also hold `environment`, the extra rubric of the profile `aa` |
 | `render/runs`, `render/format` | the text of a block as it prints, numbers as 1.000,5 |

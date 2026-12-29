@@ -1406,7 +1406,7 @@ def _plain_item(it) -> str:
 
 
 def _short(name: str) -> str:
-    return PurePosixPath(name).name.split()[0].upper()
+    return PurePosixPath(name).stem.split()[0].upper()
 
 
 def _references(zfs: dict[str, zipfile.ZipFile]) -> tuple[dict[str, dict], dict[str, str]]:
@@ -1491,7 +1491,10 @@ def import_doca(src: Path, out_root: Path, edition: str, tomes: list[str] | None
             report.tomes.append(tome)
             _Importer(tome, zfs[name], tome_nodes[name], codes, ref_key, writer, edition, report).run()
 
-    _dump({"scheme": "CCTB", "edition": edition, "main_lang": "fr",
+    # the CCTB prints the tome A (TA) before T0; a tome's code is its short name without the T
+    codes_of_tomes = sorted({_short(n).removeprefix("T") for n in selected}, key=lambda c: (c != "A", c))
+    order = {"order": codes_of_tomes} if len(codes_of_tomes) > 1 else {}
+    _dump({"scheme": "CCTB", "edition": edition, "main_lang": "fr", **order,
            "source": {"publisher": "SPW", "format": "DOCA", "file": src.name, "tomes": report.tomes}},
           out_root / "_scheme.yaml")
     _dump(refs, out_root / "_references.yaml")

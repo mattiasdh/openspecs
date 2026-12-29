@@ -23,6 +23,7 @@ from openspecs_import import pack
 from openspecs_import.__main__ import main
 from openspecs_import import pack
 from openspecs_import.pack import MIMETYPE_TEXT, pack_reference, verify
+from openspecs_import.scheme import load_scheme
 
 HERE = Path(__file__).parent
 MINI = HERE / "fixtures" / "mini_library"
@@ -96,6 +97,34 @@ def test_manifest_fields(packed):
                                 "title": "Béton de propreté"}
     with zipfile.ZipFile(out) as zf:
         assert json.loads(zf.read("_manifest.json")) == m
+
+
+def _with_order(tmp_path, line: str) -> Path:
+    src = tmp_path / "lib"
+    shutil.copytree(MINI, src)
+    with open(src / "_scheme.yaml", "a", encoding="utf-8") as fh:
+        fh.write(line + "\n")
+    return src
+
+
+def test_the_manifest_repeats_the_order_of_the_library(tmp_path, packed):
+    assert "order" not in packed[1]
+    src = _with_order(tmp_path, "order: [A, 0, '010', 32]")
+    m = pack_reference(src, tmp_path / "o.spec", user="u", created=CREATED)
+    assert m["order"] == ["A", "0", "010", "32"]
+    with zipfile.ZipFile(tmp_path / "o.spec") as zf:
+        assert json.loads(zf.read("_manifest.json"))["order"] == m["order"]
+    assert load_scheme(src).scheme == "MINI"
+
+
+@pytest.mark.parametrize("line", ["order: A", "order:", "order: [A, A]", "order: [1, '1']", "order: [[A]]", "order: {A: 1}"])
+def test_an_order_that_is_no_list_of_different_codes_is_refused(tmp_path, line):
+    src = _with_order(tmp_path, line)
+    with pytest.raises(ValueError, match="_scheme.yaml: 'order'"):
+        load_scheme(src)
+    with pytest.raises(ValueError, match="_scheme.yaml: 'order'"):
+        pack_reference(src, tmp_path / "o.spec", user="u", created=CREATED)
+    assert not (tmp_path / "o.spec").exists()
 
 
 def test_title_falls_back_to_scheme_and_edition(tmp_path):
@@ -240,6 +269,11 @@ def test_shared_conformance_files_are_current(tmp_path):
     assert on_disk == expected
     for name, exp in on_disk.items():
         assert (verify(SPEC_DIR / name) == []) is exp["valid"]
+    assert on_disk["valid-order.spec"]["order"] == ["32", "31"] and "order" not in on_disk["valid.spec"]
+    for name in ("valid.spec", "valid-order.spec"):
+        with zipfile.ZipFile(SPEC_DIR / name) as zf:
+            m = json.loads(zf.read("_manifest.json"))
+        assert (len(m["articles"]), m.get("order")) == (on_disk[name]["articles"], on_disk[name].get("order"))
     manifest = json.loads((SPEC_DIR / "valid.manifest.json").read_text(encoding="utf-8"))
     assert len(manifest["articles"]) == on_disk["valid.spec"]["articles"] == 5
 

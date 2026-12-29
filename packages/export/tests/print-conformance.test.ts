@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { isLumpSum, listMeasures, measureUse } from 'openspecs-core/measure';
 import { isRawDiv, parseTree, type RawBlock } from 'openspecs-core/model/blocks';
 import { parseDoc } from 'openspecs-core/model/doc';
-import { readError } from '../src/readable.ts';
+import { readError } from 'openspecs-core/readable';
 import { OpenMarkError, renderArticle } from '../src/render/article.ts';
 import type { Block, Gap, Run } from 'openspecs-core/render/types';
 

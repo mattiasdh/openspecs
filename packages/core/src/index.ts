@@ -8,6 +8,8 @@
 // The usual way in: an article to its model and back, and what stands in its text. Every other
 // module can be imported by its path (`openspecs-core/notation/script`).
 export { splitFrontMatter } from './frontmatter.ts';
+export { ArticleMetaError, readFrontMatter } from './meta.ts';
+export { readableError, readError, type ReadError } from './readable.ts';
 export { ArticleError, parseBlocks, parseTree, type ArticleTree, type RawBlock } from './model/blocks.ts';
 export { allBlocks, parseDoc, writeDoc, type Doc } from './model/doc.ts';
 export { constructSpans } from './notation/scan.ts';

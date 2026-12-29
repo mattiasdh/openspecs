@@ -22,7 +22,7 @@ uv run openspecs-import verify <file.spec>
 
 `uv build` makes a wheel, which installs the command `openspecs-import`.
 
-- `bbw` and `cctb` write one Markdown file for each article, `_scheme.yaml`, `_index.csv` (one row for each article file) and `_review.csv`. The CCTB import also writes `_references.yaml` and `_import.csv`, which records where each block came from. The target folder is new, empty or an earlier import. `--part` (BBW) and `--tome` (CCTB) import a selection, and can be repeated.
+- `bbw` and `cctb` write one Markdown file for each article, `_scheme.yaml`, `_index.csv` (one row for each article file) and `_review.csv`. The CCTB import also writes `_references.yaml` and `_import.csv`, which records where each block came from, and puts in `_scheme.yaml` the `order` of the tomes it imported, A first. The target folder is new, empty or an earlier import. `--part` (BBW) and `--tome` (CCTB) import a selection, and can be repeated.
 - `check` reports the issues of articles. The level `readable` asks whether the notation is well formed; `ready`, the default, also asks whether the article is complete for a tender by the rules of a profile. It checks article files; the file `_project.yaml` of a project is not checked.
 - `index` rebuilds `_index.csv` of a library folder, for example after corrections by hand.
 - `pack` writes a read-only, checksummed package of a library folder. It leaves out locks, hidden files, symbolic links, the folder `_history`, `_review.csv` and `_import.csv`; `_index.csv` is taken along. `--user` sets the name recorded as its creator, by default the user of the system.

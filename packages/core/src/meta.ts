@@ -6,8 +6,8 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 // The front matter of an article (format 1.0, section 3), read only.
-import { isFrontMatter } from 'openspecs-core/frontmatter';
-import { META_SCHEMA } from 'openspecs-core/yaml/schema';
+import { isFrontMatter } from './frontmatter.ts';
+import { META_SCHEMA } from './yaml/schema.ts';
 import { parse, YAMLParseError } from 'yaml';
 
 /** Front matter that is no YAML mapping. */

@@ -55,14 +55,16 @@ The program lists the files it skips: those in another language, without front m
 links in a folder that lead outside it, and a file with the `id` of a file already taken. An article
 that has files but none in the language is listed as the gap `LANG_MISSING`.
 
-Articles are sorted by `code` in natural order (`31.9` before `31.10`). The level of an article
+Articles are sorted by `code` in natural order (`31.9` before `31.10`). When `_scheme.yaml` has an
+`order`, they are first sorted by the place in it of the code at the top of their parent chain
+(section 11 of the format); with several folders that have one, the last is taken. The level of an article
 follows its `parent`: one below the parent when the parent is among the articles, else 1. Articles
 whose parents form a cycle get level 1, and the program says so. A figure is
 read from beside its article; it has to lie in the folder given, or, with several folders or files,
 in the deepest folder that holds them all. `_references.yaml` in a given folder, or beside a given
 file, gives the codes printed for references.
 
-From `_scheme.yaml`, in the same places, the program takes `unit_aliases` and `nature_aliases`. **Own
+From `_scheme.yaml`, in the same places, the program takes `order`, `unit_aliases` and `nature_aliases`. **Own
 labels of units and natures (`units`, `natures`) are not printed:** the core library has a fixed
 table, and the program says which declarations it does not use. The rest of `_scheme.yaml`, its
 profile included, is not read.
@@ -118,14 +120,19 @@ console.log([...doc.gaps, ...gaps]);
 | Export | What |
 |---|---|
 | `buildDocument(input)` | headings and articles to a list of blocks and gaps. Without `number`, an article prints its own `code`. `path` is relative to the root of the files; the figures are found from it |
+| `articleBlocks(input)` | one article to its blocks and gaps, for a program that builds the document itself; `null` when it cannot be read. `input` holds `text`, `path`, `level` (1 to 9) and `lang`, and if wanted `id`, `number`, `mark` (printed between number and title), `heading` (runs printed in place of number, mark and title), `refs` and `codes` |
+| `renderArticle(text, options)` | the text of one article to blocks and gaps, without its heading; with `mode: 'base'` every option, variant and measurement, as a library shows them |
 | `openMarks(files)` | the article files that hold open or broken review marks |
 | `checkTemplate(bytes)` | why a Word file cannot be a template (`blocking`), and the styles it lacks |
 | `writeDocx(doc, template, images, { date, askUpdate })` | the Word file and the gaps found while writing it. The same input gives the same bytes |
 | `readImage(bytes)` | type and size of a PNG, JPEG, GIF or BMP image, else `null` |
 
-`buildDocument` throws `OpenMarkError` for an open mark. `codes` comes from `codesWith(units,
-natures)` of `openspecs-core/office`, each an object from alias to key, as `unit_aliases` and
-`nature_aliases` in a `_scheme.yaml`.
+`buildDocument`, `articleBlocks` and `renderArticle` throw `OpenMarkError` for an open mark. Every
+other module, except the program `cli`, can be imported by its path, such as
+`openspecs-export/template/fields`.
+
+`codes` comes from `codesWith(units, natures)` of `openspecs-core/office`, each an object from alias
+to key, as `unit_aliases` and `nature_aliases` in a `_scheme.yaml`.
 
 ## Making a template
 

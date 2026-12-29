@@ -10,14 +10,14 @@
 // on stderr.
 import { readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, sep } from 'node:path';
+import { compareCodes, inOrder } from 'openspecs-core/order';
 import { codesWith, NATURES, UNITS, type Codes, type TableEntry } from 'openspecs-core/office';
 import type { Gap } from 'openspecs-core/render/types';
 import { META_SCHEMA } from 'openspecs-core/yaml/schema';
 import { parse } from 'yaml';
 import type { Image } from './export/docx.ts';
 import { readImage } from './export/image.ts';
-import { frontText, readFrontMatter } from './front-matter.ts';
-import { compareCodes } from './order.ts';
+import { frontText, readFrontMatter } from 'openspecs-core/meta';
 
 /** Nothing can be written; the message says why. */
 export class Refused extends Error {}
@@ -68,10 +68,11 @@ function namedLanguage(file: string, front: string): { named: string; stem: stri
 }
 
 /**
- * The articles of `inputs` in `lang` (a primary subtag), sorted by code; those without a code come last.
+ * The articles of `inputs` in `lang` (a primary subtag), sorted by code, and with an `order` first by the place
+ * of their top level code in it; those without a code come last.
  * `others`: the languages of the files not taken. `missing`: a gap for each article that has no file in `lang`.
  */
-export function readArticles(inputs: readonly Input[], root: string, lang: string): { articles: Article[]; others: string[]; missing: Gap[] } {
+export function readArticles(inputs: readonly Input[], root: string, lang: string, order: readonly string[] = []): { articles: Article[]; others: string[]; missing: Gap[] } {
   const articles: Article[] = [];
   const others = new Set<string>();
   const foreign: { id: string; stem: string; code: string }[] = [];
@@ -122,7 +123,9 @@ export function readArticles(inputs: readonly Input[], root: string, lang: strin
     stems.add(stem);
     articles.push({ path, text, id, code, parent: frontText(text, 'parent') });
   }
-  articles.sort((a, b) => Number(!a.code) - Number(!b.code) || compareCodes(a.code, b.code) || (a.path < b.path ? -1 : 1));
+  const top = topCodes(articles);
+  const byTop = order.length ? inOrder(order) : () => 0;
+  articles.sort((a, b) => Number(!a.code) - Number(!b.code) || byTop(top.get(a)!, top.get(b)!) || compareCodes(a.code, b.code) || (a.path < b.path ? -1 : 1));
 
   // the language files of one article share their id; without one, their name
   const absent = new Map(foreign.filter((f) => !ids.has(f.id) && !stems.has(f.stem)).map((f) => [f.id || f.stem, f.code]));
@@ -130,13 +133,39 @@ export function readArticles(inputs: readonly Input[], root: string, lang: strin
   return { articles, others: [...others].sort(), missing };
 }
 
+/** Each code to its article; of two with one code, the first by path. */
+function firstByCode(articles: readonly Article[]): Map<string, Article> {
+  const byCode = new Map<string, Article>();
+  for (const a of articles) {
+    const first = byCode.get(a.code);
+    if (a.code && (!first || a.path < first.path)) byCode.set(a.code, a);
+  }
+  return byCode;
+}
+
+/**
+ * The code of the top level of each article: the end of its parent chain, also when that parent is not in
+ * the set. A member of a parent cycle is its own top.
+ */
+function topCodes(articles: readonly Article[]): Map<Article, string> {
+  const byCode = firstByCode(articles);
+  return new Map(articles.map((article) => {
+    let code = article.code;
+    const seen = new Set<string>();
+    for (let parent = article.parent; parent && !seen.has(code); parent = byCode.get(code)?.parent ?? '') {
+      seen.add(code);
+      code = parent;
+    }
+    return [article, code];
+  }));
+}
+
 /**
  * The level of each article by its parent chain: one below the parent that is in the set, else 1.
  * The members of a parent cycle get 1, and are told.
  */
 export function levels(articles: readonly Article[]): number[] {
-  const byCode = new Map<string, Article>();
-  for (const a of articles) if (a.code && !byCode.has(a.code)) byCode.set(a.code, a);
+  const byCode = firstByCode(articles);
   const parentOf = (a: Article): Article | undefined => byCode.get(a.parent);
   const cyclic = new Set(articles.filter((article) => {
     const seen = new Set<Article>();
@@ -181,6 +210,23 @@ const mapping = (v: unknown): Record<string, unknown> => (v && typeof v === 'obj
 export function references(folder: string): [string, string][] {
   return Object.entries(yamlMapping(folder, '_references.yaml'))
     .flatMap(([key, ref]) => (ref && typeof ref === 'object' && 'code' in ref && ref.code ? [[key, String(ref.code)] as [string, string]] : []));
+}
+
+/**
+ * The `order` of the top level of the `_scheme.yaml` of `folders`, the last one that has it; empty without one.
+ */
+export function schemeOrder(folders: readonly string[]): string[] {
+  let order: string[] = [];
+  for (const folder of folders) {
+    const scheme = yamlMapping(folder, '_scheme.yaml');
+    if (!('order' in scheme)) continue;
+    const list: unknown = scheme.order; // every scalar is text: `0` is '0'
+    if (!Array.isArray(list) || !list.every((c) => typeof c === 'string') || new Set(list).size !== list.length) {
+      throw new Refused(`${join(folder, '_scheme.yaml')}: order is not a list of different codes`);
+    }
+    order = list;
+  }
+  return order;
 }
 
 /** Whether the core library prints for `key` other labels than `labels`, language to text. */

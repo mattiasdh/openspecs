@@ -17,10 +17,11 @@ import yaml
 from .article import read_yaml
 from .profiles import DEFAULT, KEYS, Profile, check_keys, load_profile, merge, profile_data, profile_fields
 
-__all__ = ["Reference", "Scheme", "load_references", "load_scheme", "nature_key", "office_scheme", "references"]
+__all__ = ["Reference", "Scheme", "check_order", "load_references", "load_scheme", "nature_key", "office_scheme",
+           "references"]
 
 
-_OWN = ("scheme", "edition", "title", "source")
+_OWN = ("scheme", "edition", "title", "source", "order")
 """What ``_scheme.yaml`` says of the library itself, beside its part of the profile."""
 
 
@@ -51,6 +52,13 @@ def office_scheme() -> Scheme:
     return _build(profile_data(DEFAULT))
 
 
+def check_order(order: object) -> list[str]:
+    """The ``order`` of a ``_scheme.yaml`` as ``read_yaml`` gives it: the codes of the top level, as text."""
+    if not isinstance(order, list) or not all(isinstance(c, str) for c in order) or len(set(order)) != len(order):
+        raise ValueError("_scheme.yaml: 'order' is not a list of different codes")
+    return order
+
+
 def load_scheme(root: Path, profile: str | Path | None = None) -> Scheme:
     """``root/_scheme.yaml`` over its profile: ``profile`` when given, else the one that the file names
     (``profile: be``, built in or a file beside it), else the default one."""
@@ -59,6 +67,8 @@ def load_scheme(root: Path, profile: str | Path | None = None) -> Scheme:
     if "extends" in over:
         raise ValueError("_scheme.yaml: 'extends' is for a profile: is 'profile' meant?")
     check_keys(over, "_scheme.yaml", ("profile", *_OWN, *KEYS))
+    if "order" in over:
+        check_order(over["order"])
     named = over.pop("profile", "")
     over.pop("name", None)
     base = profile_data(profile) if profile else profile_data(named or DEFAULT, Path(root))

@@ -11,8 +11,10 @@
 
 ``valid.spec`` is ``packages/import/tests/fixtures/mini_library`` packed by ``openspecs-import`` with a fixed
 creation time; ``valid.manifest.json`` is the exact text of its ``_manifest.json`` (so a
-reader needs no zip library to compare); ``damaged-<reason>.spec`` are copies of it with one
-defect each; ``expected.json`` says per file whether it is valid and how many articles it lists.
+reader needs no zip library to compare); ``valid-order.spec`` is the same library with an ``order``
+in its ``_scheme.yaml``; ``damaged-<reason>.spec`` are copies of ``valid.spec`` with one
+defect each; ``expected.json`` says per file whether it is valid, how many articles it lists and,
+when it has one, its ``order``.
 The output is byte-for-byte reproducible: ``packages/import/tests/test_pack.py`` regenerates it and
 compares.
 """
@@ -20,8 +22,10 @@ from __future__ import annotations
 
 import io
 import json
+import shutil
 import struct
 import sys
+import tempfile
 import warnings
 import zipfile
 from datetime import datetime, timezone
@@ -37,6 +41,7 @@ MINI = PACKAGE / "tests" / "fixtures" / "mini_library"
 CREATED = datetime(2026, 12, 15, 9, 0, 0, tzinfo=timezone.utc)
 USER = "openspecs-import"
 ARTICLE = "31/31-1-1.fr.md"
+ORDER = ["32", "31"]  # not the code order
 
 Entry = tuple[str, bytes, int]
 
@@ -120,6 +125,17 @@ def variants(valid: list[Entry]) -> dict[str, list[Entry] | bytes]:
     }
 
 
+def pack_with_order(out: Path) -> dict:
+    """The library packed with ``ORDER`` in its ``_scheme.yaml``."""
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "library"
+        shutil.copytree(MINI, src)
+        with open(src / "_scheme.yaml", "a", encoding="utf-8", newline="\n") as fh:
+            fh.write(f"order: {json.dumps(ORDER)}\n")
+        out.unlink(missing_ok=True)
+        return pack_reference(src, out, user=USER, created=CREATED)
+
+
 def build(out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     valid_path = out / "valid.spec"
@@ -128,6 +144,8 @@ def build(out: Path) -> dict:
     valid = read_entries(valid_path)
     (out / "valid.manifest.json").write_bytes(dict((n, d) for n, d, _ in valid)[MANIFEST])
     expected = {"valid.spec": {"valid": True, "articles": len(manifest["articles"])}}
+    ordered = pack_with_order(out / "valid-order.spec")
+    expected["valid-order.spec"] = {"valid": True, "articles": len(ordered["articles"]), "order": ordered["order"]}
     for reason, content in variants(valid).items():
         p = out / f"damaged-{reason}.spec"
         if isinstance(content, bytes):

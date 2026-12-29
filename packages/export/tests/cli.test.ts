@@ -92,6 +92,44 @@ describe('openspecs-export', () => {
     expect([own.status, own.stderr]).toEqual([0, expect.stringContaining('_scheme.yaml: own labels of units and natures are not used: Stk, QF\n')]);
   });
 
+  it('follows the order of _scheme.yaml for the top level, code order below it and without it', () => {
+    article('lib/0.fr.md', '0', 'Zéro');
+    article('lib/00.fr.md', '00', 'Double', 'Texte.', "parent: '0'\n");
+    article('lib/A.fr.md', 'A', 'Lettre');
+    article('lib/A1.fr.md', 'A1', 'Sous', 'Texte.', 'parent: A\n');
+    const codes = () => {
+      const r = run('lib', '-o', 'out.docx');
+      expect([r.status, r.stderr]).toEqual([0, '']);
+      return headings('out.docx').map(([, text]) => text!.split(' ')[0]);
+    };
+    expect(codes()).toEqual(['0', '00', 'A', 'A1']);
+    file('lib/_scheme.yaml', "scheme: X\norder: [A, '0']\n");
+    expect(codes()).toEqual(['A', 'A1', '0', '00']);
+    file('lib/_scheme.yaml', 'order: [A, 0]\n');
+    expect(codes()).toEqual(['A', 'A1', '0', '00']);
+  });
+
+  it('ranks an article by the top of its parent chain, also a parent that is not in the folder', () => {
+    article('lib/1.fr.md', '1', 'Un');
+    // the code does not say where the article stands: its parents do
+    article('lib/10.fr.md', '10', 'Profond', 'Texte.', "parent: A1\n");
+    article('lib/A1.fr.md', 'A1', 'Chapitre', 'Texte.', 'parent: A\n');
+    article('lib/99.fr.md', '99', 'Sans code parent');
+    file('lib/_scheme.yaml', 'order: [A]\n');
+    expect(run('lib', '-o', 'out.docx').status).toBe(0);
+    expect(headings('out.docx').map(([, text]) => text)).toEqual(['10 Profond', 'A1 Chapitre', '1 Un', '99 Sans code parent']);
+  });
+
+  it('refuses an order that is no list of different codes', () => {
+    article('lib/31.fr.md', '31', 'Toits');
+    for (const order of ['A', '', '[A, A]', "[1, '1']", '[[A]]', '{A: 1}']) {
+      file('lib/_scheme.yaml', `order: ${order}\n`);
+      const r = run('lib', '-o', 'out.docx');
+      expect([r.status, r.stderr], order).toEqual([1, expect.stringContaining('_scheme.yaml: order is not a list of different codes')]);
+    }
+    expect(existsSync(join(dir, 'out.docx'))).toBe(false);
+  });
+
   it('lists the articles that have no file in --lang, and counts them as gaps', () => {
     article('lib/31.fr.md', '31', 'Toits', 'Texte.', 'lang: fr\n');
     article('lib/31.nl.md', '31', 'Daken', 'Tekst.', 'lang: nl\n');
@@ -163,6 +201,33 @@ describe('openspecs-export', () => {
     const r = run('lib', '-o', 'out.docx');
     expect([r.status, r.stderr]).toEqual([0, 'parent cycle, printed at level 1: 31, 32, 34\n']);
     expect(headings('out.docx').map(([style]) => style)).toEqual(['Heading1', 'Heading1', 'Heading2', 'Heading1']);
+  });
+
+  it('ends on a parent cycle with an order, and prints every article', () => {
+    article('lib/31.fr.md', '31', 'A', 'Texte.', "parent: '32'\n");
+    article('lib/32.fr.md', '32', 'B', 'Texte.', "parent: '31'\n");
+    article('lib/33.fr.md', '33', 'C', 'Texte.', "parent: '32'\n");
+    article('lib/34.fr.md', '34', 'D', 'Texte.', "parent: '34'\n");
+    file('lib/_scheme.yaml', "order: ['34', '32']\n");
+    const r = run('lib', '-o', 'out.docx');
+    expect([r.status, r.stderr]).toEqual([0, 'parent cycle, printed at level 1: 34, 32, 31\n']);
+    expect(headings('out.docx').map(([, text]) => text)).toEqual(['34 D', '32 B', '33 C', '31 A']);
+  });
+
+  it('takes of two articles with one code the first by path, for the order and for the levels', () => {
+    article('lib/A.fr.md', 'A', 'Lettre');
+    const twin = (path: string, id: string, meta: string) =>
+      file(path, `---\nspec_format: '1.0'\nid: ${id}\ncode: '1'\ntitle: ${id}\n${meta}---\n\n## Description {#scope}\n\nTexte.\n`);
+    twin('lib/a.fr.md', 'first', 'parent: A\n');
+    twin('lib/b.fr.md', 'second', '');
+    article('lib/c.fr.md', '2', 'Sous', 'Texte.', "parent: '1'\n");
+    const printed = (order: string) => {
+      file('lib/_scheme.yaml', `order: ${order}\n`);
+      expect(run('lib', '-o', 'out.docx').status).toBe(0);
+      return headings('out.docx').map(([style, text]) => `${style!.at(-1)} ${text}`);
+    };
+    expect(printed('[A]')).toEqual(['2 1 first', '3 2 Sous', '1 A Lettre', '1 1 second']);
+    expect(printed("['1']")).toEqual(['1 1 second', '2 1 first', '3 2 Sous', '1 A Lettre']);
   });
 
   it('writes nothing and exits 1: no article, open marks, a file that is no template, a path that is not there', () => {
