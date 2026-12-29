@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: MPL-2.0
 // Copyright (c) 2026 Mattias D'Hooghe (architectesassoc+)
 // The shared cases of format 1.0 (conformance/markdown, frontmatter, notation, measure, critic): what
-// the reader makes of a text, and that writing gives it back.
+// the reader makes of a text, whether it is readable, and that writing gives it back.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ArticleError, isRawDiv, newBlock, parseTree, type Quote, type RawBlock } from '../src/model/blocks.ts';
 import { allBlocks, isDiv, parseDoc, writeDoc, type Doc, type DocBlock } from '../src/model/doc.ts';
+import { readableError, readError } from '../src/readable.ts';
 
 const ROOT = join(import.meta.dirname, '../../../conformance');
 interface Expected {
-  rubrics: unknown[]; blocks: { id: string | null; kind: string }[]; quotes: unknown[]; error: { code: string; line: number } | null;
+  rubrics: unknown[]; blocks: { id: string | null; kind: string }[]; quotes: unknown[]; error: { code: string; line: number } | null; readable?: string[];
 }
 const cases = (folder: string): [string, string, Expected][] => readdirSync(join(ROOT, folder), { withFileTypes: true })
   .filter((d) => d.isDirectory())
@@ -47,6 +48,9 @@ function view(md: string) {
 
 describe('markdown/: rubrics, blocks and quotes', () => {
   it.each(cases('markdown'))('%s', (_name, md, want) => {
+    const error = readError(md);
+    expect(error && { code: error.code, line: error.line }).toEqual(want.error);
+    if (want.readable) expect([readableError(md)?.code ?? []].flat()).toEqual(want.readable.filter((code) => /^E-(?:PARSE|CRITIC|FORMAT|RUBRIC)$/.test(code)));
     if (want.error) {
       // a malformed part stops the reader, at its line; what else is malformed (a construct, a mark, the front matter) does not
       try { parseTree(md); } catch (e) {

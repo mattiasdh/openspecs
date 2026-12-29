@@ -670,11 +670,19 @@ An article can stand alone. Programs that work on many expect:
 
 | File | Content |
 |---|---|
-| `_scheme.yaml` | `scheme`, `edition`, `title`, and what the library adds to its profile |
+| `_scheme.yaml` | `scheme`, `edition`, `title`, `order`, and what the library adds to its profile |
 | `_references.yaml` | the documents that `{ref#…}` names: `code`, `title`, `date`, `publisher`, `link` |
 | `<name>.<lang>.md` | the articles. The language files of one article share their `id` |
 
 In a translation the ids of constructs, variants and measurements are those of the original. So are those of its blocks: they are written in both files when the translation is made. The project outline and the quantity files of the reference implementation are outside this version of the text.
+
+`_scheme.yaml` may hold `order`: the list of the codes of the top level, the articles without a parent, in the order in which the publisher prints them. Codes that are not in the list follow, in code order. Below the top level, and without `order`, articles stand in code order: part by part, the parts being separated by dots, numbers by value, digits before letters, the shorter code first. A program that prints a library follows this order. Where two numbers have the same value, the one with fewer leading zeros comes first (`0` before `00`); letters compare by code point, so upper case comes before lower case.
+
+```yaml
+scheme: CCTB
+edition: '01.13'
+order: [A, '0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+```
 
 ### 11.1 The `.spec` package
 
@@ -698,6 +706,7 @@ The manifest is one JSON object:
   "scheme": "DEMO",
   "edition": "2026",
   "languages": ["en"],
+  "order": ["32", "31"],
   "created": "2026-12-27T09:00:00Z",
   "created_by": "atelier-nord",
   "files": [
@@ -715,6 +724,7 @@ The manifest is one JSON object:
 | `format` | version of the package, a whole number. This text defines version 2, which holds articles in format 1.x |
 | `status` | `reference`: a text to copy from, not to edit |
 | `title`, `scheme`, `edition`, `languages` | what the library is |
+| `order` | the `order` of `_scheme.yaml`, its codes as text; left out when the library has none |
 | `created`, `created_by` | when it was packed, in UTC, and by whom |
 | `files` | every entry except `mimetype` and `_manifest.json`, with the SHA-256 of its bytes in lower case and its size in bytes |
 | `articles` | the front matter that a program needs to show the outline without opening every article. `parent` is `null` at the top |
@@ -731,6 +741,8 @@ A program that reads one
 - must check the size and the SHA-256 of every file;
 - must refuse the whole package, with the reason, when one of these checks fails;
 - must not write in the package.
+
+A reader ignores an `order` in the manifest that is not a list of different codes, as if the package had none; the package stays readable.
 
 The checksums show damage. They do not prove who made the package. A package for a project under way is outside this version of the text.
 

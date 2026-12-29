@@ -27,9 +27,10 @@ from pathlib import Path
 
 import yaml
 
-from .article import format_error
+from .article import format_error, read_yaml
 from .importers.common import MAX_MEMBER
 from .index import _front_matter
+from .scheme import check_order
 from .validate import article_files
 
 MIMETYPE = "mimetype"
@@ -93,6 +94,11 @@ def _scheme_meta(src: Path) -> dict:
     return data if isinstance(data, dict) else {}
 
 
+def _order(src: Path) -> list[str]:
+    """The ``order`` of ``_scheme.yaml``, its numbers as they are written (``010`` stays ``010``)."""
+    return check_order(read_yaml((src / "_scheme.yaml").read_text(encoding="utf-8"))["order"])
+
+
 def _articles(src: Path) -> list[dict]:
     rows = []
     for f in article_files(src):
@@ -146,6 +152,8 @@ def pack_reference(src: Path, out: Path, *, user: str, created: datetime | None 
         when = when.replace(tzinfo=timezone.utc)
     when = when.astimezone(timezone.utc).replace(microsecond=0)
 
+    order = {"order": _order(src)} if "order" in sm else {}
+
     paths = _walk(src)
     files = []
     for p in paths:
@@ -157,7 +165,7 @@ def pack_reference(src: Path, out: Path, *, user: str, created: datetime | None 
     arts.sort(key=lambda a: (a["path"]))
     manifest = {
         "format": FORMAT, "status": "reference", "title": title, "scheme": scheme,
-        "edition": edition, "languages": sorted({a["lang"] for a in arts}),
+        "edition": edition, "languages": sorted({a["lang"] for a in arts}), **order,
         "created": when.strftime("%Y-%m-%dT%H:%M:%SZ"), "created_by": user,
         "files": files, "articles": arts,
     }

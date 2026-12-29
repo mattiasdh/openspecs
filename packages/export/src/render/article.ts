@@ -14,7 +14,7 @@ import { splitFrontMatter } from 'openspecs-core/frontmatter';
 import { itemRest, keysOf, measureUse, methodLines } from 'openspecs-core/measure';
 import { ArticleError, isEmptyCallout, isRawDiv, notationText, parseTree, rubricKey, type Quote, type RawBlock, type RawDiv } from 'openspecs-core/model/blocks';
 import { parseDoc } from 'openspecs-core/model/doc';
-import { readError } from '../readable.ts';
+import { readError } from 'openspecs-core/readable';
 import { BETWEEN_VARIANTS, shownOf, variantGroups } from 'openspecs-core/model/variants';
 import { calloutLabel } from 'openspecs-core/notation/callout';
 import { parseConstruct, parseMeasurement, type Construct, type FillModel, type MeasureModel, type PropModel } from 'openspecs-core/notation/constructs';

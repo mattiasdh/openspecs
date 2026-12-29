@@ -83,6 +83,18 @@
     "valid": false,
     "articles": 0
   },
+  "valid-order-ignored.spec": {
+    "valid": true,
+    "articles": 5
+  },
+  "valid-order.spec": {
+    "valid": true,
+    "articles": 5,
+    "order": [
+      "32",
+      "31"
+    ]
+  },
   "valid.spec": {
     "valid": true,
     "articles": 5

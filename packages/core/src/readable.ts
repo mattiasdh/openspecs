@@ -6,15 +6,15 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 // Is the notation of the format in a text well formed? Ordinary Markdown never fails it. The
-// structure comes from the reader of openspecs-core, which refuses a malformed part; here the
+// structure comes from the reader (model/blocks.ts), which refuses a malformed part; here the
 // constructs and marks of every text are read once more, for the line where the first malformed one
 // stands.
-import { ArticleMetaError, isOldFormat, readFrontMatter, unknownMajor } from './front-matter.ts';
-import { NotationError, findClose } from 'openspecs-core/notation/notation';
-import { parseConstruct } from 'openspecs-core/notation/constructs';
-import { CLOSE_SIGIL, criticScanner, scanOpener } from 'openspecs-core/critic';
-import { cellText, codeSpanEnd, commentClose, commentEnd, constructAt, constructSpans, tableCells, ticksAt } from 'openspecs-core/notation/scan';
-import { isRawDiv, readTree, type Quote, type RawBlock, type Source } from 'openspecs-core/model/blocks';
+import { ArticleMetaError, isOldFormat, readFrontMatter, unknownMajor } from './meta.ts';
+import { NotationError, findClose } from './notation/notation.ts';
+import { parseConstruct } from './notation/constructs.ts';
+import { CLOSE_SIGIL, criticScanner, scanOpener } from './critic.ts';
+import { cellText, codeSpanEnd, commentClose, commentEnd, constructAt, constructSpans, tableCells, ticksAt } from './notation/scan.ts';
+import { isRawDiv, readTree, type Quote, type RawBlock, type Source } from './model/blocks.ts';
 
 export interface ReadError {
   code: 'E-PARSE' | 'E-CRITIC' | 'E-FORMAT' | 'E-RUBRIC';
@@ -156,4 +156,12 @@ export function readError(md: string): ReadError | null {
   }
   const { error } = tree;
   return found ?? (error && { code: 'E-PARSE', line: error.line, message: error.message });
+}
+
+/** The check *readable*: the first malformed notation, else notation in the title of a rubric, which is text only. Such an article opens and prints. */
+export function readableError(md: string): ReadError | null {
+  const error = readError(md);
+  if (error) return error;
+  const held = readTree(md.replace(/\r\n?/g, '\n')).rubrics.find((r) => r.src && constructSpans(r.title).length);
+  return held ? { code: 'E-RUBRIC', line: held.src!.line, message: `heading '${held.key ?? held.title}' holds notation: a title is text only` } : null;
 }

@@ -12,7 +12,7 @@ import { basename, dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Gap } from 'openspecs-core/render/types';
 import { writeDocx, type Image } from './export/docx.ts';
-import { commonFolder, image, levels, markdownFiles, primary, readArticles, references, Refused, schemeCodes } from './folder.ts';
+import { commonFolder, image, levels, markdownFiles, primary, readArticles, references, Refused, schemeCodes, schemeOrder } from './folder.ts';
 import { OpenMarkError } from './render/article.ts';
 import { buildDocument, openMarks, type Entry, type ExportDoc } from './render/document.ts';
 import { checkTemplate, type TemplateIssue } from './template/check.ts';
@@ -84,7 +84,7 @@ async function main(args: string[]): Promise<void> {
   const blocking = issues.filter((i) => i.blocking);
   if (blocking.length) throw new Refused(['the template cannot be used:', ...blocking.map((i) => `  ${i.code} ${i.detail}`.trimEnd())].join('\n'));
 
-  const { articles, others, missing } = readArticles(inputs, root, lang);
+  const { articles, others, missing } = readArticles(inputs, root, lang, schemeOrder(folders));
   if (!articles.length) {
     throw new Refused(`no article in ${lang}${others.length ? `; there are articles in ${others.join(', ')} (--lang)` : ''}`);
   }

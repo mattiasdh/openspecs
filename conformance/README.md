@@ -6,7 +6,8 @@ repository in Python (`packages/import/`); the core library runs the same cases 
 
 The cases follow the rules of OpenSpecs 1.0: a tool that disagrees with a case is wrong, unless the
 rules say otherwise. All files are UTF-8 with LF; codes
-of issues are listed sorted, each once, and are for Python only (`readable`, `ready`, `issues`).
+of issues (`readable`, `ready`, `issues`) are listed sorted, each once. The core library compares the
+codes `E-PARSE`, `E-CRITIC`, `E-FORMAT` and `E-RUBRIC` of `readable` in `markdown/`; the other codes are for Python only.
 
 ## `markdown/`: blocks, printed text, checks
 

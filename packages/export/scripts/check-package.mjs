@@ -34,8 +34,13 @@ try {
   writeFileSync(join(dir, 'use.mjs'), `
     import { readFileSync } from 'node:fs';
     import { buildDocument, checkTemplate, writeDocx } from 'openspecs-export';
+    import { FIELDS } from 'openspecs-export/template/fields';
     const template = readFileSync(new URL('node_modules/openspecs-export/templates/Neutral.docx', import.meta.url));
     if (checkTemplate(template).length) throw new Error('the neutral template has an issue');
+    if (!FIELDS.includes('content')) throw new Error('the fields of a template are not there');
+    // the program runs when it is imported, so it is no module of the package
+    const program = await import('openspecs-export/cli').then(() => 'imported', (e) => e.code);
+    if (program !== 'ERR_PACKAGE_PATH_NOT_EXPORTED') throw new Error('openspecs-export/cli is not closed: ' + program);
     const doc = buildDocument({ code: 'P1', title: 'Test', lang: 'fr', entries: [{ kind: 'heading', level: 1, title: 'A' }] });
     await writeDocx(doc, template, new Map(), { date: '2026-12-28', askUpdate: false });
   `);

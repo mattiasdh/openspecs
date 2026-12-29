@@ -4,6 +4,22 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 
 ## [Unreleased]
 
+### Added
+
+- **openspecs-core 0.2.0**: the readability check (`openspecs-core/readable`, `readError` and `readableError`) and the front matter reader (`openspecs-core/meta`); the check and `readFrontMatter` also from the package itself. They were private to openspecs-export, which now takes them from openspecs-core.
+- **Format 1.0**: `_scheme.yaml` may hold `order`, the codes of the top level in the order in which the publisher prints them; the manifest of a `.spec` package repeats it. A reader ignores an `order` that is no list of different codes, and the package stays readable. The conformance cases hold one package of each, `spec/valid-order.spec` and `spec/valid-order-ignored.spec`.
+- **openspecs-core 0.2.0**: the order of article codes (`openspecs-core/order`, `compareCodes` and `inOrder`).
+- **openspecs-import 0.2.0**: `pack` copies `order` to the manifest and refuses one that is no list of different codes; the CCTB import writes it, with tome A first.
+- **openspecs-export 0.2.0**: `articleBlocks` prints one article, for a program that builds the document itself; `renderArticle` is exported, and every module except the program `cli` can be imported by its path (`openspecs-export/template/fields`).
+
+### Changed
+
+- **openspecs-export 0.2.0**: the program prints the top level in the `order` of `_scheme.yaml`, and codes are compared part by part, as section 11 of the format says.
+
+### Fixed
+
+- **openspecs-import 0.2.0**: the CCTB import reads a tome file named by its code alone (`T0.doca`).
+
 ## [0.1.0] - 2026-12-29
 
 First beta release.

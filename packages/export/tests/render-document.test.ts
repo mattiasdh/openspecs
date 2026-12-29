@@ -5,9 +5,12 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+import { codesWith } from 'openspecs-core/office';
+import { plainRun } from 'openspecs-core/render/runs';
 import { describe, expect, it } from 'vitest';
+import { articleBlocks, renderArticle } from '../src/index.ts';
 import { OpenMarkError } from '../src/render/article.ts';
-import { buildDocument, openMarks, type DocBlock, type DocumentInput, type Entry } from '../src/render/document.ts';
+import { buildDocument, openMarks, type ArticleInput, type DocBlock, type DocumentInput, type Entry } from '../src/render/document.ts';
 
 const text = (b: DocBlock) => ('runs' in b ? b.runs.map((r) => r.text).join('') : '');
 const headings = (blocks: DocBlock[]) => blocks.filter((b) => b.kind === 'heading').map((b) => [text(b), b.level]);
@@ -150,6 +153,75 @@ describe('buildDocument', () => {
     const d = build([art(article('a:1', `## D {#description}\n\n![alt](${link})`))]);
     expect(d.blocks.filter((b) => b.kind === 'figure').map((b) => b.src)).toEqual(['']);
     expect(d.gaps).toEqual([{ code: 'FIGURE_MISSING', article: 'a:1', detail: { src: link } }]);
+  });
+});
+
+describe('articleBlocks', () => {
+  const source = "---\nspec_format: '1.0'\nid: a:1\ncode: '31'\ntitle: Toitures\nlang: fr\n---\n\n## Description {#scope}\n\nTexte.\n";
+  const one = (o: Partial<ArticleInput> = {}) => articleBlocks({ text: source, path: 'l/a.fr.md', level: 2, lang: 'fr', ...o });
+  const first = (r: ReturnType<typeof articleBlocks>) => {
+    const b = r!.blocks[0]!;
+    return b.kind === 'heading' ? [b.level, text(b), b.number] : null;
+  };
+
+  it('number, mark and title', () => {
+    expect(first(one({ lang: 'nl', number: '1.4', mark: '[FR] ' }))).toEqual([2, '1.4 [FR] Toitures', '1.4']);
+    expect(first(one({ number: '', mark: '[FR] ' }))).toEqual([2, '[FR] Toitures', null]);
+  });
+
+  it('a heading of the caller replaces number, mark and title, not the number of the blocks', () => {
+    const r = one({ level: 1, number: '1', mark: '[FR] ', heading: [plainRun('T3 '), plainRun('Gros œuvre')] });
+    expect(first(r)).toEqual([1, 'T3 Gros œuvre', '1']);
+    expect(r!.blocks.map((b) => [b.article, b.number])).toEqual([['a:1', '1'], ['a:1', '1'], ['a:1', '1']]);
+  });
+
+  it('an open mark in its own title is refused, also when a heading replaces the title', () => {
+    const marked = source.replace('Toitures', "'{++x++}'");
+    expect(() => one({ text: marked })).toThrow(OpenMarkError);
+    expect(() => one({ text: marked, heading: [plainRun('T3')] })).toThrow(/article a:1/);
+  });
+
+  it('an unreadable article is null', () => {
+    expect(one({ text: source.replace("'1.0'", "'2.0'") })).toBeNull();
+    expect(one({ text: article('a:1', BROKEN), heading: [plainRun('T3')] })).toBeNull();
+  });
+
+  it('the id of the caller stands in the blocks, the gaps and the refusal', () => {
+    const r = one({ id: 'x', text: article('a:1', '## D {#description}\n\n{ref#K} {fill#f1: } ^b1') });
+    expect(new Set([...r!.blocks, ...r!.gaps].map((x) => x.article))).toEqual(new Set(['x']));
+    expect(r!.gaps.map((g) => g.code)).toEqual(['REF_UNKNOWN', 'UNDECIDED']);
+    expect(() => one({ id: 'x', text: article('a:1', '{++x++}') })).toThrow(/article x/);
+  });
+
+  it('references, own unit codes and figures', () => {
+    const body = '## D {#description}\n\n{ref#K} ^b1\n\n![alt](../_media/a.png)\n\n## M {#measure}\n\n- {measure#m1: Surface nette | unit=Stk} ^b2';
+    const r = one({ text: article('a:1', body), refs: new Map([['K', 'NBN 1']]), codes: codesWith({ Stk: 'st' }, {}) })!;
+    expect(r.gaps).toEqual([]);
+    expect(r.blocks.map(text)).toContain('NBN 1');
+    expect(r.blocks.find((b) => b.kind === 'figure')).toMatchObject({ src: '_media/a.png' });
+    expect(text(r.blocks.at(-1)!)).toMatch(/^Unité de mesure : p\n/);
+  });
+
+  it('a level stays between 1 and 9', () => {
+    expect([0, 12].map((level) => first(one({ level }))![0])).toEqual([1, 9]);
+  });
+
+  it('buildDocument gives the blocks and gaps of articleBlocks', () => {
+    const gappy = article('a:1', '## D {#description}\n\n{ref#K} {fill#f1: } ^b1\n\n![alt](../../x.png)');
+    const d = build([art(gappy, { path: 'l/a.fr.md' })]);
+    const a = one({ text: gappy })!;
+    expect(a.gaps.map((g) => g.code)).toEqual(['REF_UNKNOWN', 'UNDECIDED', 'FIGURE_MISSING']);
+    expect([d.blocks, d.gaps]).toEqual([a.blocks, a.gaps]);
+  });
+
+  it('buildDocument takes of an entry only its text, path, level and number', () => {
+    const entry = art(source, { path: 'l/a.fr.md', number: '1' });
+    const stray = { ...entry, mark: '[FR] ', id: 'x', heading: [plainRun('T3')] };
+    expect(build([stray])).toEqual(build([entry]));
+  });
+
+  it('the package also gives the article without its heading', () => {
+    expect(renderArticle(source, { lang: 'fr', refs: new Map(), articleId: 'a:1' }).blocks).toHaveLength(2);
   });
 });
 

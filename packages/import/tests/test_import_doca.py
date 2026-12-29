@@ -116,6 +116,38 @@ def test_a_measurement_in_the_words_it_prints_takes_the_place_of_its_lines(tmp_p
     assert report.articles == 1 and [i for i in validate_tree(out) if i.level == "error"] == []
 
 
+def _tomes(tmp_path: Path, title: str = " Titre") -> Path:
+    """A zip with the tomes T1, T0 and TA, each with one article numbered by the letter of its tome."""
+    path = tmp_path / "tomes.zip"
+    with zipfile.ZipFile(path, "w") as outer:
+        for node, (tome, level) in enumerate([("T1", ""), ("T0", 'start="0"'), ("TA", 'format="UpperLatin"')], 901):
+            (tmp_path / tome).mkdir()
+            one = _fake_doca(tmp_path / tome, "m", "", "QF", level)
+            with zipfile.ZipFile(one) as z:
+                inner = zipfile.ZipFile(io.BytesIO(z.read("T1 Gros oeuvre.doca")))
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w") as z:
+                for name in inner.namelist():
+                    z.writestr(name, inner.read(name).replace(b'id="900"', f'id="{node}"'.encode()))
+            outer.writestr(f"{tome}{title}.doca", buf.getvalue())
+    return path
+
+
+@pytest.mark.parametrize("tomes, order", [(None, ["A", "0", "1"]), (["T1", "TA"], ["A", "1"]), (["T0"], None)])
+def test_the_scheme_holds_the_order_of_the_imported_tomes(tmp_path, tomes, order):
+    out = tmp_path / "out"
+    import_doca(_tomes(tmp_path), out, "01.13", tomes=tomes)
+    scheme = yaml.safe_load((out / "_scheme.yaml").read_text(encoding="utf-8"))
+    assert scheme.get("order") == order and ("order" in scheme) == (order is not None)
+
+
+def test_a_tome_named_by_its_code_alone(tmp_path):
+    out = tmp_path / "out"
+    import_doca(_tomes(tmp_path, title=""), out, "01.13", tomes=["T0", "TA"])
+    scheme = yaml.safe_load((out / "_scheme.yaml").read_text(encoding="utf-8"))
+    assert scheme["order"] == ["A", "0"]
+
+
 def test_a_review_row_names_the_block_of_the_measurement(tmp_path):
     out = tmp_path / "out"
     writer = common.ArticleWriter(out, ImportReport())
