@@ -29,10 +29,11 @@ Every module can be imported by its path:
 | `index-articles` | the article files of a project by `id`, and what does not fit between them and the outline |
 | `meta` | the front matter of a new article, and changes to that of a file that leave every other byte alone |
 | `copy` | copying from a library or another project: the selection, the plan, the place of a new node |
+| `copy-article` | one library article as a project has it: file name, links to its base, place in a lot, references and images |
 | `pairing` | which articles of two sources belong together |
 | `scheme` | the other names of units and natures in a `_scheme.yaml` |
 | `quantities` | the quantity files of a project, their latest lines, and the check of these |
-| `checks`, `issues` | what does not fit between the outline, the articles and the quantities; the codes and their levels |
+| `checks`, `outline-issues`, `issues` | what does not fit between the outline, the articles and the quantities; the codes and their levels |
 | `compare` | an article of a project against the old and the new edition of its base, and a report in Markdown |
 | `locks` | taking, reading and releasing the lock of an article; by its path only (`openspecs-project/locks`) |
 | `keys`, `yaml` | the place of a key among others; YAML as typed values |
