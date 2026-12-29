@@ -1,7 +1,7 @@
 {
   "name": "openspecs-export",
-  "version": "0.2.0",
-  "description": "Writes articles in the OpenSpecs 1.0 format into a Word template",
+  "version": "0.3.0",
+  "description": "Writes articles and projects in the OpenSpecs 1.0 format as Word, and a bill of quantities as Excel",
   "author": "Mattias D'Hooghe (architectesassoc+)",
   "license": "MPL-2.0",
   "private": true,
@@ -42,6 +42,7 @@
     "docx": "9.19.0",
     "fflate": "0.8.4",
     "openspecs-core": "file:../core",
+    "openspecs-project": "file:../project",
     "yaml": "2.9.1"
   },
   "devDependencies": {

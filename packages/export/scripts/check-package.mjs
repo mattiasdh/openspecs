@@ -5,8 +5,9 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-// The package as another program gets it: packed with openspecs-core, installed in an empty folder,
-// read by plain Node, and its program run. Both have to be built.
+// The package as another program gets it: packed with openspecs-core and
+// openspecs-project, installed in an empty folder,
+// read by plain Node, and its program run. All three have to be built.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -18,17 +19,18 @@ const npm = (...args) => execFileSync('npm', args, { cwd: dir, encoding: 'utf8',
 try {
   const pack = (path) => JSON.parse(npm('pack', path, '--json', '--ignore-scripts'))[0];
   const core = pack(join(root, '../core'));
+  const project = pack(join(root, '../project'));
   const { filename, files } = pack(root);
   const names = files.map((f) => f.path);
   for (const f of ['LICENSE', 'README.md', 'dist/index.js', 'dist/index.d.ts', 'dist/cli.js', 'templates/Neutral.docx', 'templates/inter/LICENSE.txt']) {
     if (!names.includes(f)) throw new Error(`not in the package: ${f}`);
   }
-  // openspecs-core is in no registry: its tarball stands for the folder beside this one
+  // these are in no registry: their tarballs stand for the folders beside this one
   writeFileSync(join(dir, 'package.json'), JSON.stringify({
     private: true,
     type: 'module',
-    dependencies: { 'openspecs-core': `file:./${core.filename}`, 'openspecs-export': `file:./${filename}` },
-    overrides: { 'openspecs-core': '$openspecs-core' },
+    dependencies: { 'openspecs-core': `file:./${core.filename}`, 'openspecs-project': `file:./${project.filename}`, 'openspecs-export': `file:./${filename}` },
+    overrides: { 'openspecs-core': '$openspecs-core', 'openspecs-project': '$openspecs-project' },
   }));
   npm('install', '--no-audit', '--no-fund');
   writeFileSync(join(dir, 'use.mjs'), `
