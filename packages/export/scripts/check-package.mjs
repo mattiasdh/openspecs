@@ -7,9 +7,9 @@
 
 // The package as another program gets it: packed with openspecs-core and
 // openspecs-project, installed in an empty folder,
-// read by plain Node, and its program run. All three have to be built.
+// read by plain Node. All three have to be built.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -22,7 +22,7 @@ try {
   const project = pack(join(root, '../project'));
   const { filename, files } = pack(root);
   const names = files.map((f) => f.path);
-  for (const f of ['LICENSE', 'README.md', 'dist/index.js', 'dist/index.d.ts', 'dist/cli.js', 'templates/Neutral.docx', 'templates/inter/LICENSE.txt']) {
+  for (const f of ['LICENSE', 'README.md', 'dist/index.js', 'dist/index.d.ts', 'templates/Neutral.docx', 'templates/inter/LICENSE.txt']) {
     if (!names.includes(f)) throw new Error(`not in the package: ${f}`);
   }
   // these are in no registry: their tarballs stand for the folders beside this one
@@ -40,17 +40,11 @@ try {
     const template = readFileSync(new URL('node_modules/openspecs-export/templates/Neutral.docx', import.meta.url));
     if (checkTemplate(template).length) throw new Error('the neutral template has an issue');
     if (!FIELDS.includes('content')) throw new Error('the fields of a template are not there');
-    // the program runs when it is imported, so it is no module of the package
-    const program = await import('openspecs-export/cli').then(() => 'imported', (e) => e.code);
-    if (program !== 'ERR_PACKAGE_PATH_NOT_EXPORTED') throw new Error('openspecs-export/cli is not closed: ' + program);
     const doc = buildDocument({ code: 'P1', title: 'Test', lang: 'fr', entries: [{ kind: 'heading', level: 1, title: 'A' }] });
     await writeDocx(doc, template, new Map(), { date: '2026-12-28', askUpdate: false });
   `);
   execFileSync(process.execPath, [join(dir, 'use.mjs')], { stdio: 'inherit' });
-  writeFileSync(join(dir, '31.fr.md'), "---\nspec_format: '1.0'\nid: a:1\ncode: '31'\ntitle: Toitures\nlang: fr\n---\n\n## Description {#scope}\n\nTexte. ^b1\n");
-  npm('exec', '--no', '--', 'openspecs-export', '31.fr.md', '-o', 'out.docx');
-  if (!existsSync(join(dir, 'out.docx'))) throw new Error('the program wrote nothing');
-  console.log(`${filename}: the library and the program work from the packed package`);
+  console.log(`${filename}: the library works from the packed package`);
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

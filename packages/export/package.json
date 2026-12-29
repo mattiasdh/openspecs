@@ -22,11 +22,7 @@
     "./*": {
       "types": "./dist/*.d.ts",
       "default": "./dist/*.js"
-    },
-    "./cli": null
-  },
-  "bin": {
-    "openspecs-export": "dist/cli.js"
+    }
   },
   "files": [
     "dist",

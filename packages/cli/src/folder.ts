@@ -8,19 +8,16 @@
 // Reading a folder of articles for the program: which files there are and which are printed, the
 // levels, and what `_references.yaml`, `_scheme.yaml` and the images say. What is left out is told
 // on stderr.
-import { readdirSync, readFileSync, realpathSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, sep } from 'node:path';
 import { compareCodes, inOrder } from 'openspecs-core/order';
 import { codesWith, NATURES, UNITS, type Codes, type TableEntry } from 'openspecs-core/office';
 import type { Gap } from 'openspecs-core/render/types';
 import { META_SCHEMA } from 'openspecs-core/yaml/schema';
 import { parse } from 'yaml';
-import type { Image } from './export/docx.ts';
-import { readImage } from './export/image.ts';
 import { frontText, readFrontMatter } from 'openspecs-core/meta';
-
-/** Nothing can be written; the message says why. */
-export class Refused extends Error {}
+import { readImage, type Image } from 'openspecs-export';
+import { Refused } from './files.ts';
 
 export interface Article { path: string; text: string; id: string; code: string; parent: string }
 
@@ -28,15 +25,6 @@ export interface Article { path: string; text: string; id: string; code: string;
 export interface Input { folder: string; files: string[]; given: boolean }
 
 const slashed = (p: string): string => p.split(sep).join('/');
-
-/** The `.md` files of `folder` and its subfolders, without those that start with `_` or `.`; links are not followed to folders. */
-export function markdownFiles(folder: string): string[] {
-  return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(folder, entry.name);
-    if (entry.isDirectory()) return /^[_.]/.test(entry.name) ? [] : markdownFiles(path);
-    return entry.name.endsWith('.md') ? [path] : [];
-  }).sort();
-}
 
 /** The deepest folder that holds all of `folders`. */
 export function commonFolder(folders: readonly string[]): string {
@@ -48,7 +36,7 @@ export function commonFolder(folders: readonly string[]): string {
 }
 
 /** Whether the existing file `path`, with its links followed, lies outside `root`. */
-function leadsOutside(root: string, path: string): boolean {
+export function leadsOutside(root: string, path: string): boolean {
   const to = relative(realpathSync(root), realpathSync(path));
   return isAbsolute(to) || to.split(sep)[0] === '..';
 }
