@@ -11,6 +11,9 @@ export { articleBlocks, buildDocument, openMarks, type ArticleInput, type DocBlo
 export { projectDocument, projectDocumentSteps, projectMarks, type ProjectInput } from './render/project.ts';
 export { OpenMarkError, renderArticle, type TitleOwner } from './render/article.ts';
 export { isUnsettled, textDiffers, type TextDiffers } from './measure-text.ts';
+export { billOfQuantities, type Bill, type BillRow } from './bill.ts';
+export { EPROCUREMENT_HEADER, eprocurementRows, eprocurementXlsx } from './export/eprocurement.ts';
+export { writeSheet } from './export/xlsx.ts';
 export { writeDocx, type Image } from './export/docx.ts';
 export { readImage } from './export/image.ts';
 export { checkTemplate, type TemplateIssue, type TemplateRefusal } from './template/check.ts';
