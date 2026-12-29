@@ -118,7 +118,7 @@ An article may start with a block of YAML between two lines of three hyphens. Th
 
 - It has one level. A value is a text, `true` or `false`, or a list of texts. No other value is given a type: `32.10` stays the text 32.10, and `yes` is the text yes. An empty value is the empty text. A writer puts quotes around a text that YAML would read as another type, such as a number: Obsidian rewrites an unquoted `32.10` as `32.1` when someone edits any property.
 - A key that OpenSpecs does not know is kept as written, in its place.
-- A nested value is kept as written and gives the warning `W-FRONT-NESTED`.
+- A nested value (a mapping, or a list that holds a list or a mapping) is kept as written and gives the warning `W-FRONT-NESTED`. It is not read: the key counts as holding no text, and *ready* asks for text where the format names the key (`E-FRONT`).
 - A key given twice, or text that looks like a mapping and is no valid YAML, is the error `E-PARSE`.
 - A first block between hyphens that holds no mapping is ordinary Markdown: a rule, and text.
 
@@ -144,7 +144,7 @@ A minor version of the format (`"1.1"`) is read as 1.0. Another major version is
 
 ### 3.1 Element codes
 
-`classifications` holds any number of codes, of one system or of several, and one code may stand on any number of articles. The relation between building elements and articles is therefore many to many. Each entry is one text between quotes: without them YAML reads a mapping, which gives `E-FORMAT`.
+`classifications` holds any number of codes, of one system or of several, and one code may stand on any number of articles. The relation between building elements and articles is therefore many to many. Each entry is one text between quotes: without them YAML reads a mapping, a nested value (`W-FRONT-NESTED`), which *ready* refuses (`E-FRONT`).
 
 ```yaml
 classifications:
@@ -844,7 +844,6 @@ Two readings of this format are not documented by Obsidian. That a single `~x~` 
 
 - `spec_format` holds a major and a minor number. A minor version adds, and does not change the meaning of a file that was valid. A program that knows 1.0 reads every 1.x, and keeps what it does not know.
 - A major version may change meanings. A program refuses a major version that it does not know.
-- In the front matter, `project`, `base`, `translates` or `source` as a mapping, a key `measure`, or `classifications` as mappings gives `E-FORMAT`.
 - LF and CRLF line ends are both read, and mean the same. An editor keeps those of the file. A tool that generates files may write LF.
 
 ## 15. Sources

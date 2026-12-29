@@ -11,7 +11,7 @@
 // a byte order mark. Each change checks that its result reads back to the value asked for; if not, it
 // throws instead of returning a broken file. Reading it is the work of `openspecs-core/meta`.
 import { isMap, isNode, isScalar, parseDocument } from 'yaml';
-import { ArticleMetaError, isOldFormat, readFrontMatter, unknownMajor } from 'openspecs-core/meta';
+import { ArticleMetaError, readFrontMatter, unknownMajor } from 'openspecs-core/meta';
 import { dumpYaml, yamlString, type YamlValue } from 'openspecs-core/yaml/pyyaml';
 import { META_SCHEMA } from 'openspecs-core/yaml/schema';
 import { placeOf } from './keys.ts';
@@ -32,7 +32,7 @@ export const KNOWN_KEYS: readonly string[] = [...FIRST, ...LINK_KEYS.translates,
 export const isKeyOf = (link: keyof typeof LINK_KEYS | 'source', key: string): boolean =>
   (link === 'source' ? key.startsWith('source_') : (LINK_KEYS[link] as readonly string[]).includes(key));
 
-/** Front matter that is not that of format 1.x (E-FORMAT): the article is not read or changed. */
+/** An article of another major version of the format (E-FORMAT): the article is not read or changed. */
 export class ArticleFormatError extends ArticleMetaError {
   override name = 'ArticleFormatError';
   constructor() {
@@ -40,8 +40,8 @@ export class ArticleFormatError extends ArticleMetaError {
   }
 }
 
-/** Whether front matter is that of format 1.x, as the check E-FORMAT has it; none at all is. */
-export const isReadFormat = (meta: Record<string, unknown> | null): boolean => !isOldFormat(meta) && !unknownMajor(meta);
+/** Whether front matter is read, as the check E-FORMAT has it: only another major version is not; none at all is. */
+export const isReadFormat = (meta: Record<string, unknown> | null): boolean => !unknownMajor(meta);
 
 /** The keys in writing order: the known ones, then `source_*`, then the others as they come. */
 function orderedMeta(meta: Record<string, unknown>): Record<string, unknown> {

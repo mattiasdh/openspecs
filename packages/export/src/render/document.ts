@@ -13,7 +13,7 @@ import { NotationError } from 'openspecs-core/notation/notation';
 import type { Codes } from 'openspecs-core/office';
 import { mdPlain, mergeRuns, plainRun, pyTrim, titleRuns } from 'openspecs-core/render/runs';
 import type { Block, Gap, Run } from 'openspecs-core/render/types';
-import { frontText, readFrontMatter } from 'openspecs-core/meta';
+import { frontText, readFrontMatter, textOf } from 'openspecs-core/meta';
 import { OpenMarkError, renderArticle, type TitleOwner } from './article.ts';
 
 /**
@@ -51,7 +51,7 @@ const body = (text: string): string => splitFrontMatter(text.replace(/\r\n?/g, '
 /** The title in the front matter of an article file; '' when there is none to read. */
 function frontTitle(text: string): string {
   try {
-    return String(readFrontMatter(text)?.title ?? '');
+    return textOf(readFrontMatter(text)?.title);
   } catch {
     return ''; // such a file is not printed
   }

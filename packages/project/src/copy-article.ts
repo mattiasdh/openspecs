@@ -7,7 +7,7 @@
 
 // One article of a library as a project gets it: the name and text of its files, its place in the outline,
 // the references that it cites and the images that it links to. Pure: the program reads and writes the files.
-import { ArticleMetaError, readFrontMatter } from 'openspecs-core/meta';
+import { ArticleMetaError, readFrontMatter, textOf } from 'openspecs-core/meta';
 import { notationText } from 'openspecs-core/model/blocks';
 import { allBlocks, parseDoc } from 'openspecs-core/model/doc';
 import { parseRef } from 'openspecs-core/notation/constructs';
@@ -26,8 +26,6 @@ export function projectFileName(name: string, scheme: string): string {
   const prefix = scheme.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   return !prefix || name.startsWith(`${prefix}-`) ? name : `${prefix}-${name}`;
 }
-
-const textOf = (v: unknown): string => (v === null || v === undefined ? '' : String(v));
 
 /**
  * A library article as the project `project` (its code) has it in `lot`: with the links to its base and its project in

@@ -42,26 +42,18 @@ export function readFrontMatter(text: string): Record<string, unknown> | null {
   return meta as Record<string, unknown>;
 }
 
+/** A front matter value as text; '' for none, and for a list or mapping: what is nested is kept, and not read. */
+export const textOf = (v: unknown): string => (v === null || v === undefined || typeof v === 'object' ? '' : String(v));
+
 /** A front matter entry as text; '' when it is missing, a list, or the front matter cannot be read. */
 export function frontText(text: string, key: string): string {
   try {
-    const v = readFrontMatter(text)?.[key];
-    return v === undefined || v === null || typeof v === 'object' ? '' : String(v);
+    return textOf(readFrontMatter(text)?.[key]);
   } catch {
     return '';
   }
 }
 
-const isMapping = (v: unknown): boolean => typeof v === 'object' && v !== null && !Array.isArray(v);
-
-/** Whether front matter holds what format 1.0 refuses (section 14): nested links, a `measure` key, classifications as mappings. */
-export function isOldFormat(meta: Record<string, unknown> | null): boolean {
-  if (!meta) return false;
-  return ['project', 'base', 'translates', 'source'].some((k) => isMapping(meta[k]))
-    || 'measure' in meta
-    || (Array.isArray(meta.classifications) && meta.classifications.some(isMapping));
-}
-
-/** Whether front matter names a major version of the format other than 1. */
+/** Whether front matter names a major version of the format other than 1. A `spec_format` that is no text names none that is read. */
 export const unknownMajor = (meta: Record<string, unknown> | null): boolean =>
-  !!meta && meta.spec_format !== undefined && !/^1(?:\.\d+)*$/.test(String(meta.spec_format));
+  !!meta && meta.spec_format !== undefined && !/^1(?:\.\d+)*$/.test(textOf(meta.spec_format));

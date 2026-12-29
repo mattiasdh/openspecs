@@ -26,7 +26,7 @@
 // variants marked as added are left out of the values. A default (`*`) is content of the base. A run of
 // blanks counts as one.
 import { resolveCritic, scanOpener } from 'openspecs-core/critic';
-import { readFrontMatter } from 'openspecs-core/meta';
+import { readFrontMatter, textOf } from 'openspecs-core/meta';
 import { calloutOf, isEmptyCallout, notationText, type Quote } from 'openspecs-core/model/blocks';
 import { isDiv, parseDoc, type Doc, type DocBlock, type DocDiv } from 'openspecs-core/model/doc';
 import { parseConstruct, parseLink, writeMeasurement, type Construct, type PropModel } from 'openspecs-core/notation/constructs';
@@ -336,7 +336,7 @@ function elements(d: Doc, names: ReadonlyMap<DocBlock, string>): Map<string, str
     if (!out.has(path)) out.set(path, value);
   };
   const meta = d.fm ? readFrontMatter(`---\n${d.fm}\n---\n`) : null;
-  if (meta && 'title' in meta) put('meta.title', blanks(String(meta.title ?? '')));
+  if (meta && 'title' in meta && (meta.title === null || typeof meta.title !== 'object')) put('meta.title', blanks(textOf(meta.title)));
   for (const { key, rubric } of keyed(d)) {
     put(`rubric:${key}.title`, blanks(rubric.title));
     let shown: Quote | undefined; // the callout of the block before

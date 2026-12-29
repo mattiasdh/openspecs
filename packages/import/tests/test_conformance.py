@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from openspecs_import.article import Article, ArticleError, Block, Div, ensure_block_ids, has_nested_front_matter, new_id, new_measure_id, parse_article, write_article
+from openspecs_import.article import Article, ArticleError, Block, Div, ensure_block_ids, new_id, new_measure_id, parse_article, write_article
 from openspecs_import.critic import find_marks, resolve
 from openspecs_import.inline import CriticError, iter_segments
 from openspecs_import.measure_text import differences
@@ -339,14 +339,6 @@ def test_frontmatter_values(name):
     a = parse_article(text)
     assert a.meta == exp["meta"] and list(map(repr, a.meta.values())) == [repr(exp["meta"][k]) for k in a.meta]
     assert write_article(a) == text
-
-
-@pytest.mark.parametrize("name", FRONTMATTER)
-def test_frontmatter_reading(name):
-    text, exp = _case("frontmatter", name)
-    meta = parse_article(text).meta
-    assert meta == exp["meta"]
-    assert has_nested_front_matter(meta) == exp["old"]
 
 
 @pytest.mark.parametrize("name", FRONTMATTER)

@@ -45,7 +45,7 @@ export type ProjectWarning =
   | { kind: 'unreadable-file'; rel: string; reason: string }
   /** An article file whose front matter has no `id`: it belongs to no article. */
   | { kind: 'no-id-file'; rel: string }
-  /** An article whose front matter is not that of format 1.x (E-FORMAT): its text is not read. */
+  /** An article whose `spec_format` is of another major version (E-FORMAT): its text is not read. */
   | { kind: 'format-file'; rel: string }
   /** `kept`: the file of the same article and language that is used. */
   | { kind: 'duplicate-file'; id: string; rel: string; kept: string };

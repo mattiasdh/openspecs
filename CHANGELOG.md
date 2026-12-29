@@ -23,6 +23,7 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 
 ### Changed
 
+- **Format 1.0**: front matter with a nested value is no longer refused (`E-FORMAT`), whatever its key: it gives `W-FRONT-NESTED`, is kept and is not read. `E-FORMAT` is for another major version only. In the conformance cases of `frontmatter/`, the field `old` is gone.
 - **openspecs-export 0.2.0**: the program prints the top level in the `order` of `_scheme.yaml`, and codes are compared part by part, as section 11 of the format says.
 
 ### Removed

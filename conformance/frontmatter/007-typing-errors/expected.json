@@ -11,7 +11,6 @@
     "clasifications": ["SfB: (27)"],
     "base_editon": "01.13"
   },
-  "old": false,
   "readable": [],
   "ready": ["W-FRONT-TYPO"],
   "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\nclasifications:\n- 'SfB: (27)'\nbase_editon: '01.13'\n---\n"

@@ -8,6 +8,7 @@
 // The bill of quantities of a project as data: a row for each lot, section and article of the outline, and
 // what is wrong or missing. What is not certain stays empty and has an issue. It knows nothing of a file format:
 // a layout, such as that of e-Procurement, prints the rows.
+import { textOf as metaText } from 'openspecs-core/meta';
 import { eachMeasure, isLumpSum, keysOf, measureUse } from 'openspecs-core/measure';
 import { ArticleError } from 'openspecs-core/model/blocks';
 import { allBlocks, parseDoc, type Doc } from 'openspecs-core/model/doc';
@@ -133,7 +134,7 @@ export function billOfQuantities(p: Outline, index: ArticleIndex, read: (rel: st
       return;
     }
     const docs = new Map(entry.files.map(({ rel, lang }) => [rel, otherFormat.has(rel) ? 'it is not in format 1.x' : readArticle(textOnce(rel), id, lang, codes)]));
-    row.code = oneLine(String(entry.meta.base_code ?? ''));
+    row.code = oneLine(metaText(entry.meta.base_code));
     for (const { rel, lang } of entry.files) {
       const doc = docs.get(rel)!;
       const title = titleText(entry.title[lang] ?? '', id);

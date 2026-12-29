@@ -10,7 +10,6 @@
     "main_lang": "fr",
     "classifications": ["Autre: 12"]
   },
-  "old": false,
   "readable": [],
   "ready": ["E-CLASS"],
   "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\nclassifications:\n- 'Autre: 12'\n---\n"

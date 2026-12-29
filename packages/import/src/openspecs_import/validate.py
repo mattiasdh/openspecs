@@ -27,7 +27,7 @@ from typing import Iterator
 
 import yaml
 
-from .article import (KNOWN_KEYS, Article, ArticleError, Block, Quote, format_error, parse_article, segments_of,
+from .article import (KNOWN_KEYS, Article, ArticleError, Block, Quote, format_error, is_nested, parse_article, segments_of,
                       split_article)
 from .blocks import _BLOCK_ID
 from .critic import broken_marks, find_marks, resolve_body, review_label, split_front
@@ -56,10 +56,6 @@ def _hash(path: Path) -> str:
 # --- readable -----------------------------------------------------------------------
 
 
-def _is_nested(value) -> bool:
-    return isinstance(value, dict) or isinstance(value, list) and any(isinstance(x, (dict, list)) for x in value)
-
-
 def _div_lines(a: Article) -> Iterator[tuple[int | None, str]]:
     """``(line, text)`` of the lines starting ``:::`` that are ordinary text."""
     for b in a.blocks():
@@ -80,7 +76,7 @@ def _read(path: Path) -> tuple[Article | None, str, list[Issue]]:
     except (ValueError, OSError) as e:
         return None, "", [Issue(path, "E-PARSE", _first_line(e), line=getattr(e, "line", None))]
     for k, v in meta.items():
-        if _is_nested(v):
+        if is_nested(v):
             out.append(Issue(path, "W-FRONT-NESTED", f"front-matter key '{k}' holds a nested value: kept, not read"))
     head, body = split_front(text)
     line, at = head.count("\n") + 1, 0
@@ -543,7 +539,7 @@ def _manual_check(arts: list[Article]) -> list[Issue]:
 def measure_languages(arts: list[Article], scheme: Scheme) -> list[Issue]:
     """E-MEASURE-LANG, once: the language files of one article (the main one first) lead to different measurements in
     use, or to one with another unit or nature. The text would say one thing and the quantities another."""
-    used = {a.meta.get("lang") or "?": (m.id, *keys_of(m, scheme)) if (m := in_use(a)) else None for a in arts}
+    used = {str(a.meta.get("lang") or "?"): (m.id, *keys_of(m, scheme)) if (m := in_use(a)) else None for a in arts}
     if len(set(used.values())) < 2:
         return []
     said = "; ".join(f"{lang}: {' '.join(filter(None, u)) if u else 'none'}" for lang, u in used.items())

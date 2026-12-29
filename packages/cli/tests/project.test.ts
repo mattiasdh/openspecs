@@ -238,3 +238,14 @@ describe('eprocurement', () => {
     expect(existsSync(at('o.xlsx'))).toBe(false);
   });
 });
+
+it('an article with nested values is worked on, and keeps them', () => {
+  const nested = 'x-totem:\n  element: toiture\nmeasure:\n- {unit: m2}\nx-more: [{system: SfB}]\n';
+  project();
+  edit(ARTICLE, '\n---\n', `\n${nested}---\n`);
+  for (const [command, ...rest] of [['outline'], ['renumber'], ['docx', '-o', 'o.docx'], ['eprocurement', '-o', 'o.xlsx']]) {
+    const r = run(command!, 'p', ...rest);
+    expect([command, r.status, r.stderr]).toEqual([command, 0, '']);
+  }
+  expect(read(ARTICLE)).toContain(nested);
+});

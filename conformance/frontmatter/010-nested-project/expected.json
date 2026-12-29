@@ -9,8 +9,7 @@
     "main_lang": "fr",
     "project": {"code": "P001", "spec": "lot-01", "number": "4.2.3", "number_manual": true, "status": "wip"}
   },
-  "old": true,
-  "readable": ["E-FORMAT"],
-  "ready": [],
-  "written": null
+  "readable": ["W-FRONT-NESTED"],
+  "ready": ["E-FRONT"],
+  "written": "---\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\nproject:\n  code: P001\n  spec: lot-01\n  number: 4.2.3\n  number_manual: true\n  status: wip\n---\n"
 }

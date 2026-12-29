@@ -64,12 +64,11 @@ from .writer import write_body
 
 __all__ = [
     "Article", "ArticleError", "Block", "Div", "KNOWN_KEYS", "Quote", "Rubric", "SPEC_FORMAT", "check_format", "ensure_block_ids", "new_id", "new_measure_id",
-    "format_error", "front_matter", "has_nested_front_matter", "load_article", "parse_article", "read_front_matter",
+    "format_error", "front_matter", "load_article", "parse_article", "read_front_matter",
     "read_yaml", "save_article", "segments_of", "split_article", "write_article",
 ]
 
 SPEC_FORMAT = "1.0"
-NESTED = "front matter that is not of format 1.0: a link as a mapping, a key 'measure' or classifications as mappings"
 
 KNOWN_KEYS = (
     "spec_format", "id", "scheme", "edition", "code", "parent", "title", "kind", "lang", "main_lang", "classifications",
@@ -131,18 +130,13 @@ def segments_of(b: Block) -> list[Segment]:
 # --- front matter -----------------------------------------------------------------
 
 
-def has_nested_front_matter(meta: dict) -> bool:
-    """Whether front matter has a form that format 1.0 does not have: a link as a mapping, a ``measure`` key, or
-    classifications as mappings."""
-    classes = meta.get("classifications")
-    return (any(isinstance(meta.get(k), dict) for k in ("project", "base", "translates", "source")) or "measure" in meta
-            or isinstance(classes, list) and any(isinstance(c, dict) for c in classes))
+def is_nested(value) -> bool:
+    """Whether a front matter value has more than one level: kept as written, and not read."""
+    return isinstance(value, dict) or isinstance(value, list) and any(isinstance(x, (dict, list)) for x in value)
 
 
 def format_error(meta: dict) -> str | None:
-    """Why an article with this front matter is not read: nested front matter, or another major version."""
-    if has_nested_front_matter(meta):
-        return NESTED
+    """Why an article with this front matter is not read: another major version."""
     version = meta.get("spec_format", SPEC_FORMAT)
     if not (isinstance(version, str) and re.fullmatch(r"1(?:\.\d+)*", version)):
         return f"spec_format {version!r} is not read, only 1.x"
@@ -150,7 +144,7 @@ def format_error(meta: dict) -> str | None:
 
 
 def check_format(meta: dict) -> None:
-    """``ArticleError`` for front matter in a format that is not read."""
+    """``ArticleError`` for front matter of another major version of the format."""
     if why := format_error(meta):
         raise ArticleError(why, 1)
 

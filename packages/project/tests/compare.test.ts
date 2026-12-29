@@ -59,3 +59,9 @@ describe('reportMarkdown', () => {
   });
   it('says so when nothing differs', () => expect(reportMarkdown([], 'Slope')).toMatch(/No differences\.\n$/));
 });
+
+it('a nested title is no title', () => {
+  const article = "---\nspec_format: '1.0'\ntitle: {fr: Porte}\n---\n\nTexte. ^b1\n";
+  const doc = readRejected(article);
+  expect(threeWay(doc, doc, doc).map((c) => c.path)).toEqual(['rubric:?1.title', 'block:b1']);
+});

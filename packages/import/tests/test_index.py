@@ -100,6 +100,17 @@ def test_index_missing_front_matter_key_names_the_file(tmp_path):
         build_index(lib)
 
 
+def test_index_does_not_read_a_nested_value(tmp_path):
+    lib = tmp_path / "lib"
+    lib.mkdir()
+    head = "---\nid: x\ncode: '1'\ntitle: T\n"
+    (lib / "a.fr.md").write_text(head + "lang: {a: b}\nkind: [{a: b}]\n---\n\nT\n", encoding="utf-8")
+    assert rows_of(build_index(lib))[1] == ["1", "x", "", "fr", "T", "a.fr.md"]
+    (lib / "a.fr.md").write_text("---\nid: x\ncode: '1'\ntitle: {a: b}\n---\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="a.fr.md: front matter lacks title"):
+        build_index(lib)
+
+
 @needs_zip
 def test_index_columns_and_paths(tmp_path):
     out = tmp_path / "t7"

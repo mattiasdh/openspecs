@@ -94,6 +94,12 @@ describe('e-Procurement', () => {
     ]);
     expect(cells[0]).toEqual(EPROCUREMENT_HEADER);
   });
+  it('reads no nested value as text', () => {
+    const { cells, issues } = bill({ edit: (t) => t.replace('base_code: 26.41', 'base_code: {a: b}\nx-a: [{b: c}]\nproject: {code: P1}') });
+    expect(cells[3]![1]).toBeNull();
+    expect(cells[3]![4]).toBe('Béton de pente');
+    expect(issues).toEqual([]);
+  });
   it('PM has dashes', () => {
     const { cells, issues } = bill({ edit: measured('PM'), quantities: [] });
     expect(cells[3]!.slice(7)).toEqual(['PM', '-', '-', '-']);

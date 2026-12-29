@@ -9,8 +9,7 @@
     "main_lang": "fr",
     "measure": [{"unit": "m2", "nature": "QF", "code": "Surface nette"}]
   },
-  "old": true,
-  "readable": ["E-FORMAT"],
-  "ready": [],
-  "written": null
+  "readable": ["W-FRONT-NESTED"],
+  "ready": ["E-FRONT"],
+  "written": "---\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\nmeasure:\n- unit: m2\n  nature: QF\n  code: Surface nette\n---\n"
 }

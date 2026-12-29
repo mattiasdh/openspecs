@@ -17,7 +17,6 @@
     "x-g": true,
     "x-h": ["off", true, "1.5"]
   },
-  "old": false,
   "readable": [],
   "ready": [],
   "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\nx-a: 'on'\nx-b: 'True'\nx-c: '~'\nx-d: 'null'\nx-e: 'No'\nx-f: ''\nx-g: true\nx-h:\n- 'off'\n- true\n- '1.5'\n---\n"

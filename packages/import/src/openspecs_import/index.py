@@ -15,7 +15,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-from .article import ArticleError, read_front_matter
+from .article import ArticleError, is_nested, read_front_matter
 from .validate import article_files
 
 HEADER = ["code", "id", "kind", "lang", "title", "path"]
@@ -23,14 +23,15 @@ INDEX_NAME = "_index.csv"
 
 
 def _front_matter(path: Path) -> dict:
-    """The front matter of an article file, whatever its format."""
+    """The front matter of an article file, whatever its format, without what is not read: nested values.
+    ``spec_format`` stays, so that a value of it that is no version is told."""
     try:
         meta = read_front_matter(path)
     except ArticleError as e:
         raise ValueError(f"{path.name}: {e}") from None
     if meta is None:
         raise ValueError(f"{path.name}: no front matter (a mapping between two lines '---')")
-    return meta
+    return {k: v for k, v in meta.items() if k == "spec_format" or not is_nested(v)}
 
 
 def _cell(value) -> str:

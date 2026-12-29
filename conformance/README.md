@@ -150,11 +150,9 @@ codes `E-PARSE`, `E-CRITIC`, `E-FORMAT` and `E-RUBRIC` of `readable` in `markdow
 - `<NNN-slug>/input.md`: an article with one rubric and one block. Reading then writing it gives it
   back byte for byte, whatever its front matter.
 - `<NNN-slug>/expected.json`: `meta` (the values as read: text, `true`/`false`, a list of texts; a
-  nested value as nested), `old` (the front matter has a key in a form
-  that gives `E-FORMAT`, section 14 of the format), `readable` and `ready` (as in
+  nested value as nested, and kept), `readable` and `ready` (as in
   `markdown/`, front matter codes included), and `written`: the whole text of a **new** article
-  that has `meta` and no rubric, that is the front matter in canonical order and quoting; `null`
-  for a file with such a key, which is never written.
+  that has `meta` and no rubric, that is the front matter in canonical order and quoting.
 
 ## `ids/`: the ids of what is new
 

@@ -9,8 +9,7 @@
     "main_lang": "fr",
     "classifications": [{"system": "SfB", "code": "(27)"}]
   },
-  "old": true,
-  "readable": ["E-FORMAT"],
-  "ready": [],
-  "written": null
+  "readable": ["W-FRONT-NESTED"],
+  "ready": ["E-FRONT"],
+  "written": "---\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\nclassifications:\n- system: SfB\n  code: (27)\n---\n"
 }

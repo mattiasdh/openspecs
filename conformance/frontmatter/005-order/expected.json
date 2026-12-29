@@ -22,7 +22,6 @@
     "x-b": "b",
     "x-a": "a"
   },
-  "old": false,
   "readable": [],
   "ready": [],
   "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\nparent: '01'\ntitle: Porte\nkind: article\nlang: fr\nmain_lang: fr\nproject: P1\nproject_lot: lot-01\nproject_status: wip\nbase_scheme: CCTB\nbase_edition: '01.13'\nbase_code: 31.12.2\nbase_id: cctb:147355\nsource_tome: T3\nsource_doca_node: '147355'\nx-b: b\nx-a: a\n---\n"

@@ -10,8 +10,7 @@
     "main_lang": "fr",
     "base": {"scheme": "CCTB", "code": "31.12.2"}
   },
-  "old": true,
-  "readable": ["E-FORMAT"],
+  "readable": ["W-FRONT-NESTED"],
   "ready": [],
-  "written": null
+  "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\nbase:\n  scheme: CCTB\n  code: 31.12.2\n---\n"
 }

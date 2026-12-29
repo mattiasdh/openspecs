@@ -239,7 +239,8 @@ class _Printer:
     without a choice, with their rubric."""
 
     def __init__(self, a: Article, scheme, refs: dict, mode: str, lang: str | None):
-        lang = lang or (a.meta.get("lang") if isinstance(a.meta, dict) else None) or "fr"
+        own = a.meta.get("lang") if isinstance(a.meta, dict) else None
+        lang = lang or (own if isinstance(own, str) else None) or "fr"
         self.a = a
         self.ctx = RenderContext(mode, lang, scheme, refs or {}, {p.id: p for p in a.props()})
         self.pairs: list[Printed] = []

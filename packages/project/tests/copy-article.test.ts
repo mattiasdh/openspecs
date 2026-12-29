@@ -64,6 +64,14 @@ Selon {ref#EN-1} et \`{ref#NO}\`. ^b1
     expect(copy.endsWith('---\n\nTexte.\n')).toBe(true);
   });
 
+  it('reads no nested value as text, and keeps it', () => {
+    const copy = articleCopy('---\nid: demo:1\nscheme: {a: b}\ncode: [[x]]\nspec_format: \'1.0\'\nmeasure: {unit: m2}\n---\n', { project: 'P1', lot: 'l', commit: '' });
+    expect(copy).toContain("base_scheme: ''\nbase_edition: ''\nbase_code: ''\n");
+    expect(copy).toContain('scheme: {a: b}\ncode: [[x]]\n');
+    expect(copy).toContain('measure: {unit: m2}\n');
+    expect(() => articleCopy('---\nid: {a: b}\n---\n', { project: 'P1', lot: 'l', commit: '' })).toThrow("no 'id'");
+  });
+
   it('refuses a text without front matter, without id, or in another format', () => {
     const to = { project: 'P1', lot: 'l', commit: '' };
     expect(() => articleCopy('Texte.\n', to)).toThrow('no front matter');

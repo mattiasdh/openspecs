@@ -46,8 +46,13 @@ describe('setMeta', () => {
   it('does not touch front matter whose keys do not each stand on a line', () => {
     expect(() => setMeta('---\n{id: aa:1, title: Porte}\n---\n', { title: 'x' })).toThrow(/without rewriting/);
   });
+  it('keeps nested values as they are written, also when the key beside them changes or a text takes their place', () => {
+    const nested = "---\nid: aa:1\ntitle: Porte\nproject:\n  code: P1 # old\n  list: [1, {a: b}]\nx-a:\n- {b: 1}\n---\n\nTexte.\n";
+    expect(setMeta(nested, { title: 'Fenêtre' })).toBe(nested.replace('Porte', 'Fenêtre'));
+    expect(setMeta(nested, { lang: 'fr' })).toContain("  code: P1 # old\n  list: [1, {a: b}]\nx-a:\n- {b: 1}\n");
+    expect(setMeta(nested, { project: 'P2' })).toBe(nested.replace('project:\n  code: P1 # old\n  list: [1, {a: b}]', 'project: P2'));
+  });
   it('does not touch an article that is not in format 1.x', () => {
-    expect(() => setMeta('---\nproject:\n  code: P1\n---\n', { title: 'x' })).toThrow(ArticleFormatError);
     expect(() => setMeta("---\nspec_format: '2.0'\n---\n", { title: 'x' })).toThrow(ArticleFormatError);
   });
 });
