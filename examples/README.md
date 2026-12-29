@@ -3,8 +3,10 @@
 | Folder | Content |
 |---|---|
 | [`library/`](library/) | a model article in French (original) and Dutch (translation), with its scheme |
-| [`project/`](project/) | the French article completed for a project: wood fibre chosen, thickness entered, optional paragraph retained, and the codes of two element types of the BIM model added |
+| [`project/`](project/) | a project in French of two lots: the article completed for it (wood fibre chosen, thickness entered, optional paragraph retained, and the codes of two element types of the BIM model added), an article of the project's own, the outline `_project.yaml` and a quantity file in `quantities/` |
 
-The clause was written for this repository and serves to illustrate the notation. It is not a specification for use.
+The clauses were written for this repository and serve to illustrate the notation. They are not a specification for use.
 
 Each folder has its own `_scheme.yaml`, so check them separately, from `packages/import`: `uv run openspecs-import check ../../examples/library --profile be`.
+
+The program `openspecs` (`packages/cli`, built with `npm run build`) can be tried on the project, from `packages/cli`: `node dist/openspecs.mjs outline ../../examples/project`, and likewise `quantities`, `marks`, `docx ... -o specification.docx` and `eprocurement ... -o quantities.xlsx`. `renumber`, `ids`, `resolve` and `lock` may write in the folder: try them on a copy. `copy` takes an article of `library/` into a project, and `compare` sets two versions of it beside the article of the project.

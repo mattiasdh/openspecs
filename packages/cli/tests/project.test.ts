@@ -8,7 +8,7 @@
 import { strFromU8, unzipSync } from 'fflate';
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { all, ARTICLE, at, edit, file, library, lockedBy, OUTLINE, project, quantity, read, run } from './program.ts';
+import { all, ARTICLE, at, edit, example, file, library, lockedBy, OUTLINE, project, quantity, read, run } from './program.ts';
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 /** The text cells of the sheet by address, and the numbers. */
@@ -248,4 +248,23 @@ it('an article with nested values is worked on, and keeps them', () => {
     expect([command, r.status, r.stderr]).toEqual([command, 0, '']);
   }
   expect(read(ARTICLE)).toContain(nested);
+});
+
+it('every command of a project has something to do on the example project, and finds nothing wrong', () => {
+  example();
+  library();
+  const before = all();
+  const commands = [['outline', 'ex'], ['renumber', 'ex'], ['quantities', 'ex'], ['marks', 'ex'], ['docx', 'ex', '-o', 'o.docx'], ['eprocurement', 'ex', '-o', 'o.xlsx'],
+    ['compare', 'lib/26-41.fr.md', 'lib/26-41.fr.md', 'ex/lot-01/demo-26-41.fr.md'], ['copy', 'lib/26-41.fr.md', 'new', '--lot', 'lot-01', '--code', 'NEW']];
+  const out = commands.map((args) => {
+    const r = run(...args);
+    expect([args[0], r.status, r.stderr]).toEqual([args[0], 0, '']);
+    return r.stdout;
+  });
+  expect(out[0]).toContain('\n2 Parachèvement (lot-02)\n');
+  expect(out[1]).toBe('1.1.1\tdemo:26-41\n2.1.1\texample:1\n2 articles numbered\n');
+  expect(out[2]).toBe('3 quantity lines\n0 errors, 0 warnings\n');
+  expect(out[4]).toBe('o.docx written, 0 gaps\n');
+  expect(out[5]).toBe('o.xlsx written\n0 errors, 0 warnings\n');
+  for (const [path, bytes] of Object.entries(before)) expect([path, all()[path]]).toEqual([path, bytes]);
 });

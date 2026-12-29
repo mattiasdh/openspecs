@@ -45,7 +45,7 @@ The insulation consists of {choice#c1 sel=o2: o1=mineral wool | o2=wood fibre}, 
 
 Exported, the clause reads: *The insulation consists of wood fibre, with a thickness of 160 mm.*
 
-The notation also covers variants and optional paragraphs, properties with their test standard, normative references, measurements and review marks. The [`examples`](examples/) folder contains a complete article in French and Dutch, and the same article completed for a project.
+The notation also covers variants and optional paragraphs, properties with their test standard, normative references, measurements and review marks. The [`examples`](examples/) folder contains a complete article in French and Dutch, and a small project that uses it, with its outline and quantities.
 
 ## Contents
 

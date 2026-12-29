@@ -1,0 +1,22 @@
+spec_format: '1.0'
+code: EXAMPLE
+title: Projet d'exemple
+languages:
+- fr
+lots:
+- key: lot-01
+  title:
+    fr: Enveloppe
+  children:
+  - title:
+      fr: Isolation thermique
+    children:
+    - article: demo:26-41
+- key: lot-02
+  title:
+    fr: Parachèvement
+  children:
+  - title:
+      fr: Peintures intérieures
+    children:
+    - article: example:1

@@ -79,12 +79,15 @@ x-previous: 'yes'
 `.replace('{plan: 2}', '\n  plan: 2').replace('x-phase: \n', 'x-phase:\n').replace('[1, 1.10]', "\n    - 1\n    - '1.10'").replace('x-note: \n', 'x-note:\n');
 export const ARTICLE = 'p/lot-01/demo-26-41.fr.md';
 export function project(outline = OUTLINE): void {
-  cpSync(join(EXAMPLES, 'project'), at('p'), { recursive: true });
   mkdirSync(at('p/lot-01'), { recursive: true });
-  cpSync(at('p/26-41.fr.md'), at(ARTICLE));
-  rmSync(at('p/26-41.fr.md'));
+  for (const name of ['_scheme.yaml', '_references.yaml']) cpSync(join(EXAMPLES, 'project', name), at(`p/${name}`));
+  // the article as it is before it has a number
+  file(ARTICLE, readFileSync(join(EXAMPLES, 'project', 'lot-01', 'demo-26-41.fr.md'), 'utf8').replace(/project_number: .*\nproject_status: .*\n/, ''));
   file('p/_project.yaml', outline);
 }
+
+/** The example project in `ex/`. */
+export const example = (): void => cpSync(join(EXAMPLES, 'project'), at('ex'), { recursive: true });
 
 export const quantity = (rows: string): void => file('p/quantities/2026-12-01_model.csv', `article_id,line,label,quantity,unit,measure,source,element_ref,date\n${rows}\n`);
 
