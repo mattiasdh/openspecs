@@ -8,7 +8,7 @@
 // A block YAML writer that emits what PyYAML emits, so that openspecs-import (Python) and a program
 // that uses this library write identical bytes:
 //   - `project` style: yaml.safe_dump(sort_keys=False, allow_unicode=True, width=10**6), for a
-//     project file (_project.yaml);
+//     project file (_project.yaml), but for a text with U+0085, U+2028 or U+2029: see `yamlString`;
 //   - `meta` style: article front matter as openspecs-import writes it (`_MetaDumper`), which also
 //     quotes every string a YAML 1.2 tool would read as a number or y/n (`'1.9'`, `'1e3'`).
 // It is a port of PyYAML's Emitter.analyze_scalar / choose_scalar_style / write_*_quoted and of
@@ -179,6 +179,8 @@ function doubleQuoted(s: string): string {
  * `simpleKey` for a mapping key.
  */
 export function yamlString(s: string, style: YamlStyle, indent = 0, simpleKey = false): string {
+  // PyYAML breaks the line at these and indents what follows; a YAML 1.2 reader takes that indentation as text.
+  if (style === 'project' && /[\x85\u2028\u2029]/.test(s)) return doubleQuoted(s);
   const a = analyze(s);
   if (plainIsString(s, style) && !(simpleKey && (a.empty || a.multiline)) && a.allowBlockPlain) return s;
   if (a.allowSingleQuoted && !(simpleKey && a.multiline)) return singleQuoted(s, indent + 2);
