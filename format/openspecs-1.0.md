@@ -782,23 +782,25 @@ A node holds:
 |---|---|
 | `key` | at level 1 only, and required there: the name of the folder, beside `_project.yaml`, with the article files of the lot |
 | `code` | a code of its own, such as that of the published model |
-| `title` | the title per language |
+| `title` | a mapping: the title per language. It may be empty (`{}`) |
 | `article` | the `id` of an article: the text of the node |
 | `children` | the nodes below it |
 
 - **Order.** The order in the file is the order of the project. A program never sorts it.
-- **Level 1.** Every lot has a `key` and a `title`. No two lots have the same key. A key is the name of one folder: it holds no `/` or `\`, and does not start with `_` or `.`.
+- **Level 1.** Every lot has a `key` and a `title`. A key is the name of one folder: it is not empty, holds no `/`, `\`, `:` or control character, and does not start with `_` or `.`. No two lots have the same key, also when capitals are not told from small letters, since they would share a folder on Windows and macOS.
 - **Below level 1** a node has a title, an article or both. Without a title it takes that of its article. The text of a node comes before its children.
+- **Once.** An article stands in one place of the outline only.
 - **Depth.** The outline has at most 8 levels; the lot is level 1.
 - **Numbers** follow from the position: `1.2.3` is the third node in the second node of the first lot. Every node counts, with or without text. An article with `project_number_manual: true` keeps the number of its front matter, and still counts for its neighbours.
 - **Text at level 1** may hold every rubric, but no measurement: what is measured starts at level 2.
-- **Other keys**, at the top or in a node, are kept with their values, in their place.
+- **Other keys**, at the top or in a node, are kept with their values, in their place. Below level 1, `key` is such a key.
+- **No anchors.** The file holds no anchors (`&a`), aliases (`*a`) or merge keys (`<<`).
 
 A code, a key, an `id` or a title that YAML would read as a number is written between quotes. A program that reads one without quotes takes the characters as they stand: `1.10` is the text 1.10. A program that writes the file may lay out the YAML anew, and need not keep its comments.
 
 | Code | Given for |
 |---|---|
-| `E-PROJECT` | a file that is no valid YAML, a value of the wrong kind, a missing or repeated `key`, a node without title or article |
+| `E-PROJECT` | a file that is no valid YAML or holds an anchor, alias or merge key; a value of the wrong kind; a `key` that is missing, repeated or no folder name; a lot without title; a node without title or article; an article that stands twice |
 | `E-PROJECT-DEPTH` | a node below level 8 |
 | `E-PROJECT-FORMAT` | no `spec_format`, or another version than 1.x. Nothing else of the file is then judged |
 | `E-PROJECT-LEVEL1` | a measurement in the text of a node of level 1 |

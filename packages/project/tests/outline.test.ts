@@ -91,6 +91,32 @@ describe('a program with keys of its own', () => {
   });
 });
 
+describe('what is close to a fault', () => {
+  it('aliases of aliases are refused before they are expanded', () => {
+    let t = `${TEXT}x-a0: &a0 [x, x, x, x, x, x, x, x, x]\n`;
+    for (let i = 1; i < 12; i += 1) t += `x-a${i}: &a${i} [${Array(9).fill(`*a${i - 1}`).join(', ')}]\n`;
+    const start = performance.now();
+    expect(() => parseOutline(t)).toThrow(OutlineError);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
+  it('a quoted << is a key, an empty title a title, and `key` below level 1 a key like any other', () => {
+    const t = `${HEAD}lots:\n- key: a\n  title: {}\n  children:\n  - key: b\n    title: {}\n'<<': x\n`;
+    expect(parseOutline(t).lots[0]!.children[0]).toMatchObject({ title: {}, extra: { key: 'b' } });
+    expect(back(t)).toBe(t);
+  });
+
+  it('a title with another line end of Unicode does not change by writing', () => {
+    const o = parseOutline(TEXT);
+    for (const c of ['\u2028', '\u2029', '\x85']) {
+      const title = { fr: `Toitures${c}plates`, [`x${c}y`]: 'a' };
+      const text = writeOutline(renameNode(o, { lot: 'lot-01', path: [0] }, title));
+      expect(parseOutline(text).lots[0]!.children[0]!.title).toEqual(title);
+      expect(back(text)).toBe(text);
+    }
+  });
+});
+
 describe('a file that is not read', () => {
   const lot = (s: string): string => `${HEAD}lots:\n- key: a\n  title:\n    fr: A\n${s}`;
   it.each([
@@ -111,9 +137,17 @@ describe('a file that is not read', () => {
     ['a title that is a text', lot('  children:\n  - title: B\n'), 'E-PROJECT', 'lots[0].children[0].title'],
     ['an article that is a list', lot('  children:\n  - article:\n    - x\n'), 'E-PROJECT', 'lots[0].children[0].article'],
     ['a list in the title of the project', `${TEXT}title:\n- a\n`, 'E-PROJECT', 'title'],
-    ['an alias to nothing', `${TEXT}x-a: *b\n`, 'E-PROJECT', 'x-a'],
-    ['an alias to nothing for a code', `${TEXT}title: *b\n`, 'E-PROJECT', '*b'],
-    ['a node in itself', lot('  children: &c\n  - title:\n      fr: B\n    children: *c\n'), 'E-PROJECT-DEPTH', /^lots\[0\]/],
+    ['a key with a drive', lot('').replace('key: a', "key: 'c:'"), 'E-PROJECT', 'lots[0].key'],
+    ['a key with a control character', lot('').replace('key: a', 'key: "a\\tb"'), 'E-PROJECT', 'lots[0].key'],
+    ['an empty key', lot('').replace('key: a', "key: ''"), 'E-PROJECT', 'lots[0].key'],
+    ['keys that differ in capitals only', lot('- key: A\n  title:\n    fr: B\n'), 'E-PROJECT', 'lots[1].key'],
+    ['an article that stands twice', lot('  article: x:1\n  children:\n  - article: x:2\n    children:\n    - article: x:1\n'), 'E-PROJECT', 'lots[0].children[0].children[0].article'],
+    ['an alias to nothing', `${TEXT}x-a: *b\n`, 'E-PROJECT', 'line 15'],
+    ['an anchor alone', `${TEXT}x-a: &b 1\n`, 'E-PROJECT', 'line 15'],
+    ['an unknown key that holds itself', `${TEXT}x-a: &b\n- *b\n`, 'E-PROJECT', 'line 16'],
+    ['a node in itself', lot('  children: &c\n  - title:\n      fr: B\n    children: *c\n'), 'E-PROJECT', /^line \d+$/],
+    ['a merge key', `${TEXT}<<: {x-a: 1}\n`, 'E-PROJECT', 'line 15'],
+    ['a merge key within a value', `${TEXT}x-a:\n  <<: {b: 1}\n`, 'E-PROJECT', 'line 16'],
   ])('%s', (_name, text, code, where) => {
     let error: unknown;
     try {

@@ -301,15 +301,20 @@ substitution ends at its first `~~}`, even without a `~>` before it (`072`; the 
 ## `project/`: the outline of a project
 
 - `<NNN-slug>/_project.yaml`: the outline (section 11.2). Reading then writing a file without issues gives it back byte
-  for byte. The files are laid out as PyYAML writes them.
+  for byte, or gives `written`. The files are laid out as PyYAML writes them.
 - `<NNN-slug>/expected.json`:
   - `issues`: the sorted codes. A file with `E-PROJECT`, `E-PROJECT-DEPTH` or `E-PROJECT-FORMAT` is not read;
     `E-PROJECT-LEVEL1` concerns an article file beside it.
-  - `numbers`, `outline`: only without issues. `numbers` gives the number of each article by position, and `outline`
-    `[number, level, code, article]` for each node in the order of the file, those of level 1 included.
-- `005`, `006`: eight levels and nine. `010`: a node with neither title nor article. `019`: two lots with one key.
-- `007`, `008`, `020`: keys that the format does not name, at the top, in a lot and in a node: no issue, and they keep their
+  - `numbers`, `outline`: only without issues. `numbers` gives the number of each article: by position, or the one set by hand in
+    its file. `outline` gives `[number, level, code, article]` for each node in the order of the file, those of level 1
+    included, with the number by position.
+  - `written`: only where the text written is another than the text read.
+- `005`, `006`: eight levels and nine. `010`: a node with neither title nor article. `019`: two lots with one key; `022`: keys that
+  differ in capitals only; `023`: a key that is no folder name. `021`: an article that stands twice. `024`: a lot without title.
+  `025`: an anchor and its alias.
+- `020`: keys that the format does not name, at the top, in a lot and in a node: no issue, and they keep their
   place. `012`: a `title` at the end of the file stays there.
 - `013` to `015`: the text of a node of level 1, `lot-01/cctb-t4.fr.md`, may hold every rubric, `measure` with text only
   included (`015`), but no measurement (`014`).
 - `016`, `017`: without `spec_format`, and with version 2.0. `018`: version 1.3 is read, and written back as it was.
+- `026`: a code and an `id` without quotes are the text as it stands, and get quotes. `027`: a number set by hand.

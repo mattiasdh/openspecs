@@ -2,11 +2,7 @@ spec_format: '1.0'
 code: CONF
 languages:
 - fr
-- nl
-structure: free
 lots:
 - key: lot-01
-  title:
-    fr: Lot
   children:
-  - article: cctb:1
+  - article: demo:1

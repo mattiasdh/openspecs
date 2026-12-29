@@ -6,8 +6,7 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 // The outline of a project, `_project.yaml` (format, section 11.2), read and written. A file that
-// a program wrote with `writeOutline` (or PyYAML) comes back byte for byte, with its line ends and
-// byte order mark. Keys that the format does not name are kept, with their place.
+// `writeOutline` wrote comes back byte for byte, with its line ends and byte order mark. Keys that the format does not name are kept, with their place.
 import { dumpYaml, type YamlValue } from 'openspecs-core/yaml/pyyaml';
 import { unknownMajor } from 'openspecs-core/meta';
 import { OutlineError } from './errors.ts';
@@ -71,16 +70,17 @@ export const OUTLINE_KEYS: readonly string[] = ['spec_format', 'code', 'title', 
 const LOT_KEYS: readonly string[] = ['key', 'code', 'title', 'article', 'children'];
 const NODE_KEYS = LOT_KEYS.slice(1);
 
-/** The name of one folder that holds articles. */
-const FOLDER = /^[^_.\/\\][^\/\\]*$/;
+/** The name of one folder that holds articles, on every system. */
+const FOLDER = /^(?![_.])[^/\\:\x00-\x1f\x7f-\x9f]+$/;
 
-function extraOf(r: YamlReader, items: Map<string, unknown>, named: readonly string[], where: string): Record<string, unknown> {
+function extraOf(r: YamlReader, items: Map<string, unknown>, named: readonly string[]): Record<string, unknown> {
   const out: Record<string, unknown> = {};
-  for (const [k, v] of items) if (!named.includes(k)) setOwn(out, k, r.data(v, `${where}${k}`));
+  for (const [k, v] of items) if (!named.includes(k)) setOwn(out, k, r.data(v));
   return out;
 }
 
-function readNode(r: YamlReader, n: unknown, where: string, level: number): ProjectNode {
+/** `articles`: the place of each article read so far. */
+function readNode(r: YamlReader, n: unknown, where: string, level: number, articles: Map<string, string>): ProjectNode {
   if (level > MAX_DEPTH) throw new OutlineError('E-PROJECT-DEPTH', where, `is at level ${level}; the outline has at most ${MAX_DEPTH} levels`);
   const items = r.map(n, where);
   const has = (key: string): boolean => !r.isNull(items.get(key));
@@ -88,10 +88,15 @@ function readNode(r: YamlReader, n: unknown, where: string, level: number): Proj
   if (has('code')) out.code = r.text(items.get('code'), `${where}.code`);
   if (has('title')) out.title = r.texts(items.get('title'), `${where}.title`);
   if (has('article')) out.article = r.text(items.get('article'), `${where}.article`);
+  if (out.article) {
+    const first = articles.get(out.article);
+    if (first !== undefined) r.fail(`${where}.article`, `stands twice: ${out.article} is also at ${first}`);
+    articles.set(out.article, where);
+  }
   if (level > 1 && out.title === undefined && !out.article) r.fail(where, "needs a 'title' or an 'article'");
-  out.children = r.list(items.get('children'), `${where}.children`).map((c, i) => readNode(r, c, `${where}.children[${i}]`, level + 1));
+  out.children = r.list(items.get('children'), `${where}.children`).map((c, i) => readNode(r, c, `${where}.children[${i}]`, level + 1, articles));
   const named = level === 1 ? LOT_KEYS : NODE_KEYS;
-  const extra = extraOf(r, items, named, `${where}.`);
+  const extra = extraOf(r, items, named);
   if (Object.keys(extra).length) out.extra = extra;
   const keys = [...items.keys()];
   if (keys.join('\n') !== named.filter((k) => items.has(k)).join('\n')) out.keys = keys;
@@ -99,17 +104,20 @@ function readNode(r: YamlReader, n: unknown, where: string, level: number): Proj
 }
 
 function readLots(r: YamlReader, n: unknown): Lot[] {
+  /** By the name as Windows and macOS compare it. */
   const seen = new Map<string, number>();
+  const articles = new Map<string, string>();
   return r.list(n, 'lots').map((l, i): Lot => {
     const where = `lots[${i}]`;
     const at = r.map(l, where).get('key');
     if (r.isNull(at)) r.fail(where, "needs a 'key'");
     const key = r.text(at, `${where}.key`);
-    if (!FOLDER.test(key)) r.fail(`${where}.key`, `must be the name of a folder (found '${key}')`);
-    const same = seen.get(key);
-    if (same !== undefined) r.fail(`${where}.key`, `is the same as that of lots[${same}]: ${key}`);
-    seen.set(key, i);
-    const { title, ...node } = readNode(r, l, where, 1);
+    if (!FOLDER.test(key)) r.fail(`${where}.key`, `must be the name of a folder (found ${JSON.stringify(key)})`);
+    const folder = key.normalize('NFC').toLowerCase();
+    const same = seen.get(folder);
+    if (same !== undefined) r.fail(`${where}.key`, `names the same folder as that of lots[${same}]: ${key}`);
+    seen.set(folder, i);
+    const { title, ...node } = readNode(r, l, where, 1, articles);
     if (!title) r.fail(where, "needs a 'title'");
     return { key, ...node, title };
   });
@@ -134,7 +142,7 @@ export function parseOutline(text: string): Outline {
     ...(has('title') ? { title: r.text(top.get('title'), 'title') } : {}),
     languages: r.list(top.get('languages'), 'languages').map((l, i) => r.text(l, `languages[${i}]`)),
     lots: readLots(r, top.get('lots')),
-    extra: extraOf(r, top, OUTLINE_KEYS, ''),
+    extra: extraOf(r, top, OUTLINE_KEYS),
     format: { eol: lineEnd > 0 && body[lineEnd - 1] === '\r' ? '\r\n' : '\n', bom, keys: [...top.keys()] },
   };
 }

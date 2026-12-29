@@ -8,7 +8,7 @@
 // The YAML of an outline as typed values, each fault with its place. Read with the `yaml` library as
 // PyYAML's safe_load reads (YAML 1.1; dates stay text). What the format names is text and takes the
 // characters of the file, so an id or title that looks like a number (`1.10`) keeps its spelling.
-import { isAlias, isMap, isScalar, isSeq, parseDocument, visit, type Document, type Node, type Pair } from 'yaml';
+import { isMap, isScalar, isSeq, parseDocument, visit, type Document, type Node, type Pair } from 'yaml';
 import { dumpYaml, type YamlValue } from 'openspecs-core/yaml/pyyaml';
 import { PROJECT_SCHEMA } from 'openspecs-core/yaml/schema';
 import { OutlineError } from './errors.ts';
@@ -24,9 +24,15 @@ export class YamlReader {
       const line = error.linePos?.[0].line;
       throw new OutlineError('E-PROJECT', line ? `line ${line}` : '', `is not valid YAML: ${error.message.split('\n')[0]!.replace(/ at line \d+, column \d+:?$/, '')}`);
     }
-    // A number that would be written another way (`1.10`, `007`) stays the text it is.
+    // An outline holds no anchors, aliases or merge keys: refused before anything is expanded.
+    const refuse = (n: Node, what: string): never => this.fail(`line ${text.slice(0, n.range?.[0]).split('\n').length}`, `holds ${what}`);
     visit(this.doc, {
+      Alias: (_key, n) => refuse(n, `an alias (*${n.source})`),
+      Collection: (_key, n) => (n.anchor ? refuse(n, `an anchor (&${n.anchor})`) : undefined),
+      Pair: (_key, { key }) => (isScalar(key) && key.type === 'PLAIN' && key.source === '<<' ? refuse(key, 'a merge key (<<)') : undefined),
       Scalar: (_key, n) => {
+        if (n.anchor) refuse(n, `an anchor (&${n.anchor})`);
+        // A number that would be written another way (`1.10`, `007`) stays the text it is.
         if (typeof n.value === 'number' && n.source !== undefined && dumpYaml([n.value], 'project') !== `- ${n.source}\n`) n.value = n.source;
       },
     });
@@ -40,37 +46,28 @@ export class YamlReader {
     throw new OutlineError('E-PROJECT', where, what);
   }
 
-  private deref(n: unknown): unknown {
-    if (!isAlias(n)) return n;
-    return n.resolve(this.doc) ?? this.fail(`*${n.source}`, 'is an alias of nothing');
-  }
-
   isNull(n: unknown): boolean {
-    const v = this.deref(n);
-    return v == null || (isScalar(v) && v.value === null);
+    return n == null || (isScalar(n) && n.value === null);
   }
 
   /** A scalar as text: strings as read, other scalars as written in the file. */
   text(n: unknown, where: string): string {
-    const v = this.deref(n);
-    if (!isScalar(v) || v.value === null || typeof v.value === 'object') this.fail(where, 'must be a text');
-    return typeof v.value === 'string' ? v.value : (v.source ?? String(v.value));
+    if (!isScalar(n) || n.value === null || typeof n.value === 'object') this.fail(where, 'must be a text');
+    return typeof n.value === 'string' ? n.value : (n.source ?? String(n.value));
   }
 
   /** The items of a list; none for an empty value. */
   list(n: unknown, where: string): unknown[] {
     if (this.isNull(n)) return [];
-    const v = this.deref(n);
-    if (!isSeq(v)) this.fail(where, 'must be a list');
-    return v.items;
+    if (!isSeq(n)) this.fail(where, 'must be a list');
+    return n.items;
   }
 
   /** The values of a mapping by key, in the order of the file; none for an empty value. */
   map(n: unknown, where: string): Map<string, unknown> {
     if (this.isNull(n)) return new Map();
-    const v = this.deref(n);
-    if (!isMap(v)) this.fail(where, 'must be a mapping');
-    return new Map((v.items as Pair[]).map((p) => [this.text(p.key, `${where ? `${where}: ` : ''}a key`), p.value]));
+    if (!isMap(n)) this.fail(where, 'must be a mapping');
+    return new Map((n.items as Pair[]).map((p) => [this.text(p.key, `${where ? `${where}: ` : ''}a key`), p.value]));
   }
 
   texts(n: unknown, where: string): Record<string, string> {
@@ -80,12 +77,8 @@ export class YamlReader {
   }
 
   /** Any value as plain data. */
-  data(n: unknown, where: string): unknown {
-    try {
-      return n == null ? null : (n as Node).toJS(this.doc);
-    } catch (e) {
-      return this.fail(where, `cannot be read: ${(e as Error).message}`);
-    }
+  data(n: unknown): unknown {
+    return n == null ? null : (n as Node).toJS(this.doc);
   }
 }
 

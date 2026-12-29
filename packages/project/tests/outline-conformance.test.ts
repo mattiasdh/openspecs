@@ -11,7 +11,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { flatNodes, level1Refusal } from '../src/nodes.ts';
-import { computeNumbers } from '../src/numbers.ts';
+import { indexArticles } from '../src/index-articles.ts';
+import { computeNumbers, manualNumbers } from '../src/numbers.ts';
 import { OutlineError, parseOutline, writeOutline, type Outline } from '../src/outline.ts';
 
 const DIR = join(import.meta.dirname, '../../../conformance/project');
@@ -21,6 +22,7 @@ interface Expected {
   issues: string[];
   numbers?: Record<string, string>;
   outline?: [string, number, string, string][];
+  written?: string;
 }
 
 /** `E-PROJECT-LEVEL1` when a text of a node of level 1, in any language, holds a measurement. */
@@ -32,8 +34,12 @@ function level1Issues(dir: string, o: Outline): string[] {
   return refused ? ['E-PROJECT-LEVEL1'] : [];
 }
 
+/** The article files beside the outline. */
+const filesOf = (dir: string, o: Outline): { rel: string; text: string }[] =>
+  o.lots.filter((l) => existsSync(join(dir, l.key))).flatMap((l) => readdirSync(join(dir, l.key)).map((f) => ({ rel: `${l.key}/${f}`, text: readFileSync(join(dir, l.key, f), 'utf8') })));
+
 describe('project/', () => {
-  it('holds the cases', () => expect(CASES.length).toBeGreaterThanOrEqual(18));
+  it('holds the cases', () => expect(CASES.length).toBeGreaterThanOrEqual(23));
   it.each(CASES)('%s', (name) => {
     const text = readFileSync(join(DIR, name, '_project.yaml'), 'utf8');
     const want = JSON.parse(readFileSync(join(DIR, name, 'expected.json'), 'utf8')) as Expected;
@@ -46,9 +52,9 @@ describe('project/', () => {
       return;
     }
     expect(level1Issues(join(DIR, name), o)).toEqual(want.issues);
-    expect(writeOutline(o)).toBe(text);
+    expect(writeOutline(o)).toBe(want.written ?? text);
     if (want.issues.length) return;
-    expect(Object.fromEntries(computeNumbers(o, new Map()))).toEqual(want.numbers);
+    expect(Object.fromEntries(computeNumbers(o, manualNumbers(indexArticles(filesOf(join(DIR, name), o)))))).toEqual(want.numbers);
     expect(flatNodes(o).map((f) => [f.number, f.level, f.node.code ?? '', f.node.article ?? ''])).toEqual(want.outline);
   });
 });

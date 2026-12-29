@@ -22,6 +22,7 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 
 ### Fixed
 
+- **openspecs-core 0.2.0**: a title with U+0085, U+2028 or U+2029 in a project file no longer gains blanks when it is written.
 - **openspecs-import 0.2.0**: the CCTB import reads a tome file named by its code alone (`T0.doca`).
 
 ## [0.1.0] - 2026-12-29

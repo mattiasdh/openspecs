@@ -13,7 +13,7 @@ import { NotEmpty, NotFound, TooDeep } from './errors.ts';
 import { MAX_DEPTH, heightOf, locate, lotArticles, nodeAt, updateAt, type NodeRef } from './nodes.ts';
 import type { Lot, ProjectNode, Tree } from './outline.ts';
 
-const LOT_KEY = /^lot-(\d+)$/;
+const LOT_KEY = /^lot-(\d+)$/i;
 
 const clamp = (i: number, max: number): number => Math.max(0, Math.min(Math.trunc(i), max));
 

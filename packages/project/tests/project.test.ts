@@ -115,6 +115,7 @@ describe('changes to the nodes', () => {
     expect(key).toBe('lot-04');
     expect(project.lots.map((l) => l.key)).toEqual(['lot-01', 'lot-03', 'lot-04']);
     expect(addLot({ lots: [] }, { fr: 'Un' }).key).toBe('lot-01');
+    expect(addLot({ lots: [{ key: 'Lot-01', title: {}, children: [] }] }, { fr: 'Deux' }).key).toBe('lot-02');
   });
 
   it('renames lots, removes one with its article ids', () => {

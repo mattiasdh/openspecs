@@ -8,7 +8,7 @@
 // The numbers of the articles of a project (format, section 11.2): every node counts
 // among its siblings (lot `1`, its children `1.1`, `1.2`), with or without text; an article takes
 // its node's number. A manual number (`project_number_manual: true`) replaces the positional one
-// of its own article only. An id listed twice gets the number of its last place.
+// of its own article only.
 import type { ArticleIndex } from './index-articles.ts';
 import { flatNodes } from './nodes.ts';
 import type { Tree } from './outline.ts';

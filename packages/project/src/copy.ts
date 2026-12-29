@@ -220,7 +220,7 @@ function insertAt(list: readonly ProjectNode[], section: Section, order: readonl
 const fresh = (section: Section, langs: readonly string[], last: boolean, article: string | null): ProjectNode => {
   const n: ProjectNode = { children: [] };
   if (!section.positional && section.code) n.code = section.code;
-  // A node with text takes its title from the article file .
+  // A node with text takes its title from the article file.
   if (!(last && article)) n.title = sectionTitle(section, langs);
   if (last && article) n.article = article;
   return n;

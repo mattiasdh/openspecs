@@ -53,7 +53,7 @@ writeOutline({ ...outline, extra: { ...outline.extra, phase: 'tender' } }, order
 The operations return the type that they are given, so an object that holds `lots` beside fields of its
 own keeps those.
 
-A file laid out as this library or PyYAML writes it comes back byte for byte. Another layout is
+A file that this library wrote comes back byte for byte. Another layout is
 written anew, without its comments. A number in `extra` that would lose its spelling (`1.10`) is
 read as text and written between quotes.
 
