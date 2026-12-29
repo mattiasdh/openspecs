@@ -51,6 +51,8 @@ interface Options {
   articleId: string;
   /** `base`: every option, variant and measurement, as a library shows them; else what was chosen. */
   mode?: 'base' | 'project';
+  /** Is told each choice and property (not a reference to one) that prints, in order. */
+  onPrinted?: (c: Extract<Construct, { type: 'choice' | 'prop' }>) => void;
   /** How units and natures are written, with the aliases of a library or project. */
   codes?: Codes;
 }
@@ -145,7 +147,7 @@ function definitions(blocks: readonly RawBlock[]): { links: Map<string, string>;
 }
 
 /** The article's text in `lang` as blocks, with its gaps. Throws OpenMarkError, and ArticleError for a text that is not readable. */
-export function renderArticle(source: string, { lang, refs, articleId, mode = 'project', codes }: Options): { blocks: Block[]; gaps: Gap[] } {
+export function renderArticle(source: string, { lang, refs, articleId, mode = 'project', codes, onPrinted }: Options): { blocks: Block[]; gaps: Gap[] } {
   const md = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   if (hasCriticOpener(splitFrontMatter(md).body)) throw new OpenMarkError(articleId);
   const bad = readError(md);
@@ -192,6 +194,7 @@ export function renderArticle(source: string, { lang, refs, articleId, mode = 'p
     return constructSpans(text).some((s) => s.kind === 'measure' && parseMeasurement(text.slice(s.start, s.end)).id === use?.used?.id);
   };
   const construct = (c: Construct): Run[] => {
+    if (c.type === 'choice' || c.type === 'prop') onPrinted?.(c);
     switch (c.type) {
       case 'choice': return chosen('choice', c.model);
       case 'fill': return fill(c.model);

@@ -73,7 +73,7 @@ lots:
 const quantity = ([q, unit, measure]: Quantity, i: number): QtyLine =>
   ({ articleId: 'demo:1', line: i + 1, label: '', quantity: q, unit, measure: measure ?? null, source: 'manual', elementRef: '', date: '' });
 
-function bill({ edit = (t) => t, nl, langs = 'fr', quantities = [], outline = OUTLINE, codes }: Project = {}) {
+function bill({ edit = (t) => t, nl, langs = 'fr', quantities = [[1, 'm2']], outline = OUTLINE, codes }: Project = {}) {
   const text = edit(ARTICLE);
   const files = [{ rel: 'lot-01/1.fr.md', text }, ...(nl ? [{ rel: 'lot-01/1.nl.md', text: nl(text.replace('\nlang: fr', '\nlang: nl')) }] : [])];
   const out = billOfQuantities(parseOutline(outline.replace('LANGS', langs)), indexArticles(files), (rel) => files.find((f) => f.rel === rel)?.text ?? null, quantities.map(quantity), codes);
@@ -85,7 +85,7 @@ const instead = (...lines: string[]): Edit => (t) => t.replace(M, lines.map((l, 
 describe('e-Procurement', () => {
   it('has 11 columns and a row for each lot, section and article', () => {
     const { cells } = bill({ langs: 'fr, nl', nl: (t) => t.replace('Béton de pente', 'Hellingsbeton'), quantities: [[10, 'm2']] });
-    const more = 'Conductivité ≤ 0,25 W/(m.K) (EN 12667); Réaction au feu Bfl-s1; de liège; LAC 2';
+    const more = 'Conductivité ≤ 0,25 W/(m.K) (EN 12667); Réaction au feu Bfl-s1; de liège';
     expect(cells).toEqual([
       ['Article', 'Référence', 'Récapitulatif NL', 'Descriptif NL', 'Récapitulatif FR', 'Descriptif FR', 'TVA', 'Nature', 'Unité', 'Quantité', 'Prix unitaire'],
       ['1', null, 'Ruwbouw', null, 'Gros œuvre', null, null, null, null, null, null],
@@ -95,7 +95,7 @@ describe('e-Procurement', () => {
     expect(cells[0]).toEqual(EPROCUREMENT_HEADER);
   });
   it('PM has dashes', () => {
-    const { cells, issues } = bill({ edit: measured('PM') });
+    const { cells, issues } = bill({ edit: measured('PM'), quantities: [] });
     expect(cells[3]!.slice(7)).toEqual(['PM', '-', '-', '-']);
     expect(issues).toEqual([]);
   });
@@ -143,7 +143,19 @@ describe('titles and descriptions', () => {
   it('what is undecided prints « … » and is told', () => {
     const { article, issues } = bill({ edit: (t) => t.replace(' | value=0.25', '').replace('LAC 2*', 'LAC 2') });
     expect(article.description.fr).toContain('Conductivité ≤ … W/(m.K)');
-    expect(issues).toMatchObject([{ code: 'W-PROP-UNFILLED', message: "demo:1 (fr): undecided, printed as '…': p3, c2" }]);
+    // c2 stands in a variant that is not selected
+    expect(issues).toMatchObject([{ code: 'W-PROP-UNFILLED', message: "demo:1 (fr): undecided, printed as '…': p3" }]);
+  });
+  it('holds what the specification prints: nothing of another variant, a dropped part or a rubric that does not print', () => {
+    const more = (part: string): Edit => (t) => t.replace('### Prescriptions', `${part}\n\n### Prescriptions`);
+    const text = (edit: Edit) => bill({ edit }).article.description.fr;
+    const prop = '- {prop#p9: Teinte | value=rouge} ^b50';
+    expect(text(more(`:::optional#x1 keep\n\n${prop}\n\n:::`))).toContain('; Teinte rouge');
+    expect(text(more(`:::optional#x1\n\n${prop}\n\n:::`))).toContain('; Teinte rouge');
+    expect(text(more(`:::optional#x1 drop\n\n${prop}\n\n:::`))).not.toContain('Teinte');
+    expect(text((t) => `${t}\n## Aide {#help .noprint}\n\n${prop}\n`)).not.toContain('Teinte');
+    expect(text((t) => t)).not.toContain('LAC');
+    expect(text((t) => t.replace(' sel\n\nLiège', '\n\nLiège'))).toContain('; LAC 2');
   });
   it('a group of variants without a choice is told; the default of another group is one', () => {
     const group = (mark: string): Edit => (t) => t.replace('### Prescriptions', `Entre. ^b40\n\n:::variant#v4 label="Collé"${mark}\n\nA. ^b41\n\n:::\n\n:::variant#v5 label="Fixé"\n\nB. ^b42\n\n:::\n\n### Prescriptions`);
@@ -212,12 +224,12 @@ describe('quantities', () => {
     expect(issues[0]!.message).toMatch(/^demo:1: quantity line \(manual line 2\) .*; excluded$/);
     expect(bill({ quantities: [line] }).article.quantity).toBeNull();
   });
-  it('without a line the cell stays empty; only a fixed sum in euro says so here', () => {
-    expect(bill()).toMatchObject({ article: { quantity: null }, issues: [] });
-    expect(bill({ edit: measured('QF', 'EUR') })).toMatchObject({ article: { nature: 'QF', unit: 'EUR', quantity: null }, issues: [{ code: 'W-QTY-MISSING', level: 'warning' }] });
+  it('without a line the cell stays empty, with a warning', () => {
+    expect(bill({ quantities: [] })).toMatchObject({ article: { quantity: null }, codes: ['W-QTY-MISSING'] });
+    expect(bill({ edit: measured('QF', 'EUR'), quantities: [] })).toMatchObject({ article: { nature: 'QF', unit: 'EUR', quantity: null }, codes: ['W-QTY-MISSING'] });
   });
   it.each(['PG', 'GP'])('a lump sum (%s) counts as 1 without a line', (nature) => {
-    expect(bill({ edit: measured(nature, 'EUR') })).toMatchObject({ article: { nature: 'PG', unit: 'EUR', quantity: 1, unitPrice: null }, issues: [] });
+    expect(bill({ edit: measured(nature, 'EUR'), quantities: [] })).toMatchObject({ article: { nature: 'PG', unit: 'EUR', quantity: 1, unitPrice: null }, issues: [] });
   });
   it.each([
     [[3, 'EUR'], 3, []], [[0, 'EUR'], 0, []], [[3, 'm2'], null, ['E-QTY-UNIT']], [[3, 'EUR', 'v9'], null, ['E-QTY-WHEN']],
@@ -260,6 +272,10 @@ describe('the measurement in use', () => {
     expect(article).toMatchObject({ nature: null, unit: null, quantity: null });
     expect(issues).toMatchObject([{ code: 'E-MEASURE', level: 'error', message: expect.stringMatching(/m1, m2: none is in use.*2 quantity lines excluded/) }]);
   });
+  it('several, and nothing says which: the first counts, with a warning', () => {
+    const edit = instead('m1: A | unit=m2 | nature=QF', 'm2: B | unit=m3 | nature=QF');
+    expect(bill({ edit, quantities: [[5, 'm2', 'm1']] })).toMatchObject({ article: { unit: 'm2', quantity: 5 }, codes: ['W-MEASURE-OPEN'] });
+  });
   it('a choice in a table counts', () => {
     const edit: Edit = (t) => instead('m1: A | unit=m2 | nature=QF | when=o1', 'm2: B | unit=m3 | nature=fh | when=o2')(t)
       .replace(/\{choice#c1[^}]*\}/, 'x').replace(/\{choice#c2[^}]*\}/, 'x').replace(/^.*\{prop#p4.*\n/m, '')
@@ -276,6 +292,29 @@ describe('the measurement in use', () => {
   it('a nature or unit that nobody knows, or none, is an error', () => {
     expect(bill({ edit: measured('ZZ'), quantities: [[1, 'm2']] })).toMatchObject({ article: { nature: null, unit: 'm2', quantity: 1 }, codes: ['E-EPROC-NATURE'] });
     expect(bill({ edit: measured('QF', 'fûts'), quantities: [[1, 'fûts']] })).toMatchObject({ article: { unit: 'fûts', quantity: 1 }, codes: ['E-EPROC-UNIT'] });
-    expect(bill({ edit: (t) => t.replace(' | unit=m2 | nature=QF', '') }).codes).toEqual(['E-EPROC-NATURE', 'E-EPROC-UNIT']);
+    expect(bill({ edit: (t) => t.replace(' | unit=m2 | nature=QF', ''), quantities: [] }).codes).toEqual(['E-EPROC-NATURE', 'E-EPROC-UNIT']);
+  });
+});
+
+describe('all issues of the project, each once', () => {
+  const said = (p: Project) => bill(p).issues.map((i) => i.code);
+  it('those of the outline and the quantity lines are among them', () => {
+    const outline = OUTLINE.replace('children:\n  - title', 'article: demo:1\n  children:\n  - title').replace('\n    children:\n    - article: demo:1', '');
+    expect(said({ outline, quantities: [[1, 'm2']] }).filter((c) => c === 'E-PROJECT-LEVEL1')).toEqual(['E-PROJECT-LEVEL1', 'E-PROJECT-LEVEL1']); // the text, and the line
+    const orphan = billOfQuantities(parseOutline(OUTLINE.replace('LANGS', 'fr').replace('demo:1', 'demo:9')), indexArticles([]), () => null, [quantity([1, 'm2'], 0)]);
+    expect(orphan.issues.map((i) => i.code)).toEqual(['E-QTY-ORPHAN', 'E-ARTICLE-MISSING']);
+  });
+  it('a line that the bill refuses is told once, and one that it counts not at all', () => {
+    expect(said({ quantities: [[1, 'm3']] })).toEqual(['E-QTY-UNIT']);
+    expect(said({ quantities: [[1, 'm2', 'zz']] })).toEqual(['E-QTY-WHEN']);
+    expect(said({ quantities: [[1, 'm2', 'v2']] })).toEqual(['I-QTY-UNSELECTED']);
+    expect(said({ quantities: [[1, 'm2', 'v3']] })).toEqual([]);
+  });
+  it('a line for another measurement in a wrong unit has both faults', () => {
+    const edit = instead('m1 sel: A | unit=m2 | nature=QF', 'm2: B | unit=m3 | nature=QF');
+    expect(said({ edit, quantities: [[1, 'm2'], [1, 'st', 'm2']] })).toEqual(['E-QTY-UNIT', 'I-QTY-UNSELECTED']);
+  });
+  it('an issue about a line or a measurement carries it, for a program that words it itself', () => {
+    expect(bill({ quantities: [[1, 'm3']] }).issues[0]).toMatchObject({ quantity: { unit: 'm3' } });
   });
 });
