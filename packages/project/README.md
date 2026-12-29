@@ -79,18 +79,8 @@ projectChecks(outline, indexArticles(articles), (rel) => textOf(rel), lines);
 // [{ code: 'E-QTY-UNIT', level: 'error', message, article, file, quantity, measures }]
 ```
 
-| Code | Level | Meaning |
-|---|---|---|
-| `E-PROJECT-LEVEL1` | error | a measurement in the text of a level 1 node, or a quantity line for it |
-| `E-RUBRIC` | error | notation in the title of a rubric |
-| `E-MEASURE` | error | the selections lead to several measurements, and none is in use |
-| `E-MEASURE-LANG` | error | the languages of an article lead to different measurements |
-| `W-MEASURE-OPEN` | warning | several measurements, and nothing says which counts: the first does |
-| `E-QTY-ORPHAN` | error | a quantity line for an article that is not in the project |
-| `E-QTY-WHEN` | error | a quantity line that does not say for which measurement it is, or names one that is not there |
-| `E-QTY-UNIT` | error | a quantity line in another unit than its measurement |
-| `W-QTY-MISSING` | warning | a measured article without a quantity line; not for memory (`PM`) or a lump sum |
-| `I-QTY-UNSELECTED` | info | `whyExcluded`, for a bill of quantities: a line for what is not selected |
+`projectChecks` also gives `E-PROJECT-LEVEL1` for a quantity line of a node of level 1. What a code means is
+under [Issue codes](#issue-codes).
 
 ## Comparing with a new edition
 
@@ -118,6 +108,32 @@ release('lot-01/26-41.fr.md', 'Ann', { session });
 `<main-language file>.lock` holds an article for half an hour, in all its languages; taking it again renews it. A
 lock belongs to a user, or, when `session` is given, to that session only. Locks are advisory: a program
 has to ask.
+
+## Issue codes
+
+The codes about files of the format, such as `E-MEASURE` or `E-PROJECT`, are listed in section 9 of the
+[format](../../format/openspecs-1.0.md). This library, `openspecs-export` and the program `openspecs` also give these,
+all in `LEVELS`:
+
+| Code | Level | Meaning |
+|---|---|---|
+| `E-ARTICLE-MISSING` | error | an article without a file, without one in its main language, or with one that cannot be read |
+| `W-ARTICLE-UNLISTED` | warning | an article file whose article is not in the outline |
+| `W-ARTICLE-DUPLICATE` | warning | a second file of one article and language; the first is used |
+| `W-LANG-MISSING` | warning | a title or article without one of the languages of the project |
+| `W-VARIANT-UNSELECTED` | warning | variants of which none is selected or the default |
+| `W-PROP-UNFILLED` | warning | a property or choice in the description of the bill that prints « … » |
+| `E-QTY-ORPHAN` | error | a quantity line for an article that is not in the project |
+| `E-QTY-WHEN` | error | a quantity line that does not say for which measurement it is, or names one that is not there |
+| `E-QTY-UNIT` | error | a quantity line in another unit than its measurement |
+| `W-QTY-MISSING` | warning | a measured article without a quantity line; not for memory (`PM`) or a lump sum |
+| `I-QTY-UNSELECTED` | info | a quantity line for what is not in use, or for memory (`PM`); left out |
+| `W-EPROC-NOMEASURE` | warning | e-Procurement: an article without a measurement |
+| `E-EPROC-NATURE` | error | e-Procurement: a nature that is missing or not in the table |
+| `E-EPROC-UNIT` | error | e-Procurement: a unit that is missing or not in the table; an unknown unit is printed as written |
+| `W-REF-NOTFOUND` | warning | copying: a reference that the library does not have |
+| `W-REF-CONFLICT` | warning | copying: a reference that the library and the project have differently; the project keeps its own |
+| `W-FIGURE-MISSING` | warning | copying: an image that is not copied |
 
 ## Working on it
 

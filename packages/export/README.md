@@ -140,20 +140,10 @@ An article counts by its measurement in use (section 7 of the format). The quant
 to 4 decimals; a lump sum (`PG` in `EUR`) without lines counts as 1. What is not certain is left empty.
 
 `issues` holds everything that is wrong or missing in the project, each once: those of `projectChecks` of
-`openspecs-project`, which has the list of them, and these:
-
-| Code | Level | Meaning |
-|---|---|---|
-| `E-ARTICLE-MISSING` | error | an article without a file, or one that cannot be read |
-| `E-MEASURE` | error | the selections lead to several measurements, and none is in use |
-| `E-EPROC-NATURE`, `E-EPROC-UNIT` | error | a nature or unit that is missing or not in the table; an unknown unit is printed as written |
-| `E-QTY-UNIT` | error | a quantity line in another unit than the measurement; left out |
-| `E-QTY-WHEN` | error | a quantity line that does not say for which measurement it is, or names one that is not there; left out |
-| `W-EPROC-NOMEASURE` | warning | an article without a measurement |
-| `W-LANG-MISSING` | warning | a title or article without one of the languages of the project |
-| `W-PROP-UNFILLED` | warning | a property or choice in the description that prints « … » |
-| `W-VARIANT-UNSELECTED` | warning | variants of which none is selected or the default |
-| `I-QTY-UNSELECTED` | info | a quantity line for what is not in use, or for memory (`PM`); left out |
+`openspecs-project`, and those of the bill itself. The codes are in section 9 of the
+[format](../../format/openspecs-1.0.md) and, for those that are not about files of the format, in the
+[README of openspecs-project](../project/README.md#issue-codes). A quantity line with `E-QTY-WHEN`, `E-QTY-UNIT` or
+`I-QTY-UNSELECTED` is left out of the sum.
 
 `eprocurementXlsx` writes the layout of the Belgian e-Procurement platform: one sheet, « Métré », with the
 columns Article, Référence, Récapitulatif NL, Descriptif NL, Récapitulatif FR, Descriptif FR, TVA, Nature,

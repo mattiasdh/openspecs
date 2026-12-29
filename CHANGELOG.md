@@ -21,6 +21,8 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 - **openspecs-export 0.3.0**: a whole project to Word (`projectDocument`), and its bill of quantities (`billOfQuantities`) to Excel in the layout of the Belgian e-Procurement platform (`eprocurementXlsx`). The bill holds what the specification prints, and every issue of the project once. The layout follows the manual of 2009 and has not been tried with the platform. The package now depends on openspecs-project.
 - **openspecs-export 0.3.0**: whether the text of a measurement names another unit or nature than its data (`openspecs-export/measure-text`, `E-MEASURE-TEXT`).
 
+- **Examples**: `examples/project` is a project of two lots, with a `_project.yaml` and a quantity file, on which every command of `openspecs` can be tried. Its article moved to `lot-01/demo-26-41.fr.md`.
+
 ### Changed
 
 - **Format 1.0**: front matter with a nested value is no longer refused (`E-FORMAT`), whatever its key: it gives `W-FRONT-NESTED`, is kept and is not read. `E-FORMAT` is for another major version only. In the conformance cases of `frontmatter/`, the field `old` is gone.
