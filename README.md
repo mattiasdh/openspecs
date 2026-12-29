@@ -57,6 +57,7 @@ This repository contains the format description, test cases, reference libraries
 | Conformance test cases | [`conformance/`](conformance/) | JSON, Markdown |
 | Examples | [`examples/`](examples/) | |
 | Core library: reads and writes articles | [`packages/core/`](packages/core/) | TypeScript |
+| Project library: reads, writes and changes the outline of a project | [`packages/project/`](packages/project/) | TypeScript |
 | Import library: BBW (Word) and CCTB (DOCA); also validates articles and creates `.spec` packages | [`packages/import/`](packages/import/) | Python |
 | Export library: Word documents based on an office template | [`packages/export/`](packages/export/) | TypeScript |
 | PDF conversion of the exported documents | [`packages/pdf/`](packages/pdf/) | Rust |
