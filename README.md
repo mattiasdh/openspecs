@@ -60,6 +60,7 @@ This repository contains the format description, test cases, reference libraries
 | Project library: reads, writes and changes the outline of a project | [`packages/project/`](packages/project/) | TypeScript |
 | Import library: BBW (Word) and CCTB (DOCA); also validates articles and creates `.spec` packages | [`packages/import/`](packages/import/) | Python |
 | Export library: Word documents based on an office template, and the bill of quantities of a project as Excel | [`packages/export/`](packages/export/) | TypeScript |
+| Command line, one file for Node: articles and projects to Word and Excel, copying, numbering, quantities, comparison, review marks, locks | [`packages/cli/`](packages/cli/) | TypeScript |
 | PDF conversion of the exported documents | [`packages/pdf/`](packages/pdf/) | Rust |
 | Obsidian plugin and test vault | [`openspecs-obsidian`](https://github.com/mattiasdh/openspecs-obsidian) | TypeScript |
 
@@ -85,12 +86,14 @@ Cloning this repository requires Git 2.30 or later, because it uses SHA-256 obje
 uv run openspecs-import bbw <zip> <xlsx> <folder> --edition 2025.0
 ```
 
-**Exporting to Word.** After building the core and the project library (`npm ci && npm run build` in `packages/core`, then in `packages/project`), in `packages/export`:
+**Exporting to Word.** After building the libraries (`npm ci && npm run build` in `packages/core`, then in `packages/project` and in `packages/export`), in `packages/cli`:
 
 ```
 npm ci && npm run build
-npx openspecs-export ../../examples/project -o specification.docx --lang fr
+node dist/openspecs.mjs docx ../../examples/project -o specification.docx --lang fr
 ```
+
+`dist/openspecs.mjs` is the whole program: it runs from any folder, with Node 22.12 or later. `--help` lists its other commands.
 
 **Developing software.** The [format description](format/openspecs-1.0.md) is normative. The conformance test cases show, for each text, what a program must read, print and report. TypeScript projects can use the core library directly.
 

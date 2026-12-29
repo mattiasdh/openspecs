@@ -6,7 +6,7 @@ and the bill of quantities of a project into Excel. By Mattias D'Hooghe (archite
 the Mozilla Public License 2.0 (`LICENSE`).
 
 It is written in TypeScript and compiled to ES modules with types. It depends on `openspecs-core`,
-`openspecs-project`, `docx`, `fflate` and `yaml`, and needs Node 22.12 or later for the program.
+`openspecs-project`, `docx`, `fflate` and `yaml`.
 
 ## What it does
 
@@ -34,56 +34,8 @@ whether to update the fields.
 
 ## Program
 
-The package is not published to a registry, so the program is run from a clone of the repository:
-
-```
-cd packages/core && npm ci && npm run build
-cd ../project && npm ci && npm run build
-cd ../export && npm ci && npm run build
-npx openspecs-export <folder or files…> -o out.docx
-```
-
-In the text below, `openspecs-export` stands for `npx openspecs-export` in `packages/export`.
-
-```
-openspecs-export <folder or files…> -o out.docx [--lang fr] [--title …] [--code …] [--template file.docx]
-```
-
-A folder is read with its subfolders, except those whose name starts with `_` or `.`. The program
-takes the `.md` files that have front matter and are in the language given by `--lang` (`fr` without
-it), or in no stated language. A file name states a language when it ends in `.<lang>.md` and
-`<lang>` is `fr`, `nl`, `en` or the language of the `lang` in its front matter. When the name and the
-front matter disagree, the front matter is taken and the program says so. Only the primary subtag
-counts, in any case: `fr-BE` is `fr`.
-
-The program lists the files it skips: those in another language, without front matter or unreadable,
-links in a folder that lead outside it, and a file with the `id` of a file already taken. An article
-that has files but none in the language is listed as the gap `LANG_MISSING`.
-
-Articles are sorted by `code` in natural order (`31.9` before `31.10`). When `_scheme.yaml` has an
-`order`, they are first sorted by the place in it of the code at the top of their parent chain
-(section 11 of the format); with several folders that have one, the last is taken. The level of an article
-follows its `parent`: one below the parent when the parent is among the articles, else 1. Articles
-whose parents form a cycle get level 1, and the program says so. A figure is
-read from beside its article; it has to lie in the folder given, or, with several folders or files,
-in the deepest folder that holds them all. `_references.yaml` in a given folder, or beside a given
-file, gives the codes printed for references.
-
-From `_scheme.yaml`, in the same places, the program takes `order`, `unit_aliases` and `nature_aliases`. **Own
-labels of units and natures (`units`, `natures`) are not printed:** the core library has a fixed
-table, and the program says which declarations it does not use. The rest of `_scheme.yaml`, its
-profile included, is not read.
-
-`--title` is the name of the folder without it, and `--code` is empty. The template is the neutral
-one of the package unless `--template` names another.
-
-A project with its `_project.yaml` is not read as such: the program takes its articles as any other. The
-library writes a project (below).
-
-The program prints the gaps and exits with code 0 when it has written the file. It exits with code 1
-when nothing was written: no article in the language, open review marks, a template that cannot be
-used, or an output that is not allowed. The output has to end in `.docx` and may not be one of the
-articles or the template.
+This package is a library. The program that uses it is `openspecs`, in
+[`packages/cli`](../cli/): `openspecs docx` and `openspecs eprocurement`.
 
 ## Library
 
@@ -143,7 +95,7 @@ console.log([...doc.gaps, ...gaps]);
 
 `buildDocument`, `projectDocument`, `articleBlocks`, `renderArticle` and `billOfQuantities` throw
 `OpenMarkError` for an open mark: `article` is the `id` of its article, `title` says whose title it is. Every
-other module, except the program `cli`, can be imported by its path, such as
+other module can be imported by its path, such as
 `openspecs-export/template/fields`.
 
 `codes` comes from `codesWith(units, natures)` of `openspecs-core/office`, each an object from alias
@@ -238,8 +190,8 @@ the look of the field.
 | Field | Is replaced by |
 |---|---|
 | `{{content}}` | the specification itself; exactly once in the file |
-| `{{project.code}}` | the code of the project (`--code`) |
-| `{{project.title}}` | the title of the project (`--title`) |
+| `{{project.code}}` | the code of the project |
+| `{{project.title}}` | the title of the project |
 | `{{document.title}}` | "Cahier des charges", "Bestek" or "Specification" |
 | `{{date}}` | the date of the export, written out |
 | `{{lang}}` | the language of the export |
