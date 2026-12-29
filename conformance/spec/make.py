@@ -12,7 +12,8 @@
 ``valid.spec`` is ``packages/import/tests/fixtures/mini_library`` packed by ``openspecs-import`` with a fixed
 creation time; ``valid.manifest.json`` is the exact text of its ``_manifest.json`` (so a
 reader needs no zip library to compare); ``valid-order.spec`` is the same library with an ``order``
-in its ``_scheme.yaml``; ``damaged-<reason>.spec`` are copies of ``valid.spec`` with one
+in its ``_scheme.yaml``; ``valid-order-ignored.spec`` is ``valid.spec`` with an ``order`` in its manifest
+that repeats a code, which a reader ignores; ``damaged-<reason>.spec`` are copies of ``valid.spec`` with one
 defect each; ``expected.json`` says per file whether it is valid, how many articles it lists and,
 when it has one, its ``order``.
 The output is byte-for-byte reproducible: ``packages/import/tests/test_pack.py`` regenerates it and
@@ -42,6 +43,7 @@ CREATED = datetime(2026, 12, 15, 9, 0, 0, tzinfo=timezone.utc)
 USER = "openspecs-import"
 ARTICLE = "31/31-1-1.fr.md"
 ORDER = ["32", "31"]  # not the code order
+REPEATED = ["32", "32"]  # no list of different codes
 
 Entry = tuple[str, bytes, int]
 
@@ -146,6 +148,10 @@ def build(out: Path) -> dict:
     expected = {"valid.spec": {"valid": True, "articles": len(manifest["articles"])}}
     ordered = pack_with_order(out / "valid-order.spec")
     expected["valid-order.spec"] = {"valid": True, "articles": len(ordered["articles"]), "order": ordered["order"]}
+    ignored = _replace(valid, MANIFEST, lambda d: d.replace(
+        b'"format": 2,', f'"format": 2,\n  "order": {json.dumps(REPEATED)},'.encode(), 1))
+    write_entries(out / "valid-order-ignored.spec", ignored)
+    expected["valid-order-ignored.spec"] = {"valid": True, "articles": len(manifest["articles"])}
     for reason, content in variants(valid).items():
         p = out / f"damaged-{reason}.spec"
         if isinstance(content, bytes):

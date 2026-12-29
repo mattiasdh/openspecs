@@ -742,7 +742,7 @@ A program that reads one
 - must refuse the whole package, with the reason, when one of these checks fails;
 - must not write in the package.
 
-An `order` in the manifest that is not a list of different codes does not make the package unreadable: a reader ignores it and uses code order.
+A reader ignores an `order` in the manifest that is not a list of different codes, as if the package had none; the package stays readable.
 
 The checksums show damage. They do not prove who made the package. A package for a project under way is outside this version of the text.
 

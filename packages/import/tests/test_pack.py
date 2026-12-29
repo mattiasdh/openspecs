@@ -274,6 +274,10 @@ def test_shared_conformance_files_are_current(tmp_path):
         with zipfile.ZipFile(SPEC_DIR / name) as zf:
             m = json.loads(zf.read("_manifest.json"))
         assert (len(m["articles"]), m.get("order")) == (on_disk[name]["articles"], on_disk[name].get("order"))
+    # an order that repeats a code: the package is valid and a reader has no order
+    with zipfile.ZipFile(SPEC_DIR / "valid-order-ignored.spec") as zf:
+        assert json.loads(zf.read("_manifest.json"))["order"] == ["32", "32"]
+    assert on_disk["valid-order-ignored.spec"] == {"valid": True, "articles": 5}
     manifest = json.loads((SPEC_DIR / "valid.manifest.json").read_text(encoding="utf-8"))
     assert len(manifest["articles"]) == on_disk["valid.spec"]["articles"] == 5
 
