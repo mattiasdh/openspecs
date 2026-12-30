@@ -12,9 +12,10 @@ It is written in TypeScript and compiled to ES modules with types. It depends on
 
 - Each article is printed with its heading and its text as decided: the chosen options, filled
   values, selected variants and the measurement in use.
-- What cannot be printed, or is still undecided, is reported as a gap. A choice with a default and
-  an optional part without answer are the exception: they print without a gap. In a project article,
-  `openspecs-import check --level ready` reports them (`W-OPEN`).
+- What cannot be printed, or is still undecided, is reported as a gap.
+- A default that nobody confirmed, and an optional part neither kept nor dropped, print as proposed.
+  Each article that has some gives one gap `UNCONFIRMED` with their ids by kind, and the bill of
+  quantities one issue `W-UNCONFIRMED`.
 - An article or title with an open review mark is refused.
 - The Word file keeps the cover, header, footer, logo, margins and styles of the template, and its
   contents list is filled with the headings.

@@ -121,8 +121,16 @@ describe('gaps', () => {
       { code: 'UNDECIDED', article: 'cctb:1', detail: { rubric: 'scope', kind: 'prop', id: 'p1' } },
     ]);
   });
-  it('says nothing of a decided or default value, a « … » of the text, nor of what is not printed', () => {
-    expect(gaps('{choice#c1: o1=a* | o2=b} {fill#f1=0: x} {prop#p1: Masse | value=3} {choice#c2 sel=o1: o1=… | o2=b} …\n\n'
+  it('tells once what prints as proposed: a default, or an optional part without an answer', () => {
+    const body = '{choice#c1: o1=a* | o2=b} {choice#c2 sel=o2: o1=a* | o2=b} {prop#p1: Classe | o1=A*} {prop#p1}\n\n'
+      + ':::variant#v1 default\n\n{choice#c3: o1=a*}\n\n:::\n\n:::variant#v2\n\n{choice#c4: o1=a*}\n\n:::\n\n'
+      + ':::optional#x1\n\nb\n\n:::\n\n:::optional#x2 keep\n\nb\n\n:::\n\n:::optional#x3 drop\n\n{choice#c5: o1=a*}\n\n:::';
+    const measure = '\n\n## Mesurage {#measure}\n\n- {measure#m1: a | unit=m2 | default}\n- {measure#m2: b | unit=m2}\n\n## Aide {#help}\n\n{choice#c6: o1=a*}';
+    expect(gaps(body + measure)).toEqual([{ code: 'UNCONFIRMED', article: 'cctb:1', detail: { choice: 'c1, c3', prop: 'p1', variant: 'v1', optional: 'x1', measure: 'm1' } }]);
+    expect(renderArticle(body, { ...opts, mode: 'base' }).gaps).toEqual([]);
+  });
+  it('says nothing of a decided value, a « … » of the text, nor of what is not printed', () => {
+    expect(gaps('{choice#c1 sel=o1: o1=a* | o2=b} {fill#f1=0: x} {prop#p1: Masse | value=3} {choice#c2 sel=o1: o1=… | o2=b} …\n\n'
       + ':::optional#x1 drop\n\n{fill#f2: x}\n\n:::\n\n:::variant#v1 sel\n\na\n\n:::\n\n:::variant#v2\n\n{fill#f3: x}\n\n:::')).toEqual([]);
   });
 });
@@ -186,9 +194,9 @@ describe('measurements in a project', () => {
     expect(printed(parts(' | default'))).toEqual([[line('B')], []]);
     expect(printed(parts(''))).toEqual([[line('B')], []]);
   });
-  it('a default variant brings its measurement: a proposal, no gap', () => {
+  it('a default variant brings its measurement: a proposal', () => {
     const md = ':::variant#v1 default\n\nUn.\n\n:::\n\n:::variant#v2\n\nDeux.\n\n:::\n\n- {measure#m1: A | when=v2}\n- {measure#m2: B | when=v1}';
-    expect(printed(md)).toEqual([['Un.', line('B')], []]);
+    expect(printed(md)).toEqual([['Un.', line('B')], [['UNCONFIRMED', undefined]]]);
   });
   it('what continues the item of one that is not in use goes with it, save the one in use', () => {
     expect(printed('- {measure#m1 sel: A}\n- {measure#m2: B}\n\n    Only for B\n\n    - too\n\nAll')).toEqual([[line('A'), 'All'], []]);
@@ -202,7 +210,7 @@ describe('measurements in a project', () => {
   it('several, none selected nor proposed, are a decision left open', () => {
     expect(article('{measure#m1: a | unit=m2}', '{measure#m2: b}')).toEqual([['UNDECIDED', 'measure', 'm1']]);
     expect(article('{measure#m1: a}', '{measure#m2 sel: b}')).toEqual([]);
-    expect(article('{measure#m1: a}', '{measure#m2: b | default}')).toEqual([]);
+    expect(article('{measure#m1: a}', '{measure#m2: b | default}')).toEqual([['UNCONFIRMED', undefined, undefined]]);
     expect(article('{measure#m1: a}')).toEqual([]);
   });
 });

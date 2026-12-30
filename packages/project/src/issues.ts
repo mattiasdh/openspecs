@@ -14,7 +14,7 @@ export const LEVELS = {
   'E-PROJECT': 'error', 'E-PROJECT-DEPTH': 'error', 'E-PROJECT-FORMAT': 'error', 'E-PROJECT-LEVEL1': 'error',
   'E-RUBRIC': 'error', 'E-MEASURE': 'error', 'E-MEASURE-LANG': 'error', 'W-MEASURE-OPEN': 'warning',
   'W-QTY-FILE': 'warning', 'E-QTY-SOURCE': 'error', 'E-QTY-ORPHAN': 'error', 'E-QTY-WHEN': 'error', 'E-QTY-UNIT': 'error', 'W-QTY-MISSING': 'warning', 'I-QTY-UNSELECTED': 'info',
-  'E-ARTICLE-MISSING': 'error', 'W-LANG-MISSING': 'warning', 'W-PROP-UNFILLED': 'warning', 'W-VARIANT-UNSELECTED': 'warning',
+  'E-ARTICLE-MISSING': 'error', 'W-LANG-MISSING': 'warning', 'W-PROP-UNFILLED': 'warning', 'W-VARIANT-UNSELECTED': 'warning', 'W-UNCONFIRMED': 'warning',
   'E-FRONT': 'error', 'E-FORMAT': 'error', 'W-ARTICLE-FILE': 'warning', 'W-ARTICLE-UNLISTED': 'warning', 'W-ARTICLE-DUPLICATE': 'warning',
   'W-REF-NOTFOUND': 'warning', 'W-REF-CONFLICT': 'warning', 'W-FIGURE-MISSING': 'warning',
   'W-EPROC-NOMEASURE': 'warning', 'E-EPROC-NATURE': 'error', 'E-EPROC-UNIT': 'error',
@@ -39,6 +39,8 @@ export interface Issue {
   lang?: string;
   /** the ids of the properties and choices, or of the variants, that are open, */
   ids?: string[];
+  /** by kind (`choice`, `prop`, `variant`, `optional`, `measure`), the ids, with commas between, of what prints as proposed, */
+  unconfirmed?: Record<string, string>;
   /** the unit or nature that is not in the table; absent where there is none, */
   unknown?: string;
   /** the key in `_references.yaml`, */

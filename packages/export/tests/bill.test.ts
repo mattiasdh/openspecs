@@ -180,7 +180,8 @@ describe('titles and descriptions', () => {
   });
   it('a group of variants without a choice is told; the default of another group is one', () => {
     const group = (mark: string): Edit => (t) => t.replace('### Prescriptions', `Entre. ^b40\n\n:::variant#v4 label="Collé"${mark}\n\nA. ^b41\n\n:::\n\n:::variant#v5 label="Fixé"\n\nB. ^b42\n\n:::\n\n### Prescriptions`);
-    expect(bill({ edit: group(' default') }).codes).toEqual([]);
+    expect(bill({ edit: group(' default') }).codes).toEqual(['W-UNCONFIRMED']);
+    expect(bill({ edit: group(' default') }).issues).toMatchObject([{ message: 'demo:1: printed as proposed, confirmed by nobody: variant v4', article: 'demo:1', unconfirmed: { variant: 'v4' } }]);
     expect(bill({ edit: group('') }).issues).toMatchObject([{ code: 'W-VARIANT-UNSELECTED', message: 'demo:1: no variant selected and no default among v4, v5', ids: ['v4', 'v5'] }]);
   });
   it('numbers: the code of a lot or section, else its position; of an article its position or its own number', () => {

@@ -61,6 +61,8 @@ interface Read {
   open: string[];
   /** The ids of each group of variants of which nothing prints. */
   unselected: string[][];
+  /** What prints as proposed: the ids by kind, null without any. */
+  unconfirmed: Record<string, string> | null;
 }
 
 /** An article file, or why it is not read. Throws OpenMarkError for a mark to review. */
@@ -83,6 +85,7 @@ function readArticle(source: string | null, id: string, lang: string, codes: Cod
       text: oneLine(all.map(([, t]) => t).join('; ')),
       open: all.filter(([, t]) => t.includes(ELLIPSIS)).map(([x]) => x),
       unselected: gaps.filter((g) => g.code === 'VARIANT_UNSELECTED').map((g) => g.detail.variants!.split(', ')),
+      unconfirmed: gaps.find((g) => g.code === 'UNCONFIRMED')?.detail ?? null,
     };
   } catch (e) {
     if (!(e instanceof ArticleError || e instanceof NotationError)) throw e;
@@ -156,6 +159,10 @@ export function billOfQuantities(p: Outline, index: ArticleIndex, read: (rel: st
       return;
     }
     for (const ids of main.unselected) issues.push(issue('W-VARIANT-UNSELECTED', `${id}: no variant selected and no default among ${ids.join(', ')}`, { article: id, file, ids }));
+    if (main.unconfirmed) {
+      const kinds = Object.entries(main.unconfirmed);
+      issues.push(issue('W-UNCONFIRMED', `${id}: printed as proposed, confirmed by nobody: ${kinds.map(([kind, ids]) => `${kind} ${ids}`).join('; ')}`, { article: id, file, unconfirmed: main.unconfirmed }));
+    }
     measure(row, entry, file, main.doc);
   };
 
