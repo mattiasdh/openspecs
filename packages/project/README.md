@@ -68,14 +68,16 @@ demo:4711,1,Roof zone A,412.30,m2,m1,model,zone:A-R1,2026-12-11
 ```
 
 `measure` is the `id` of the measurement. It may stay empty when the article has one, or one that is selected, and
-may be the `id` of a variant or option that leads to it. The latest file of each source counts. The
-form of these files is not part of the format and may still change.
+may be the `id` of a variant or option that leads to it. Of each source, the one in the name of the file, the latest file
+counts, whole: it replaces the older ones, also when it holds no line. A CSV file with another name does not
+count, and is told (`W-QTY-FILE`). A row with fewer or more cells than the header refuses the file. The form of these files is not part of the format and may still change.
 
 ```js
-import { indexArticles, latestQuantities, projectChecks, readQuantityFile } from 'openspecs-project';
+import { indexArticles, latestFiles, projectChecks, readQuantityFile } from 'openspecs-project';
 
-const lines = latestQuantities(files.map(({ name, text }) => ({ name, lines: readQuantityFile(name, text) })));
-projectChecks(outline, indexArticles(articles), (rel) => textOf(rel), lines);
+const { names, issues } = latestFiles(namesInTheFolder); // older files need not be read
+const lines = names.flatMap((name) => readQuantityFile(name, textOf(name)));
+projectChecks(outline, indexArticles(articles), (rel) => articleText(rel), lines);
 // [{ code: 'E-QTY-UNIT', level: 'error', message, article, file, quantity, measures }]
 ```
 
@@ -123,6 +125,7 @@ all in `LEVELS`:
 | `W-LANG-MISSING` | warning | a title or article without one of the languages of the project |
 | `W-VARIANT-UNSELECTED` | warning | variants of which none is selected or the default |
 | `W-PROP-UNFILLED` | warning | a property or choice in the description of the bill that prints « … » |
+| `W-QTY-FILE` | warning | a CSV file in `quantities/` whose name is not `<YYYY-MM-DD>_<source>.csv`: its lines do not count |
 | `E-QTY-ORPHAN` | error | a quantity line for an article that is not in the project |
 | `E-QTY-WHEN` | error | a quantity line that does not say for which measurement it is, or names one that is not there |
 | `E-QTY-UNIT` | error | a quantity line in another unit than its measurement |
@@ -133,7 +136,7 @@ all in `LEVELS`:
 | `E-EPROC-UNIT` | error | e-Procurement: a unit that is missing or not in the table; an unknown unit is printed as written |
 | `W-REF-NOTFOUND` | warning | copying: a reference that the library does not have |
 | `W-REF-CONFLICT` | warning | copying: a reference that the library and the project have differently; the project keeps its own |
-| `W-FIGURE-MISSING` | warning | copying: an image that is not copied |
+| `W-FIGURE-MISSING` | warning | copying: an image or another linked file that is not copied |
 
 ## Working on it
 

@@ -12,7 +12,7 @@ import { codesWith } from 'openspecs-core/office';
 import { projectChecks } from '../src/checks.ts';
 import { indexArticles } from '../src/index-articles.ts';
 import { parseOutline } from '../src/outline.ts';
-import { checkQuantities, latestQuantities, QuantityFileError, readQuantityFile, whyExcluded, type QtyLine } from '../src/quantities.ts';
+import { checkQuantities, latestFiles, latestQuantities, QuantityFileError, readQuantityFile, whyExcluded, type QtyLine } from '../src/quantities.ts';
 
 const HEADER = 'article_id,line,label,quantity,unit,measure,source,element_ref,date\n';
 const OUTLINE = parseOutline(`spec_format: '1.0'
@@ -62,6 +62,7 @@ describe('readQuantityFile', () => {
     ['no number', `${HEADER}x:1,1,B,1,m2,,s,e,d\nx:1,1,B,abc,m2,,s,e,d\n`, 'c.csv:3: bad quantity or line number'],
     ['no finite number', `${HEADER}x:1,1,B,1e999,m2,,s,e,d\n`, 'c.csv:2: bad'],
     ['no line number', `${HEADER}x:1,a,B,1,m2,,s,e,d\n`, 'c.csv:2: bad'],
+    ['a row with too many cells', `${HEADER}x:1,1,B,12,5,m2,,s,e,d\n`, 'c.csv:2: more cells than the header'],
     ['a row that is cut short', `${HEADER}x:1,1\n`, 'c.csv:2: bad'],
   ])('refuses %s', (_what, text, message) => {
     expect(() => readQuantityFile('c.csv', text)).toThrow(QuantityFileError);
@@ -69,10 +70,22 @@ describe('readQuantityFile', () => {
   });
 });
 
-it('latestQuantities: the latest file of each source, whole', () => {
-  const file = (name: string, ...labels: [string, string][]) => ({ name, lines: labels.map(([source, label]) => line({ source, label })) });
-  const files = [file('2026-02-01_a.csv', ['a', 'new']), file('2026-01-01_a.csv', ['a', 'old'], ['a', 'old 2'], ['b', 'only']), file('2026-03-01_c.csv')];
-  expect(latestQuantities(files).map((l) => l.label).sort()).toEqual(['new', 'only']);
+it('readQuantityFile takes empty cells behind the last column', () => {
+  expect(readQuantityFile('c.csv', `${HEADER.trim()},,\nx:1,1,B,1,m2,,s,e,d,, \n`)).toHaveLength(1);
+});
+
+describe('the files that count', () => {
+  it('the latest of each source, as its name says; another name is told', () => {
+    const { names, issues } = latestFiles(['2026-01-01_a.csv', '2026-02-01_A.CSV', '2026-02-01_b_2.csv', 'export.csv', '2026-13-01_c.csv', '2026-1-1_d.csv', '2026-02-01.csv', 'notes.txt', '._2026-01-01_a.csv']);
+    expect(names).toEqual(['2026-02-01_A.CSV', '2026-02-01_b_2.csv']);
+    expect(issues.map((i) => [i.code, i.level, i.file])).toEqual(['export.csv', '2026-13-01_c.csv', '2026-1-1_d.csv', '2026-02-01.csv'].map((n) => ['W-QTY-FILE', 'warning', `quantities/${n}`]));
+    expect(issues[0]!.message).toBe('export.csv: the name is not <YYYY-MM-DD>_<source>.csv; its lines do not count');
+  });
+  it('a file replaces the older one whole, also when it holds nothing', () => {
+    const file = (name: string, ...labels: string[]) => ({ name, lines: labels.map((label) => line({ label, source: 'x' })) });
+    const files = [file('2026-02-01_a.csv', 'new'), file('2026-01-01_a.csv', 'old', 'old 2'), file('2026-01-01_c.csv', 'gone'), file('2026-03-01_c.csv'), file('x.csv', 'no')];
+    expect(latestQuantities(files).map((l) => l.label)).toEqual(['new']);
+  });
 });
 
 describe('checkQuantities', () => {
@@ -85,6 +98,7 @@ describe('checkQuantities', () => {
     ]);
     expect(found[0]!.message).toBe("quantity line (s line 3) refers to 'demo:9', not in the project");
     expect(found[0]!.quantity!.line).toBe(3);
+    expect(found[1]!.lot).toBe('lot-01');
   });
 
   it('a line that does not say for which measurement it is, or names one that is not there', () => {
@@ -116,6 +130,13 @@ describe('checkQuantities', () => {
     expect(missing(measures('m1: | nature=PM'))).toEqual([]);
     expect(missing(measures('m1: a | unit=m2 | nature=XX'))).toEqual([]); // E-NATURE says it
     expect(missing('Texte.')).toEqual([]);
+    expect(codes(project({ fr: 'Texte.', top: measures('m1: a | unit=m2 | nature=QF') }).quantities([]))).toEqual([]); // of level 1
+  });
+
+  it('a line for memory is left out, whatever its unit', () => {
+    const [found, ...more] = project({ fr: measures('m1: | nature=PM') }).quantities([line({ unit: 'm2' })]);
+    expect(found).toMatchObject({ code: 'I-QTY-UNSELECTED', article: 'demo:1', message: "demo:1: quantity line (s line 1) is for 'm1', which is for memory (PM)" });
+    expect(more).toEqual([]);
   });
 
   it('leaves out an article that cannot be read', () => {
@@ -126,7 +147,12 @@ describe('checkQuantities', () => {
 describe('projectChecks', () => {
   it('a measurement in a level 1 text', () => {
     const found = project({ fr: 'Texte.', top: measures('m1: Net | unit=m2') }).checks();
-    expect(found.map((i) => [i.code, i.article, i.file])).toEqual([['E-PROJECT-LEVEL1', 'demo:0', 'lot-01/0.fr.md']]);
+    expect(found.map((i) => [i.code, i.article, i.file, i.lot])).toEqual([['E-PROJECT-LEVEL1', 'demo:0', 'lot-01/0.fr.md', 'lot-01']]);
+    // in two languages: once, for the main one that has it
+    const files = ['nl', 'fr'].map((lang) => ({ rel: `lot-01/0.${lang}.md`, text: md('demo:0', lang, measures('m1: Net | unit=m2')) }));
+    const both = (texts: typeof files) => projectChecks(OUTLINE, indexArticles(texts), (rel) => texts.find((f) => f.rel === rel)?.text ?? null, []).map((i) => i.file);
+    expect(both(files)).toEqual(['lot-01/0.fr.md']);
+    expect(both([files[0]!, { ...files[1]!, text: md('demo:0', 'fr', 'Texte.') }])).toEqual(['lot-01/0.nl.md']);
     expect(project({ fr: 'Texte.', top: '## Mesurage {#measure}\n\nSelon le code.' }).checks()).toEqual([]);
   });
 

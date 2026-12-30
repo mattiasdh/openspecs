@@ -788,7 +788,7 @@ A node holds:
 | `children` | the nodes below it |
 
 - **Order.** The order in the file is the order of the project. A program never sorts it.
-- **Level 1.** Every lot has a `key` and a `title`. A key is the name of one folder: it is not empty, holds no `/`, `\`, `:` or control character, and does not start with `_` or `.`. No two lots have the same key, also when capitals are not told from small letters, since they would share a folder on Windows and macOS.
+- **Level 1.** Every lot has a `key` and a `title`. A key is the name of one folder: it is not empty, holds none of `/ \ : < > " | ? *` and no control character, does not start with `_` or `.`, and does not end in `.` or a blank. A name that Windows keeps for a device, such as `CON`, `NUL`, `COM1` or `LPT1`, also with an extension (`nul.txt`), is no key. Nor is `quantities`, the folder where a project may keep its quantity files. Capitals make no difference for these names. No two lots have the same key, also when capitals are not told from small letters, since they would share a folder on Windows and macOS.
 - **Below level 1** a node has a title, an article or both. Without a title it takes that of its article. The text of a node comes before its children.
 - **Once.** An article stands in one place of the outline only.
 - **Depth.** The outline has at most 8 levels; the lot is level 1.

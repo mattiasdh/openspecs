@@ -15,7 +15,7 @@ import { SPEC_FORMAT } from './meta.ts';
 import { MAX_DEPTH } from './nodes.ts';
 import { toYaml, YamlReader } from './yaml.ts';
 
-export { OutlineError, type OutlineCode } from './errors.ts';
+export { OutlineError, type OutlineCode, type OutlineReason } from './errors.ts';
 
 /**
  * A node of the outline: a section, an article, or both (a section with its own text). `code` is a
@@ -70,8 +70,11 @@ export const OUTLINE_KEYS: readonly string[] = ['spec_format', 'code', 'title', 
 const LOT_KEYS: readonly string[] = ['key', 'code', 'title', 'article', 'children'];
 const NODE_KEYS = LOT_KEYS.slice(1);
 
-/** The name of one folder that holds articles, on every system. */
-const FOLDER = /^(?![_.])[^/\\:\x00-\x1f\x7f-\x9f]+$/;
+const FOLDER = /^(?![_.])[^/\\:<>"|?*\x00-\x1f\x7f-\x9f]+(?<![. ])$/;
+/** What Windows takes for a device, also with an extension; and the folder of the quantity files. */
+const TAKEN = /^(?:(?:con|prn|aux|nul|conin\$|conout\$|(?:com|lpt)[0-9\u00b9\u00b2\u00b3]) *(?:\..*)?|quantities)$/i;
+/** Whether a key can be the name of one folder that holds articles, on every system. */
+export const isLotKey = (key: string): boolean => FOLDER.test(key) && !TAKEN.test(key);
 
 function extraOf(r: YamlReader, items: Map<string, unknown>, named: readonly string[]): Record<string, unknown> {
   const out: Record<string, unknown> = {};
@@ -90,7 +93,7 @@ function readNode(r: YamlReader, n: unknown, where: string, level: number, artic
   if (has('article')) out.article = r.text(items.get('article'), `${where}.article`);
   if (out.article) {
     const first = articles.get(out.article);
-    if (first !== undefined) r.fail(`${where}.article`, `stands twice: ${out.article} is also at ${first}`);
+    if (first !== undefined) r.fail(`${where}.article`, `stands twice: ${out.article} is also at ${first}`, { reason: 'article-twice', value: out.article, first });
     articles.set(out.article, where);
   }
   if (level > 1 && out.title === undefined && !out.article) r.fail(where, "needs a 'title' or an 'article'");
@@ -112,10 +115,10 @@ function readLots(r: YamlReader, n: unknown): Lot[] {
     const at = r.map(l, where).get('key');
     if (r.isNull(at)) r.fail(where, "needs a 'key'");
     const key = r.text(at, `${where}.key`);
-    if (!FOLDER.test(key)) r.fail(`${where}.key`, `must be the name of a folder (found ${JSON.stringify(key)})`);
+    if (!isLotKey(key)) r.fail(`${where}.key`, `must be the name of a folder for articles (found ${JSON.stringify(key)})`, { reason: 'key-no-folder', value: key });
     const folder = key.normalize('NFC').toLowerCase();
     const same = seen.get(folder);
-    if (same !== undefined) r.fail(`${where}.key`, `names the same folder as that of lots[${same}]: ${key}`);
+    if (same !== undefined) r.fail(`${where}.key`, `names the same folder as that of lots[${same}]: ${key}`, { reason: 'key-twice', value: key, first: `lots[${same}]` });
     seen.set(folder, i);
     const { title, ...node } = readNode(r, l, where, 1, articles);
     if (!title) r.fail(where, "needs a 'title'");

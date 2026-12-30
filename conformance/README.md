@@ -308,7 +308,8 @@ substitution ends at its first `~~}`, even without a `~>` before it (`072`; the 
     included, with the number by position.
   - `written`: only where the text written is another than the text read.
 - `005`, `006`: eight levels and nine. `010`: a node with neither title nor article. `019`: two lots with one key; `022`: keys that
-  differ in capitals only; `023`: a key that is no folder name. `021`: an article that stands twice. `024`: a lot without title.
+  differ in capitals only; `023`: a key that is no folder name; `028`, `029`: `quantities`, and
+  a name that Windows keeps for a device. `021`: an article that stands twice. `024`: a lot without title.
   `025`: an anchor and its alias.
 - `020`: keys that the format does not name, at the top, in a lot and in a node: no issue, and they keep their
   place. `012`: a `title` at the end of the file stays there.

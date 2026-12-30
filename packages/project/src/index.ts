@@ -7,8 +7,8 @@
 
 // The outline of a project and what is done with it. Every module can be imported by its path
 // (`openspecs-project/nodes`).
-export { NotEmpty, NotFound, OutlineError, TooDeep, type OutlineCode } from './errors.ts';
-export { OUTLINE_KEYS, parseOutline, writeOutline, type Lot, type Outline, type OutlineFormat, type ProjectNode, type Tree } from './outline.ts';
+export { NotEmpty, NotFound, OutlineError, TooDeep, type OutlineCode, type OutlineReason } from './errors.ts';
+export { isLotKey, OUTLINE_KEYS, parseOutline, writeOutline, type Lot, type Outline, type OutlineFormat, type ProjectNode, type Tree } from './outline.ts';
 export {
   MAX_DEPTH, findNode, flatNodes, level1Refusal, locate, lotArticles, nodeAt, nodeKey, parseNodeKey, updateAt, type FlatNode, type NodeRef,
 } from './nodes.ts';
@@ -33,7 +33,7 @@ export { pairArticles, pairFor, type Link, type SideArticle } from './pairing.ts
 export { pairBlocks, readRejected, reportMarkdown, STATUSES, threeWay, type Change, type ChangeStatus } from './compare.ts';
 export { issue, LEVELS, type Issue, type IssueCode, type IssueLevel } from './issues.ts';
 export {
-  checkQuantities, latestQuantities, QUANTITY_HEADER, QuantityFileError, readQuantityFile, whyExcluded, type ProjectIssue, type QtyLine,
+  checkQuantities, latestFiles, latestQuantities, QUANTITY_HEADER, QuantityFileError, readQuantityFile, whyExcluded, type ProjectIssue, type QtyLine,
 } from './quantities.ts';
 export { projectChecks } from './checks.ts';
 export { outlineIssues } from './outline-issues.ts';

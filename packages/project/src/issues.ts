@@ -13,7 +13,7 @@ export type IssueLevel = 'error' | 'warning' | 'info';
 export const LEVELS = {
   'E-PROJECT': 'error', 'E-PROJECT-DEPTH': 'error', 'E-PROJECT-FORMAT': 'error', 'E-PROJECT-LEVEL1': 'error',
   'E-RUBRIC': 'error', 'E-MEASURE': 'error', 'E-MEASURE-LANG': 'error', 'W-MEASURE-OPEN': 'warning',
-  'E-QTY-ORPHAN': 'error', 'E-QTY-WHEN': 'error', 'E-QTY-UNIT': 'error', 'W-QTY-MISSING': 'warning', 'I-QTY-UNSELECTED': 'info',
+  'W-QTY-FILE': 'warning', 'E-QTY-ORPHAN': 'error', 'E-QTY-WHEN': 'error', 'E-QTY-UNIT': 'error', 'W-QTY-MISSING': 'warning', 'I-QTY-UNSELECTED': 'info',
   'E-ARTICLE-MISSING': 'error', 'W-LANG-MISSING': 'warning', 'W-PROP-UNFILLED': 'warning', 'W-VARIANT-UNSELECTED': 'warning',
   'E-FRONT': 'error', 'E-FORMAT': 'error', 'W-ARTICLE-UNLISTED': 'warning', 'W-ARTICLE-DUPLICATE': 'warning',
   'W-REF-NOTFOUND': 'warning', 'W-REF-CONFLICT': 'warning', 'W-FIGURE-MISSING': 'warning',
@@ -31,7 +31,19 @@ export interface Issue {
   article?: string;
   /** The file it is about, relative to the project folder. */
   file?: string;
+  /** Beside the message, for a program that says it in its own words: the key of the lot, */
+  lot?: string;
+  /** the number by position of the node, */
+  node?: string;
+  /** the language that is missing, or in which something is open, */
+  lang?: string;
+  /** the ids of the properties and choices, or of the variants, that are open, */
+  ids?: string[];
+  /** the unit or nature that is not in the table; absent where there is none, */
+  unknown?: string;
+  /** and the key in `_references.yaml`. */
+  reference?: string;
 }
 
 /** An issue with the level of its code. */
-export const issue = (code: IssueCode, message: string, place: Pick<Issue, 'article' | 'file'> = {}): Issue => ({ code, level: LEVELS[code], message, ...place });
+export const issue = (code: IssueCode, message: string, about: Omit<Issue, 'code' | 'level' | 'message'> = {}): Issue => ({ code, level: LEVELS[code], message, ...about });

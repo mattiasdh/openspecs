@@ -84,28 +84,52 @@ const WHOLE = /^[+-]?\d+$/;
 
 /**
  * The lines of one file, with commas or semicolons, and a point or a comma for decimals. Throws
- * QuantityFileError for another header, and for a row that is cut short or whose quantity or line is no number.
+ * QuantityFileError for another header, and for a row that is cut short, holds more cells than the header or whose
+ * quantity or line is no number.
  */
 export function readQuantityFile(name: string, text: string): QtyLine[] {
   const t = text.replace(/^\uFEFF/, '');
   const first = t.split(/\r\n|\r|\n/, 1)[0]!;
   const [header, ...body] = rows(t, first.split(';').length > first.split(',').length ? ';' : ',');
+  while ((header?.length ?? 0) > QUANTITY_HEADER.length && !header!.at(-1)!.trim()) header!.pop(); // of an empty column
   if (header?.join('\n') !== QUANTITY_HEADER.join('\n')) throw new QuantityFileError(`${name}: header must be ${QUANTITY_HEADER.join(',')}`);
   return body.map((row, i) => {
     const [articleId, line, label, quantity, unit, measure, source, elementRef, date] = row as [string, string, string, string, string, string, string, string, string];
+    // a decimal comma without quotes in a file with commas: the quantity would be cut in two
+    if (row.slice(QUANTITY_HEADER.length).some((c) => c.trim())) throw new QuantityFileError(`${name}:${i + 2}: more cells than the header; a number with a decimal comma stands between quotes`);
     const [n, q] = [line?.trim(), quantity?.trim().replace(',', '.')];
     if (row.length < QUANTITY_HEADER.length || !WHOLE.test(n) || !NUMBER.test(q) || !Number.isFinite(Number(q))) throw new QuantityFileError(`${name}:${i + 2}: bad quantity or line number`);
     return { articleId, line: Number(n), label, quantity: Number(q), unit, measure: measure || null, source, elementRef, date };
   });
 }
 
-/** Per source the lines of its latest file; the names of the files start with their date, so they are compared by name. */
-export function latestQuantities(files: readonly { name: string; lines: QtyLine[] }[]): QtyLine[] {
-  const latest = new Map<string, QtyLine[]>();
-  for (const { lines } of [...files].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
-    for (const source of new Set(lines.map((l) => l.source))) latest.set(source, lines.filter((l) => l.source === source));
+const FILE = /^(\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))_(.+)\.csv$/i;
+
+/**
+ * Of the names in the folder `quantities`, those of the files that count: of each source the latest, as its name says
+ * (`<YYYY-MM-DD>_<source>.csv`). It replaces the older ones whole, also when it holds no line. Another CSV file
+ * does not count: W-QTY-FILE. Any other file, and a hidden one, is none of these.
+ */
+export function latestFiles(names: readonly string[]): { names: string[]; issues: Issue[] } {
+  const latest = new Map<string, string>();
+  const issues: Issue[] = [];
+  for (const name of names.filter((n) => /^[^.].*\.csv$/i.test(n))) {
+    const [, date, source] = FILE.exec(name) ?? [];
+    if (!date) {
+      issues.push(issue('W-QTY-FILE', `${name}: the name is not <YYYY-MM-DD>_<source>.csv; its lines do not count`, { file: `quantities/${name}` }));
+      continue;
+    }
+    const key = source!.normalize('NFC').toLowerCase(); // one file on Windows and macOS
+    const other = latest.get(key);
+    if (other === undefined || other < name) latest.set(key, name);
   }
-  return [...latest.values()].flat();
+  return { names: [...latest.values()].sort(), issues };
+}
+
+/** The lines of the files that count (`latestFiles`). */
+export function latestQuantities(files: readonly { name: string; lines: QtyLine[] }[]): QtyLine[] {
+  const count = new Set(latestFiles(files.map((f) => f.name)).names);
+  return files.filter((f) => count.has(f.name)).flatMap((f) => f.lines);
 }
 
 // ------------------------------------------------------------------ checks
@@ -116,7 +140,7 @@ export interface ProjectIssue extends Issue {
   line?: number;
   /** The quantity line it is about. */
   quantity?: QtyLine;
-  /** E-QTY-UNIT: the measurement; E-MEASURE and W-MEASURE-OPEN: those that are left to choose from. */
+  /** E-QTY-UNIT, E-EPROC-NATURE and E-EPROC-UNIT: the measurement; E-MEASURE and W-MEASURE-OPEN: those that are left to choose from. */
   measures?: MeasureModel[];
   /** E-MEASURE-LANG: per language the measurement in use. */
   used?: { lang: string; measure: MeasureModel | null }[];
@@ -164,7 +188,7 @@ export function checkQuantities(
   p: Tree, index: ArticleIndex, read: (rel: string) => string | null, lines: readonly QtyLine[], codes: Codes = OFFICE_CODES, measured = measureReader(read),
 ): ProjectIssue[] {
   const out: ProjectIssue[] = [];
-  const level1 = new Set(p.lots.map((l) => l.article));
+  const level1 = new Map(p.lots.flatMap((l) => (l.article ? [[l.article, l.key] as const] : [])));
   const ids = new Set(p.lots.flatMap(lotArticles));
   const seen = new Set<string>();
   for (const quantity of lines) {
@@ -177,7 +201,7 @@ export function checkQuantities(
       continue;
     }
     if (level1.has(id)) {
-      add('E-PROJECT-LEVEL1', `${whereOf(quantity)} refers to '${id}', the text of a level 1 node; quantities start at level 2`, '_project.yaml');
+      add('E-PROJECT-LEVEL1', `${whereOf(quantity)} refers to '${id}', the text of a level 1 node; quantities start at level 2`, '_project.yaml', { lot: level1.get(id)! });
       continue;
     }
     seen.add(id);
@@ -187,9 +211,10 @@ export function checkQuantities(
     const m = measureOf(all, quantity.measure, list, codes);
     if (m === 'missing') add('E-QTY-WHEN', `${id}: ${whereOf(quantity)} has no 'measure' but the article has ${all.length} measurements`, file);
     else if (m === 'unknown') add('E-QTY-WHEN', `${id}: ${whereOf(quantity)} names '${quantity.measure}', which leads to no measurement, or to several units`, file);
+    else if (keysOf(m, codes).nature === 'PM') add('I-QTY-UNSELECTED', `${id}: ${whereOf(quantity)} is for '${m.id}', which is for memory (PM)`, file);
     else if (!isUnitOf(quantity.unit, m, codes)) add('E-QTY-UNIT', `${id}: ${whereOf(quantity)} has unit '${quantity.unit}', measurement '${m.id}' has ${unitText(m, codes)}`, file, { measures: [m] });
   }
-  for (const id of [...ids].filter((x) => !seen.has(x)).sort()) {
+  for (const id of [...ids].filter((x) => !seen.has(x) && !level1.has(x)).sort()) {
     const file = index.byId.get(id)?.mainRel;
     const { used } = measured(file);
     if (!file || !used) continue;

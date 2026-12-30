@@ -11,12 +11,23 @@
 /** The codes of an outline that is not read (format, section 11.2). */
 export type OutlineCode = 'E-PROJECT' | 'E-PROJECT-DEPTH' | 'E-PROJECT-FORMAT';
 
+/** Why, where a program may want to say it in its own words. */
+export type OutlineReason = 'article-twice' | 'key-twice' | 'key-no-folder';
+
+export interface OutlineDetail { reason?: OutlineReason; value?: string; first?: string }
+
 /** An outline that is not read. */
 export class OutlineError extends Error {
   override name = 'OutlineError';
+  readonly reason?: OutlineReason;
+  /** The article or the key. */
+  readonly value?: string;
+  /** Of what stands twice, the place of the first node. */
+  readonly first?: string;
   /** `where`: the place in the file, as `lots[0].children[2].title`, or `line 3` for text that is no YAML; '' for the file as a whole. */
-  constructor(readonly code: OutlineCode, readonly where: string, what: string) {
+  constructor(readonly code: OutlineCode, readonly where: string, what: string, detail: OutlineDetail = {}) {
     super(`_project.yaml: ${where ? `${where} ` : ''}${what}`);
+    ({ reason: this.reason, value: this.value, first: this.first } = detail);
   }
 }
 

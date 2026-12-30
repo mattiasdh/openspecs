@@ -39,11 +39,14 @@ export function projectChecks(p: Tree, index: ArticleIndex, read: (rel: string) 
       const text = read(file) ?? '';
       const error = HEADING.test(text) ? readableError(text) : null;
       if (error?.code === 'E-RUBRIC') out.push({ ...issue('E-RUBRIC', error.message, { article, file }), line: error.line });
-      if (level1.has(article) && measured(file).all.length) {
-        out.push(issue('E-PROJECT-LEVEL1', `${article}: the text of a level 1 node (${level1.get(article)}) has a measurement; measurements start at level 2`, { article, file }));
-      }
     }
-    if (level1.has(article)) continue;
+    const lot = level1.get(article);
+    if (lot !== undefined) {
+      // once, for the main file when it has one
+      const file = [entry.mainRel, ...entry.files.map((f) => f.rel)].find((rel) => measured(rel).all.length);
+      if (file) out.push(issue('E-PROJECT-LEVEL1', `${article}: the text of a level 1 node (${lot}) has a measurement; measurements start at level 2`, { article, file, lot }));
+      continue;
+    }
     const { clash, open, used: first, list } = measured(entry.mainRel);
     if (clash.length) {
       const measures = [...new Map(clash.map((m) => [m.id, m])).values()];

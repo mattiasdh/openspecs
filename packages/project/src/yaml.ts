@@ -11,7 +11,7 @@
 import { isMap, isScalar, isSeq, parseDocument, visit, type Document, type Node, type Pair } from 'yaml';
 import { dumpYaml, type YamlValue } from 'openspecs-core/yaml/pyyaml';
 import { PROJECT_SCHEMA } from 'openspecs-core/yaml/schema';
-import { OutlineError } from './errors.ts';
+import { OutlineError, type OutlineDetail } from './errors.ts';
 import { setOwn } from './keys.ts';
 
 export class YamlReader {
@@ -42,8 +42,8 @@ export class YamlReader {
     return this.doc.contents;
   }
 
-  fail(where: string, what: string): never {
-    throw new OutlineError('E-PROJECT', where, what);
+  fail(where: string, what: string, detail?: OutlineDetail): never {
+    throw new OutlineError('E-PROJECT', where, what, detail);
   }
 
   isNull(n: unknown): boolean {

@@ -8,7 +8,7 @@
 // The outline as text: what is kept, where new keys go, and how a damaged file is told.
 import { describe, expect, it } from 'vitest';
 import { renameNode, moveArticle } from '../src/ops.ts';
-import { OUTLINE_KEYS, OutlineError, parseOutline, writeOutline, type Outline } from '../src/outline.ts';
+import { isLotKey, OUTLINE_KEYS, OutlineError, parseOutline, writeOutline, type Outline } from '../src/outline.ts';
 
 const HEAD = "spec_format: '1.0'\ncode: P1\nlanguages:\n- fr\n";
 const LOTS = 'lots:\n- key: lot-01\n  title:\n    fr: Lot\n  children:\n  - title:\n      fr: H\n    children:\n    - article: a:1\n    - article: a:2\n';
@@ -161,5 +161,35 @@ describe('a file that is not read', () => {
     if (typeof where === 'string') expect(e.where).toBe(where);
     else expect(e.where).toMatch(where);
     expect(e.message).toMatch(/^_project\.yaml: [^\n]+$/);
+  });
+});
+
+describe('why an outline is not read', () => {
+  const why = (lots: string): Partial<OutlineError> => {
+    try {
+      parseOutline(`spec_format: '1.0'\nlots:\n${lots}`);
+    } catch (e) {
+      const { code, where, reason, value, first } = e as OutlineError;
+      return { code, where, reason, value, first };
+    }
+    throw new Error('read');
+  };
+  const lot = (key: string, more = ''): string => `- key: ${key}\n  title: {}\n${more}`;
+
+  it('an article or a key that stands twice: which, and where the first is', () => {
+    expect(why(lot('a', '  children:\n  - article: z:1\n') + lot('b', '  children:\n  - article: z:1\n')))
+      .toEqual({ code: 'E-PROJECT', where: 'lots[1].children[0].article', reason: 'article-twice', value: 'z:1', first: 'lots[0].children[0]' });
+    expect(why(lot('a') + lot('A'))).toEqual({ code: 'E-PROJECT', where: 'lots[1].key', reason: 'key-twice', value: 'A', first: 'lots[0]' });
+    expect(why('- title: [x]\n  key: a\n')).toMatchObject({ code: 'E-PROJECT', reason: undefined });
+  });
+
+  it.each(['quantities', 'Quantities', 'CON', 'nul', 'aux.d', 'COM1', 'lpt9.x', 'CONIN$', 'lot 1 ', 'lot.', 'a|b', 'a?', '"a"', '_x', '.x', 'a/b'])('%s is no key', (key) => {
+    expect(why(lot(JSON.stringify(key)))).toMatchObject({ code: 'E-PROJECT', where: 'lots[0].key', reason: 'key-no-folder', value: key });
+    expect(isLotKey(key)).toBe(false);
+  });
+
+  it.each(['lot-01', 'Lot 1', 'console', 'com', 'quantities-2', 'é.è', '1.10'])('%s is one', (key) => {
+    expect(parseOutline(`spec_format: '1.0'\nlots:\n${lot(JSON.stringify(key))}`).lots[0]!.key).toBe(key);
+    expect(isLotKey(key)).toBe(true);
   });
 });
