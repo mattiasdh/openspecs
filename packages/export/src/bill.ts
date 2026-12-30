@@ -26,6 +26,8 @@ export interface BillRow {
   number: string;
   /** 1 for a lot. */
   level: number;
+  /** The id of the article; '' for another row. */
+  article: string;
   /** The code of the article in the library it comes from; '' for another row. */
   code: string;
   /** By language, one line without signs of Markdown. A language that is missing has no key. */
@@ -36,7 +38,7 @@ export interface BillRow {
   nature: string | null;
   /** Key, or the unit as written when it is not known. */
   unit: string | null;
-  /** The sum of the quantity lines for the measurement in use, to 4 decimals; 1 for a lump sum without lines. */
+  /** The sum of the quantity lines for the measurement in use, to 4 decimals; 1 for a lump sum without lines. Null when one of its lines has an error: never a part of a sum. */
   quantity: number | null;
   /** 1 for a sum to justify, whose quantity is its amount; the tenderer gives the others. */
   unitPrice: number | null;
@@ -58,7 +60,7 @@ interface Read {
   /** The ids of those that print « … ». */
   open: string[];
   /** The ids of each group of variants of which nothing prints. */
-  unselected: string[];
+  unselected: string[][];
 }
 
 /** An article file, or why it is not read. Throws OpenMarkError for a mark to review. */
@@ -80,7 +82,7 @@ function readArticle(source: string | null, id: string, lang: string, codes: Cod
       doc: parseDoc(source),
       text: oneLine(all.map(([, t]) => t).join('; ')),
       open: all.filter(([, t]) => t.includes(ELLIPSIS)).map(([x]) => x),
-      unselected: gaps.filter((g) => g.code === 'VARIANT_UNSELECTED').map((g) => g.detail.variants!),
+      unselected: gaps.filter((g) => g.code === 'VARIANT_UNSELECTED').map((g) => g.detail.variants!.split(', ')),
     };
   } catch (e) {
     if (!(e instanceof ArticleError || e instanceof NotationError)) throw e;
@@ -101,6 +103,8 @@ export function billOfQuantities(p: Outline, index: ArticleIndex, read: (rel: st
   const issues: ProjectIssue[] = [];
   /** Of the quantity lines that the bill looked at, the code it refused them with; null for one that counts. */
   const judged = new Map<QtyLine, IssueCode | null>();
+  /** The quantity lines of the articles for memory: told together. */
+  const forMemory = new Set<QtyLine>();
   const texts = new Map<string, string | null>();
   const textOnce = (rel: string): string | null => {
     if (!texts.has(rel)) texts.set(rel, read(rel));
@@ -120,10 +124,10 @@ export function billOfQuantities(p: Outline, index: ArticleIndex, read: (rel: st
     return n ? `; ${n} quantity ${n > 1 ? 'lines' : 'line'} excluded` : '';
   };
 
-  const section = (row: BillRow, title: Record<string, string>, owner: TitleOwner, name: string): void => {
+  const section = (row: BillRow, title: Record<string, string>, owner: TitleOwner, name: string, about: Pick<ProjectIssue, 'lot' | 'node'>): void => {
     for (const [lang, text] of Object.entries(title)) if (text) row.title[lang] = titleText(text, owner);
     if (!Object.keys(title).length) return;
-    for (const lang of p.languages) if (!title[lang]) issues.push(issue('W-LANG-MISSING', `${name}: no ${lang} title`, { file: PROJECT }));
+    for (const lang of p.languages) if (!title[lang]) issues.push(issue('W-LANG-MISSING', `${name}: no ${lang} title`, { file: PROJECT, lang, ...about }));
   };
 
   const article = (row: BillRow, id: string): void => {
@@ -142,16 +146,16 @@ export function billOfQuantities(p: Outline, index: ArticleIndex, read: (rel: st
         const { text, open } = doc;
         row.title[lang] = title;
         row.description[lang] = text ? `${title}; ${text}` : title;
-        if (open.length) issues.push(issue('W-PROP-UNFILLED', `${id} (${lang}): undecided, printed as '${ELLIPSIS}': ${open.join(', ')}`, { article: id, file: rel }));
-      } else if (rel !== file) issues.push(issue('W-LANG-MISSING', `${id}: the ${lang} file cannot be read, ${doc}`, { article: id, file: rel }));
+        if (open.length) issues.push(issue('W-PROP-UNFILLED', `${id} (${lang}): undecided, printed as '${ELLIPSIS}': ${open.join(', ')}`, { article: id, file: rel, lang, ids: open }));
+      } else if (rel !== file) issues.push(issue('W-LANG-MISSING', `${id}: the ${lang} file cannot be read, ${doc}`, { article: id, file: rel, lang }));
     }
-    for (const lang of p.languages) if (!entry.files.some((f) => f.lang === lang)) issues.push(issue('W-LANG-MISSING', `${id}: no ${lang} file`, { article: id, file }));
+    for (const lang of p.languages) if (!entry.files.some((f) => f.lang === lang)) issues.push(issue('W-LANG-MISSING', `${id}: no ${lang} file`, { article: id, file, lang }));
     const main = docs.get(file)!;
     if (typeof main === 'string') {
       issues.push(issue('E-ARTICLE-MISSING', `${id}: the article cannot be read, ${main}${linesLeft(id)}`, { article: id, file }));
       return;
     }
-    for (const ids of main.unselected) issues.push(issue('W-VARIANT-UNSELECTED', `${id}: no variant selected and no default among ${ids}`, { article: id, file }));
+    for (const ids of main.unselected) issues.push(issue('W-VARIANT-UNSELECTED', `${id}: no variant selected and no default among ${ids.join(', ')}`, { article: id, file, ids }));
     measure(row, entry, file, main.doc);
   };
 
@@ -176,14 +180,14 @@ export function billOfQuantities(p: Outline, index: ArticleIndex, read: (rel: st
     }
     const { unit, nature } = keysOf(used, codes);
     if (NATURES.some((n) => n.key === nature)) row.nature = nature;
-    else tell('E-EPROC-NATURE', nature ? `unknown nature '${nature}'` : `measurement '${used.id}' has no nature`);
+    else tell('E-EPROC-NATURE', nature ? `unknown nature '${nature}'` : `measurement '${used.id}' has no nature`, { measures: [used], ...(nature ? { unknown: nature } : {}) });
     if (nature === 'PM') {
-      for (const l of own) judged.set(l, 'I-QTY-UNSELECTED');
+      for (const l of own) forMemory.add(l);
       if (own.length) tell('I-QTY-UNSELECTED', `measurement '${used.id}' is for memory (PM)${left}`);
       return;
     }
     row.unit = unit;
-    if (!UNITS.some((u) => u.key === unit)) tell('E-EPROC-UNIT', unit ? `'${unit}' is not an e-Procurement unit` : `measurement '${used.id}' has no unit`);
+    if (!UNITS.some((u) => u.key === unit)) tell('E-EPROC-UNIT', unit ? `'${unit}' is not an e-Procurement unit` : `measurement '${used.id}' has no unit`, { measures: [used], ...(unit ? { unknown: unit } : {}) });
     if (nature === 'SAJ') row.unitPrice = 1;
 
     const counted: QtyLine[] = [];
@@ -193,28 +197,31 @@ export function billOfQuantities(p: Outline, index: ArticleIndex, read: (rel: st
       judged.set(l, no?.code ?? null);
       if (!no) counted.push(l);
       else {
-        tell(no.code, `quantity line (${l.source} line ${l.line}) ${no.why}; excluded`, { quantity: l });
-        refused ||= no.code !== 'I-QTY-UNSELECTED';
+        const wrong = no.code !== 'I-QTY-UNSELECTED';
+        refused ||= wrong;
+        tell(no.code, `quantity line (${l.source} line ${l.line}) ${no.why}; excluded${wrong ? ', and the quantity is left empty' : ''}`, { quantity: l, ...(no.code === 'E-QTY-UNIT' ? { measures: [used] } : {}) });
       }
     }
+    // a part of a sum would look like the sum
+    if (refused) return;
     if (counted.length) row.quantity = Number(counted.reduce((sum, l) => sum + l.quantity, 0).toFixed(4));
-    // a line that is refused may have been meant for the lump sum
-    else if (isLumpSum(used, codes)) row.quantity = refused ? null : 1;
+    else if (isLumpSum(used, codes)) row.quantity = 1;
   };
 
   for (const { node, lot, level, number } of flatNodes(p)) {
-    const row: BillRow = { number: node.code || number, level, code: '', title: {}, description: {}, nature: null, unit: null, quantity: null, unitPrice: null };
+    const row: BillRow = { number: node.code || number, level, article: node === lot ? '' : (node.article ?? ''), code: '', title: {}, description: {}, nature: null, unit: null, quantity: null, unitPrice: null };
     rows.push(row);
-    if (node === lot) section(row, lot.title, { kind: 'lot', key: lot.key }, `lot ${lot.key}`);
+    if (node === lot) section(row, lot.title, { kind: 'lot', key: lot.key }, `lot ${lot.key}`, { lot: lot.key });
     else if (node.article) {
       row.number = numbers.get(node.article)!;
       article(row, node.article);
-    } else section(row, node.title ?? {}, { kind: 'node', number }, `node ${number}`);
+    } else section(row, node.title ?? {}, { kind: 'node', number }, `node ${number}`, { lot: lot.key, node: number });
   }
 
   // the bill knows more of an article that it counts: which measurement is in use, and what is selected
   const checks = projectChecks(p, index, textOnce, lines, codes).filter((i) => {
     if (i.code === 'E-MEASURE') return !issues.some((x) => x.code === i.code && x.article === i.article);
+    if (i.quantity && forMemory.has(i.quantity)) return false;
     const code = i.quantity && judged.get(i.quantity);
     return code === undefined || (code !== null && code !== i.code && i.code !== 'E-QTY-WHEN');
   });

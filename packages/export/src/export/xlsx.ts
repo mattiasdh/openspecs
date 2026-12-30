@@ -10,6 +10,15 @@
 import { strToU8, zipSync } from 'fflate';
 import { escapeXml } from '../template/xml.ts';
 
+/** A text that is too long for a cell. */
+export class CellTooLong extends RangeError {
+  override name = 'CellTooLong';
+  /** `article`: the id of the article in that row, `number` what its row is called by, in a bill. */
+  constructor(readonly cell: string, readonly length: number, readonly number?: string, readonly article?: string) {
+    super(`${number === undefined ? '' : `${[number, article].filter(Boolean).join(' ')}: `}cell ${cell}: a text of ${length} characters; a cell holds ${MAX_TEXT}`);
+  }
+}
+
 /** Excel takes no longer text in a cell, and calls a file that has one damaged. */
 const MAX_TEXT = 32767;
 const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
@@ -29,7 +38,7 @@ const column = (n: number): string => (n >= 26 ? column(Math.floor(n / 26) - 1) 
 
 /**
  * The `rows` as an Excel file with one sheet, `name`. null and '' leave a cell empty. `numberFormat`: how Excel
- * shows the numbers, such as `0.00`. Throws RangeError for a name or a cell that Excel refuses.
+ * shows the numbers, such as `0.00`. Throws RangeError for a name or a number that Excel refuses, CellTooLong for a text.
  */
 export function writeSheet(name: string, rows: readonly (readonly (string | number | null)[])[], { numberFormat = 'General' }: { numberFormat?: string } = {}): Uint8Array {
   if (!name || name.length > 31 || /[\\/?*[\]:]|^'|'$/.test(name)) throw new RangeError(`not a name for a sheet: ${JSON.stringify(name)}`);
@@ -41,7 +50,7 @@ export function writeSheet(name: string, rows: readonly (readonly (string | numb
       if (!Number.isFinite(value)) throw new RangeError(`cell ${at}: ${value} is no number that a sheet holds`);
       return `<c r="${at}" s="1"><v>${value}</v></c>`;
     }
-    if (value.length > MAX_TEXT) throw new RangeError(`cell ${at}: a text of ${value.length} characters; a cell holds ${MAX_TEXT}`);
+    if (value.length > MAX_TEXT) throw new CellTooLong(at, value.length);
     const text = cellXml(value);
     if (!strings.has(text)) strings.set(text, strings.size);
     return `<c r="${at}" t="s"><v>${strings.get(text)}</v></c>`;

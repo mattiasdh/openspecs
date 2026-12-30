@@ -107,7 +107,7 @@ A project is an outline, `_project.yaml` (section 11.2 of the format), with its 
 `openspecs-project` reads the outline, the index of the files and the quantities.
 
 ```js
-import { indexArticles, latestQuantities, parseOutline, readQuantityFile } from 'openspecs-project';
+import { indexArticles, latestFiles, parseOutline, readQuantityFile } from 'openspecs-project';
 import { billOfQuantities, eprocurementXlsx, projectDocument, projectMarks } from 'openspecs-export';
 
 // files: a Map from the path in the project (`lot-01/31-1.fr.md`) to the text, for every language
@@ -116,11 +116,12 @@ const outline = parseOutline(projectYaml);
 
 const doc = projectDocument({ outline, files, lang: 'fr' }); // then writeDocx, as above
 
-const lines = latestQuantities(quantityFiles.map(({ name, text }) => ({ name, lines: readQuantityFile(name, text) })));
+const { names, issues } = latestFiles([...quantityFiles.keys()]); // a file with another name is told
+const lines = names.flatMap((name) => readQuantityFile(name, quantityFiles.get(name)));
 const index = indexArticles([...files].map(([rel, text]) => ({ rel, text })));
 const bill = billOfQuantities(outline, index, (rel) => files.get(rel) ?? null, lines);
 writeFileSync('bill.xlsx', eprocurementXlsx(bill, 'fr'));
-console.log(bill.issues); // [{ code: 'E-QTY-UNIT', level: 'error', message, article, file }]
+console.log([...issues, ...bill.issues]); // [{ code: 'E-QTY-UNIT', level: 'error', message, article, file }]
 ```
 
 `projectDocument` prints lots, sections and articles in the order of the outline, with their numbers.
@@ -143,14 +144,15 @@ to 4 decimals; a lump sum (`PG` in `EUR`) without lines counts as 1. What is not
 `openspecs-project`, and those of the bill itself. The codes are in section 9 of the
 [format](../../format/openspecs-1.0.md) and, for those that are not about files of the format, in the
 [README of openspecs-project](../project/README.md#issue-codes). A quantity line with `E-QTY-WHEN`, `E-QTY-UNIT` or
-`I-QTY-UNSELECTED` is left out of the sum.
+`I-QTY-UNSELECTED` is left out of the sum. With one of the first two, the quantity of the article is empty: the rest
+of the lines would be a part of the sum that looks like the whole.
 
 `eprocurementXlsx` writes the layout of the Belgian e-Procurement platform: one sheet, « Métré », with the
 columns Article, Référence, Récapitulatif NL, Descriptif NL, Récapitulatif FR, Descriptif FR, TVA, Nature,
 Unité, Quantité and Prix unitaire. It shows French and Dutch only; `lang` is the language of the codes of natures and
 units. TVA stays empty. An article for memory has a dash for unit, quantity and price; a sum to
 justify (`SAJ`) has its amount as quantity and 1 as price. A text of more than 32767 characters, which no cell
-holds, throws a `RangeError`. The same bill gives the same bytes.
+holds, throws a `CellTooLong`, a `RangeError` with `cell`, `number` and `article`. The same bill gives the same bytes.
 
 ## Making a template
 

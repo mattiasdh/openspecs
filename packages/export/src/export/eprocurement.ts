@@ -10,7 +10,7 @@
 // of units and those of natures follow the manual of the platform of 2009 (« Manuel pour l'établissement des métrés »).
 import { NATURES, UNITS, type TableEntry } from 'openspecs-core/office';
 import type { BillRow } from '../bill.ts';
-import { writeSheet } from './xlsx.ts';
+import { CellTooLong, writeSheet } from './xlsx.ts';
 
 export const EPROCUREMENT_HEADER = [
   'Article', 'Référence', 'Récapitulatif NL', 'Descriptif NL', 'Récapitulatif FR', 'Descriptif FR', 'TVA', 'Nature', 'Unité', 'Quantité', 'Prix unitaire',
@@ -27,5 +27,13 @@ export function eprocurementRows({ rows }: { rows: readonly BillRow[] }, lang: '
   ])];
 }
 
-/** The Excel file of a bill. Throws RangeError for a text that no cell holds, which is one of more than 32767 characters. */
-export const eprocurementXlsx = (bill: { rows: readonly BillRow[] }, lang: 'fr' | 'nl'): Uint8Array => writeSheet('Métré', eprocurementRows(bill, lang), { numberFormat: '0.0000' });
+/** The Excel file of a bill. Throws CellTooLong, a RangeError with the cell, the number of the row and its article, for a text that no cell holds: one of more than 32767 characters. */
+export function eprocurementXlsx(bill: { rows: readonly BillRow[] }, lang: 'fr' | 'nl'): Uint8Array {
+  try {
+    return writeSheet('Métré', eprocurementRows(bill, lang), { numberFormat: '0.0000' });
+  } catch (e) {
+    if (!(e instanceof CellTooLong)) throw e;
+    const { number, article } = bill.rows[Number(/\d+$/.exec(e.cell)![0]) - 2]!; // below the header
+    throw new CellTooLong(e.cell, e.length, number, article || undefined);
+  }
+}

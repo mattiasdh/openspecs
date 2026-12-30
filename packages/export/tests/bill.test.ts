@@ -11,6 +11,7 @@ import { codesWith, type Codes } from 'openspecs-core/office';
 import { describe, expect, it } from 'vitest';
 import { billOfQuantities } from '../src/bill.ts';
 import { EPROCUREMENT_HEADER, eprocurementRows, eprocurementXlsx } from '../src/export/eprocurement.ts';
+import { CellTooLong } from '../src/export/xlsx.ts';
 import { OpenMarkError } from '../src/render/article.ts';
 import { cellsOf } from './sheet.ts';
 
@@ -124,6 +125,20 @@ describe('e-Procurement', () => {
   });
 });
 
+it('a text that no cell holds: the error says of which article', () => {
+  const { rows } = bill({ edit: (t) => t.replace('value=0.25', `value=${'x'.repeat(40_000)}`) });
+  let error: unknown;
+  try {
+    eprocurementXlsx({ rows }, 'fr');
+  } catch (e) {
+    error = e;
+  }
+  expect(error).toBeInstanceOf(RangeError);
+  expect(error).toBeInstanceOf(CellTooLong);
+  expect(error).toMatchObject({ cell: 'F4', article: 'demo:1', message: expect.stringMatching(/^1\.1\.1 demo:1: cell F4: a text of 40\d+ characters; a cell holds 32767$/) });
+  expect(() => eprocurementXlsx({ rows: [{ ...rows[0]!, title: { fr: 'x'.repeat(40_000) } }] }, 'fr')).toThrow(/^1: cell E2: /);
+});
+
 describe('titles and descriptions', () => {
   it('one line of plain text', () => {
     const { article } = bill({ edit: (t) => t.replace('title: Béton de pente', 'title: "**Béton** ==de==\\n\\fpente \\u0085(SKG\\\\*)"') });
@@ -137,8 +152,8 @@ describe('titles and descriptions', () => {
     const { article, issues } = bill({ langs: 'fr, nl', outline: OUTLINE.replace(', nl: Daken', '') });
     expect(Object.keys(article.title)).toEqual(['fr']);
     expect(issues).toEqual([
-      { code: 'W-LANG-MISSING', level: 'warning', message: 'node 1.1: no nl title', file: '_project.yaml' },
-      { code: 'W-LANG-MISSING', level: 'warning', message: 'demo:1: no nl file', article: 'demo:1', file: 'lot-01/1.fr.md' },
+      { code: 'W-LANG-MISSING', level: 'warning', message: 'node 1.1: no nl title', file: '_project.yaml', lang: 'nl', lot: 'lot-01', node: '1.1' },
+      { code: 'W-LANG-MISSING', level: 'warning', message: 'demo:1: no nl file', article: 'demo:1', file: 'lot-01/1.fr.md', lang: 'nl' },
     ]);
   });
   it('a third language of the project is in the rows too', () => {
@@ -150,7 +165,7 @@ describe('titles and descriptions', () => {
     const { article, issues } = bill({ edit: (t) => t.replace(' | value=0.25', '').replace('LAC 2*', 'LAC 2') });
     expect(article.description.fr).toContain('Conductivité ≤ … W/(m.K)');
     // c2 stands in a variant that is not selected
-    expect(issues).toMatchObject([{ code: 'W-PROP-UNFILLED', message: "demo:1 (fr): undecided, printed as '…': p3" }]);
+    expect(issues).toMatchObject([{ code: 'W-PROP-UNFILLED', message: "demo:1 (fr): undecided, printed as '…': p3", ids: ['p3'], lang: 'fr' }]);
   });
   it('holds what the specification prints: nothing of another variant, a dropped part or a rubric that does not print', () => {
     const more = (part: string): Edit => (t) => t.replace('### Prescriptions', `${part}\n\n### Prescriptions`);
@@ -166,7 +181,7 @@ describe('titles and descriptions', () => {
   it('a group of variants without a choice is told; the default of another group is one', () => {
     const group = (mark: string): Edit => (t) => t.replace('### Prescriptions', `Entre. ^b40\n\n:::variant#v4 label="Collé"${mark}\n\nA. ^b41\n\n:::\n\n:::variant#v5 label="Fixé"\n\nB. ^b42\n\n:::\n\n### Prescriptions`);
     expect(bill({ edit: group(' default') }).codes).toEqual([]);
-    expect(bill({ edit: group('') }).issues).toMatchObject([{ code: 'W-VARIANT-UNSELECTED', message: 'demo:1: no variant selected and no default among v4, v5' }]);
+    expect(bill({ edit: group('') }).issues).toMatchObject([{ code: 'W-VARIANT-UNSELECTED', message: 'demo:1: no variant selected and no default among v4, v5', ids: ['v4', 'v5'] }]);
   });
   it('numbers: the code of a lot or section, else its position; of an article its position or its own number', () => {
     const outline = OUTLINE.replace('key: lot-01', 'key: lot-01\n  code: T3').replace('- title: {fr: Toitures', "- code: '43.5'\n    title: {fr: Toitures");
@@ -223,11 +238,11 @@ describe('quantities', () => {
   });
   it.each([
     [[3, 'm3'], 'E-QTY-UNIT', 'error'], [[5, 'm2', 'zz'], 'E-QTY-WHEN', 'error'], [[5, 'm2', 'v2'], 'I-QTY-UNSELECTED', 'info'],
-  ] as [Quantity, string, string][])('leaves out the line %j, and says so', (line, code, level) => {
+  ] as [Quantity, string, string][])('leaves out the line %j, and says so; with an error the quantity is empty', (line, code, level) => {
     const { article, issues } = bill({ quantities: [[10, 'm2'], line] });
-    expect(article.quantity).toBe(10);
+    expect(article.quantity).toBe(level === 'error' ? null : 10); // never a part of a sum
     expect(issues).toMatchObject([{ code, level, article: 'demo:1', file: 'lot-01/1.fr.md' }]);
-    expect(issues[0]!.message).toMatch(/^demo:1: quantity line \(manual line 2\) .*; excluded$/);
+    expect(issues[0]!.message).toMatch(/^demo:1: quantity line \(manual line 2\) .*; excluded(?:, and the quantity is left empty)?$/);
     expect(bill({ quantities: [line] }).article.quantity).toBeNull();
   });
   it('without a line the cell stays empty, with a warning', () => {
@@ -265,11 +280,11 @@ describe('the measurement in use', () => {
     expect(bill({ edit: measured('PM'), quantities: [[1, 'm2'], [2, 'm2']] })).toMatchObject({ codes: ['I-QTY-UNSELECTED'], article: { quantity: null } });
   });
   it('the one that goes with the selected variant; a line has to say for which it is', () => {
-    expect(bill({ edit: two(''), quantities: QTY })).toMatchObject({ article: { nature: 'QP', unit: 'm3', quantity: 6 }, codes: ['I-QTY-UNSELECTED', 'I-QTY-UNSELECTED', 'E-QTY-WHEN'] });
+    expect(bill({ edit: two(''), quantities: QTY })).toMatchObject({ article: { nature: 'QP', unit: 'm3', quantity: null }, codes: ['I-QTY-UNSELECTED', 'I-QTY-UNSELECTED', 'E-QTY-WHEN'] });
   });
   it('the selected one takes the lines that name none', () => {
     expect(bill({ edit: two('m2'), quantities: QTY })).toMatchObject({ article: { quantity: 15 }, codes: ['I-QTY-UNSELECTED', 'I-QTY-UNSELECTED'] });
-    expect(bill({ edit: two('m1'), quantities: QTY })).toMatchObject({ article: { nature: 'QF', unit: 'm2', quantity: 10 }, codes: ['I-QTY-UNSELECTED', 'I-QTY-UNSELECTED', 'I-QTY-UNSELECTED', 'E-QTY-UNIT'] });
+    expect(bill({ edit: two('m1'), quantities: QTY })).toMatchObject({ article: { nature: 'QF', unit: 'm2', quantity: null }, codes: ['I-QTY-UNSELECTED', 'I-QTY-UNSELECTED', 'I-QTY-UNSELECTED', 'E-QTY-UNIT'] });
   });
   it('several, to which the selections lead: empty cells and an error', () => {
     const edit: Edit = (t) => instead('m1: A | unit=m2 | nature=QF | when=o1', 'm2: B | unit=m3 | nature=QF | when=o2')(t)
@@ -299,6 +314,9 @@ describe('the measurement in use', () => {
     expect(bill({ edit: measured('ZZ'), quantities: [[1, 'm2']] })).toMatchObject({ article: { nature: null, unit: 'm2', quantity: 1 }, codes: ['E-EPROC-NATURE'] });
     expect(bill({ edit: measured('QF', 'fûts'), quantities: [[1, 'fûts']] })).toMatchObject({ article: { unit: 'fûts', quantity: 1 }, codes: ['E-EPROC-UNIT'] });
     expect(bill({ edit: (t) => t.replace(' | unit=m2 | nature=QF', ''), quantities: [] }).codes).toEqual(['E-EPROC-NATURE', 'E-EPROC-UNIT']);
+    const unknown = (edit: Edit) => bill({ edit, quantities: [] }).issues.filter((i) => i.code.startsWith('E-EPROC')).map((i) => [i.unknown, i.measures![0]!.id]);
+    expect(unknown(measured('ZZ', 'fûts'))).toEqual([['ZZ', 'm1'], ['fûts', 'm1']]);
+    expect(unknown((t) => t.replace(' | unit=m2 | nature=QF', ''))).toEqual([[undefined, 'm1'], [undefined, 'm1']]);
   });
 });
 
@@ -320,7 +338,11 @@ describe('all issues of the project, each once', () => {
     const edit = instead('m1 sel: A | unit=m2 | nature=QF', 'm2: B | unit=m3 | nature=QF');
     expect(said({ edit, quantities: [[1, 'm2'], [1, 'st', 'm2']] })).toEqual(['E-QTY-UNIT', 'I-QTY-UNSELECTED']);
   });
+  it('a line for memory is told once, whatever its unit', () => {
+    expect(said({ edit: measured('PM'), quantities: [[1, 'm3']] })).toEqual(['I-QTY-UNSELECTED']);
+    expect(said({ edit: measured('PM', ''), quantities: [[1, 'm3'], [1, 'm2', 'zz']] })).toEqual(['I-QTY-UNSELECTED']);
+  });
   it('an issue about a line or a measurement carries it, for a program that words it itself', () => {
-    expect(bill({ quantities: [[1, 'm3']] }).issues[0]).toMatchObject({ quantity: { unit: 'm3' } });
+    expect(bill({ quantities: [[1, 'm3']] }).issues[0]).toMatchObject({ quantity: { unit: 'm3' }, measures: [{ id: 'm1', unit: 'm2' }] });
   });
 });
