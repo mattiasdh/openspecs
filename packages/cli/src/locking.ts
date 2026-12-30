@@ -8,8 +8,8 @@
 // Who we are for the locks of a shared folder, and holding files while they are written.
 import { randomUUID } from 'node:crypto';
 import { userInfo } from 'node:os';
-import { acquire, LockHeld, lockPath, readLock, release, type Lock } from 'openspecs-project/locks';
-import { Refused } from './files.ts';
+import { acquire, LockHeld, lockPaths, readLock, release, type Lock } from 'openspecs-project/locks';
+import { finishFirst, Refused } from './files.ts';
 
 export interface Who {
   user: string;
@@ -48,9 +48,9 @@ export const heldBy = ({ user, expires }: Lock, who: Who): string =>
   `locked by ${user}${user === who.user ? ' in another program or session' : ''} until ${expires}`;
 
 /** Refuses when somebody else holds one of `paths`. */
-export function refuseHeld(paths: readonly string[], who: Who): void {
+export function refuseHeld(paths: readonly string[], who: Who, files = lockPaths(paths)): void {
   for (const path of paths) {
-    const held = readLock(path);
+    const held = readLock(path, undefined, files.get(path));
     if (held && held.session !== who.session) throw new Refused(`${path}: ${heldBy(held, who)}; nothing written`);
   }
 }
@@ -60,24 +60,26 @@ const WRITE_TTL = 300;
 
 /** Does `work` while we hold `paths`, or refuses when somebody else holds one. A lock that is ours already stays. */
 export function holding<T>(paths: readonly string[], who: Who, work: () => T): T {
-  refuseHeld(paths, who);
+  const files = lockPaths(paths);
+  refuseHeld(paths, who, files);
+  if (paths.length) finishFirst();
   const session = `${who.session}:${randomUUID()}`; // of this run: a second one waits its turn
-  const taken: string[] = [];
+  const taken: { path: string; file: string }[] = [];
   try {
-    for (const path of new Map(paths.map((p) => [lockPath(p), p])).values()) {
-      if (readLock(path)?.session === who.session) continue;
+    for (const [file, path] of new Map(paths.map((p) => [files.get(p)!, p]))) {
+      if (readLock(path, undefined, file)?.session === who.session) continue;
       try {
-        acquire(path, who.user, { session, ttl: WRITE_TTL });
+        acquire(path, who.user, { session, ttl: WRITE_TTL, file });
       } catch (e) {
         throw e instanceof LockHeld ? new Refused(`${path}: ${heldBy(e.holder, who)}; nothing written`) : e;
       }
-      taken.push(path);
+      taken.push({ path, file });
     }
     return work();
   } finally {
-    for (const path of taken) {
+    for (const { path, file } of taken) {
       try {
-        release(path, who.user, { session });
+        release(path, who.user, { session, file });
       } catch { /* it ends by itself */ }
     }
   }

@@ -39,7 +39,12 @@ describe('compare', () => {
     expect(r.stdout).toMatch(/\| block:b5 \| base_only \|/);
     expect(run('compare', 'lib/26-41.fr.md', 'new.fr.md', ARTICLE, '-o', 'r.md')).toEqual({ status: 0, stdout: 'r.md written\n', stderr: '' });
     expect(read('r.md')).toBe(r.stdout);
-    expect(run('compare', 'lib/26-41.fr.md', 'new.fr.md', ARTICLE, '-o', 'new.fr.md').status).toBe(2);
+    for (const there of ['new.fr.md', 'lib/26-41.nl.md', 'r.md']) {
+      const before = all();
+      expect(run('compare', 'lib/26-41.fr.md', 'new.fr.md', ARTICLE, '-o', there)).toEqual({ status: 2, stdout: '', stderr: `error: will not write ${there}: it is there already\n` });
+      expect(all()).toEqual(before);
+    }
+    expect(run('compare', '--help').stdout).toContain('The order of paragraphs is not compared');
     file('old.fr.md', "---\nid: a\nspec_format: '2.0'\n---\n\nTexte.\n");
     expect(run('compare', 'old.fr.md', 'new.fr.md', ARTICLE)).toEqual({ status: 2, stdout: '', stderr: 'error: old.fr.md: the front matter is not that of format 1.x\n' });
   });

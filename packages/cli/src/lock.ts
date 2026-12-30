@@ -10,7 +10,7 @@ import { existsSync } from 'node:fs';
 import { basename, dirname } from 'node:path';
 import { acquire, LOCK_TTL, LockHeld, lockPath, release } from 'openspecs-project/locks';
 import { text, type Command } from './command.ts';
-import { isFile, isFolder, Refused } from './files.ts';
+import { finishFirst, isFile, isFolder, Refused } from './files.ts';
 import { heldBy, WHO, WHO_HELP, whoIs } from './locking.ts';
 
 const SESSIONS = `${WHO_HELP}
@@ -32,6 +32,7 @@ ${SESSIONS}`,
     const who = whoIs(values);
     const ttl = Number(text(values, 'ttl') ?? LOCK_TTL);
     if (!Number.isInteger(ttl) || ttl < 1 || ttl > 86_400) throw new Refused('--ttl is a number of seconds, at most 86400');
+    finishFirst();
     try {
       const { user, expires } = acquire(path!, who.user, { session: who.session, ttl });
       console.log(`locked by ${user} until ${expires} (${basename(lockPath(path!))})`);

@@ -14,7 +14,8 @@ import { afterAll, afterEach, beforeEach } from 'vitest';
 
 const EXAMPLES = join(import.meta.dirname, '..', '..', '..', 'examples');
 const bin = mkdtempSync(join(tmpdir(), 'openspecs-bin-'));
-copyFileSync(join(import.meta.dirname, '..', 'dist', 'openspecs.mjs'), join(bin, 'openspecs.mjs'));
+export const program = join(bin, 'openspecs.mjs');
+copyFileSync(join(import.meta.dirname, '..', 'dist', 'openspecs.mjs'), program);
 
 export let dir: string;
 beforeEach(() => {
@@ -40,7 +41,7 @@ export const all = (): Record<string, string> => Object.fromEntries((readdirSync
   .filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name)).sort().map((p) => [p.slice(dir.length + 1).replaceAll('\\', '/'), readFileSync(p, 'latin1')]));
 
 export function runWith(env: Record<string, string>, ...args: string[]) {
-  const { status, stdout, stderr } = spawnSync(process.execPath, [join(bin, 'openspecs.mjs'), ...args], {
+  const { status, stdout, stderr } = spawnSync(process.execPath, [program, ...args], {
     cwd: dir, encoding: 'utf8', env: { ...process.env, OPENSPECS_SESSION: '', USER: 'Ann', ...env },
   });
   return { status, stdout, stderr };

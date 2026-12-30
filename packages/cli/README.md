@@ -33,8 +33,8 @@ Below, `openspecs` stands for `node <path>/openspecs.mjs`.
 | `outline <project> [--lang]` | the outline with its numbers, and what does not fit between it and the files |
 | `copy <library article> <project> --lot <key> [--code] [--commit]` | an article of a library, in all its languages, into a lot |
 | `renumber <project>` | the number of each article into its files |
-| `quantities <project>` | the check of the measurements and the quantity files |
-| `compare <old base> <new base> <project article> [-o report.md]` | an article against two editions of its base |
+| `quantities <project>` | the check of the measurements and the quantity files; an article that cannot be read is an error |
+| `compare <old base> <new base> <project article> [-o report.md]` | an article against two editions of its base; `-o` writes a new file only. The order of paragraphs is not compared |
 | `marks <article or folder>` | the review marks |
 | `resolve <article or folder> --accept \| --reject [--author]` | accepting or rejecting them |
 | `ids <articles…>` | an id for each block, as before a translation |
@@ -55,8 +55,12 @@ Results are on stdout. A refusal is one line on stderr that starts with `error: 
 `<level> <code> <file>:<line> <message>`, with `-` for a line that is not known, and after the issues stands
 their number (`1 errors, 2 warnings`; what is for information counts as a warning).
 
-Files are written whole or not at all, and only when their content changes. A command that writes several
-writes all or none.
+Each file is written whole or not at all, and only when its content changes. A command that writes several puts the
+first ones back when a later one fails, and Ctrl-C or a request to stop waits until they are all written. A program that
+is killed in the middle, or a power cut, can still leave some of the files changed and others not, with a lock that ends
+after 5 minutes at most. The outline is written last, so a copy that was cut off is not in it. The temporary files of
+such a run, `.<name>.<id>.openspecs.tmp`, go with the next run that writes in the folder, an hour later or more. A
+file that is read-only is not overwritten.
 
 ## Word
 
@@ -102,9 +106,17 @@ of the lot in `_project.yaml`; its place within the lot can be changed there, an
 - **A new project** needs `--code`; a lot that is not there is made.
 - **References:** the documents that the article cites go to the `_references.yaml` of the project. An entry
   that is there stays (`W-REF-CONFLICT` when the library has another).
-- **Images** go to `_media/` of the project, and the links follow. One that cannot come along keeps its link
-  and gives `W-FIGURE-MISSING`.
+- **Images**, `![…](…)`, go to `_media/` of the project, and the links follow. One that cannot come along keeps its link
+  and gives `W-FIGURE-MISSING`. So does a file that is linked in another way: `<img src>`, `![…][name]` or
+  `[text](file)`. What stands in code or in a comment is left alone.
 - **An article that the project has** is never copied over.
+
+## Quantities
+
+The quantity files are `quantities/<YYYY-MM-DD>_<source>.csv`; the [README of openspecs-project](../project/README.md#quantities)
+says what they hold. Of each source the latest file counts, whole. A CSV file with another name does not count
+(`W-QTY-FILE`). In the Excel file, the quantity of an article is empty when one of its lines has an error: a sum
+without that line would look complete.
 
 ## Locks
 

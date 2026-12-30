@@ -13,7 +13,7 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { ArticleMetaError, frontText } from 'openspecs-core/meta';
 import { ArticleError } from 'openspecs-core/model/blocks';
 import {
-  addReferences, appendArticle, articleCopy, citedReferences, imageName, imagePath, issue, locate, projectFileName, ReferencesError, relinkImages, writeOutline, type Issue, type Outline,
+  addReferences, appendArticle, articleCopy, citedReferences, imageName, imagePath, issue, languageFile, linksLeft, locate, projectFileName, ReferencesError, relinkImages, writeOutline, type Issue, type Outline,
 } from 'openspecs-project';
 import { text, type Command } from './command.ts';
 import { isFile, isFolder, readIfThere, readText, Refused, withFolders, writeAll, type Change } from './files.ts';
@@ -22,13 +22,12 @@ import { holding, refuseHeld, WHO, WHO_HELP, whoIs } from './locking.ts';
 import { isProject, loadProject, printIssues, PROJECT, readOutline } from './project.ts';
 
 const REFERENCES = '_references.yaml';
-const LANG_FILE = /^(.+)\.[a-z]{2,3}\.md$/;
 
 /** The files of an article in each language, by name. */
 function languageFiles(path: string): string[] {
-  const stem = LANG_FILE.exec(basename(path))?.[1];
+  const stem = languageFile(basename(path))?.stem;
   if (!stem) return [path];
-  return readdirSync(dirname(path)).filter((f) => LANG_FILE.exec(f)?.[1] === stem).sort().map((f) => join(dirname(path), f));
+  return readdirSync(dirname(path)).filter((f) => languageFile(f)?.stem === stem).sort().map((f) => join(dirname(path), f));
 }
 
 /** The folder of the library: the nearest one, from that of the article up, with a `_scheme.yaml`; without one, with a `_references.yaml`; else that of the article. */
@@ -61,6 +60,7 @@ class Images {
   readonly files: { path: string; was: null; now: Uint8Array }[] = [];
   readonly issues: Issue[] = [];
   private readonly done = new Map<string, string | null>();
+  private readonly told = new Set<string>();
   constructor(private readonly library: string, private readonly folder: string, private readonly media: string) {}
 
   /** The link in the project of the image `link`; as it was when it cannot come along, which is told. */
@@ -72,6 +72,14 @@ class Images {
     if (!this.done.has(key)) this.done.set(key, this.take(path, link, file));
     return this.done.get(key) ?? link;
   };
+
+  /** Tells of the files that `source`, the text of `file`, links to in a form that is not rewritten. */
+  left(source: string, file: string): void {
+    for (const link of linksLeft(source).filter((l) => !this.told.has(l))) {
+      this.told.add(link);
+      this.issues.push(issue('W-FIGURE-MISSING', `the file ${link} is not copied: only an image that is linked as ![...](...) comes along`, { file }));
+    }
+  }
 
   private take(path: string | null, link: string, file: string): string | null {
     const lost = (why: string): null => {
@@ -163,7 +171,9 @@ that the project has is not copied again. Its number comes with renumber.`,
         throw wrong(path, e);
       }
       const made = copied(path, source, outline.code, commit);
-      return { path: join(root!, lot, name), was: null, now: relinkImages(made, (link) => images.bring(link, `${lot}/${name}`)) };
+      const now = relinkImages(made, (link) => images.bring(link, `${lot}/${name}`));
+      images.left(source, `${lot}/${name}`);
+      return { path: join(root!, lot, name), was: null, now };
     });
     const there = copies.filter((c) => existsSync(c.path));
     if (there.length) throw new Refused(`project file already exists: ${there.map((c) => c.path).join(', ')}`);

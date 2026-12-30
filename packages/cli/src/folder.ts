@@ -17,6 +17,7 @@ import { META_SCHEMA } from 'openspecs-core/yaml/schema';
 import { parse } from 'yaml';
 import { frontText, readFrontMatter } from 'openspecs-core/meta';
 import { readImage, type Image } from 'openspecs-export';
+import { isMissing } from 'openspecs-project/locks';
 import { Refused } from './files.ts';
 
 export interface Article { path: string; text: string; id: string; code: string; parent: string }
@@ -77,7 +78,7 @@ export function readArticles(inputs: readonly Input[], root: string, lang: strin
       }
       text = readFileSync(file, 'utf8');
     } catch (e) {
-      console.error(`skipped, ${(e as NodeJS.ErrnoException).code === 'ENOENT' ? 'missing' : 'unreadable'}: ${path}`);
+      console.error(`skipped, ${isMissing(e) ? 'missing' : 'unreadable'}: ${path}`);
       continue;
     }
     let meta: Record<string, unknown> | null = {};
@@ -180,7 +181,7 @@ function yamlMapping(folder: string, name: string): Record<string, unknown> {
   try {
     text = readFileSync(join(folder, name), 'utf8');
   } catch (e) {
-    if ((e as NodeJS.ErrnoException).code === 'ENOENT') return {};
+    if (isMissing(e)) return {};
     throw e;
   }
   let data: unknown;
@@ -249,6 +250,6 @@ export function image(root: string, src: string): Image | string {
     if (leadsOutside(root, path)) return 'outside';
     return readImage(readFileSync(path)) ?? 'format';
   } catch (e) {
-    return (e as NodeJS.ErrnoException).code === 'ENOENT' ? 'missing' : 'unreadable';
+    return isMissing(e) ? 'missing' : 'unreadable';
   }
 }

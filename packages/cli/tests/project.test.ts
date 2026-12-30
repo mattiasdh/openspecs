@@ -6,7 +6,7 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 import { strFromU8, unzipSync } from 'fflate';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { all, ARTICLE, at, edit, example, file, library, lockedBy, OUTLINE, project, quantity, read, run } from './program.ts';
 
@@ -113,6 +113,21 @@ describe('copy', () => {
     expect(read('p/_references.yaml')).toBe('EN-1: {code: mine}\n');
   });
 
+  it('rewrites real images only, and tells the files that stay behind', () => {
+    library();
+    file('lib/x.png', PNG);
+    rmSync(at('lib/26-41.nl.md'));
+    const extra = '`![x](x.png)` ![x](x.png) <img src="y.png"> [plan](docs/plan.pdf) ![r][ref] [w](https://example.org)\n\n```\n![x](x.png)\n```\n\n[ref]: z.png\n\n';
+    edit('lib/26-41.fr.md', 'kind: article\n', 'kind: article\nx-own: "![x](x.png)"\n');
+    edit('lib/26-41.fr.md', '## ', `${extra}## `);
+    const r = run('copy', 'lib/26-41.fr.md', 'p', '--lot', 'lot-01', '--code', 'P1');
+    expect([r.status, r.stderr]).toEqual([0, '']);
+    expect(r.stdout.split('\n').slice(1)).toEqual([...['y.png', 'docs/plan.pdf', 'z.png'].map((f) =>
+      `warning W-FIGURE-MISSING p/lot-01/demo-26-41.fr.md:- the file ${f} is not copied: only an image that is linked as ![...](...) comes along`), '0 errors, 3 warnings', '']);
+    expect(read(ARTICLE)).toContain(extra.replace(' ![x](x.png) <', ' ![x](../_media/x.png) <'));
+    expect(read(ARTICLE)).toContain('x-own: "![x](x.png)"\n');
+  });
+
   it('gives an image another name when the project has one of that name', () => {
     library();
     project();
@@ -137,7 +152,8 @@ describe('copy', () => {
     const before = all();
     for (const [args, message] of [
       [['lib/26-41.fr.md', 'p', '--lot', 'lot-01'], `demo:26-41 is already in the project: ${ARTICLE}`],
-      [['lib/3.nl.md', 'p', '--lot', '../x'], 'E-PROJECT p/_project.yaml: lots[1].key must be the name of a folder (found "../x")'],
+      [['lib/3.nl.md', 'p', '--lot', '../x'], 'E-PROJECT p/_project.yaml: lots[1].key must be the name of a folder for articles (found "../x")'],
+      [['lib/3.nl.md', 'p', '--lot', 'quantities'], 'E-PROJECT p/_project.yaml: lots[1].key must be the name of a folder for articles (found "quantities")'],
       [['lib/3.nl.md', 'p', '--lot', 'lot-02'], `p/_project.yaml: locked by Bert until ${until}; nothing written`],
       [['lib/note.md', 'p', '--lot', 'lot-01'], 'lib/note.md: no front matter'],
       [['lib/3.nl.md', 'new', '--lot', 'lot-01'], 'new: new project, give its code with --code'],
@@ -201,6 +217,28 @@ error E-QTY-ORPHAN p/_project.yaml:- quantity line (model line 2) refers to 'dem
 ` });
   });
 
+  it('tells a CSV file with another name, and takes the latest file of a source whole', () => {
+    project();
+    quantity('demo:26-41,1,Zone A,12.5,m3,,model,,2026-12-01');
+    const header = read('p/quantities/2026-12-01_model.csv').split('\n')[0]!;
+    file('p/quantities/2026-12-02_Model.CSV', `${header}\n`);
+    file('p/quantities/export.csv', 'a;b\n1;2\n');
+    const said = `warning W-QTY-FILE p/quantities/export.csv:- export.csv: the name is not <YYYY-MM-DD>_<source>.csv; its lines do not count\n`;
+    expect(run('quantities', 'p')).toEqual({ status: 0, stderr: '', stdout: `0 quantity lines\n${said}warning W-QTY-MISSING ${ARTICLE}:- demo:26-41: no quantity line\n0 errors, 2 warnings\n` });
+    expect(run('eprocurement', 'p', '-o', 'o.xlsx').stdout).toContain(said);
+  });
+
+  it('tells the articles that cannot be read', () => {
+    project(OUTLINE.replace('    - article: demo:26-41\n', '    - article: demo:26-41\n    - article: demo:9\n'));
+    file('p/lot-01/x.fr.md', '---\nid: [\n---\n');
+    file(ARTICLE, `${read(ARTICLE)}\n:::variant#v9\n\nA\n`);
+    const r = run('quantities', 'p');
+    expect([r.status, r.stderr]).toEqual([1, '']);
+    expect(r.stdout.split('\n').slice(1).map((l) => l.split(' ').slice(0, 3).join(' '))).toEqual([
+      'error E-ARTICLE-MISSING p/_project.yaml:-', 'error E-FRONT p/lot-01/x.fr.md:-', `error E-ARTICLE-MISSING ${ARTICLE}:-`, '3 errors, 0', '',
+    ]);
+  });
+
   it('refuses a file with another header', () => {
     project();
     file('p/quantities/2026-12-01_model.csv', 'a,b\n1,2\n');
@@ -226,6 +264,13 @@ describe('eprocurement', () => {
     expect([r.status, r.stderr]).toEqual([1, '']);
     expect(r.stdout.match(/E-QTY-UNIT/g)).toHaveLength(1);
     expect(cells('o.xlsx')).not.toHaveProperty('J4');
+  });
+
+  it('says which article has a text that no cell holds', () => {
+    project();
+    edit(ARTICLE, /title: .*/, `title: ${'x'.repeat(40_000)}`);
+    expect(run('eprocurement', 'p', '-o', 'o.xlsx')).toEqual({ status: 2, stdout: '', stderr: expect.stringMatching(/^error: 1\.1\.1 demo:26-41: cell E4: a text of 40000 characters; a cell holds 32767\n$/) });
+    expect(existsSync(at('o.xlsx'))).toBe(false);
   });
 
   it('refuses open marks, also those in a title of the outline, and another type of file', () => {

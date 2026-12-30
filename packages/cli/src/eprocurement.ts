@@ -20,7 +20,7 @@ export const eprocurement: Command = {
                one of the two, else fr). The titles are always in both
 
 The issues of the project follow, each once. With an error the file is written all the same: a cell is
-then empty, or a quantity line is left out. Review marks that are open refuse it.`,
+then empty, such as the quantity of an article of which one quantity line has an error. Review marks that are open refuse it.`,
   options: { out: { type: 'string', short: 'o' }, lang: { type: 'string' } },
   takes: [1, 1],
   run([root], values) {
@@ -29,9 +29,10 @@ then empty, or a quantity line is left out. Review marks that are open refuse it
     const lang = text(values, 'lang') ?? p.outline.languages.find((l) => l === 'fr' || l === 'nl') ?? 'fr';
     if (lang !== 'fr' && lang !== 'nl') throw new Refused(`--lang is fr or nl, not ${lang}`);
     refuseProjectMarks(p);
-    const bill = billOfQuantities(p.outline, p.index, (rel) => p.files.get(rel) ?? null, loadQuantities(root!), schemeCodes([root!]));
+    const { lines, issues } = loadQuantities(root!);
+    const bill = billOfQuantities(p.outline, p.index, (rel) => p.files.get(rel) ?? null, lines, schemeCodes([root!]));
     writeWhole(out, eprocurementXlsx(bill, lang));
     console.log(`${out} written`);
-    return printIssues(root!, bill.issues);
+    return printIssues(root!, [...issues, ...bill.issues]);
   },
 };

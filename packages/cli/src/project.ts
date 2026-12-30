@@ -10,7 +10,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { projectMarks, type OpenMarks } from 'openspecs-export';
 import {
-  articleFileLang, indexArticles, latestQuantities, OutlineError, parseOutline, QuantityFileError, readQuantityFile, type ArticleIndex, type Issue, type Outline, type QtyLine,
+  articleFileLang, indexArticles, latestFiles, OutlineError, parseOutline, QuantityFileError, readQuantityFile, type ArticleIndex, type Issue, type Outline, type QtyLine,
 } from 'openspecs-project';
 import type { ExitCode } from './command.ts';
 import { isFile, isFolder, readText, Refused } from './files.ts';
@@ -53,12 +53,12 @@ export function loadProject(root: string): Project {
   return { root, text, outline, files, index: indexArticles([...files].map(([rel, text]) => ({ rel, text }))) };
 }
 
-/** The lines that count of the files in `quantities/`. */
-export function loadQuantities(root: string): QtyLine[] {
+/** The lines of the files in `quantities/` that count, and the files that do not for their name. */
+export function loadQuantities(root: string): { lines: QtyLine[]; issues: Issue[] } {
   const folder = join(root, 'quantities');
-  const names = isFolder(folder) ? readdirSync(folder).filter((n) => n.endsWith('.csv')) : [];
+  const { names, issues } = latestFiles(isFolder(folder) ? readdirSync(folder).filter((name) => isFile(join(folder, name))) : []);
   try {
-    return latestQuantities(names.map((name) => ({ name, lines: readQuantityFile(name, readText(join(folder, name))) })));
+    return { lines: names.flatMap((name) => readQuantityFile(name, readText(join(folder, name)))), issues };
   } catch (e) {
     throw e instanceof QuantityFileError ? new Refused(join(folder, e.message)) : e;
   }

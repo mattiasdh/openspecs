@@ -8,7 +8,7 @@
 
 // The program `openspecs`: one command for each thing that is done with articles and projects.
 import { parseArgs } from 'node:util';
-import { OpenMarkError } from 'openspecs-export';
+import { CellTooLong, OpenMarkError } from 'openspecs-export';
 import { version } from '../package.json';
 import type { Command, Values } from './command.ts';
 import { compare } from './compare.ts';
@@ -64,7 +64,7 @@ function reason(e: unknown): string {
     return `a review mark in ${e.article}: resolve it first`;
   }
   const { name, message, code } = e as NodeJS.ErrnoException;
-  const known = e instanceof Refused || code !== undefined;
+  const known = e instanceof Refused || e instanceof CellTooLong || code !== undefined;
   return `${known ? '' : `${name}: `}${message.replace(/\s*\n\s*/g, ' ')}`;
 }
 
