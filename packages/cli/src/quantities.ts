@@ -13,9 +13,9 @@ import type { Command } from './command.ts';
 import { schemeCodes } from './folder.ts';
 import { loadProject, loadQuantities, printIssues, type Project } from './project.ts';
 
-/** The articles of the outline that are not there, and the files that cannot be read: nothing is known of their measurements. */
+/** The articles of the outline that are not there, and the files that are not or cannot be read: nothing is known of their measurements. */
 function unread({ outline, files, index }: Project): Issue[] {
-  const issues = outlineIssues(outline, index).filter((i) => i.level === 'error');
+  const issues = outlineIssues(outline, index).filter((i) => i.level === 'error' || i.code === 'W-ARTICLE-FILE');
   const told = new Set(issues.map((i) => i.file));
   for (const { id, files: own } of index.byId.values()) {
     for (const { rel } of own.filter((f) => !told.has(f.rel))) {
@@ -33,7 +33,7 @@ function unread({ outline, files, index }: Project): Issue[] {
 export const quantities: Command = {
   usage: '<project>',
   about: 'check the measurements of a project and its quantity files',
-  help: `Reads quantities/<YYYY-MM-DD>_<source>.csv; of each source the latest file\ncounts, whole. A CSV file with another name does not count, and is told.`,
+  help: `Reads quantities/<YYYY-MM-DD>_<source>.csv; of each source the latest file\ncounts, whole. A CSV file with another name does not count, and is told. Two files that hold lines of one source would count twice: E-QTY-SOURCE.`,
   options: {},
   takes: [1, 1],
   run([root]) {

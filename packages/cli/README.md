@@ -67,6 +67,8 @@ file that is read-only is not overwritten.
 A folder with a `_project.yaml` is printed as that project: lots, sections and articles in the order of the
 outline, with their numbers. The title, code and first language of the project count unless an option
 names others. What has no text in `--lang` is printed in the first language, marked, with a gap.
+A Markdown file in the folder of a lot that is not named `<name>.<lang>.md`, such as the copy that a shared folder makes
+of a conflict, does not print: that is the gap `ARTICLE_FILE`, and `W-ARTICLE-FILE` in the other commands.
 
 Another folder, or files, are printed as articles, in French unless `--lang` says otherwise. A folder is read with
 its subfolders, except those whose name starts with `_` or `.`. The program takes the `.md` files that have front
@@ -105,7 +107,8 @@ of the lot in `_project.yaml`; its place within the lot can be changed there, an
 
 - **A new project** needs `--code`; a lot that is not there is made.
 - **References:** the documents that the article cites go to the `_references.yaml` of the project. An entry
-  that is there stays (`W-REF-CONFLICT` when the library has another).
+  that is there stays (`W-REF-CONFLICT` when the library has another); new ones are added at the end, and nothing else
+  in the file changes.
 - **Images**, `![…](…)`, go to `_media/` of the project, and the links follow. One that cannot come along keeps its link
   and gives `W-FIGURE-MISSING`. So does a file that is linked in another way: `<img src>`, `![…][name]` or
   `[text](file)`. What stands in code or in a comment is left alone.
@@ -116,7 +119,8 @@ of the lot in `_project.yaml`; its place within the lot can be changed there, an
 The quantity files are `quantities/<YYYY-MM-DD>_<source>.csv`; the [README of openspecs-project](../project/README.md#quantities)
 says what they hold. Of each source the latest file counts, whole. A CSV file with another name does not count
 (`W-QTY-FILE`). In the Excel file, the quantity of an article is empty when one of its lines has an error: a sum
-without that line would look complete.
+without that line would look complete. Two files that hold lines of one `source`, or a file and a copy of it by its
+name, would count twice: that is the error `E-QTY-SOURCE`, and no Excel file is written.
 
 ## Locks
 

@@ -16,7 +16,7 @@ import { NotationError } from 'openspecs-core/notation/notation';
 import { NATURES, OFFICE_CODES, UNITS, type Codes } from 'openspecs-core/office';
 import { mdPlain, plainRun } from 'openspecs-core/render/runs';
 import type { Run } from 'openspecs-core/render/types';
-import { computeNumbers, flatNodes, issue, manualNumbers, projectChecks, whyExcluded, type ArticleEntry, type ArticleIndex, type IssueCode, type Outline, type ProjectIssue, type QtyLine } from 'openspecs-project';
+import { computeNumbers, flatNodes, issue, manualNumbers, outlineIssues, projectChecks, whyExcluded, type ArticleEntry, type ArticleIndex, type IssueCode, type Outline, type ProjectIssue, type QtyLine } from 'openspecs-project';
 import { renderArticle, type TitleOwner } from './render/article.ts';
 import { constructPrinter, ELLIPSIS } from './render/constructs.ts';
 import { settled } from './render/document.ts';
@@ -191,7 +191,7 @@ export function billOfQuantities(p: Outline, index: ArticleIndex, read: (rel: st
     if (nature === 'SAJ') row.unitPrice = 1;
 
     const counted: QtyLine[] = [];
-    let refused = false;
+    let refused = own.some((l) => l.twice);
     for (const l of own) {
       const no = whyExcluded(doc, l, codes);
       judged.set(l, no?.code ?? null);
@@ -225,5 +225,6 @@ export function billOfQuantities(p: Outline, index: ArticleIndex, read: (rel: st
     const code = i.quantity && judged.get(i.quantity);
     return code === undefined || (code !== null && code !== i.code && i.code !== 'E-QTY-WHEN');
   });
-  return { rows, issues: [...checks, ...issues] };
+  const misnamed = outlineIssues(p, index).filter((i) => i.code === 'W-ARTICLE-FILE');
+  return { rows, issues: [...misnamed, ...checks, ...issues] };
 }

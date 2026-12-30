@@ -245,6 +245,15 @@ describe('quantities', () => {
     expect(issues[0]!.message).toMatch(/^demo:1: quantity line \(manual line 2\) .*; excluded(?:, and the quantity is left empty)?$/);
     expect(bill({ quantities: [line] }).article.quantity).toBeNull();
   });
+  it('a line of a file that counts twice (E-QTY-SOURCE) leaves the quantity empty, of a lump sum too', () => {
+    const twice = (nature: string, unit: string) => {
+      const files = [{ rel: 'lot-01/1.fr.md', text: measured(nature, unit)(ARTICLE) }];
+      const lines = [quantity([10, unit], 0), { ...quantity([5, unit], 1), twice: true as const }];
+      return billOfQuantities(parseOutline(OUTLINE.replace('LANGS', 'fr')), indexArticles(files), () => files[0]!.text, lines);
+    };
+    expect(twice('QF', 'm2').rows[2]!.quantity).toBeNull();
+    expect(twice('PG', 'EUR').rows[2]!.quantity).toBeNull();
+  });
   it('without a line the cell stays empty, with a warning', () => {
     expect(bill({ quantities: [] })).toMatchObject({ article: { quantity: null }, codes: ['W-QTY-MISSING'] });
     expect(bill({ edit: measured('QF', 'EUR'), quantities: [] })).toMatchObject({ article: { nature: 'QF', unit: 'EUR', quantity: null }, codes: ['W-QTY-MISSING'] });
@@ -321,6 +330,11 @@ describe('the measurement in use', () => {
 });
 
 describe('all issues of the project, each once', () => {
+  it('a file in a lot that is not named as an article is told', () => {
+    const files = [{ rel: 'lot-01/1.fr.md', text: ARTICLE }, { rel: 'lot-01/1.fr (1).md', text: ARTICLE }];
+    const { issues } = billOfQuantities(parseOutline(OUTLINE.replace('LANGS', 'fr')), indexArticles(files), () => ARTICLE, [quantity([1, 'm2'], 0)]);
+    expect(issues.map((i) => [i.code, i.file])).toEqual([['W-ARTICLE-FILE', 'lot-01/1.fr (1).md']]);
+  });
   const said = (p: Project) => bill(p).issues.map((i) => i.code);
   it('those of the outline and the quantity lines are among them', () => {
     const outline = OUTLINE.replace('children:\n  - title', 'article: demo:1\n  children:\n  - title').replace('\n    children:\n    - article: demo:1', '');

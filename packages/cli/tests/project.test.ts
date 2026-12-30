@@ -47,6 +47,19 @@ describe('outline', () => {
   });
 });
 
+it('a conflict copy of an article is told by every command that reads the articles', () => {
+  example();
+  const copy = "lot-01/demo-26-41.fr (Marie's conflicted copy 2026-12-30).md";
+  file(`ex/${copy}`, Buffer.from([0xff, 0xfe])); // its text does not matter
+  file('ex/lot-01/README.md', 'x');
+  const line = `warning W-ARTICLE-FILE ex/${copy}:- the name is not <name>.<lang>.md: the file is not read as an article\n`;
+  for (const args of [['outline', 'ex'], ['quantities', 'ex'], ['eprocurement', 'ex', '-o', 'o.xlsx']]) {
+    const r = run(...args);
+    expect([r.status, r.stderr, r.stdout.split(line).length]).toEqual([0, '', 2]);
+  }
+  expect(run('docx', 'ex', '-o', 'o.docx')).toEqual({ status: 0, stderr: '', stdout: `gap ARTICLE_FILE file=${JSON.stringify(copy)}\no.docx written, 1 gaps\n` });
+});
+
 describe('a damaged project file', () => {
   const COMMANDS = [['outline'], ['renumber'], ['quantities'], ['docx', '-o', 'o.docx'], ['eprocurement', '-o', 'o.xlsx'], ['copy', '--lot', 'lot-01']] as const;
   it.each([
@@ -226,6 +239,16 @@ error E-QTY-ORPHAN p/_project.yaml:- quantity line (model line 2) refers to 'dem
     const said = `warning W-QTY-FILE p/quantities/export.csv:- export.csv: the name is not <YYYY-MM-DD>_<source>.csv; its lines do not count\n`;
     expect(run('quantities', 'p')).toEqual({ status: 0, stderr: '', stdout: `0 quantity lines\n${said}warning W-QTY-MISSING ${ARTICLE}:- demo:26-41: no quantity line\n0 errors, 2 warnings\n` });
     expect(run('eprocurement', 'p', '-o', 'o.xlsx').stdout).toContain(said);
+  });
+
+  it('two files of one source: an error, and no Excel', () => {
+    example();
+    file('ex/quantities/2026-12-15_archicad.csv', read('ex/quantities/2026-12-01_manual.csv'));
+    const said = "2026-12-01_manual.csv and 2026-12-15_archicad.csv both hold lines of the source 'manual': they would count twice; one of the two has to go";
+    const r = run('quantities', 'ex');
+    expect([r.status, r.stdout.split('\n')[1]]).toEqual([1, `error E-QTY-SOURCE ex/quantities/2026-12-01_manual.csv:- ${said}`]);
+    expect(run('eprocurement', 'ex', '-o', 'o.xlsx')).toEqual({ status: 2, stdout: '', stderr: `error: E-QTY-SOURCE ex/quantities: ${said}\n` });
+    expect(existsSync(at('o.xlsx'))).toBe(false);
   });
 
   it('tells the articles that cannot be read', () => {

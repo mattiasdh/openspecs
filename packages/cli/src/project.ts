@@ -10,7 +10,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { projectMarks, type OpenMarks } from 'openspecs-export';
 import {
-  articleFileLang, indexArticles, latestFiles, OutlineError, parseOutline, QuantityFileError, readQuantityFile, type ArticleIndex, type Issue, type Outline, type QtyLine,
+  articleFileLang, indexArticles, isMisnamed, latestFiles, latestQuantities, OutlineError, parseOutline, QuantityFileError, readQuantityFile, type ArticleIndex, type Issue, type Outline, type QtyLine,
 } from 'openspecs-project';
 import type { ExitCode } from './command.ts';
 import { isFile, isFolder, readText, Refused } from './files.ts';
@@ -22,7 +22,7 @@ export interface Project {
   /** Of `_project.yaml`, as read. */
   text: string;
   outline: Outline;
-  /** Of the articles: path in the project, with `/`, to text. */
+  /** Of the articles: path in the project, with `/`, to text; '' for a file whose name is not that of an article (W-ARTICLE-FILE). */
   files: Map<string, string>;
   index: ArticleIndex;
 }
@@ -37,10 +37,10 @@ export function readOutline(root: string, text: string): Outline {
   }
 }
 
-/** The article files in the folders of the lots. */
+/** The Markdown files in the folders of the lots. */
 function readFiles(root: string, outline: Outline): Map<string, string> {
   const rels = outline.lots.flatMap(({ key }) => (isFolder(join(root, key)) ? readdirSync(join(root, key)).sort().map((name) => `${key}/${name}`) : []));
-  return new Map(rels.filter((rel) => articleFileLang(rel) !== null && isFile(join(root, rel))).map((rel) => [rel, readText(join(root, rel))]));
+  return new Map(rels.filter((rel) => (articleFileLang(rel) !== null || isMisnamed(rel)) && isFile(join(root, rel))).map((rel) => [rel, isMisnamed(rel) ? '' : readText(join(root, rel))]));
 }
 
 export const isProject = (root: string): boolean => isFile(join(root, PROJECT));
@@ -53,12 +53,13 @@ export function loadProject(root: string): Project {
   return { root, text, outline, files, index: indexArticles([...files].map(([rel, text]) => ({ rel, text }))) };
 }
 
-/** The lines of the files in `quantities/` that count, and the files that do not for their name. */
+/** The lines of the files in `quantities/` that count, and what is wrong with the files. */
 export function loadQuantities(root: string): { lines: QtyLine[]; issues: Issue[] } {
   const folder = join(root, 'quantities');
   const { names, issues } = latestFiles(isFolder(folder) ? readdirSync(folder).filter((name) => isFile(join(folder, name))) : []);
   try {
-    return { lines: names.flatMap((name) => readQuantityFile(name, readText(join(folder, name)))), issues };
+    const read = latestQuantities(names.map((name) => ({ name, lines: readQuantityFile(name, readText(join(folder, name))) })));
+    return { lines: read.lines, issues: [...issues, ...read.issues] };
   } catch (e) {
     throw e instanceof QuantityFileError ? new Refused(join(folder, e.message)) : e;
   }

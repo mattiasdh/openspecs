@@ -107,7 +107,7 @@ A project is an outline, `_project.yaml` (section 11.2 of the format), with its 
 `openspecs-project` reads the outline, the index of the files and the quantities.
 
 ```js
-import { indexArticles, latestFiles, parseOutline, readQuantityFile } from 'openspecs-project';
+import { indexArticles, latestFiles, latestQuantities, parseOutline, readQuantityFile } from 'openspecs-project';
 import { billOfQuantities, eprocurementXlsx, projectDocument, projectMarks } from 'openspecs-export';
 
 // files: a Map from the path in the project (`lot-01/31-1.fr.md`) to the text, for every language
@@ -117,16 +117,17 @@ const outline = parseOutline(projectYaml);
 const doc = projectDocument({ outline, files, lang: 'fr' }); // then writeDocx, as above
 
 const { names, issues } = latestFiles([...quantityFiles.keys()]); // a file with another name is told
-const lines = names.flatMap((name) => readQuantityFile(name, quantityFiles.get(name)));
+const read = latestQuantities(names.map((name) => ({ name, lines: readQuantityFile(name, quantityFiles.get(name)) })));
+if (read.issues.length) throw new Error(read.issues[0].message); // two files that would count twice
 const index = indexArticles([...files].map(([rel, text]) => ({ rel, text })));
-const bill = billOfQuantities(outline, index, (rel) => files.get(rel) ?? null, lines);
+const bill = billOfQuantities(outline, index, (rel) => files.get(rel) ?? null, read.lines);
 writeFileSync('bill.xlsx', eprocurementXlsx(bill, 'fr'));
 console.log([...issues, ...bill.issues]); // [{ code: 'E-QTY-UNIT', level: 'error', message, article, file }]
 ```
 
 `projectDocument` prints lots, sections and articles in the order of the outline, with their numbers.
 What has no text in `lang` is printed in the main language, with a mark before its title and the gap
-`LANG_MISSING`. `input` may also hold `refs`, `codes`, and `lotLabels`: from the key of a lot to
+`LANG_MISSING`. A Markdown file in the folder of a lot that is not named `<name>.<lang>.md` does not print: `ARTICLE_FILE`. `input` may also hold `refs`, `codes`, and `lotLabels`: from the key of a lot to
 what is printed before its title in place of its code.
 
 ## The bill of quantities
@@ -145,7 +146,8 @@ to 4 decimals; a lump sum (`PG` in `EUR`) without lines counts as 1. What is not
 [format](../../format/openspecs-1.0.md) and, for those that are not about files of the format, in the
 [README of openspecs-project](../project/README.md#issue-codes). A quantity line with `E-QTY-WHEN`, `E-QTY-UNIT` or
 `I-QTY-UNSELECTED` is left out of the sum. With one of the first two, the quantity of the article is empty: the rest
-of the lines would be a part of the sum that looks like the whole.
+of the lines would be a part of the sum that looks like the whole. So is that of an article with a line of a file with
+`E-QTY-SOURCE`.
 
 `eprocurementXlsx` writes the layout of the Belgian e-Procurement platform: one sheet, « Métré », with the
 columns Article, Référence, Récapitulatif NL, Descriptif NL, Récapitulatif FR, Descriptif FR, TVA, Nature,

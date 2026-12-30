@@ -102,6 +102,11 @@ describe('projectDocument', () => {
     expect(heads('nl')[1]).toBe('1.1 [FR – vertaling ontbreekt] Partie |<x>');
   });
 
+  it('a file in a lot that is not named as an article is a gap', () => {
+    const d = build({ 'lot-01/a.fr.md': article('a:1', 'fr', DESC), 'lot-01/a.fr (1).md': article('a:1', 'fr', DESC) });
+    expect(d.gaps).toEqual([{ code: 'ARTICLE_FILE', article: '', detail: { file: 'lot-01/a.fr (1).md' } }]);
+  });
+
   it('unreadable article gives (?) and a gap, the rest is exported', () => {
     const p = project('- key: lot-01\n  title:\n    fr: Lot\n  children:\n  - article: a:1\n  - article: a:2\n  - article: a:3\n  - article: a:4\n');
     const d = build({

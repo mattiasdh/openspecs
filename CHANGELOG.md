@@ -13,7 +13,7 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 - **openspecs-export 0.2.0**: `articleBlocks` prints one article, for a program that builds the document itself; `renderArticle` is exported, and every module can be imported by its path (`openspecs-export/template/fields`).
 - **Format 1.0**: the outline of a project, `_project.yaml` (section 11.2), with the codes `E-PROJECT`, `E-PROJECT-DEPTH`, `E-PROJECT-FORMAT` and `E-PROJECT-LEVEL1`, and conformance cases in `project/`.
 - **openspecs-project 0.1.0** (TypeScript): a new package for the outline of a project: reading and writing it, moving and numbering nodes, the index of its article files, changes to front matter, copying from a library and pairing the articles of two sources.
-- **openspecs-project 0.1.0**: quantity files and the checks of a project (`quantities`, `checks`, with `E-QTY-ORPHAN`, `E-QTY-WHEN`, `E-QTY-UNIT`, `W-QTY-FILE`, `W-QTY-MISSING` and `I-QTY-UNSELECTED`, and `W-MEASURE-OPEN` where nothing says which of several measurements counts), the comparison of a project article with two editions of its base (`compare`), and the lock of an article in a shared folder (`openspecs-project/locks`, for Node).
+- **openspecs-project 0.1.0**: quantity files and the checks of a project (`quantities`, `checks`, with `E-QTY-ORPHAN`, `E-QTY-WHEN`, `E-QTY-UNIT`, `W-QTY-FILE`, `E-QTY-SOURCE`, `W-QTY-MISSING` and `I-QTY-UNSELECTED`, and `W-MEASURE-OPEN` where nothing says which of several measurements counts), the comparison of a project article with two editions of its base (`compare`), and the lock of an article in a shared folder (`openspecs-project/locks`, for Node).
 - **openspecs-project 0.1.0**: one library article as a project has it (`copy-article`): its front matter, its place in a lot, and the references and images that come along; and what does not fit between an outline and its files as issues (`outlineIssues`).
 - **openspecs-core 0.2.0**: `selectedIds` (`openspecs-core/measure`), the variants and options that a project prints.
 - **openspecs-core 0.2.0**: `ensureBlockIds` (`openspecs-core/model/doc`) names the blocks of an article before it is translated; `findBroken` (`openspecs-core/critic`) says where a review mark is broken and why, and `resolveCritic` also resolves a part of the marks, such as those of one author; `eachRead` walks a text past its code and comments.
@@ -25,6 +25,7 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 
 ### Changed
 
+- **openspecs-import 0.2.0**: `W-OPEN` names every open decision, not the first five; `check` warns of a file in a lot of a project that is not named as an article (`W-ARTICLE-FILE`, also in format 1.0).
 - **Format 1.0**: front matter with a nested value is no longer refused (`E-FORMAT`), whatever its key: it gives `W-FRONT-NESTED`, is kept and is not read. `E-FORMAT` is for another major version only. In the conformance cases of `frontmatter/`, the field `old` is gone.
 - **openspecs-export 0.2.0**: the program prints the top level in the `order` of `_scheme.yaml`, and codes are compared part by part, as section 11 of the format says.
 

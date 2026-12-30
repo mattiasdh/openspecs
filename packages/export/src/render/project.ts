@@ -18,7 +18,7 @@ import { articleBlocks, documentTitle, headingBlock, openMarks, settled, titled,
 
 export interface ProjectInput {
   outline: Outline;
-  /** Path in the project, with `/`, to text, of the article files of every language. */
+  /** Path in the project, with `/`, to text, of the article files of every language. Another `.md` file of a lot (`isMisnamed`) is the gap `ARTICLE_FILE`; its text may be ''. */
   files: ReadonlyMap<string, string>;
   /** The language to print; what lacks it is printed in the first language of the project, and marked. */
   lang: string;
@@ -55,6 +55,8 @@ export function* projectDocumentSteps({ outline, files, lang, refs, lotLabels, c
   const main = outline.languages[0] ?? 'fr';
   const blocks: DocBlock[] = [];
   const gaps: Gap[] = [];
+
+  for (const w of index.warnings) if (w.kind === 'misnamed-file') gaps.push({ code: 'ARTICLE_FILE', article: '', detail: { file: w.rel } });
 
   /** The title of a node in `lang`; one in another language only is marked and reported. */
   const nodeTitle = (title: Record<string, string>, owner: TitleOwner, what: Record<string, string>): Run[] => {
