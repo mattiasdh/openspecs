@@ -6,7 +6,7 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 import { describe, expect, it } from 'vitest';
-import { countBroken, findBroken, resolveCritic } from '../src/critic.ts';
+import { countBroken, eachRead, findBroken, resolveCritic } from '../src/critic.ts';
 
 describe('resolving some of the marks', () => {
   it('leaves the others as they are written', () => {
@@ -28,4 +28,14 @@ describe('findBroken', () => {
     expect(findBroken('Texte {choice#c1: a=b}')).toEqual([]);
     expect(findBroken('{~~a~>b')).toEqual([{ at: 0, reason: "no closing '~~}'" }]);
   });
+});
+
+it('eachRead goes past what is escaped, code and comments', () => {
+  let seen = '';
+  const text = 'a\\!b `!c` ``!`!`` !d %%!e%%\n\n    !f\n\n```\n!g\n```\n\n<!-- !h --> !i `!j\n\n!k`';
+  eachRead(text, (i) => {
+    if (text[i] === '!') seen += text[i + 1];
+    return i + 1;
+  });
+  expect(seen).toBe('dijk');
 });

@@ -204,8 +204,11 @@ function hiddenBlocks(text: string): Hidden {
   return { code, all };
 }
 
-/** Walks the openers of a text that are not in code or a comment; `visit` returns where to go on. */
-function eachOpener(text: string, { all: hidden }: Hidden, visit: (i: number) => number): void {
+/**
+ * Walks a text by offset, past what is escaped, code and comments: what stands there is not read. `visit` returns where
+ * to go on, behind the offset it is given. Front matter is no part of the text.
+ */
+export function eachRead(text: string, visit: (i: number) => number, { all: hidden }: Hidden = hiddenBlocks(text)): void {
   const paragraphEnd = paragraphEnds(text);
   let h = 0;
   let i = 0;
@@ -218,9 +221,13 @@ function eachOpener(text: string, { all: hidden }: Hidden, visit: (i: number) =>
     else if (commentClose(text, i)) {
       const end = commentEnd(text, i, commentClose(text, i)!);
       i = end < 0 ? text.length : end;
-    } else i = c === '{' && scanOpener(text, i) ? visit(i) : i + 1;
+    } else i = visit(i);
   }
 }
+
+/** Walks the openers of a text in the same way. */
+const eachOpener = (text: string, hidden: Hidden, visit: (i: number) => number): void =>
+  eachRead(text, (i) => (text[i] === '{' && scanOpener(text, i) ? visit(i) : i + 1), hidden);
 
 /** Whether a text can hold an opener at all: most hold none, and are not looked at any further. */
 const mayHoldMarks = (text: string): boolean => nextOpener(text) >= 0;
