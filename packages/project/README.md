@@ -127,6 +127,7 @@ all in `LEVELS`:
 | `W-ARTICLE-DUPLICATE` | warning | a second file of one article and language; the first is used |
 | `W-LANG-MISSING` | warning | a title or article without one of the languages of the project |
 | `W-VARIANT-UNSELECTED` | warning | variants of which none is selected or the default |
+| `W-UNCONFIRMED` | warning | defaults, and optional parts neither kept nor dropped, that print though nobody confirmed them; once for each article |
 | `W-PROP-UNFILLED` | warning | a property or choice in the description of the bill that prints « … » |
 | `W-QTY-FILE` | warning | a CSV file in `quantities/` whose name is not `<YYYY-MM-DD>_<source>.csv`: its lines do not count |
 | `E-QTY-SOURCE` | error | two quantity files that count and would count twice: they hold lines of one `source`, or one has the name of a copy of the other. The articles in these files get no quantity |

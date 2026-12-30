@@ -59,6 +59,9 @@ interface Options {
 
 const UNSELECTED = { fr: 'variante à choisir', nl: 'te kiezen variant', en: 'variant to select' };
 
+/** What prints as proposed; each is a key in the detail of the gap `UNCONFIRMED`, with the ids. */
+type Unconfirmed = 'choice' | 'prop' | 'variant' | 'optional' | 'measure';
+
 /** Kinds that print nothing, which is no gap. */
 const SILENT: ReadonlySet<string> = new Set(['comment', 'linkdef']);
 /** Languages of code that Obsidian draws or runs. */
@@ -166,6 +169,11 @@ export function renderArticle(source: string, { lang, refs, articleId, mode = 'p
   const blocks: Block[] = [];
   const gaps: Gap[] = [];
   const undecided = new Set<string>();
+  /** By kind, the ids of what prints though nobody confirmed it: a default, or an optional part neither kept nor dropped. */
+  const proposed: Partial<Record<Unconfirmed, Set<string>>> = {};
+  const unconfirmed = (kind: Unconfirmed, id: string): void => {
+    if (!base) (proposed[kind] ??= new Set()).add(id);
+  };
   let rubric = '';
 
   const gap = (code: string, detail: Record<string, string>): void => {
@@ -193,14 +201,19 @@ export function renderArticle(source: string, { lang, refs, articleId, mode = 'p
     const text = notationText(b);
     return constructSpans(text).some((s) => s.kind === 'measure' && parseMeasurement(text.slice(s.start, s.end)).id === use?.used?.id);
   };
+  const byDefault = ({ sel, options }: Pick<PropModel, 'sel' | 'options'>): boolean => !sel?.length && options.some((o) => o.isDefault);
   const construct = (c: Construct): Run[] => {
-    if (c.type === 'choice' || c.type === 'prop') onPrinted?.(c);
+    if (c.type === 'choice' || c.type === 'prop') {
+      onPrinted?.(c);
+      if (byDefault(c.model)) unconfirmed(c.type, c.model.id);
+    }
     switch (c.type) {
       case 'choice': return chosen('choice', c.model);
       case 'fill': return fill(c.model);
       case 'prop': return prop(c.model, true);
       case 'propref': {
         const p = props.get(c.model.id);
+        if (p && byDefault(p)) unconfirmed('prop', p.id);
         if (p) return prop(p, false);
         gap('PROP_UNKNOWN', { id: c.model.id });
         return [plainRun(c.model.id)];
@@ -312,6 +325,7 @@ export function renderArticle(source: string, { lang, refs, articleId, mode = 'p
       if (twice) gap('MEASURE_REPEATED', { id: twice.id });
       if (use.clash.length) gap('MEASURE_SEVERAL', { ids: use.clash.map((m) => m.id).join(', ') });
       else if (use.open) gap('UNDECIDED', { kind: 'measure', id: use.used!.id });
+      else if (use.used && !use.decided) unconfirmed('measure', use.used.id);
     }
     // the selected variants of each group, else its defaults
     const shown = new Set<RawDiv>();
@@ -320,7 +334,10 @@ export function renderArticle(source: string, { lang, refs, articleId, mode = 'p
     const groups = variantGroups(r.items, (it) => isRawDiv(it) && it.kind === 'variant', (it) => !isRawDiv(it) && BETWEEN_VARIANTS.has(it.kind)) as RawDiv[][];
     for (const g of groups) {
       const on = base ? g : shownOf(g, (d, flag) => !!attr(d, flag));
-      on.forEach((d) => shown.add(d));
+      on.forEach((d) => {
+        shown.add(d);
+        if (!attr(d, 'sel')) unconfirmed('variant', d.id);
+      });
       if (!on.length) unselected.set(g[0]!, g);
     }
     let loose: RawBlock[] = [];
@@ -341,10 +358,14 @@ export function renderArticle(source: string, { lang, refs, articleId, mode = 'p
         blocks.push({ kind: 'para', runs: [plainRun(`[${UNSELECTED[uiLang]} : ${labels}]`)] });
       }
       if (it.kind === 'optional' ? base || !attr(it, 'drop') : shown.has(it)) {
+        const before = blocks.length;
         printAll(it.blocks, base && it.kind === 'variant' ? `${attr(it, 'label') || it.id}${lang === 'fr' ? ' :' : ':'} ` : '');
+        if (it.kind === 'optional' && !attr(it, 'keep') && blocks.length > before) unconfirmed('optional', it.id);
       }
     }
     flush();
   }
+  const ids = Object.entries(proposed).map(([kind, of]) => [kind, [...of].join(', ')]);
+  if (ids.length) gaps.push({ code: 'UNCONFIRMED', article: articleId, detail: Object.fromEntries(ids) });
   return { blocks, gaps };
 }

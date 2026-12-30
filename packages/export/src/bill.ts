@@ -61,6 +61,8 @@ interface Read {
   open: string[];
   /** The ids of each group of variants of which nothing prints. */
   unselected: string[][];
+  /** What prints as proposed: the ids by kind. */
+  unconfirmed: Record<string, string>;
 }
 
 /** An article file, or why it is not read. Throws OpenMarkError for a mark to review. */
@@ -83,6 +85,7 @@ function readArticle(source: string | null, id: string, lang: string, codes: Cod
       text: oneLine(all.map(([, t]) => t).join('; ')),
       open: all.filter(([, t]) => t.includes(ELLIPSIS)).map(([x]) => x),
       unselected: gaps.filter((g) => g.code === 'VARIANT_UNSELECTED').map((g) => g.detail.variants!.split(', ')),
+      unconfirmed: gaps.find((g) => g.code === 'UNCONFIRMED')?.detail ?? {},
     };
   } catch (e) {
     if (!(e instanceof ArticleError || e instanceof NotationError)) throw e;
@@ -156,6 +159,19 @@ export function billOfQuantities(p: Outline, index: ArticleIndex, read: (rel: st
       return;
     }
     for (const ids of main.unselected) issues.push(issue('W-VARIANT-UNSELECTED', `${id}: no variant selected and no default among ${ids.join(', ')}`, { article: id, file, ids }));
+    // the files of the languages can have other answers, and the bill prints them all; its measurement is that of
+    // the main one, also when its rubric does not print
+    const kinds = new Map<string, Set<string>>();
+    const add = (kind: string, ids: string[]): void => {
+      kinds.set(kind, new Set([...(kinds.get(kind) ?? []), ...ids]));
+    };
+    for (const d of docs.values()) if (typeof d !== 'string') for (const [kind, ids] of Object.entries(d.unconfirmed)) if (kind !== 'measure') add(kind, ids.split(', '));
+    const { used, decided, open } = measureUse(main.doc);
+    if (used && !decided && !open) add('measure', [used.id]);
+    if (kinds.size) {
+      const unconfirmed = Object.fromEntries([...kinds].map(([kind, ids]) => [kind, [...ids].join(', ')]));
+      issues.push(issue('W-UNCONFIRMED', `${id}: printed as proposed, confirmed by nobody: ${Object.entries(unconfirmed).map(([kind, ids]) => `${kind} ${ids}`).join('; ')}`, { article: id, file, unconfirmed }));
+    }
     measure(row, entry, file, main.doc);
   };
 

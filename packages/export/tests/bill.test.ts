@@ -180,8 +180,18 @@ describe('titles and descriptions', () => {
   });
   it('a group of variants without a choice is told; the default of another group is one', () => {
     const group = (mark: string): Edit => (t) => t.replace('### Prescriptions', `Entre. ^b40\n\n:::variant#v4 label="Collé"${mark}\n\nA. ^b41\n\n:::\n\n:::variant#v5 label="Fixé"\n\nB. ^b42\n\n:::\n\n### Prescriptions`);
-    expect(bill({ edit: group(' default') }).codes).toEqual([]);
+    expect(bill({ edit: group(' default') }).codes).toEqual(['W-UNCONFIRMED']);
+    expect(bill({ edit: group(' default') }).issues).toMatchObject([{ message: 'demo:1: printed as proposed, confirmed by nobody: variant v4', article: 'demo:1', unconfirmed: { variant: 'v4' } }]);
     expect(bill({ edit: group('') }).issues).toMatchObject([{ code: 'W-VARIANT-UNSELECTED', message: 'demo:1: no variant selected and no default among v4, v5', ids: ['v4', 'v5'] }]);
+  });
+  it('what nobody confirmed is told of every language, and of a measurement whose rubric does not print', () => {
+    const told = (p: Project) => bill(p).issues.filter((i) => i.code === 'W-UNCONFIRMED').map((i) => i.unconfirmed);
+    const other: Edit = (t) => t.replace('{choice#c1 sel=o3:', '{choice#c1:');
+    expect(told({ nl: (t) => t })).toEqual([]);
+    expect(told({ nl: other })).toEqual([{ choice: 'c1' }]);
+    expect(told({ nl: other, edit: other })).toEqual([{ choice: 'c1' }]);
+    const two = '- {measure#m1: A | unit=m2 | nature=QF | default}\n- {measure#m2: B | unit=m3 | nature=QF}';
+    expect(told({ edit: (t) => `${t.slice(0, t.indexOf('## Mesurage'))}## Mesurage {#measure .noprint}\n\n${two}\n` })).toEqual([{ measure: 'm1' }]);
   });
   it('numbers: the code of a lot or section, else its position; of an article its position or its own number', () => {
     const outline = OUTLINE.replace('key: lot-01', 'key: lot-01\n  code: T3').replace('- title: {fr: Toitures', "- code: '43.5'\n    title: {fr: Toitures");

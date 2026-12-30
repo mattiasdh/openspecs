@@ -94,7 +94,8 @@ gives the codes printed for references. From `_scheme.yaml` the program takes `o
 fixed table, and the program says which declarations it does not use.
 
 The template is the neutral one unless `--template` names another; [`openspecs-export`](../export/) says what a
-template has to hold. What is undecided or missing is a line `gap <code> <article> <details>`, and the last
+template has to hold. What is undecided or missing, or prints as proposed though nobody confirmed it
+(`UNCONFIRMED`), is a line `gap <code> <article> <details>`, and the last
 line gives the number of gaps.
 
 ## Copying

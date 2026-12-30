@@ -90,8 +90,9 @@ export const docx: Command = {
 
 A folder with a _project.yaml is printed as that project: its lots, sections and articles in order, with
 their numbers. Another folder, or files, are printed by the codes of the articles. What is missing or
-undecided follows as a line "gap"; an article that cannot be read is an error in the text. Review marks
-that are open refuse it.`,
+undecided follows as a line "gap"; so does, once for each article, what prints as proposed though nobody
+confirmed it (UNCONFIRMED). An article that cannot be read is an error in the text. Review marks that are
+open refuse it.`,
   options: {
     out: { type: 'string', short: 'o' }, lang: { type: 'string' }, title: { type: 'string' }, code: { type: 'string' }, template: { type: 'string' },
   },
