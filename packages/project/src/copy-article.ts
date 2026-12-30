@@ -7,6 +7,7 @@
 
 // One article of a library as a project gets it: the name and text of its files, its place in the outline,
 // the references that it cites and the images that it links to. Pure: the program reads and writes the files.
+import { eachRead } from 'openspecs-core/critic';
 import { ArticleMetaError, readFrontMatter, textOf } from 'openspecs-core/meta';
 import { notationText } from 'openspecs-core/model/blocks';
 import { allBlocks, parseDoc } from 'openspecs-core/model/doc';
@@ -105,14 +106,14 @@ export function addReferences(project: string | null, library: string | null, ke
   if (!cited.length) return { text: null, issues: [] };
   const [own, theirs] = [references(project, 'project'), references(library, 'library')];
   const issues: Issue[] = [];
-  const tell = (code: 'W-REF-CONFLICT' | 'W-REF-NOTFOUND', message: string): void => void issues.push(issue(code, message, { file: '_references.yaml' }));
+  const tell = (code: 'W-REF-CONFLICT' | 'W-REF-NOTFOUND', reference: string, message: string): void => void issues.push(issue(code, message, { file: '_references.yaml', reference }));
   const added: Record<string, unknown> = {};
   for (const key of cited) {
     if (!Object.hasOwn(theirs, key)) {
-      if (!Object.hasOwn(own, key)) tell('W-REF-NOTFOUND', `reference '${key}' is not in the _references.yaml of the library`);
+      if (!Object.hasOwn(own, key)) tell('W-REF-NOTFOUND', key, `reference '${key}' is not in the _references.yaml of the library`);
     } else if (!Object.hasOwn(own, key)) added[key] = theirs[key];
     else if (JSON.stringify(sorted(own[key])) !== JSON.stringify(sorted(theirs[key]))) {
-      tell('W-REF-CONFLICT', `reference '${key}' differs between the library and the project; the project entry is kept`);
+      tell('W-REF-CONFLICT', key, `reference '${key}' differs between the library and the project; the project entry is kept`);
     }
   }
   return { text: Object.keys(added).length ? dumpYaml(sorted({ ...own, ...added }) as Record<string, YamlValue>, 'project') : null, issues };
@@ -121,12 +122,90 @@ export function addReferences(project: string | null, library: string | null, ke
 // ------------------------------------------------------------------ images
 
 const IMAGE_TYPE = /^(.+)\.(png|jpe?g|gif|bmp|svg|webp|avif)$/i;
-/** `![alt](link`, the link bare (its parentheses in pairs) or in `<…>`; and `![[link` of an image. */
-const IMAGE = /(!\[(?:\\.|[^\]\\])*\]\(\s*)(<[^>\n]*>|(?:\\.|[^\s()\\]|\((?:\\.|[^\s()\\])*\))+)|(!\[\[\s*)([^\]|\n]+\.(?:avif|bmp|gif|jpe?g|png|svg|webp))(?=\s*(?:\||\]\]))/gi;
+/** Where a link leads: bare (its parentheses in pairs) or in `<…>`. */
+const TARGET = String.raw`(<[^>\n]*>|(?:\\.|[^\s()\\]|\((?:\\.|[^\s()\\])*\))+)`;
+const TITLE = String.raw`(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?`;
+/** `![alt](link`; and `![[link` of an image, in a table before `\|`. */
+const IMAGE = new RegExp(String.raw`(!\[(?:\\.|[^\]\\])*\]\(\s*)${TARGET}|(!\[\[\s*)([^\]|\\\n]+\.(?:avif|bmp|gif|jpe?g|png|svg|webp))(?=\s*(?:\\?\||\]\]))`, 'iy');
+/** The rest of a link behind its text, from `](`. */
+const LINK = new RegExp(String.raw`\]\(\s*${TARGET}${TITLE}\s*\)`, 'y');
+/** `[name]: link` on a line. */
+const DEFINITION = new RegExp(String.raw`(?<=^[ \t>]*)\[(?!\^)([^\]\n]+)\]:[ \t]*${TARGET}${TITLE}[ \t]*$`, 'my');
+const TAG = /<[a-z][^>]*?\s(?:src|href)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/iy;
 
-/** The text with each image link replaced by what `to` gives for it; the same link stays as it is written. */
-export const relinkImages = (text: string, to: (link: string) => string): string =>
-  text.replace(IMAGE, (_all, before: string | undefined, link: string, wiki: string, name: string) => (before === undefined ? wiki + to(name) : before + to(link)));
+const FRONT = /^\uFEFF?---[ \t]*\r?\n(?:[\s\S]*?\n)??---[ \t]*(?:\r?\n|$)/;
+/** Front matter, whatever its line ends, and the text behind it. */
+function cut(text: string): [front: string, body: string] {
+  const at = FRONT.exec(text)?.[0].length ?? 0;
+  return [text.slice(0, at), text.slice(at)];
+}
+
+/** What `re`, a sticky one, finds at `i`. */
+function matchAt(re: RegExp, text: string, i: number): RegExpExecArray | null {
+  re.lastIndex = i;
+  return re.exec(text);
+}
+
+/**
+ * The text with the link of each image, `![…](link)` or `![[link]]`, replaced by what `to` gives for it; the same link stays
+ * as it is written. What stands in code, in a comment or in the front matter is no image.
+ */
+export function relinkImages(text: string, to: (link: string) => string): string {
+  const [front, body] = cut(text);
+  let out = front;
+  let at = 0;
+  eachRead(body, (i) => {
+    const m = body[i] === '!' ? matchAt(IMAGE, body, i) : null;
+    if (!m) return i + 1;
+    out += body.slice(at, i) + (m[1] === undefined ? m[3]! + to(m[4]!) : m[1] + to(m[2]!));
+    at = i + m[0].length;
+    return at;
+  });
+  return out + body.slice(at);
+}
+
+/** Whether a link leads to a file, not to a web address or a place in the text. */
+const isFileLink = (link: string): boolean => {
+  const path = imagePath('', link);
+  return path !== undefined && path !== '';
+};
+
+/**
+ * The links to a file, each once, that `relinkImages` does not touch: of `<img src>` or another tag, of `[text](link)`, and of
+ * `[name]: link` that a text or an image names. A web address or a place in the text is none.
+ */
+export function linksLeft(text: string): string[] {
+  const body = cut(text)[1];
+  /** `name`: of a definition, which counts when something names it. */
+  const found: { link: string; name?: string }[] = [];
+  const named = new Set<string>();
+  const nameOf = (s: string): string => s.trim().replace(/\s+/g, ' ').toLowerCase();
+  eachRead(body, (i) => {
+    const c = body[i];
+    if (c === '!') return i + (matchAt(IMAGE, body, i)?.[0].length ?? 1);
+    if (c === '<') {
+      const m = matchAt(TAG, body, i);
+      if (m) found.push({ link: m[1] ?? m[2] ?? m[3]! });
+      return i + (m?.[0].length ?? 1);
+    }
+    if (c === '[') {
+      const m = matchAt(DEFINITION, body, i);
+      if (m) {
+        found.push({ link: m[2]!, name: nameOf(m[1]!) });
+        return i + m[0].length;
+      }
+      const name = matchAt(/\[([^[\]\n]+)\]/y, body, i)?.[1];
+      if (name) named.add(nameOf(name));
+    } else if (c === ']') {
+      const m = matchAt(LINK, body, i);
+      if (m) found.push({ link: m[1]! });
+      return i + (m?.[0].length ?? 1);
+    }
+    return i + 1;
+  });
+  const links = found.filter(({ link, name }) => isFileLink(link) && (name === undefined || named.has(name))).map(({ link }) => link);
+  return [...new Set(links)];
+}
 
 /**
  * The file that an image link points to: its path from the root of the source, for an article in the folder `folder` of it.

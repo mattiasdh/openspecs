@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from 'vitest';
 import {
-  addReferences, appendArticle, articleCopy, citedReferences, imageName, imagePath, projectFileName, ReferencesError, relinkImages,
+  addReferences, appendArticle, articleCopy, citedReferences, imageName, imagePath, linksLeft, projectFileName, ReferencesError, relinkImages,
 } from '../src/copy-article.ts';
 import { parseOutline, writeOutline } from '../src/outline.ts';
 
@@ -95,7 +95,7 @@ describe('references', () => {
   it('adds what the project lacks and keeps what it has', () => {
     const { text, issues } = addReferences('Z: {code: Z}\nB: {code: own}\n', "A: {code: '1.10', title: t}\nB: {code: theirs}\n", ['B', 'A', 'C']);
     expect(text).toBe("A:\n  code: '1.10'\n  title: t\nB:\n  code: own\nZ:\n  code: Z\n");
-    expect(issues.map((i) => [i.code, i.level])).toEqual([['W-REF-CONFLICT', 'warning'], ['W-REF-NOTFOUND', 'warning']]);
+    expect(issues.map((i) => [i.code, i.level, i.reference])).toEqual([['W-REF-CONFLICT', 'warning', 'B'], ['W-REF-NOTFOUND', 'warning', 'C']]);
   });
 
   it('changes nothing without something new; a file that is no mapping is not overwritten', () => {
@@ -127,6 +127,32 @@ describe('images', () => {
     const text = '![a](img/a.png) ![[b.png|300]] [c](img/a.png) ![[note]] ![d](d.png "t")';
     expect(relinkImages(text, (link) => (link === 'd.png' ? link : `../_media/${link.split('/').pop()}`)))
       .toBe('![a](../_media/a.png) ![[../_media/b.png|300]] [c](img/a.png) ![[note]] ![d](d.png "t")');
+  });
+
+  it('leaves code, comments, what is escaped and front matter as they are', () => {
+    const text = '---\nid: a\ntitle: "![x](x.png)"\n---\n\n![x](x.png) in `![x](x.png)`, \\![x](x.png)\n\n    ![x](x.png)\n\n```\n![x](x.png)\n```\n\n%% ![x](x.png) %%\n\n| ![[x.png\\|30]] |\n| --- |\n';
+    const moved = text.replace('\n![x](x.png) in', '\n![x](Y) in').replace('| ![[x.png', '| ![[Y');
+    const crlf = (s: string): string => s.replaceAll('\n', '\r\n');
+    expect(relinkImages(text, () => 'Y')).toBe(moved);
+    expect(relinkImages(crlf(text), () => 'Y')).toBe(crlf(moved));
+  });
+
+  it('linksLeft: the local files in a form that is not rewritten, each once', () => {
+    const text = `---
+x-a: "[t](no.pdf)"
+---
+
+<img alt="b" src="b.png"/> ![r][Ref] [note](<doc/a b.pdf> "t") [c](c.pdf) [c](c.pdf) [![i](i.png)](big.png)
+
+[ref]: d.png "title"
+[web]: https://example.org/x.png
+[unused]: e.png
+
+<p><img src='f.png'></p>
+
+[w](https://example.org) [m](mailto:a@b.be) [a](#b1) [web][] \`[t](no.pdf)\` \`<img src="no.png">\` [1](voir plus loin) [up](../up.pdf) {ref#EN-1}
+`;
+    expect(linksLeft(text)).toEqual(['b.png', '<doc/a b.pdf>', 'c.pdf', 'big.png', 'd.png', 'f.png', '../up.pdf']);
   });
 });
 

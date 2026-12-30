@@ -27,7 +27,7 @@ export {
   type CopyItem, type CopyMode, type LibraryArticle, type Placement, type Section, type SourceNode, type SourceText,
 } from './copy.ts';
 export {
-  addReferences, appendArticle, articleCopy, citedReferences, imageName, imagePath, projectFileName, ReferencesError, relinkImages,
+  addReferences, appendArticle, articleCopy, citedReferences, imageName, imagePath, linksLeft, projectFileName, ReferencesError, relinkImages,
 } from './copy-article.ts';
 export { pairArticles, pairFor, type Link, type SideArticle } from './pairing.ts';
 export { pairBlocks, readRejected, reportMarkdown, STATUSES, threeWay, type Change, type ChangeStatus } from './compare.ts';
