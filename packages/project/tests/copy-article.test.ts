@@ -93,9 +93,29 @@ describe('references', () => {
   });
 
   it('adds what the project lacks and keeps what it has', () => {
-    const { text, issues } = addReferences('Z: {code: Z}\nB: {code: own}\n', "A: {code: '1.10', title: t}\nB: {code: theirs}\n", ['B', 'A', 'C']);
-    expect(text).toBe("A:\n  code: '1.10'\n  title: t\nB:\n  code: own\nZ:\n  code: Z\n");
+    const own = 'Z: {code: Z}   # ours\nB: {code: own, edition: 1.10}\nY: 0010\n';
+    const { text, issues } = addReferences(own, "A: {code: '1.10', title: t}\nB: {code: theirs}\n", ['B', 'A', 'C']);
+    expect(text).toBe(`${own}A:\n  code: '1.10'\n  title: t\n`);
     expect(issues.map((i) => [i.code, i.level, i.reference])).toEqual([['W-REF-CONFLICT', 'warning', 'B'], ['W-REF-NOTFOUND', 'warning', 'C']]);
+  });
+
+  it('leaves the text that is there byte for byte, however it is written', () => {
+    const add = (own: string | null, library = 'A: {code: 1.10, no: 0010}\n') => addReferences(own, library, ['A']).text;
+    const entry = "A:\n  code: '1.10'\n  'no': '0010'\n";
+    expect(add(null)).toBe(entry);
+    expect(add('')).toBe(entry);
+    expect(add('# only a comment')).toBe(`# only a comment\n${entry}`);
+    expect(add('\uFEFFZ: 1.10 # x\r\n\r\n# end')).toBe(`\uFEFFZ: 1.10 # x\r\n\r\n# end\r\n${entry.replaceAll('\n', '\r\n')}`);
+    expect(add('  Z: 1\n  Y:\n    code: 1\n')).toBe(`  Z: 1\n  Y:\n    code: 1\n${entry.replace(/^(?=.)/gm, '  ')}`);
+    expect(add('{Z: {code: 1.10}} # x\n')).toBe('{Z: {code: 1.10}, "A": {"code":"1.10","no":"0010"}} # x\n');
+    expect(add('{}')).toBe('{"A": {"code":"1.10","no":"0010"}}');
+    expect(add('Z: 1\n...\n# after\n')).toBe(`Z: 1\n${entry}...\n# after\n`);
+    expect(add('---\nZ: |\n  a\n\n')).toBe(`---\nZ: |\n  a\n\n${entry}`);
+  });
+
+  it('reads a number as it is written when it compares', () => {
+    expect(addReferences("A: {edition: '1.10'}\n", 'A: {edition: 1.10}\n', ['A']).issues).toEqual([]);
+    expect(addReferences('A: {edition: 1.1}\n', 'A: {edition: 1.10}\n', ['A']).issues).toHaveLength(1);
   });
 
   it('changes nothing without something new; a file that is no mapping is not overwritten', () => {

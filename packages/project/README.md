@@ -70,13 +70,15 @@ demo:4711,1,Roof zone A,412.30,m2,m1,model,zone:A-R1,2026-12-11
 `measure` is the `id` of the measurement. It may stay empty when the article has one, or one that is selected, and
 may be the `id` of a variant or option that leads to it. Of each source, the one in the name of the file, the latest file
 counts, whole: it replaces the older ones, also when it holds no line. A CSV file with another name does not
-count, and is told (`W-QTY-FILE`). A row with fewer or more cells than the header refuses the file. The form of these files is not part of the format and may still change.
+count, and is told (`W-QTY-FILE`). **Two files that both count may not hold lines of one source** in the column `source`, nor may one have the
+name of the other with the mark of a copy, such as ` (1)` or ` - Copie`: that is the error `E-QTY-SOURCE`. A line without `source` takes that of its file. A row with fewer or more cells than the header refuses the file. The form of these files is not part of the format and may still change.
 
 ```js
-import { indexArticles, latestFiles, projectChecks, readQuantityFile } from 'openspecs-project';
+import { indexArticles, latestFiles, latestQuantities, projectChecks, readQuantityFile } from 'openspecs-project';
 
 const { names, issues } = latestFiles(namesInTheFolder); // older files need not be read
-const lines = names.flatMap((name) => readQuantityFile(name, textOf(name)));
+const read = latestQuantities(names.map((name) => ({ name, lines: readQuantityFile(name, textOf(name)) })));
+const lines = read.lines; // show read.issues beside issues, and print no bill with E-QTY-SOURCE
 projectChecks(outline, indexArticles(articles), (rel) => articleText(rel), lines);
 // [{ code: 'E-QTY-UNIT', level: 'error', message, article, file, quantity, measures }]
 ```
@@ -127,6 +129,7 @@ all in `LEVELS`:
 | `W-VARIANT-UNSELECTED` | warning | variants of which none is selected or the default |
 | `W-PROP-UNFILLED` | warning | a property or choice in the description of the bill that prints « … » |
 | `W-QTY-FILE` | warning | a CSV file in `quantities/` whose name is not `<YYYY-MM-DD>_<source>.csv`: its lines do not count |
+| `E-QTY-SOURCE` | error | two quantity files that count and would count twice: they hold lines of one `source`, or one has the name of a copy of the other. The articles in these files get no quantity |
 | `E-QTY-ORPHAN` | error | a quantity line for an article that is not in the project |
 | `E-QTY-WHEN` | error | a quantity line that does not say for which measurement it is, or names one that is not there |
 | `E-QTY-UNIT` | error | a quantity line in another unit than its measurement |

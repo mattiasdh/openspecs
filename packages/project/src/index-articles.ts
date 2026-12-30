@@ -44,6 +44,8 @@ export type ProjectWarning =
   | { kind: 'unlisted-file'; rel: string }
   | { kind: 'no-main'; id: string }
   | { kind: 'unreadable-file'; rel: string; reason: string }
+  /** A Markdown file in the folder of a lot whose name is not that of an article file, such as a copy that a shared folder makes of a conflict: it is not read. */
+  | { kind: 'misnamed-file'; rel: string }
   /** An article file whose front matter has no `id`: it belongs to no article. */
   | { kind: 'no-id-file'; rel: string }
   /** An article whose `spec_format` is of another major version (E-FORMAT): its text is not read. */
@@ -62,11 +64,17 @@ export function articleFileLang(rel: string): string | null {
   return name && !deeper.length && !folder!.startsWith('_') ? (languageFile(name)?.lang ?? null) : null;
 }
 
+/** Whether a path is that of a Markdown file in the folder of a lot that is no article file by its name. A README, and a name that starts with `_` or `.`, are meant so. */
+export function isMisnamed(rel: string): boolean {
+  const [folder, name, ...deeper] = rel.split('/');
+  return !!name && !deeper.length && !/^[_.]/.test(folder!) && /\.md$/i.test(name) && !/^(?:README|[_.])/i.test(name) && languageFile(name) === null;
+}
+
 const text = (v: unknown): string | undefined => (typeof v === 'string' ? v : v == null || typeof v === 'object' ? undefined : String(v));
 
 /**
- * Index of article files (root-relative paths with `/`). Pass the `.md` files of the lot folders;
- * other paths are ignored. A file that cannot be read gives `unreadable-file`, one whose front
+ * Index of article files (root-relative paths with `/`). Pass all `.md` files of the lot folders: one whose name is
+ * not that of an article file gives `misnamed-file`, its text is not looked at (`isMisnamed`); other paths are ignored. A file that cannot be read gives `unreadable-file`, one whose front
  * matter has no `id` gives `no-id-file` (it belongs to no article); a second file of the same id
  * and language (a copy) gives `duplicate-file` and is left out. An article is numbered by hand when any of
  * its language files says `project_number_manual: true`; its number is then the one of a file that says so, the main file first.
@@ -84,7 +92,10 @@ export function indexArticles(files: { rel: string; text: string }[]): ArticleIn
   for (const f of [...files].sort(order)) {
     const parts = f.rel.split('/');
     const fileLang = articleFileLang(f.rel);
-    if (!fileLang) continue;
+    if (!fileLang) {
+      if (isMisnamed(f.rel)) warnings.push({ kind: 'misnamed-file', rel: f.rel });
+      continue;
+    }
     let meta: Record<string, unknown> | null;
     try {
       meta = readFrontMatter(f.text);

@@ -15,7 +15,7 @@ export {
 export { addLot, addSection, moveArticle, nextLotKey, removeLot, removeNode, renameLot, renameNode } from './ops.ts';
 export { computeNumbers, manualNumbers } from './numbers.ts';
 export {
-  articleFileLang, indexArticles, projectWarnings, type ArticleEntry, type ArticleFile, type ArticleIndex, type ProjectWarning,
+  articleFileLang, indexArticles, isMisnamed, projectWarnings, type ArticleEntry, type ArticleFile, type ArticleIndex, type ProjectWarning,
 } from './index-articles.ts';
 export {
   ArticleFormatError, assertReadFormat, baseEntries, cutFrontMatter, isKeyOf, isReadFormat, KNOWN_KEYS, LINK_KEYS, relink, setMeta, setNumber,

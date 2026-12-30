@@ -35,6 +35,8 @@ export interface QtyLine {
   source: string;
   elementRef: string;
   date: string;
+  /** Its file and another that counts are of one source (E-QTY-SOURCE): no quantity follows from it. */
+  twice?: true;
 }
 
 /** A quantity file that is not read; the message names the file and the row. */
@@ -126,10 +128,47 @@ export function latestFiles(names: readonly string[]): { names: string[]; issues
   return { names: [...latest.values()].sort(), issues };
 }
 
-/** The lines of the files that count (`latestFiles`). */
-export function latestQuantities(files: readonly { name: string; lines: QtyLine[] }[]): QtyLine[] {
-  const count = new Set(latestFiles(files.map((f) => f.name)).names);
-  return files.filter((f) => count.has(f.name)).flatMap((f) => f.lines);
+/** What programs put behind the name of a copy: `(1)`, `- Copie`, `copy 2`, `(Marie's conflicted copy 2026-12-30)`. */
+const COPY = /(?: ?\(\d+\)| (?:- ?)?(?:copy|copie|kopie)(?: \d+)?| ?\([^()]*(?:conflicted copy|copie en conflit)[^()]*\))$/i;
+
+/**
+ * The lines of the files that count, and what is wrong with these files: that of `latestFiles`, and E-QTY-SOURCE for two
+ * that would count twice. They hold lines of one `source`, or one has the name of the other with the mark of a copy. Their
+ * lines are marked `twice`. A line without a source takes that of its file.
+ */
+export function latestQuantities(files: readonly { name: string; lines: QtyLine[] }[]): { lines: QtyLine[]; issues: Issue[] } {
+  const { names, issues } = latestFiles(files.map((f) => f.name));
+  const counting = names.map((name) => {
+    const own = FILE.exec(name)![2]!;
+    return { name, own, lines: files.find((f) => f.name === name)!.lines.map((l) => ({ ...l, source: l.source.trim() || own })) };
+  }).filter((f) => f.lines.length);
+  const keyOf = (source: string): string => source.normalize('NFC').toLowerCase();
+  /** Per source the files, by its first spelling. */
+  const bySource = new Map<string, { source: string; files: Set<string> }>();
+  const put = (source: string, name: string): void => {
+    const found = bySource.get(keyOf(source));
+    if (found) found.files.add(name);
+    else bySource.set(keyOf(source), { source, files: new Set([name]) });
+  };
+  for (const { name, lines } of counting) for (const { source } of lines) put(source, name);
+  const clashes = [...bySource.values()].filter((s) => s.files.size > 1).map(({ source, files: f }) => ({ source, names: [...f] }));
+  // a copy by its name, whatever its lines say
+  const byName = new Map(counting.map((f) => [keyOf(f.own), f]));
+  for (const { name, own } of counting) {
+    for (let base = own; COPY.test(base);) {
+      base = base.replace(COPY, '');
+      const original = byName.get(keyOf(base));
+      if (!original) continue;
+      if (!clashes.some((c) => c.names.includes(name) && c.names.includes(original.name))) clashes.push({ source: original.own, names: [original.name, name] });
+      break;
+    }
+  }
+  for (const { source, names: both } of clashes) {
+    issues.push(issue('E-QTY-SOURCE', `${both.slice(0, -1).join(', ')} and ${both.at(-1)} ${both.length > 2 ? 'all' : 'both'} hold lines of the source '${source}': they would count twice; ${both.length > 2 ? 'only one of them can stay' : 'one of the two has to go'}`,
+      { file: `quantities/${both[0]}`, source, files: both }));
+  }
+  const twice = new Set(clashes.flatMap((c) => c.names));
+  return { lines: counting.flatMap((f) => (twice.has(f.name) ? f.lines.map((l) => ({ ...l, twice: true as const })) : f.lines)), issues };
 }
 
 // ------------------------------------------------------------------ checks

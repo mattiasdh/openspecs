@@ -611,11 +611,12 @@ The plugin gives no decision on `{=+text+=}`: there it only colours the text. Op
 | Marks to review | `W-CRITIC` |
 | Translations: other ids than the original, out of date | `E-TRANSL-IDS`, `W-TRANSL-STALE` |
 | Language files that disagree on a number set by hand (`project_number_manual`) | `W-MANUAL` |
+| A file in the folder of a lot whose name is not `<name>.<lang>.md`, such as a copy that a shared folder makes of a conflict; not a README, nor a name that starts with `_` or `.` | `W-ARTICLE-FILE` |
 | Decisions still open in a project | `W-OPEN` |
 | Several measurements in an article of a project of which nothing says which is in use, so that the first is | `W-MEASURE-OPEN` |
 | The outline of a project: its form, more than 8 levels, its version, a measurement at level 1 | `E-PROJECT`, `E-PROJECT-DEPTH`, `E-PROJECT-FORMAT`, `E-PROJECT-LEVEL1` |
 
-`W-OPEN` is given once for each article of a project, with the number of open decisions: a choice, property or fill without answer, a group of variants without `sel`, an optional part without `keep` or `drop`, several measurements of which none is selected or follows from a selection. A default is a proposal and not a decision. An article is in a project when its front matter has `project`.
+`W-OPEN` is given once for each article of a project, with the number of open decisions and all of their ids: a choice, property or fill without answer, a group of variants without `sel`, an optional part without `keep` or `drop`, several measurements of which none is selected or follows from a selection. A default is a proposal and not a decision. An article is in a project when its front matter has `project`.
 
 The codes of the outline (section 11.2) and `W-MEASURE-OPEN` concern the project as a whole: its bill of quantities would count by a measurement that nobody chose. A program that gets one article alone does not give them; there `W-OPEN` counts the open measurement.
 

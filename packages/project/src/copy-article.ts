@@ -15,10 +15,11 @@ import { parseRef } from 'openspecs-core/notation/constructs';
 import { constructSpans } from 'openspecs-core/notation/scan';
 import { dumpYaml, type YamlValue } from 'openspecs-core/yaml/pyyaml';
 import { PROJECT_SCHEMA } from 'openspecs-core/yaml/schema';
-import { parse } from 'yaml';
+import { isMap, parseDocument, visit, type Document } from 'yaml';
 import { issue, type Issue } from './issues.ts';
 import { ArticleFormatError, baseEntries, cutFrontMatter, isKeyOf, isReadFormat, setMeta, SPEC_FORMAT, writeFrontMatter } from './meta.ts';
 import type { ProjectNode, Tree } from './outline.ts';
+import { keepSpelling } from './yaml.ts';
 
 // ------------------------------------------------------------------ the article
 
@@ -75,13 +76,16 @@ export class ReferencesError extends Error {
 export const citedReferences = (text: string): string[] => [...new Set(allBlocks(parseDoc(text)).map(notationText).flatMap((t) =>
   constructSpans(t).filter((s) => s.kind === 'ref').map((s) => parseRef(t.slice(s.start, s.end)).key)))];
 
-function references(text: string | null, whose: string): Record<string, unknown> {
-  let data: unknown;
-  try {
-    data = parse(text ?? '', PROJECT_SCHEMA);
-  } catch (e) {
-    throw new ReferencesError(`the _references.yaml of the ${whose} is not valid YAML: ${(e as Error).message.split('\n')[0]!.replace(/:$/, '')}`);
-  }
+interface References { doc: Document; entries: Record<string, unknown> }
+
+function readReferences(text: string, whose: string): References {
+  const doc = parseDocument(text, PROJECT_SCHEMA);
+  if (doc.errors[0]) throw new ReferencesError(`the _references.yaml of the ${whose} is not valid YAML: ${doc.errors[0].message.split('\n')[0]!.replace(/:$/, '')}`);
+  visit(doc, { Scalar: (_key, n) => keepSpelling(n, 'boolean') });
+  return { doc, entries: entriesOf(doc.toJS(), whose) };
+}
+
+function entriesOf(data: unknown, whose: string): Record<string, unknown> {
   if (data === null || data === undefined) return {};
   if (typeof data !== 'object' || Array.isArray(data)) throw new ReferencesError(`the _references.yaml of the ${whose} is no mapping`);
   return data as Record<string, unknown>;
@@ -96,15 +100,45 @@ function sorted(v: unknown): YamlValue {
   return Object.fromEntries(Object.entries(v).sort(([a], [b]) => byCode(a, b)).map(([k, x]) => [k, sorted(x)]));
 }
 
+const said = (v: unknown): string => JSON.stringify(sorted(v));
+
+/** The text of a `_references.yaml` with the entries `added` at its end; every byte that is there stays. */
+function withEntries(text: string, { doc, entries }: References, added: Record<string, unknown>): string {
+  const root = doc.contents;
+  const eol = /\r?\n/.exec(text)?.[0] ?? '\n';
+  let out: string;
+  if (isMap(root) && root.flow) {
+    const close = root.range![1] - 1;
+    const more = Object.entries(added).map(([key, v]) => `${JSON.stringify(key)}: ${said(v)}`).join(', ');
+    out = `${text.slice(0, close)}${root.items.length ? ', ' : ''}${more}${text.slice(close)}`;
+  } else {
+    // in the column of the entries that are there, before the sign that ends the document
+    const before = isMap(root) ? text.slice(text.lastIndexOf('\n', root.range![0] - 1) + 1, root.range![0]) : '';
+    const lines = dumpYaml(sorted(added) as Record<string, YamlValue>, 'project').replace(/^(?=.)/gm, /^ *$/.test(before) ? before : '').replaceAll('\n', eol);
+    const end = /^\.\.\.(?=\s|$)/m.exec(text)?.index ?? text.length;
+    out = `${text.slice(0, end)}${end && !/(?:\n|^\uFEFF)$/.test(text.slice(0, end)) ? eol : ''}${lines}${text.slice(end)}`;
+  }
+  const isWhole = (): boolean => {
+    try {
+      return said(readReferences(out, 'project').entries) === said({ ...entries, ...added });
+    } catch {
+      return false;
+    }
+  };
+  if (!isWhole()) throw new ReferencesError(`the _references.yaml of the project is written in a form that nothing can be added to; add there by hand: ${Object.keys(added).join(', ')}`);
+  return out;
+}
+
 /**
  * The `_references.yaml` of a project with the entries `keys` of that of the library; each text null without a file. `text` is
- * null when nothing is added. An entry that the project has is kept: another one in the library gives
+ * null when nothing is added; what is there stays as it is written, and the new entries follow it. An entry that the project has is kept: another one in the library gives
  * W-REF-CONFLICT. One that neither has gives W-REF-NOTFOUND.
  */
 export function addReferences(project: string | null, library: string | null, keys: Iterable<string>): { text: string | null; issues: Issue[] } {
   const cited = [...new Set(keys)].sort(byCode);
   if (!cited.length) return { text: null, issues: [] };
-  const [own, theirs] = [references(project, 'project'), references(library, 'library')];
+  const read = readReferences(project ?? '', 'project');
+  const [own, theirs] = [read.entries, readReferences(library ?? '', 'library').entries];
   const issues: Issue[] = [];
   const tell = (code: 'W-REF-CONFLICT' | 'W-REF-NOTFOUND', reference: string, message: string): void => void issues.push(issue(code, message, { file: '_references.yaml', reference }));
   const added: Record<string, unknown> = {};
@@ -112,11 +146,11 @@ export function addReferences(project: string | null, library: string | null, ke
     if (!Object.hasOwn(theirs, key)) {
       if (!Object.hasOwn(own, key)) tell('W-REF-NOTFOUND', key, `reference '${key}' is not in the _references.yaml of the library`);
     } else if (!Object.hasOwn(own, key)) added[key] = theirs[key];
-    else if (JSON.stringify(sorted(own[key])) !== JSON.stringify(sorted(theirs[key]))) {
+    else if (said(own[key]) !== said(theirs[key])) {
       tell('W-REF-CONFLICT', key, `reference '${key}' differs between the library and the project; the project entry is kept`);
     }
   }
-  return { text: Object.keys(added).length ? dumpYaml(sorted({ ...own, ...added }) as Record<string, YamlValue>, 'project') : null, issues };
+  return { text: Object.keys(added).length ? withEntries(project ?? '', read, added) : null, issues };
 }
 
 // ------------------------------------------------------------------ images

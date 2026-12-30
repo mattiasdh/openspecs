@@ -19,6 +19,7 @@ function told(w: ProjectWarning, index: ArticleIndex): Issue {
       return issue('W-ARTICLE-UNLISTED', `${id}: not in the outline`, { article: id, file: w.rel });
     }
     case 'unreadable-file': return issue('E-FRONT', w.reason.trim().split('\n')[0]!.replace(/:$/, ''), { file: w.rel });
+    case 'misnamed-file': return issue('W-ARTICLE-FILE', 'the name is not <name>.<lang>.md: the file is not read as an article', { file: w.rel });
     case 'no-id-file': return issue('E-FRONT', "no 'id' in the front matter: the file belongs to no article", { file: w.rel });
     case 'format-file': return issue('E-FORMAT', 'the front matter is not that of format 1.x', { file: w.rel });
     case 'duplicate-file': return issue('W-ARTICLE-DUPLICATE', `${w.id}: the same article and language as ${w.kept}, which is used`, { article: w.id, file: w.rel });

@@ -84,7 +84,38 @@ describe('the files that count', () => {
   it('a file replaces the older one whole, also when it holds nothing', () => {
     const file = (name: string, ...labels: string[]) => ({ name, lines: labels.map((label) => line({ label, source: 'x' })) });
     const files = [file('2026-02-01_a.csv', 'new'), file('2026-01-01_a.csv', 'old', 'old 2'), file('2026-01-01_c.csv', 'gone'), file('2026-03-01_c.csv'), file('x.csv', 'no')];
-    expect(latestQuantities(files).map((l) => l.label)).toEqual(['new']);
+    expect(latestQuantities(files).lines.map((l) => l.label)).toEqual(['new']);
+    expect(latestQuantities(files).issues.map((i) => i.code)).toEqual(['W-QTY-FILE']);
+  });
+
+  const of = (name: string, ...sources: string[]) => ({ name, lines: sources.map((source, i) => line({ line: i + 1, source })) });
+  const clash = (...files: ReturnType<typeof of>[]) => latestQuantities(files).issues.map((i) => [i.code, i.level, i.source, i.files]);
+  it('two that hold lines of one source are an error, and their lines are marked', () => {
+    const [a, b, c] = [of('2026-12-01_exemple.csv', 'manual', 'other'), of('2026-12-15_manual.csv', ' Manual'), of('2026-12-15_model.csv', 'model')];
+    const { lines, issues } = latestQuantities([a, b, c]);
+    expect(issues).toEqual([{
+      code: 'E-QTY-SOURCE', level: 'error', source: 'manual', files: [a.name, b.name], file: 'quantities/2026-12-01_exemple.csv',
+      message: "2026-12-01_exemple.csv and 2026-12-15_manual.csv both hold lines of the source 'manual': they would count twice; one of the two has to go",
+    }]);
+    expect(lines.map((l) => l.twice ?? false)).toEqual([true, true, true, false]);
+    // an older file of the same name does not count
+    expect(clash(of('2026-11-01_manual.csv', 'manual'), b)).toEqual([]);
+  });
+  it('a cell without a source takes that of the file', () => {
+    const { lines } = latestQuantities([of('2026-12-01_manual.csv', '')]);
+    expect(lines[0]!.source).toBe('manual');
+    expect(clash(of('2026-12-01_manual.csv', ''), of('2026-12-01_x.csv', 'manual'))).toHaveLength(1);
+    expect(clash(of('2026-12-01_manual.csv', ''), of('2026-12-01_x.csv', ''))).toEqual([]);
+  });
+  it.each(['x (1)', 'x(2)', 'x - Copie', 'x - Copie (2)', 'x - Copy', 'x - Kopie', 'x copy 2', 'x copie', "x (Marie's conflicted copy 2026-12-30)", 'x (Copie en conflit de Marie 2026-12-30)', 'X - copie (1)'])(
+    'a copy by its name: %s', (name) => {
+      expect(clash(of('2026-12-01_x.csv', ''), of(`2026-12-02_${name}.csv`, ''))).toEqual([['E-QTY-SOURCE', 'error', 'x', ['2026-12-01_x.csv', `2026-12-02_${name}.csv`]]]);
+      expect(clash(of('2026-12-01_x.csv', 'x'), of(`2026-12-02_${name}.csv`, 'x'))).toHaveLength(1); // told once
+      expect(clash(of(`2026-12-02_${name}.csv`, ''))).toEqual([]); // the only one
+      expect(clash(of('2026-12-01_x.csv', ''), of(`2026-12-02_${name}.csv`))).toEqual([]); // without lines
+    });
+  it('another name is no copy', () => {
+    expect(clash(of('2026-12-01_x.csv', ''), of('2026-12-01_x-v2.csv', ''), of('2026-12-01_xerox copy shop.csv', ''), of('2026-12-01_zone (1).csv', ''), of('2026-12-01_zone (2).csv', ''))).toEqual([]);
   });
 });
 

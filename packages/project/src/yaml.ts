@@ -8,11 +8,16 @@
 // The YAML of an outline as typed values, each fault with its place. Read with the `yaml` library as
 // PyYAML's safe_load reads (YAML 1.1; dates stay text). What the format names is text and takes the
 // characters of the file, so an id or title that looks like a number (`1.10`) keeps its spelling.
-import { isMap, isScalar, isSeq, parseDocument, visit, type Document, type Node, type Pair } from 'yaml';
+import { isMap, isScalar, isSeq, parseDocument, visit, type Document, type Node, type Pair, type Scalar } from 'yaml';
 import { dumpYaml, type YamlValue } from 'openspecs-core/yaml/pyyaml';
 import { PROJECT_SCHEMA } from 'openspecs-core/yaml/schema';
 import { OutlineError, type OutlineDetail } from './errors.ts';
 import { setOwn } from './keys.ts';
+
+/** A number that would be written another way (`1.10`, `007`) becomes the text it is; with `also`, a boolean (`no`) too. */
+export function keepSpelling(n: Scalar, also?: 'boolean'): void {
+  if ((typeof n.value === 'number' || typeof n.value === also) && n.source !== undefined && dumpYaml([n.value as number | boolean], 'project') !== `- ${n.source}\n`) n.value = n.source;
+}
 
 export class YamlReader {
   private readonly doc: Document;
@@ -32,8 +37,7 @@ export class YamlReader {
       Pair: (_key, { key }) => (isScalar(key) && key.type === 'PLAIN' && key.source === '<<' ? refuse(key, 'a merge key (<<)') : undefined),
       Scalar: (_key, n) => {
         if (n.anchor) refuse(n, `an anchor (&${n.anchor})`);
-        // A number that would be written another way (`1.10`, `007`) stays the text it is.
-        if (typeof n.value === 'number' && n.source !== undefined && dumpYaml([n.value], 'project') !== `- ${n.source}\n`) n.value = n.source;
+        keepSpelling(n);
       },
     });
   }
