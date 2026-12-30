@@ -4,13 +4,19 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
+Second beta release: projects of several lots, a command line program, and the bill of quantities in Excel. Articles written for 0.1.0 stay valid. The program `openspecs-export` is replaced by `openspecs docx`.
+
+This release holds openspecs-core 0.2.0, openspecs-project 0.1.0, openspecs-import 0.2.0, openspecs-export 0.3.0, openspecs 0.1.0 (command line) and openspecs-pdf 0.1.0, which is unchanged. Each package has its own version number.
+
 ### Added
 
 - **openspecs-core 0.2.0**: the readability check (`openspecs-core/readable`, `readError` and `readableError`) and the front matter reader (`openspecs-core/meta`); the check and `readFrontMatter` also from the package itself. They were private to openspecs-export, which now takes them from openspecs-core.
 - **Format 1.0**: `_scheme.yaml` may hold `order`, the codes of the top level in the order in which the publisher prints them; the manifest of a `.spec` package repeats it. A reader ignores an `order` that is no list of different codes, and the package stays readable. The conformance cases hold one package of each, `spec/valid-order.spec` and `spec/valid-order-ignored.spec`.
 - **openspecs-core 0.2.0**: the order of article codes (`openspecs-core/order`, `compareCodes` and `inOrder`).
 - **openspecs-import 0.2.0**: `pack` copies `order` to the manifest and refuses one that is no list of different codes; the CCTB import writes it, with tome A first.
-- **openspecs-export 0.2.0**: `articleBlocks` prints one article, for a program that builds the document itself; `renderArticle` is exported, and every module can be imported by its path (`openspecs-export/template/fields`).
+- **openspecs-export 0.3.0**: `articleBlocks` prints one article, for a program that builds the document itself; `renderArticle` is exported, and every module can be imported by its path (`openspecs-export/template/fields`).
 - **Format 1.0**: the outline of a project, `_project.yaml` (section 11.2), with the codes `E-PROJECT`, `E-PROJECT-DEPTH`, `E-PROJECT-FORMAT` and `E-PROJECT-LEVEL1`, and conformance cases in `project/`.
 - **openspecs-project 0.1.0** (TypeScript): a new package for the outline of a project: reading and writing it, moving and numbering nodes, the index of its article files, changes to front matter, copying from a library and pairing the articles of two sources.
 - **openspecs-project 0.1.0**: quantity files and the checks of a project (`quantities`, `checks`, with `E-QTY-ORPHAN`, `E-QTY-WHEN`, `E-QTY-UNIT`, `W-QTY-FILE`, `E-QTY-SOURCE`, `W-QTY-MISSING` and `I-QTY-UNSELECTED`, and `W-MEASURE-OPEN` where nothing says which of several measurements counts), the comparison of a project article with two editions of its base (`compare`), and the lock of an article in a shared folder (`openspecs-project/locks`, for Node).
@@ -21,14 +27,13 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 - **openspecs-export 0.3.0**: a whole project to Word (`projectDocument`), and its bill of quantities (`billOfQuantities`) to Excel in the layout of the Belgian e-Procurement platform (`eprocurementXlsx`). The bill holds what the specification prints, and every issue of the project once. The quantity of an article stays empty when one of its lines has an error. The layout follows the manual of 2009 and has not been tried with the platform. The package now depends on openspecs-project.
 - **openspecs-export 0.3.0**: whether the text of a measurement names another unit or nature than its data (`openspecs-export/measure-text`, `E-MEASURE-TEXT`).
 - **openspecs-export 0.3.0**: what prints as proposed though nobody confirmed it is told once for each article, with the ids by kind: a default, or an optional part neither kept nor dropped. The document gives the gap `UNCONFIRMED`, the bill of quantities the issue `W-UNCONFIRMED`; `openspecs docx` and `openspecs eprocurement` print them.
-
 - **Examples**: `examples/project` is a project of two lots, with a `_project.yaml` and a quantity file, on which every command of `openspecs` can be tried. Its article moved to `lot-01/demo-26-41.fr.md`.
 
 ### Changed
 
 - **openspecs-import 0.2.0**: `W-OPEN` names every open decision, not the first five; `check` warns of a file in a lot of a project that is not named as an article (`W-ARTICLE-FILE`, also in format 1.0).
 - **Format 1.0**: front matter with a nested value is no longer refused (`E-FORMAT`), whatever its key: it gives `W-FRONT-NESTED`, is kept and is not read. `E-FORMAT` is for another major version only. In the conformance cases of `frontmatter/`, the field `old` is gone.
-- **openspecs-export 0.2.0**: the program prints the top level in the `order` of `_scheme.yaml`, and codes are compared part by part, as section 11 of the format says.
+- **openspecs-export 0.3.0**: the program prints the top level in the `order` of `_scheme.yaml`, and codes are compared part by part, as section 11 of the format says.
 
 ### Removed
 
@@ -36,6 +41,7 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 
 ### Fixed
 
+- **Examples**: the Dutch article is no longer reported as an outdated translation.
 - **openspecs-core 0.2.0**: a title with U+0085, U+2028 or U+2029 in a project file no longer gains blanks when it is written.
 - **openspecs-import 0.2.0**: the CCTB import reads a tome file named by its code alone (`T0.doca`).
 
@@ -53,5 +59,6 @@ First beta release.
 - **openspecs-pdf 0.1.0** (Rust): converts the exported Word document to PDF, through Microsoft Word or a built-in converter.
 - **Examples**: an article in French and Dutch, and the same article completed for a project.
 
-[Unreleased]: https://github.com/mattiasdh/openspecs/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/mattiasdh/openspecs/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/mattiasdh/openspecs/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mattiasdh/openspecs/releases/tag/v0.1.0

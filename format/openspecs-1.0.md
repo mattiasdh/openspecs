@@ -2,9 +2,9 @@
 
 Open Construction Specifications format: a Markdown format for the clauses of building specifications.
 
-By Mattias D'Hooghe (architectesassoc+). Version 1.0, beta of 29 December 2026. Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), see section 16.
+By Mattias D'Hooghe (architectesassoc+). Version 1.0, beta of 30 December 2026. Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), see section 16.
 
-This text is a beta, published with release 0.1.0 of OpenSpecs. Files carry the version number of the stable format to come, `1.0`. Until that is published, a rule may still change under the same number; every change is listed in the changelog.
+This text is a beta, published with release 0.2.0 of OpenSpecs. Files carry the version number of the stable format to come, `1.0`. Until that is published, a rule may still change under the same number; every change is listed in the changelog.
 
 ## 1. What it is, and why
 

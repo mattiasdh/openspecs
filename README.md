@@ -1,6 +1,6 @@
 # OpenSpecs
 
-**Open Construction Specifications format**, beta 0.1.0
+**Open Construction Specifications format**, beta 0.2.0
 
 **EN** OpenSpecs is an open, extensible file format for architectural and construction specifications. Clauses are stored as structured Markdown, together with their options, performance requirements, measurement rules and classification codes.
 
@@ -64,7 +64,7 @@ This repository contains the format description, test cases, reference libraries
 | PDF conversion of the exported documents | [`packages/pdf/`](packages/pdf/) | Rust |
 | Obsidian plugin and test vault | [`openspecs-obsidian`](https://github.com/mattiasdh/openspecs-obsidian) | TypeScript |
 
-### Status: beta 0.1.0
+### Status: beta 0.2.0
 
 OpenSpecs is a beta version. The format and the libraries have not yet been used on a building project, and may still change. The version remains below 1.0 until the BBW and the CCTB are included as sample specifications and the format has been tested in practice.
 
