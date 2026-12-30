@@ -11,6 +11,7 @@
 // Nothing here throws on a bad file: it is skipped and reported .
 import { readFrontMatter } from 'openspecs-core/meta';
 import { isReadFormat } from './meta.ts';
+import { languageFile } from './names.ts';
 import { lotArticles } from './nodes.ts';
 import type { Tree } from './outline.ts';
 
@@ -55,12 +56,10 @@ export interface ArticleIndex {
   warnings: ProjectWarning[];
 }
 
-const LANG_FILE = /^(?<stem>.+)\.(?<lang>[a-z]{2,3})\.md$/;
-
 /** The language in the name of an article file (`<lot folder>/<stem>.<lang>.md`; folders starting with `_`, such as `_history`, hold none), else null. */
 export function articleFileLang(rel: string): string | null {
   const [folder, name, ...deeper] = rel.split('/');
-  return name && !deeper.length && !folder!.startsWith('_') ? (LANG_FILE.exec(name)?.groups!.lang ?? null) : null;
+  return name && !deeper.length && !folder!.startsWith('_') ? (languageFile(name)?.lang ?? null) : null;
 }
 
 const text = (v: unknown): string | undefined => (typeof v === 'string' ? v : v == null || typeof v === 'object' ? undefined : String(v));

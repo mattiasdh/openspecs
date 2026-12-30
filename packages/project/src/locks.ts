@@ -21,6 +21,7 @@ import { randomUUID } from 'node:crypto';
 import { closeSync, existsSync, fsyncSync, openSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync, writeSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { frontText } from 'openspecs-core/meta';
+import { languageFile } from './names.ts';
 
 export interface Lock {
   user: string;
@@ -47,6 +48,8 @@ export interface LockOptions {
    */
   session?: string;
   now?: Date;
+  /** The lock file, when it is known (`lockPaths`): else the folder is read for it. */
+  file?: string;
 }
 
 /** Seconds that a lock lasts. */
@@ -59,9 +62,8 @@ const ROUNDS = 5;
 
 // ------------------------------------------------------------------ the file
 
-const LANG_FILE = /^(.+)\.[a-z]{2,3}\.md$/;
-
-const isMissing = (e: unknown): boolean => (e as NodeJS.ErrnoException).code === 'ENOENT';
+/** Whether an error of `node:fs` says that there is no such file. */
+export const isMissing = (e: unknown): boolean => (e as NodeJS.ErrnoException).code === 'ENOENT';
 
 /** The text of a file, null when there is none. */
 function contentOf(file: string): string | null {
@@ -74,17 +76,36 @@ function contentOf(file: string): string | null {
 }
 
 /** The lock file for a file of an article, in any language; `main_lang` of the first language file that has it says which one is the main one. */
-export function lockPath(path: string): string {
-  const [folder, name] = [dirname(path), basename(path)];
-  const stem = LANG_FILE.exec(name)?.[1];
-  if (stem) {
-    const others = readdirSync(folder).filter((f) => f !== name && LANG_FILE.exec(f)?.[1] === stem).sort();
-    for (const f of [name, ...others]) {
-      const main = frontText(contentOf(join(folder, f)) ?? '', 'main_lang');
-      if (/^[a-z]{2,3}$/.test(main)) return `${join(folder, `${stem}.${main}.md`)}.lock`;
+export const lockPath = (path: string): string => lockPaths([path]).get(path)!;
+
+/** The lock file of each of `paths`, as `lockPath` gives it, with every folder read once. */
+export function lockPaths(paths: readonly string[]): Map<string, string> {
+  /** By folder and stem, the names of the language files. */
+  const folders = new Map<string, Map<string, string[]>>();
+  const namesOf = (folder: string): Map<string, string[]> => {
+    let names = folders.get(folder);
+    if (!names) {
+      names = new Map();
+      for (const f of readdirSync(folder).sort()) {
+        const stem = languageFile(f)?.stem;
+        if (stem) names.set(stem, [...(names.get(stem) ?? []), f]);
+      }
+      folders.set(folder, names);
     }
-  }
-  return `${path}.lock`;
+    return names;
+  };
+  const lockOf = (path: string): string => {
+    const [folder, name] = [dirname(path), basename(path)];
+    const stem = languageFile(name)?.stem;
+    if (stem) {
+      for (const f of [name, ...(namesOf(folder).get(stem) ?? []).filter((x) => x !== name)]) {
+        const main = frontText(contentOf(join(folder, f)) ?? '', 'main_lang');
+        if (/^[a-z]{2,3}$/.test(main)) return `${join(folder, `${stem}.${main}.md`)}.lock`;
+      }
+    }
+    return `${path}.lock`;
+  };
+  return new Map(paths.map((path) => [path, lockOf(path)]));
 }
 
 /** As the other programs write it: `", "` and `": "` between the parts, and nothing but ASCII. */
@@ -188,8 +209,8 @@ function renew(file: string, content: string, lock: Lock): boolean {
 }
 
 /** The lock that is held on an article, null when it is free. `path`: a file of the article, in any language. */
-export function readLock(path: string, now = new Date()): Lock | null {
-  const lock = parsed(contentOf(lockPath(path)));
+export function readLock(path: string, now = new Date(), file = lockPath(path)): Lock | null {
+  const lock = parsed(contentOf(file));
   return isLive(lock, now) ? lock : null;
 }
 
@@ -197,8 +218,7 @@ export function readLock(path: string, now = new Date()): Lock | null {
  * Takes the lock of an article, or renews it when it is ours, for `ttl` seconds. Throws LockHeld, with the
  * holder and the end, when it is not.
  */
-export function acquire(path: string, user: string, { session, now, ttl = LOCK_TTL }: LockOptions & { ttl?: number } = {}): Lock {
-  const file = lockPath(path);
+export function acquire(path: string, user: string, { session, now, ttl = LOCK_TTL, file = lockPath(path) }: LockOptions & { ttl?: number } = {}): Lock {
   const settled = Date.now() + SETTLE_MS;
   for (let round = 0; round < ROUNDS;) {
     const content = contentOf(file);
@@ -224,8 +244,7 @@ export function acquire(path: string, user: string, { session, now, ttl = LOCK_T
  * Gives an article free. Throws LockHeld when somebody else holds it. The expired lock of another and a damaged
  * file stay: they hold nobody back.
  */
-export function release(path: string, user: string, { session, now = new Date() }: LockOptions = {}): void {
-  const file = lockPath(path);
+export function release(path: string, user: string, { session, now = new Date(), file = lockPath(path) }: LockOptions = {}): void {
   const content = contentOf(file);
   const lock = parsed(content);
   if (!lock) return;

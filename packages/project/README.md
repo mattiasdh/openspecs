@@ -36,7 +36,7 @@ Every module can be imported by its path:
 | `checks`, `outline-issues`, `issues` | what does not fit between the outline, the articles and the quantities; the codes and their levels |
 | `compare` | an article of a project against the old and the new edition of its base, and a report in Markdown |
 | `locks` | taking, reading and releasing the lock of an article; by its path only (`openspecs-project/locks`) |
-| `keys`, `yaml` | the place of a key among others; YAML as typed values |
+| `keys`, `names`, `yaml` | the place of a key among others; the name of a language file; YAML as typed values |
 
 ## Keys of your own
 
@@ -109,7 +109,8 @@ release('lot-01/26-41.fr.md', 'Ann', { session });
 
 `<main-language file>.lock` holds an article for half an hour, in all its languages; taking it again renews it. A
 lock belongs to a user, or, when `session` is given, to that session only. Locks are advisory: a program
-has to ask.
+has to ask. Finding the lock file reads the folder: for many articles, `lockPaths(paths)` reads each folder once, and
+`acquire`, `readLock` and `release` take what it gives as `file`.
 
 ## Issue codes
 

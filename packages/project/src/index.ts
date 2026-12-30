@@ -21,6 +21,7 @@ export {
   ArticleFormatError, assertReadFormat, baseEntries, cutFrontMatter, isKeyOf, isReadFormat, KNOWN_KEYS, LINK_KEYS, relink, setMeta, setNumber,
   setProjectLot, setTitle, SPEC_FORMAT, writeFrontMatter,
 } from './meta.ts';
+export { languageFile } from './names.ts';
 export { readScheme } from './scheme.ts';
 export {
   copyPlan, findSource, greyKeys, libraryCodes, nearestAncestor, placeNode, planCounts, textCounts, toggleTick,

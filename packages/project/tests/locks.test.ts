@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { acquire, LockHeld, lockPath, readLock, release } from '../src/locks.ts';
+import { acquire, LockHeld, lockPath, lockPaths, readLock, release } from '../src/locks.ts';
 
 const T0 = Date.parse('2026-12-14T12:00:00Z');
 const at = (seconds: number): Date => new Date(T0 + seconds * 1000);
@@ -66,6 +66,16 @@ describe('the file', () => {
     expect(lockPath(nl)).toBe(lock);
     expect(lockPath(join(dir, '_project.yaml'))).toBe(join(dir, '_project.yaml.lock'));
     expect(lockPath(join(dir, '99.nl.md'))).toBe(join(dir, '99.nl.md.lock'));
+  });
+  it('is found for many articles at once, and given to the others', () => {
+    const [nl, other] = [join(dir, '31.nl.md'), join(dir, '32.fr.md')];
+    writeFileSync(nl, 'x');
+    expect(lockPaths([file, nl, other])).toEqual(new Map([[file, lock], [nl, lock], [other, `${other}.lock`]]));
+    const given = join(dir, 'given.lock');
+    acquire(file, 'Ann', { file: given });
+    expect([existsSync(lock), readLock(file), readLock(file, undefined, given)!.user]).toEqual([false, null, 'Ann']);
+    release(file, 'Ann', { file: given });
+    expect(existsSync(given)).toBe(false);
   });
 });
 
