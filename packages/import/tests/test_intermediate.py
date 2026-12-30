@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-# Copyright (c) 2026 Mattias D'Hooghe (architectesassoc+)
+# Copyright (c) 2026 Mattias D'Hooghe
 #
 # This Source Code Form is subject to the terms of the Mozilla Public
 # License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -20,12 +20,12 @@ from openspecs_import.scheme import load_scheme
 FIX = Path(__file__).parent / "fixtures" / "intermediate"
 CASES = sorted(p.name.removesuffix(".md") for p in FIX.glob("*.md"))
 FIXED = {
-    "article.py": "743194e1be8bea2fc486827dd124f988184f19d3788b7f042a91e69d30c9fe75",
-    "inline.py": "b8218c3f87457111e16222ac4c0a2a0eee52631406d17b1a887bc0309b8838b3",
-    "subsup.py": "3b13926a64d759b6f0d367f8581a975f058c6f330bc8f3e63ba72c149f071a9a",
-    "critic.py": "f1273ec02d4a7f595acb07344d6ede31a6dd4f879f43f26b0aaa5412b6cbd886",
-    "callouts.py": "5d7512a1b5c7569f914cb12902be85bc11d1f9d38d7ae05c10bf9a5d3c11c061",
-    "render.py": "46400b5da6bf6ef78fc201d6584d7adf4f0f419a0f128c6fb7fbd49e050dc58e",
+    "article.py": "7514a27dac7547d05e3b4307e10642474cc84015f98a64b060efa6f95f840098",
+    "inline.py": "123fab3df934d1e1aeade3c7f7cb868f21b655c38bba39f2bef5002ca84bcc95",
+    "subsup.py": "48f909afbdddf8988889a9fb4ab0c097a9068b79a9daa1728eebd6802261a664",
+    "critic.py": "aa130d72552aec5e839b1572f6cd2af0c012650f043d09eb0420880f394e8ec8",
+    "callouts.py": "e827a515a7cb6aa81971e7fae67080713eaf0518f81d05da041eef5aafb69a8d",
+    "render.py": "6c3a2e76d3b139ef7ebaa4df82cf060110d4809a0e2df32ed27986662b9f5f12",
 }
 
 

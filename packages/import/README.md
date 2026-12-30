@@ -55,4 +55,4 @@ The shared conformance cases are read from `conformance/` at the root of the rep
 
 ## Licence
 
-Mozilla Public License 2.0. Author: Mattias D'Hooghe (architectesassoc+).
+Mozilla Public License 2.0. Author: Mattias D'Hooghe.

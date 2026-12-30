@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2026 Mattias D'Hooghe (architectesassoc+)
+// Copyright (c) 2026 Mattias D'Hooghe
 // The shared cases of format 1.0 (conformance/markdown, frontmatter, notation, measure, critic): what
 // the reader makes of a text, whether it is readable, and that writing gives it back.
 import { readdirSync, readFileSync } from 'node:fs';

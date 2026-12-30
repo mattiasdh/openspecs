@@ -3,7 +3,7 @@
 The command line of [OpenSpecs](https://github.com/mattiasdh/openspecs), the Open Construction
 Specifications format. It works on articles and on whole projects: Word and Excel, copying from a
 library, numbering, quantities, comparison with a new edition, review marks and locks. By Mattias
-D'Hooghe (architectesassoc+), under the Mozilla Public License 2.0 (`LICENSE`).
+D'Hooghe, under the Mozilla Public License 2.0 (`LICENSE`).
 
 The program is one file, `dist/openspecs.mjs`. It holds the libraries of this repository and the neutral
 Word template, and runs with Node 22.12 or later, without `node_modules`.

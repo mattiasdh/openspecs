@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2026 Mattias D'Hooghe (architectesassoc+)
+// Copyright (c) 2026 Mattias D'Hooghe
 // Edits of an article as the shared cases of conformance/edit write them, on a `Doc`.
 import { newBlock, type RawBlock } from '../src/model/blocks.ts';
 import { isDiv, type Doc, type DocBlock } from '../src/model/doc.ts';

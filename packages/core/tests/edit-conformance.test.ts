@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2026 Mattias D'Hooghe (architectesassoc+)
+// Copyright (c) 2026 Mattias D'Hooghe
 // The shared cases of edits (conformance/edit): what the writer makes of an article whose
 // blocks were inserted, changed, moved or removed, and that reading it gives those blocks back.
 import { readdirSync, readFileSync } from 'node:fs';

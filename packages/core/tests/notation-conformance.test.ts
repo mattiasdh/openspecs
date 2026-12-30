@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2026 Mattias D'Hooghe (architectesassoc+)
+// Copyright (c) 2026 Mattias D'Hooghe
 // @vitest-environment node
 // The shared notation cases (conformance/notation): sub- and
 // superscripts, tags without a partner, quotes and callouts. `issues` is Python only.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2026 Mattias D'Hooghe (architectesassoc+)
+// Copyright (c) 2026 Mattias D'Hooghe
 // Rubric list and helpers (src/rubrics.ts).
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_RUBRICS, RUBRICS, projectKey } from '../src/rubrics.ts';

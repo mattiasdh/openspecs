@@ -2,7 +2,7 @@
 
 The export library of [OpenSpecs](https://github.com/mattiasdh/openspecs), the Open Construction
 Specifications format. It writes articles, or a whole project, into a Word file made from a template,
-and the bill of quantities of a project into Excel. By Mattias D'Hooghe (architectesassoc+), under
+and the bill of quantities of a project into Excel. By Mattias D'Hooghe, under
 the Mozilla Public License 2.0 (`LICENSE`).
 
 It is written in TypeScript and compiled to ES modules with types. It depends on `openspecs-core`,

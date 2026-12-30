@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MPL-2.0"
 license-files = ["LICENSE"]
-authors = [{ name = "Mattias D'Hooghe (architectesassoc+)" }]
+authors = [{ name = "Mattias D'Hooghe" }]
 dependencies = ["PyYAML>=6", "openpyxl>=3.1"]
 
 [project.urls]

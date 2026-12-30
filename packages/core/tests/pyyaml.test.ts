@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2026 Mattias D'Hooghe (architectesassoc+)
+// Copyright (c) 2026 Mattias D'Hooghe
 // The PyYAML-style writer (src/yaml/pyyaml.ts) against what PyYAML itself emits
 // (tests/fixtures/pyyaml/cases.json, from gen_cases.py).
 import { readFileSync } from 'node:fs';

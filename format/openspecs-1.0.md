@@ -2,7 +2,7 @@
 
 Open Construction Specifications format: a Markdown format for the clauses of building specifications.
 
-By Mattias D'Hooghe (architectesassoc+). Version 1.0, beta of 30 December 2026. Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), see section 16.
+By Mattias D'Hooghe. Version 1.0, beta of 30 December 2026. Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), see section 16.
 
 This text is a beta, published with release 0.2.0 of OpenSpecs. Files carry the version number of the stable format to come, `1.0`. Until that is published, a rule may still change under the same number; every change is listed in the changelog.
 
@@ -872,9 +872,9 @@ Two readings of this format are not documented by Obsidian. That a single `~x~` 
 
 ## 16. Licence and credit
 
-This text is by Mattias D'Hooghe (architectesassoc+) and is available under the [Creative Commons Attribution-ShareAlike 4.0 International licence](https://creativecommons.org/licenses/by-sa/4.0/). You may copy and adapt it, also commercially, if you give this credit, say what you changed and share the result under the same licence.
+This text is by Mattias D'Hooghe and is available under the [Creative Commons Attribution-ShareAlike 4.0 International licence](https://creativecommons.org/licenses/by-sa/4.0/). You may copy and adapt it, also commercially, if you give this credit, say what you changed and share the result under the same licence.
 
-> OpenSpecs 1.0, by Mattias D'Hooghe (architectesassoc+), CC BY-SA 4.0
+> OpenSpecs 1.0, by Mattias D'Hooghe, CC BY-SA 4.0
 
 The grammar and the examples in this text are also available under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/), so that a program can take them over. The shared test cases and the programs of the repository have that licence alone. All carry the same credit.
 

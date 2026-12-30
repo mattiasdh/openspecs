@@ -2,7 +2,7 @@
 
 The core library of [OpenSpecs](https://github.com/mattiasdh/openspecs), the Open Construction
 Specifications format. It reads an article to a model and writes it back byte for byte. By Mattias
-D'Hooghe (architectesassoc+), under the Mozilla Public License 2.0 (`LICENSE`).
+D'Hooghe, under the Mozilla Public License 2.0 (`LICENSE`).
 
 It is written in TypeScript and compiled to ES modules with types. It has no DOM, reads no files and
 uses no network.

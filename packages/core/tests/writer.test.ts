@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2026 Mattias D'Hooghe (architectesassoc+)
+// Copyright (c) 2026 Mattias D'Hooghe
 // The writer beside blocks that were inserted, moved or removed (format 1.0, section 4.8): the blocks that stay keep their meaning, whatever their indentation was.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

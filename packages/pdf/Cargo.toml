@@ -2,7 +2,7 @@
 name = "openspecs-pdf"
 version = "0.1.0"
 description = "The PDF of a Word file, made by Microsoft Word or by a built-in converter"
-authors = ["Mattias D'Hooghe (architectesassoc+)"]
+authors = ["Mattias D'Hooghe"]
 license = "MPL-2.0"
 repository = "https://github.com/mattiasdh/openspecs"
 edition = "2024"

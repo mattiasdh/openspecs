@@ -81,5 +81,5 @@ of the PDFs of the built-in converter with those of the Word files.
 
 ## Licence
 
-Mozilla Public License 2.0. Author: Mattias D'Hooghe (architectesassoc+). See `THIRD_PARTY.md` for
+Mozilla Public License 2.0. Author: Mattias D'Hooghe. See `THIRD_PARTY.md` for
 the notes on third-party code and fonts.

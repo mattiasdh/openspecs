@@ -31,6 +31,7 @@ This release holds openspecs-core 0.2.0, openspecs-project 0.1.0, openspecs-impo
 
 ### Changed
 
+- **Attribution**: OpenSpecs is credited to Mattias D'Hooghe, in the format description and in every package.
 - **openspecs-import 0.2.0**: `W-OPEN` names every open decision, not the first five; `check` warns of a file in a lot of a project that is not named as an article (`W-ARTICLE-FILE`, also in format 1.0).
 - **Format 1.0**: front matter with a nested value is no longer refused (`E-FORMAT`), whatever its key: it gives `W-FRONT-NESTED`, is kept and is not read. `E-FORMAT` is for another major version only. In the conformance cases of `frontmatter/`, the field `old` is gone.
 - **openspecs-export 0.3.0**: the program prints the top level in the `order` of `_scheme.yaml`, and codes are compared part by part, as section 11 of the format says.

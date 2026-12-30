@@ -4,7 +4,7 @@ The project library of [OpenSpecs](https://github.com/mattiasdh/openspecs), the 
 Specifications format. It reads, writes and changes the outline of a project, `_project.yaml`
 (section 11.2 of the format), and the front matter that ties an article to it; it checks quantities,
 compares an article with a new edition of its base, and locks an article in a shared folder. By Mattias
-D'Hooghe (architectesassoc+), under the Mozilla Public License 2.0 (`LICENSE`).
+D'Hooghe, under the Mozilla Public License 2.0 (`LICENSE`).
 
 It is written in TypeScript and compiled to ES modules with types. It depends on `openspecs-core` and
 `yaml`, has no DOM, reads no files and uses no network: the program that uses it passes the text. Only

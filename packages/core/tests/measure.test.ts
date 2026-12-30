@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2026 Mattias D'Hooghe (architectesassoc+)
+// Copyright (c) 2026 Mattias D'Hooghe
 // Which measurement of an article is in use (core/measure.ts); how they read and print:
 // print-conformance.test.ts.
 import { describe, expect, it } from 'vitest';

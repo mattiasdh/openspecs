@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2026 Mattias D'Hooghe (architectesassoc+)
+// Copyright (c) 2026 Mattias D'Hooghe
 // The check *readable*: what opens, and what is refused and at which line. The shared cases are in
 // markdown-conformance.test.ts.
 import { describe, expect, it } from 'vitest';

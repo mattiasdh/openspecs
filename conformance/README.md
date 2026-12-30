@@ -1,7 +1,7 @@
 # Conformance cases
 
 Texts and what a program must make of them, shared by every program that reads OpenSpecs. By
-Mattias D'Hooghe (architectesassoc+), under the Mozilla Public License 2.0 (`LICENSE`). `openspecs-import` below is the program of this
+Mattias D'Hooghe, under the Mozilla Public License 2.0 (`LICENSE`). `openspecs-import` below is the program of this
 repository in Python (`packages/import/`); the core library runs the same cases (`packages/core/tests/`).
 
 The cases follow the rules of OpenSpecs 1.0: a tool that disagrees with a case is wrong, unless the

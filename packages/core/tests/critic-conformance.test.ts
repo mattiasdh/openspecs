@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Copyright (c) 2026 Mattias D'Hooghe (architectesassoc+)
+// Copyright (c) 2026 Mattias D'Hooghe
 // @vitest-environment node
 // The shared conformance cases (conformance/): the same marks, count and resolutions. `issues` is Python only. Positions are the
 // 1-based line and the mark's raw text, never offsets (JS counts UTF-16 units, Python code points).
