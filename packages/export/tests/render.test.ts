@@ -124,7 +124,7 @@ describe('gaps', () => {
   it('tells once what prints as proposed: a default, or an optional part without an answer', () => {
     const body = '{choice#c1: o1=a* | o2=b} {choice#c2 sel=o2: o1=a* | o2=b} {prop#p1: Classe | o1=A*} {prop#p1}\n\n'
       + ':::variant#v1 default\n\n{choice#c3: o1=a*}\n\n:::\n\n:::variant#v2\n\n{choice#c4: o1=a*}\n\n:::\n\n'
-      + ':::optional#x1\n\nb\n\n:::\n\n:::optional#x2 keep\n\nb\n\n:::\n\n:::optional#x3 drop\n\n{choice#c5: o1=a*}\n\n:::';
+      + ':::optional#x1\n\nb\n\n:::\n\n:::optional#x2 keep\n\nb\n\n:::\n\n:::optional#x4\n\n%% later %%\n\n:::\n\n:::optional#x3 drop\n\n{choice#c5: o1=a*}\n\n:::';
     const measure = '\n\n## Mesurage {#measure}\n\n- {measure#m1: a | unit=m2 | default}\n- {measure#m2: b | unit=m2}\n\n## Aide {#help}\n\n{choice#c6: o1=a*}';
     expect(gaps(body + measure)).toEqual([{ code: 'UNCONFIRMED', article: 'cctb:1', detail: { choice: 'c1, c3', prop: 'p1', variant: 'v1', optional: 'x1', measure: 'm1' } }]);
     expect(renderArticle(body, { ...opts, mode: 'base' }).gaps).toEqual([]);

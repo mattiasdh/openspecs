@@ -357,9 +357,10 @@ export function renderArticle(source: string, { lang, refs, articleId, mode = 'p
         const labels = group.map((d) => attr(d, 'label') || d.id).join(' / ');
         blocks.push({ kind: 'para', runs: [plainRun(`[${UNSELECTED[uiLang]} : ${labels}]`)] });
       }
-      if (it.kind === 'optional' && !attr(it, 'keep') && !attr(it, 'drop')) unconfirmed('optional', it.id);
       if (it.kind === 'optional' ? base || !attr(it, 'drop') : shown.has(it)) {
+        const before = blocks.length;
         printAll(it.blocks, base && it.kind === 'variant' ? `${attr(it, 'label') || it.id}${lang === 'fr' ? ' :' : ':'} ` : '');
+        if (it.kind === 'optional' && !attr(it, 'keep') && blocks.length > before) unconfirmed('optional', it.id);
       }
     }
     flush();
