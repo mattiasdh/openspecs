@@ -478,8 +478,7 @@ def validate_article(a: Article, scheme: Scheme, refs: dict, main: Article | Non
                 add("E-REF", f"{{ref#{s.key}}} not found in references", line=b.line)
 
     if a.meta.get("project") and (todo := open_decisions(a)):
-        what = ", ".join(todo[:5]) + (", …" if len(todo) > 5 else "")
-        add("W-OPEN", f"{len(todo)} decision{'s' if len(todo) > 1 else ''} open: {what}")
+        add("W-OPEN", f"{len(todo)} decision{'s' if len(todo) > 1 else ''} open: {', '.join(todo)}")
 
     if main is not None:
         mine, theirs = _ids(rejected or a, scheme), _ids(main_rejected or main, scheme)
@@ -504,6 +503,17 @@ def _stem(path: Path) -> tuple[str, str | None]:
     if dot and 2 <= len(lang) <= 3 and lang.isalpha():
         return head, lang
     return base, None
+
+
+ARTICLE_NAME = re.compile(r".+\.[a-z]{2,3}\.md")
+
+
+def _is_misnamed(p: Path) -> bool:
+    """W-ARTICLE-FILE: a file in the folder of a lot of a project whose name is not ``<name>.<lang>.md``, such as a copy
+    that a shared folder makes of a conflict. The programs that print the project do not read it."""
+    lot = p.resolve().parent
+    return (not p.name.startswith("_") and not lot.name.startswith("_") and lot.name not in {*SKIP_DIRS, "quantities"}
+            and not ARTICLE_NAME.fullmatch(p.name) and (lot.parent / "_project.yaml").is_file())
 
 
 def article_files(root: Path) -> list[Path]:
@@ -583,6 +593,8 @@ def validate_tree(root: Path, check: str = "ready", profile: str | Path | None =
             continue
         if check == "readable":
             continue
+        if _is_misnamed(p):
+            issues.append(Issue(p, "W-ARTICLE-FILE", "the name is not <name>.<lang>.md: the file is not printed with the project"))
         head, body = split_front(text)
         if marks := find_marks(body):
             issues.append(Issue(p, "W-CRITIC", review_label(len(marks)),

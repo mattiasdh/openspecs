@@ -553,12 +553,27 @@ def test_open_decisions_of_a_project(tmp_path):
     assert found(OPEN, extra="") == []
     # c1, f1, p1, the group v1/v2, f3, x1, f4, f6
     (message,) = found(OPEN)
-    assert message.startswith("8 decisions open: variant v1/v2, choice c1, fill f1, property p1, fill f3, …")
+    assert message == "8 decisions open: variant v1/v2, choice c1, fill f1, property p1, fill f3, optional x1, fill f4, fill f6"  # all of them
     # with v2 selected, what stands in v1 does not print
     (message,) = found(OPEN.replace('label="B"', 'label="B" sel'))
     assert message.startswith("6 decisions open: ") and "f3" not in message
     assert found("## D {#scope}\n\n{fill#f1=1: x} ^b1\n") == []
     assert found("## D {#scope}\n\n{fill#f1: x} ^b1\n") == ["1 decision open: fill f1"]
+
+
+def test_a_file_in_a_lot_that_is_not_named_as_an_article(tmp_path):
+    def told():
+        return [i.path.name for i in validate_tree(tmp_path) if i.code == "W-ARTICLE-FILE"]
+
+    copy = "a.fr (Marie's conflicted copy 2026-12-30).md"
+    for name in ("lot-01/a.fr.md", f"lot-01/{copy}", "lot-01/b.md", "lot-01/README.md", "lot-01/_note.md", "note.md", "_media/x.md"):
+        path = tmp_path / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(art("## D {#scope}\n\nTexte. ^b1\n"), encoding="utf-8")
+    assert told() == []  # a library may name its files otherwise
+    (tmp_path / "_project.yaml").write_text("spec_format: '1.0'\nlots: []\n", encoding="utf-8")
+    assert told() == [copy, "b.md"]
+    assert [i.code for i in validate_tree(tmp_path / "lot-01" / copy) if i.code == "W-ARTICLE-FILE"] == ["W-ARTICLE-FILE"]
 
 
 @pytest.mark.parametrize("unit", ["a^", "a~b ", "[[a^b1]] ", "a\n\n", "x ^b1\n\n", ":::\n", "http://a^b ", "$a ", "]("])

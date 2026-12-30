@@ -24,6 +24,7 @@
 | `W-CALLOUT-KIND` | ready | warning |
 | `W-CRITIC` | ready | warning |
 | `W-OPEN` | ready | warning |
+| `W-ARTICLE-FILE` | ready | warning |
 | `E-TRANSL-IDS` | ready | error |
 | `W-TRANSL-STALE` | ready | warning |
 | `W-MANUAL` | ready | warning |
