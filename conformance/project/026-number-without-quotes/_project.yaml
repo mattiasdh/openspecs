@@ -1,0 +1,11 @@
+spec_format: '1.0'
+code: CONF
+languages:
+- fr
+lots:
+- key: lot-01
+  code: 1.10
+  title:
+    fr: Toitures
+  children:
+  - article: 1.10

@@ -1,0 +1,11 @@
+spec_format: '1.3'
+code: CONF
+languages:
+- fr
+- nl
+lots:
+- key: lot-01
+  title:
+    fr: Lot
+  children:
+  - article: cctb:1

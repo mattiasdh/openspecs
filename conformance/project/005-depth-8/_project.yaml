@@ -1,0 +1,36 @@
+spec_format: '1.0'
+code: CONF
+languages:
+- fr
+- nl
+lots:
+- key: lot-01
+  title:
+    fr: Profond
+  children:
+  - code: N2
+    title:
+      fr: niveau 2
+    children:
+    - code: N3
+      title:
+        fr: niveau 3
+      children:
+      - code: N4
+        title:
+          fr: niveau 4
+        children:
+        - code: N5
+          title:
+            fr: niveau 5
+          children:
+          - code: N6
+            title:
+              fr: niveau 6
+            children:
+            - code: N7
+              title:
+                fr: niveau 7
+              children:
+              - code: N8
+                article: x:deep

@@ -9,7 +9,7 @@
 // structure comes from the reader (model/blocks.ts), which refuses a malformed part; here the
 // constructs and marks of every text are read once more, for the line where the first malformed one
 // stands.
-import { ArticleMetaError, isOldFormat, readFrontMatter, unknownMajor } from './meta.ts';
+import { ArticleMetaError, readFrontMatter, unknownMajor } from './meta.ts';
 import { NotationError, findClose } from './notation/notation.ts';
 import { parseConstruct } from './notation/constructs.ts';
 import { CLOSE_SIGIL, criticScanner, scanOpener } from './critic.ts';
@@ -91,8 +91,7 @@ export function readError(md: string): ReadError | null {
     if (!(e instanceof ArticleMetaError)) throw e;
     return { code: 'E-PARSE', line: e.line, message: e.message };
   }
-  if (isOldFormat(meta)) return { code: 'E-FORMAT', line: 1, message: 'the front matter is not that of format 1.0' };
-  if (unknownMajor(meta)) return { code: 'E-FORMAT', line: 1, message: `spec_format ${String(meta?.spec_format)} is not read, only 1.x` };
+  if (unknownMajor(meta)) return { code: 'E-FORMAT', line: 1, message: `spec_format ${JSON.stringify(meta?.spec_format)} is not read, only 1.x` };
   const tree = readTree(text); // with a malformed part: what stands before it
   const last = new Map<string, number>();
   /** Whether a sign stands from `at` on. */

@@ -1,0 +1,14 @@
+spec_format: '1.0'
+code: CONF
+languages:
+- fr
+- nl
+lots:
+- key: lot-01
+  title:
+    fr: Toitures
+    nl: Daken
+  children:
+  - article: cctb:1
+  - article: cctb:2
+  - article: bbw:3

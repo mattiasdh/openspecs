@@ -16,7 +16,6 @@
     "x-f": "[[Note]]",
     "x-g": "0x1F"
   },
-  "old": false,
   "readable": [],
   "ready": [],
   "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\nx-a: 'Porte : type A # 1'\nx-b: '- tiret'\nx-c: L'huisserie d'été\nx-d: 'a: b'\nx-e: (27)\nx-f: '[[Note]]'\nx-g: '0x1F'\n---\n"

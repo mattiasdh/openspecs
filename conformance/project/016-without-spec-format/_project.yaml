@@ -1,0 +1,9 @@
+code: CONF
+languages:
+- fr
+lots:
+- key: lot-01
+  title:
+    fr: Toitures
+  children:
+  - article: cctb:1

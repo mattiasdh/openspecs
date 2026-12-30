@@ -106,28 +106,38 @@ export function addOptions(m: { sel?: string[] | null; options: OptionModel[] },
   else m.options.forEach((o) => o.isDefault && proposed.add(o.key));
 }
 
-/** The measurement in use in a project: it follows what the project prints. */
-export function measureUse(d: Doc): MeasureUse {
+const printedBlocks = (d: Doc, printed: ReadonlySet<DocDiv>): DocBlock[] =>
+  d.rubrics.flatMap((r) => r.items.flatMap((it) => (!isDiv(it) ? [it] : printed.has(it) ? it.blocks : [])));
+
+/**
+ * The variants and options that the `when` of a measurement can wait for: those selected (`chosen`), and the
+ * defaults of the groups where none is (`proposed`), since the project prints these. A choice in a part that does
+ * not print leads to nothing.
+ */
+export function selectedIds(d: Doc): { chosen: Set<string>; proposed: Set<string> } {
   const printed = printedDivs(d);
-  const blocks = d.rubrics.flatMap((r) => r.items.flatMap((it) => (!isDiv(it) ? [it] : printed.has(it) ? it.blocks : [])));
-  const list = blocks.flatMap(measuresIn);
   const chosen = new Set<string>();
   const proposed = new Set<string>();
-  if (list.some((m) => m.when.length)) {
-    for (const v of printed) if (v.kind === 'variant') (hasFlag(v, 'sel') ? chosen : proposed).add(v.id);
-    for (const b of blocks) { // a choice in a part that does not print leads to nothing
-      const text = notationText(b);
-      for (const { kind, start, end } of constructSpans(text)) {
-        if (kind !== 'choice' && kind !== 'prop') continue;
-        try {
-          const c = parseConstruct(text.slice(start, end));
-          if (c.type === 'choice' || c.type === 'prop') addOptions(c.model, chosen, proposed);
-        } catch (e) {
-          if (!(e instanceof NotationError)) throw e;
-        }
+  for (const v of printed) if (v.kind === 'variant') (hasFlag(v, 'sel') ? chosen : proposed).add(v.id);
+  for (const b of printedBlocks(d, printed)) {
+    const text = notationText(b);
+    for (const { kind, start, end } of constructSpans(text)) {
+      if (kind !== 'choice' && kind !== 'prop') continue;
+      try {
+        const c = parseConstruct(text.slice(start, end));
+        if (c.type === 'choice' || c.type === 'prop') addOptions(c.model, chosen, proposed);
+      } catch (e) {
+        if (!(e instanceof NotationError)) throw e;
       }
     }
   }
+  return { chosen, proposed };
+}
+
+/** The measurement in use in a project: it follows what the project prints. */
+export function measureUse(d: Doc): MeasureUse {
+  const list = printedBlocks(d, printedDivs(d)).flatMap(measuresIn);
+  const { chosen, proposed } = list.some((m) => m.when.length) ? selectedIds(d) : { chosen: new Set<string>(), proposed: new Set<string>() };
   return useOf(list, chosen, proposed);
 }
 

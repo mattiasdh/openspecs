@@ -4,7 +4,6 @@
     "tags": ["journal"],
     "cssclasses": []
   },
-  "old": false,
   "readable": [],
   "ready": ["E-FRONT"],
   "written": "---\ndate: '2026-12-24'\ntags:\n- journal\ncssclasses: []\n---\n"

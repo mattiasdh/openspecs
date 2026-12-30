@@ -451,14 +451,22 @@ def test_an_ordinary_note_is_readable(tmp_path):
         assert check_readable(f) == [] == validate_tree(tmp_path, check="readable")
 
 
-def test_another_format_is_one_error_and_nothing_else(tmp_path):
-    old = "---\nid: a\nlang: fr\nmain_lang: fr\nproject:\n  code: P\nx: {a: {b: c}}\n---\n\n## T\n\n{++open ^b1\n\n:::note\n"
-    (tmp_path / "a.fr.md").write_text(old, encoding="utf-8")
-    (tmp_path / "b.fr.md").write_text(old.replace("project:\n  code: P", "spec_format: 2.0"), encoding="utf-8")
+def test_another_major_version_is_one_error_and_nothing_else(tmp_path):
+    (tmp_path / "a.fr.md").write_text("---\nspec_format: 2.0\nid: a\nx: {a: {b: c}}\n---\n\n## T\n\n{++open ^b1\n\n:::note\n", encoding="utf-8")
     issues = validate_tree(tmp_path)
-    assert [(i.path.name, i.code, i.line, i.check) for i in issues] == [
-        ("a.fr.md", "E-FORMAT", 1, "readable"), ("b.fr.md", "E-FORMAT", 1, "readable")]
-    assert "not of format 1.0" in issues[0].message and "'2.0' is not read" in issues[1].message
+    assert [(i.path.name, i.code, i.line, i.check) for i in issues] == [("a.fr.md", "E-FORMAT", 1, "readable")]
+    assert "'2.0' is not read" in issues[0].message
+
+
+@pytest.mark.parametrize("key", ["id", "scheme", "code", "title", "lang", "main_lang", "parent", "kind", "project", "classifications",
+                                 "translates_lang", "project_number", "measure"])
+@pytest.mark.parametrize("value", ["{a: b}", "[{a: b}]", "[[a]]"])
+def test_a_nested_value_of_any_key_is_a_warning_and_no_traceback(tmp_path, key, value):
+    meta = {"spec_format": "'1.0'", "id": "aa:1", "code": "'01.10'", "title": "Porte", "lang": "fr", "main_lang": "fr", key: value}
+    front = "".join(f"{k}: {v}\n" for k, v in meta.items())
+    (tmp_path / "a.fr.md").write_text(f"---\n{front}---\n\n## D {{#scope}}\n\nTexte. ^b1\n", encoding="utf-8")
+    assert [i.code for i in validate_tree(tmp_path, check="readable")] == ["W-FRONT-NESTED"]
+    assert "E-FORMAT" not in [i.code for i in validate_tree(tmp_path)]
 
 
 def test_readable_gives_no_code_of_ready_and_a_readable_error_stops_ready(tmp_path):
@@ -545,12 +553,27 @@ def test_open_decisions_of_a_project(tmp_path):
     assert found(OPEN, extra="") == []
     # c1, f1, p1, the group v1/v2, f3, x1, f4, f6
     (message,) = found(OPEN)
-    assert message.startswith("8 decisions open: variant v1/v2, choice c1, fill f1, property p1, fill f3, …")
+    assert message == "8 decisions open: variant v1/v2, choice c1, fill f1, property p1, fill f3, optional x1, fill f4, fill f6"  # all of them
     # with v2 selected, what stands in v1 does not print
     (message,) = found(OPEN.replace('label="B"', 'label="B" sel'))
     assert message.startswith("6 decisions open: ") and "f3" not in message
     assert found("## D {#scope}\n\n{fill#f1=1: x} ^b1\n") == []
     assert found("## D {#scope}\n\n{fill#f1: x} ^b1\n") == ["1 decision open: fill f1"]
+
+
+def test_a_file_in_a_lot_that_is_not_named_as_an_article(tmp_path):
+    def told():
+        return [i.path.name for i in validate_tree(tmp_path) if i.code == "W-ARTICLE-FILE"]
+
+    copy = "a.fr (Marie's conflicted copy 2026-12-30).md"
+    for name in ("lot-01/a.fr.md", f"lot-01/{copy}", "lot-01/b.md", "lot-01/README.md", "lot-01/_note.md", "note.md", "_media/x.md"):
+        path = tmp_path / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(art("## D {#scope}\n\nTexte. ^b1\n"), encoding="utf-8")
+    assert told() == []  # a library may name its files otherwise
+    (tmp_path / "_project.yaml").write_text("spec_format: '1.0'\nlots: []\n", encoding="utf-8")
+    assert told() == [copy, "b.md"]
+    assert [i.code for i in validate_tree(tmp_path / "lot-01" / copy) if i.code == "W-ARTICLE-FILE"] == ["W-ARTICLE-FILE"]
 
 
 @pytest.mark.parametrize("unit", ["a^", "a~b ", "[[a^b1]] ", "a\n\n", "x ^b1\n\n", ":::\n", "http://a^b ", "$a ", "]("])

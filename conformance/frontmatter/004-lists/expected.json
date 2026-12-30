@@ -12,7 +12,6 @@
     "tags": ["dalle", "12"],
     "x-a": []
   },
-  "old": false,
   "readable": [],
   "ready": [],
   "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\nclassifications:\n- 'SfB: (27)'\n- 'bSDD-CCTB: 31.12.2'\ntags:\n- dalle\n- '12'\nx-a: []\n---\n"

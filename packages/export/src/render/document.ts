@@ -13,7 +13,7 @@ import { NotationError } from 'openspecs-core/notation/notation';
 import type { Codes } from 'openspecs-core/office';
 import { mdPlain, mergeRuns, plainRun, pyTrim, titleRuns } from 'openspecs-core/render/runs';
 import type { Block, Gap, Run } from 'openspecs-core/render/types';
-import { frontText, readFrontMatter } from 'openspecs-core/meta';
+import { frontText, readFrontMatter, textOf } from 'openspecs-core/meta';
 import { OpenMarkError, renderArticle, type TitleOwner } from './article.ts';
 
 /**
@@ -51,7 +51,7 @@ const body = (text: string): string => splitFrontMatter(text.replace(/\r\n?/g, '
 /** The title in the front matter of an article file; '' when there is none to read. */
 function frontTitle(text: string): string {
   try {
-    return String(readFrontMatter(text)?.title ?? '');
+    return textOf(readFrontMatter(text)?.title);
   } catch {
     return ''; // such a file is not printed
   }
@@ -132,18 +132,31 @@ function read(text: string, id: string, lang: string, refs: ReadonlyMap<string, 
 }
 
 /** The Markdown of a title: refused while it holds a mark. `of`: whose title, an article's id or another. */
-function settled(text: string, of: string | TitleOwner): string {
+export function settled(text: string, of: string | TitleOwner): string {
   if (hasCriticOpener(text)) throw typeof of === 'string' ? new OpenMarkError(of) : new OpenMarkError('', of);
   return text;
 }
 
 /** What a title prints as a heading, whose style gives the look: of its own it keeps the highlight. */
-const titled = (text: string): Run[] => titleRuns(text).map(({ text: t, highlight }) => plainRun(t, highlight && { highlight }));
+export const titled = (text: string): Run[] => titleRuns(text).map(({ text: t, highlight }) => plainRun(t, highlight && { highlight }));
 
 /** A heading of the text at the margin counts among those of the rubrics; one in a list or quote is no part of the document. */
 const isHeading = (b: Block): b is Block & { kind: 'title' } => b.kind === 'title' && b.level >= 4 && !b.depth && !b.frames;
 
 const clamped = (level: number): number => Math.min(Math.max(level, 1), MAX_WORD_LEVEL);
+
+/** A heading of the document; `at`: the article it belongs to, when it stands for one. */
+export const headingBlock = (level: number, runs: readonly Run[], at: Pick<DocBlock, 'article' | 'number'> = { article: null, number: null }): DocBlock =>
+  ({ kind: 'heading', level: clamped(level), rubric: null, runs: mergeRuns(runs), ...at });
+
+/** What stands for an article that cannot be read. */
+export const unreadable = (id: string, number: string): { blocks: DocBlock[]; gaps: Gap[] } => ({
+  blocks: [{ kind: 'para', runs: [plainRun(`${number && `${number} `}${id} (?)`)], article: id, number: number || null }],
+  gaps: [{ code: 'UNREADABLE', article: id, detail: {} }],
+});
+
+/** The title of the document, plain; without one, the code. */
+export const documentTitle = (title: string | undefined, code: string): string => (title ? mdPlain(settled(title, { kind: 'document' })) : code);
 
 export interface ArticleInput {
   text: string;
@@ -182,8 +195,7 @@ export function articleBlocks(input: ArticleInput): { blocks: DocBlock[]; gaps: 
   if (!a) return null;
   const title = titled(settled(String(a.meta.title ?? id), id));
   const at = { article: id, number: number || null };
-  const runs = mergeRuns(input.heading ?? [plainRun(`${number && `${number} `}${mark}`), ...title]);
-  const blocks: DocBlock[] = [{ kind: 'heading', level, rubric: null, runs, ...at }];
+  const blocks = [headingBlock(level, input.heading ?? [plainRun(`${number && `${number} `}${mark}`), ...title], at)];
   const gaps = [...a.gaps];
   for (const b of a.blocks) {
     if (b.kind === 'heading') blocks.push({ ...b, level: level + b.level - 1, ...at });
@@ -209,19 +221,14 @@ export function buildDocument({ code, title, lang, entries, refs, codes }: Docum
     if (entry.kind === 'article') {
       // nothing else an entry may carry goes on
       const a = articleBlocks({ text: entry.text, path: entry.path, level: entry.level, number: entry.number, lang, refs, codes });
-      if (a) {
-        blocks.push(...a.blocks);
-        gaps.push(...a.gaps);
-        continue;
-      }
       const { id, number } = named(entry);
-      blocks.push({ kind: 'para', runs: [plainRun(`${number && `${number} `}${id} (?)`)], article: id, number: number || null });
-      gaps.push({ code: 'UNREADABLE', article: id, detail: {} });
+      const printed = a ?? unreadable(id, number);
+      blocks.push(...printed.blocks);
+      gaps.push(...printed.gaps);
     } else {
       const of: TitleOwner = { kind: 'heading', title: entry.title, ...(entry.number && { number: entry.number }) };
-      const runs = mergeRuns([plainRun(entry.number ? `${entry.number} ` : ''), ...titled(settled(entry.title, of))]);
-      blocks.push({ kind: 'heading', level: clamped(entry.level), rubric: null, runs, article: null, number: null });
+      blocks.push(headingBlock(entry.level, [plainRun(entry.number ? `${entry.number} ` : ''), ...titled(settled(entry.title, of))]));
     }
   }
-  return { code, title: title ? mdPlain(settled(title, { kind: 'document' })) : code, lang, blocks, gaps };
+  return { code, title: documentTitle(title, code), lang, blocks, gaps };
 }

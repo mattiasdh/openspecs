@@ -14,10 +14,13 @@
 // short: change `raw`, `id`, `kind`… of a block in place and it stays where and as it stood; build
 // a new block with `newBlock`; blocks of one quote or callout share one `Quote` object.
 import { splitHead } from '../notation/notation.ts';
-import { constructSpans } from '../notation/scan.ts';
+import { constructSpans, openComment } from '../notation/scan.ts';
 import type { DivAttr as AttrPair } from '../notation/div.ts';
-import { isRawDiv, parseTree, type DocSource, type RawBlock, type Rubric, type Source } from './blocks.ts';
-import { isProjectConstruct } from './ids.ts';
+import {
+  isEmptyCallout, isRawDiv, notationText, OWN_LINE_ID, parseTree, SAME_LINE_ID, type DocSource, type RawBlock, type Rubric, type Source,
+} from './blocks.ts';
+import { isProjectConstruct, NewIds } from './ids.ts';
+import { frontText } from '../meta.ts';
 import { writeArticle } from './writer.ts';
 
 export type DocBlock = RawBlock;
@@ -82,6 +85,29 @@ export function constructIds(text: string): { kind: 'choice' | 'fill' | 'prop' |
     if (kind === 'prop' && !hasBody) return []; // a reference to a property, not a definition
     const id = /^[^\s=]+/.exec(head)?.[0] ?? '';
     return id ? [{ kind, id, at, end: end - 1 }] : [];
+  });
+}
+
+/** Whether a block can carry an id: behind a comment that nothing closes, an id would be a part of it. */
+function takesId(b: DocBlock): boolean {
+  if (b.kind === 'table' ? b.raw.split('\n').some((row) => openComment(row)) : SAME_LINE_ID.has(b.kind) && openComment(b.raw)) return false;
+  if (b.kind === 'item') return b.raw !== '';
+  return (SAME_LINE_ID.has(b.kind) || OWN_LINE_ID.has(b.kind)) && !isEmptyCallout(b);
+}
+
+/**
+ * Gives an id to each block that can carry one and has none, in the order of the text; returns the new ids. No
+ * block needs one: it is done when a translation is made, so that both files name their blocks alike. Ids that
+ * are there stay. `used`: ids not to give either, as those of the base of the article. An article with `project` in its
+ * front matter gets those of a project (rule 13.4).
+ */
+export function ensureBlockIds(d: Doc, used: Iterable<string> = []): string[] {
+  const blocks = allBlocks(d);
+  const taken = [...d.rubrics, ...blocks, ...blocks.flatMap((b) => b.quote)].flatMap(({ id }) => (id ? [id] : []));
+  const ids = new NewIds(!!frontText(`---\n${d.fm}\n---\n`, 'project'), [...taken, ...used]);
+  return blocks.filter((b) => b.id === null && takesId(b)).map((b) => {
+    b.id = ids.block(constructIds(notationText(b)).filter((c) => c.kind === 'measure').map((c) => c.id));
+    return b.id;
   });
 }
 

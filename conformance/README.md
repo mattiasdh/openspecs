@@ -150,11 +150,9 @@ codes `E-PARSE`, `E-CRITIC`, `E-FORMAT` and `E-RUBRIC` of `readable` in `markdow
 - `<NNN-slug>/input.md`: an article with one rubric and one block. Reading then writing it gives it
   back byte for byte, whatever its front matter.
 - `<NNN-slug>/expected.json`: `meta` (the values as read: text, `true`/`false`, a list of texts; a
-  nested value as nested), `old` (the front matter has a key in a form
-  that gives `E-FORMAT`, section 14 of the format), `readable` and `ready` (as in
+  nested value as nested, and kept), `readable` and `ready` (as in
   `markdown/`, front matter codes included), and `written`: the whole text of a **new** article
-  that has `meta` and no rubric, that is the front matter in canonical order and quoting; `null`
-  for a file with such a key, which is never written.
+  that has `meta` and no rubric, that is the front matter in canonical order and quoting.
 
 ## `ids/`: the ids of what is new
 
@@ -297,3 +295,25 @@ substitution ends at its first `~~}`, even without a `~>` before it (`072`; the 
 - `024`: `> [!note]Titre`, without a blank, is a plain quote by the notation of the rules
   (`> [!kind]± Title`). What Obsidian shows for it has not been checked in the application.
 - `004` holds `~x~` and `^x^`, which are plain text with a warning.
+
+## `project/`: the outline of a project
+
+- `<NNN-slug>/_project.yaml`: the outline (section 11.2). Reading then writing a file without issues gives it back byte
+  for byte, or gives `written`. The files are laid out as PyYAML writes them.
+- `<NNN-slug>/expected.json`:
+  - `issues`: the sorted codes. A file with `E-PROJECT`, `E-PROJECT-DEPTH` or `E-PROJECT-FORMAT` is not read;
+    `E-PROJECT-LEVEL1` concerns an article file beside it.
+  - `numbers`, `outline`: only without issues. `numbers` gives the number of each article: by position, or the one set by hand in
+    its file. `outline` gives `[number, level, code, article]` for each node in the order of the file, those of level 1
+    included, with the number by position.
+  - `written`: only where the text written is another than the text read.
+- `005`, `006`: eight levels and nine. `010`: a node with neither title nor article. `019`: two lots with one key; `022`: keys that
+  differ in capitals only; `023`: a key that is no folder name; `028`, `029`: `quantities`, and
+  a name that Windows keeps for a device. `021`: an article that stands twice. `024`: a lot without title.
+  `025`: an anchor and its alias.
+- `020`: keys that the format does not name, at the top, in a lot and in a node: no issue, and they keep their
+  place. `012`: a `title` at the end of the file stays there.
+- `013` to `015`: the text of a node of level 1, `lot-01/cctb-t4.fr.md`, may hold every rubric, `measure` with text only
+  included (`015`), but no measurement (`014`).
+- `016`, `017`: without `spec_format`, and with version 2.0. `018`: version 1.3 is read, and written back as it was.
+- `026`: a code and an `id` without quotes are the text as it stands, and get quotes. `027`: a number set by hand.

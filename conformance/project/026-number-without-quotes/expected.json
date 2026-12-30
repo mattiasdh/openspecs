@@ -1,0 +1,21 @@
+{
+  "issues": [],
+  "numbers": {
+    "1.10": "1.1"
+  },
+  "outline": [
+    [
+      "1",
+      1,
+      "1.10",
+      ""
+    ],
+    [
+      "1.1",
+      2,
+      "",
+      "1.10"
+    ]
+  ],
+  "written": "spec_format: '1.0'\ncode: CONF\nlanguages:\n- fr\nlots:\n- key: lot-01\n  code: '1.10'\n  title:\n    fr: Toitures\n  children:\n  - article: '1.10'\n"
+}

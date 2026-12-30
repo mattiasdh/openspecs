@@ -27,7 +27,7 @@ from typing import Iterator
 
 import yaml
 
-from .article import (KNOWN_KEYS, Article, ArticleError, Block, Quote, format_error, parse_article, segments_of,
+from .article import (KNOWN_KEYS, Article, ArticleError, Block, Quote, format_error, is_nested, parse_article, segments_of,
                       split_article)
 from .blocks import _BLOCK_ID
 from .critic import broken_marks, find_marks, resolve_body, review_label, split_front
@@ -56,10 +56,6 @@ def _hash(path: Path) -> str:
 # --- readable -----------------------------------------------------------------------
 
 
-def _is_nested(value) -> bool:
-    return isinstance(value, dict) or isinstance(value, list) and any(isinstance(x, (dict, list)) for x in value)
-
-
 def _div_lines(a: Article) -> Iterator[tuple[int | None, str]]:
     """``(line, text)`` of the lines starting ``:::`` that are ordinary text."""
     for b in a.blocks():
@@ -80,7 +76,7 @@ def _read(path: Path) -> tuple[Article | None, str, list[Issue]]:
     except (ValueError, OSError) as e:
         return None, "", [Issue(path, "E-PARSE", _first_line(e), line=getattr(e, "line", None))]
     for k, v in meta.items():
-        if _is_nested(v):
+        if is_nested(v):
             out.append(Issue(path, "W-FRONT-NESTED", f"front-matter key '{k}' holds a nested value: kept, not read"))
     head, body = split_front(text)
     line, at = head.count("\n") + 1, 0
@@ -482,8 +478,7 @@ def validate_article(a: Article, scheme: Scheme, refs: dict, main: Article | Non
                 add("E-REF", f"{{ref#{s.key}}} not found in references", line=b.line)
 
     if a.meta.get("project") and (todo := open_decisions(a)):
-        what = ", ".join(todo[:5]) + (", …" if len(todo) > 5 else "")
-        add("W-OPEN", f"{len(todo)} decision{'s' if len(todo) > 1 else ''} open: {what}")
+        add("W-OPEN", f"{len(todo)} decision{'s' if len(todo) > 1 else ''} open: {', '.join(todo)}")
 
     if main is not None:
         mine, theirs = _ids(rejected or a, scheme), _ids(main_rejected or main, scheme)
@@ -508,6 +503,17 @@ def _stem(path: Path) -> tuple[str, str | None]:
     if dot and 2 <= len(lang) <= 3 and lang.isalpha():
         return head, lang
     return base, None
+
+
+ARTICLE_NAME = re.compile(r".+\.[a-z]{2,3}\.md")
+
+
+def _is_misnamed(p: Path) -> bool:
+    """W-ARTICLE-FILE: a file in the folder of a lot of a project whose name is not ``<name>.<lang>.md``, such as a copy
+    that a shared folder makes of a conflict. The programs that print the project do not read it."""
+    lot = p.resolve().parent
+    return (not p.name.startswith("_") and not lot.name.startswith("_") and lot.name not in {*SKIP_DIRS, "quantities"}
+            and not ARTICLE_NAME.fullmatch(p.name) and (lot.parent / "_project.yaml").is_file())
 
 
 def article_files(root: Path) -> list[Path]:
@@ -543,7 +549,7 @@ def _manual_check(arts: list[Article]) -> list[Issue]:
 def measure_languages(arts: list[Article], scheme: Scheme) -> list[Issue]:
     """E-MEASURE-LANG, once: the language files of one article (the main one first) lead to different measurements in
     use, or to one with another unit or nature. The text would say one thing and the quantities another."""
-    used = {a.meta.get("lang") or "?": (m.id, *keys_of(m, scheme)) if (m := in_use(a)) else None for a in arts}
+    used = {str(a.meta.get("lang") or "?"): (m.id, *keys_of(m, scheme)) if (m := in_use(a)) else None for a in arts}
     if len(set(used.values())) < 2:
         return []
     said = "; ".join(f"{lang}: {' '.join(filter(None, u)) if u else 'none'}" for lang, u in used.items())
@@ -587,6 +593,8 @@ def validate_tree(root: Path, check: str = "ready", profile: str | Path | None =
             continue
         if check == "readable":
             continue
+        if _is_misnamed(p):
+            issues.append(Issue(p, "W-ARTICLE-FILE", "the name is not <name>.<lang>.md: the file is not printed with the project"))
         head, body = split_front(text)
         if marks := find_marks(body):
             issues.append(Issue(p, "W-CRITIC", review_label(len(marks)),

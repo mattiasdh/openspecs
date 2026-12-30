@@ -9,7 +9,6 @@
     "lang": "fr",
     "main_lang": "fr"
   },
-  "old": false,
   "readable": [],
   "ready": [],
   "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\n---\n"

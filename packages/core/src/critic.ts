@@ -90,12 +90,22 @@ function firstAfter(stretches: Stretches, i: number): number {
  * text, in which no sign closes a mark.
  */
 export function criticScanner(src: string, code: Stretches = []): (i: number) => CriticScan | null {
+  const read = markReader(src, code);
+  return (i) => {
+    const mark = read(i);
+    return typeof mark === 'string' ? null : mark;
+  };
+}
+
+/** As `criticScanner`; for an opener that forms no mark, why. */
+function markReader(src: string, code: Stretches): (i: number) => CriticScan | string | null {
   const missing = new Set<string>();
   const paragraphEnd = paragraphEnds(src);
   return (i) => {
     const op = scanOpener(src, i);
-    const close = op && `${CLOSE_SIGIL[op.kind]}}`;
-    if (!op || !close || missing.has(close)) return null;
+    if (!op) return null;
+    const close = `${CLOSE_SIGIL[op.kind]}}`;
+    if (missing.has(close)) return `no closing '${close}'`;
     let mid = -1;
     let block = firstAfter(code, op.end);
     for (let k = op.end; k < src.length; k += 1) {
@@ -111,7 +121,7 @@ export function criticScanner(src: string, code: Stretches = []): (i: number) =>
         mid = k;
         k += 1;
       } else if (src.startsWith(close, k)) {
-        if (op.kind === 'sub' && mid < 0) return null;
+        if (op.kind === 'sub' && mid < 0) return `a substitution needs '${MID}'`;
         return {
           kind: op.kind, prefix: op.prefix, meta: op.meta, start: i, end: k + 3, openEnd: op.end,
           partEnd: mid < 0 ? k : mid, midEnd: mid < 0 ? k : mid + 2, closeStart: k,
@@ -119,7 +129,7 @@ export function criticScanner(src: string, code: Stretches = []): (i: number) =>
       }
     }
     missing.add(close);
-    return null;
+    return `no closing '${close}'`;
   };
 }
 
@@ -194,8 +204,11 @@ function hiddenBlocks(text: string): Hidden {
   return { code, all };
 }
 
-/** Walks the openers of a text that are not in code or a comment; `visit` returns where to go on. */
-function eachOpener(text: string, { all: hidden }: Hidden, visit: (i: number) => number): void {
+/**
+ * Walks a text by offset, past what is escaped, code and comments: what stands there is not read. `visit` returns where
+ * to go on, behind the offset it is given. Front matter is no part of the text.
+ */
+export function eachRead(text: string, visit: (i: number) => number, { all: hidden }: Hidden = hiddenBlocks(text)): void {
   const paragraphEnd = paragraphEnds(text);
   let h = 0;
   let i = 0;
@@ -208,9 +221,13 @@ function eachOpener(text: string, { all: hidden }: Hidden, visit: (i: number) =>
     else if (commentClose(text, i)) {
       const end = commentEnd(text, i, commentClose(text, i)!);
       i = end < 0 ? text.length : end;
-    } else i = c === '{' && scanOpener(text, i) ? visit(i) : i + 1;
+    } else i = visit(i);
   }
 }
+
+/** Walks the openers of a text in the same way. */
+const eachOpener = (text: string, hidden: Hidden, visit: (i: number) => number): void =>
+  eachRead(text, (i) => (text[i] === '{' && scanOpener(text, i) ? visit(i) : i + 1), hidden);
 
 /** Whether a text can hold an opener at all: most hold none, and are not looked at any further. */
 const mayHoldMarks = (text: string): boolean => nextOpener(text) >= 0;
@@ -240,20 +257,22 @@ export function findCritic(text: string): CriticSpan[] {
 /** Number of marks to review (a rationale comment counts with its suggestion). */
 export const countCritic = (text: string): number => findCritic(text).length;
 
-/** Broken marks, as openspecs-import `broken_openers`: the openers outside a mark that form none. */
-export function countBroken(text: string): number {
-  let n = 0;
+/** Broken marks, as openspecs-import `broken_marks`: the openers outside a mark that form none, and why. */
+export function findBroken(text: string): { at: number; reason: string }[] {
+  const out: { at: number; reason: string }[] = [];
   if (mayHoldMarks(text)) {
     const hidden = hiddenBlocks(text);
-    const scan = criticScanner(text, hidden.code);
-    eachOpener(text, hidden, (i) => {
-      const mark = scan(i);
-      if (!mark) n += 1;
-      return mark ? mark.end : i + 1;
+    const read = markReader(text, hidden.code);
+    eachOpener(text, hidden, (at) => {
+      const mark = read(at);
+      if (typeof mark === 'string') out.push({ at, reason: mark });
+      return mark && typeof mark !== 'string' ? mark.end : at + 1;
     });
   }
-  return n;
+  return out;
 }
+
+export const countBroken = (text: string): number => findBroken(text).length;
 
 /** A mark to review or a broken one: an opener anywhere in the text, code and comments left out. */
 export function hasCriticOpener(text: string): boolean {
@@ -342,10 +361,10 @@ function resolved(text: string, s: CriticSpan, accept: boolean): string {
  * Resolve every mark. accept: keep insertions, AI text and the new side, drop deletions; reject: the
  * reverse. Comments are dropped and highlights unwrapped in both modes. Then what that emptied goes
  * (`withoutEmptied`). Same rule as openspecs-import (critic.py). Line endings are kept. `only`: one mark, by its
- * place in `findCritic`.
+ * place in `findCritic`, or those that it says yes to; the others stay as they are written.
  */
-export function resolveCritic(text: string, mode: 'accept' | 'reject', only?: number): string {
-  const marks = findCritic(text).filter((_mark, i) => only === undefined || i === only);
+export function resolveCritic(text: string, mode: 'accept' | 'reject', only?: number | ((mark: CriticSpan) => boolean)): string {
+  const marks = findCritic(text).filter((mark, i) => (typeof only === 'function' ? only(mark) : only === undefined || i === only));
   if (!marks.length) return text;
   let whole = '';
   let last = 0;

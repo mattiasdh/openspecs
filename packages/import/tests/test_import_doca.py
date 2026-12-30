@@ -22,7 +22,7 @@ import yaml
 
 from openspecs_import.__main__ import main
 from openspecs_import.article import load_article
-from openspecs_import.block_ids import strip_library
+from openspecs_import.block_ids import Stripped, strip_library
 from openspecs_import.importers import common
 from openspecs_import.importers.doca import (
     ImportReport,
@@ -193,6 +193,7 @@ def test_an_import_equals_the_conversion_of_its_drafts(tmp_path, monkeypatch, me
     source, new, old = _fake_doca(tmp_path, *measure), tmp_path / "new", tmp_path / "old"
     import_doca(source, new, "01.13")
     monkeypatch.setattr(common, "convert_import", lambda a, scheme, refs: (write_draft(a), [], {}, ""))
+    monkeypatch.setattr(common, "strip_library", lambda *args, **kwargs: Stripped())  # drafts keep their block ids
     import_doca(source, old, "01.13")
     assert "spec_format" not in (old / "1.fr.md").read_text(encoding="utf-8")
     convert_folder(old)

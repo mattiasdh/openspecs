@@ -12,7 +12,8 @@ describe('readable', () => {
     expect(readError(titled)).toBeNull();
     expect(readableError(titled)).toMatchObject({ code: 'E-RUBRIC', line: 3 });
   });
-  it('front matter of an older form is refused', () => {
-    expect(readError('---\nid: a:1\nproject: {number: 1.1}\n---\n')).toMatchObject({ code: 'E-FORMAT', line: 1 });
+  it('a nested value is read past; another major version is refused', () => {
+    expect(readError('---\nid: a:1\nproject: {number: 1.1}\nmeasure:\n- {unit: m2}\n---\n')).toBeNull();
+    for (const v of ["'2.0'", '{major: 1}', "['1.0']"]) expect(readError(`---\nspec_format: ${v}\n---\n`)).toMatchObject({ code: 'E-FORMAT', line: 1 });
   });
 });

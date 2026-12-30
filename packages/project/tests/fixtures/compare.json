@@ -1,0 +1,3672 @@
+[
+ {
+  "name": "unchanged all same",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'un béton de pente."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "base only change offered",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose soignée d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "base_only",
+    "Fourniture et pose d'un béton de pente.",
+    "Fourniture et pose soignée d'un béton de pente.",
+    "Fourniture et pose d'un béton de pente."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "project only kept",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination étroite avec les travaux électriques. ^b9\n\n:::\n\n## Mise en œuvre {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'un béton de pente."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "project_only",
+    "Coordination avec les travaux électriques.",
+    "Coordination avec les travaux électriques.",
+    "Coordination étroite avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "project_only",
+    "Coordination avec les travaux électriques.",
+    "Coordination avec les travaux électriques.",
+    "Coordination étroite avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "project_only",
+    "Exécution",
+    "Exécution",
+    "Mise en œuvre"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "both changed conflict",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture, transport et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et mise en place d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "both",
+    "Fourniture et pose d'un béton de pente.",
+    "Fourniture, transport et pose d'un béton de pente.",
+    "Fourniture et mise en place d'un béton de pente."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "both changed conflict (2)",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture, transport et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture, transport et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'un béton de pente.",
+    "Fourniture, transport et pose d'un béton de pente.",
+    "Fourniture, transport et pose d'un béton de pente."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "new and removed in base",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nRien. ^b21\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\nCure humide. ^b20\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\nAjout projet. ^b30\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'un béton de pente."
+   ],
+   [
+    "block:b30",
+    "new_in_project",
+    null,
+    null,
+    "Ajout projet."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "base_only",
+    "Coordination avec les travaux électriques.",
+    "Rien.",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "removed_in_base",
+    "Coordination avec les travaux électriques.",
+    null,
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "block:b21",
+    "new_in_base",
+    null,
+    "Rien.",
+    null
+   ],
+   [
+    "block:b20",
+    "new_in_base",
+    null,
+    "Cure humide.",
+    null
+   ]
+  ],
+  "title": "4.2.3 | concrete",
+  "report": "# 4.2.3 | concrete\n\n| Status | Count |\n|---|---:|\n| same | 18 |\n| base_only | 1 |\n| project_only | 0 |\n| both | 0 |\n| new_in_base | 2 |\n| removed_in_base | 1 |\n| new_in_project | 1 |\n\n| Element | Status | Old base | New base | Project |\n|---|---|---|---|---|\n| block:b30 | new_in_project | — | — | Ajout projet. |\n| optional:x1 | base_only | Coordination avec les travaux électriques. | Rien. | Coordination avec les travaux électriques. |\n| block:b9 | removed_in_base | Coordination avec les travaux électriques. | — | Coordination avec les travaux électriques. |\n| block:b21 | new_in_base | — | Rien. | — |\n| block:b20 | new_in_base | — | Cure humide. | — |\n"
+ },
+ {
+  "name": "selection not a change",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture   et\npose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1 sel=o3: o1=argile expansée* | o2=chanvre | o3+=liège}. ^b2\n\n- {prop#p4 sel=o2: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5=50: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default sel\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1 drop\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1=40: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'un béton de pente."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "changed default is base change",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée | o2=chanvre*}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'un béton de pente."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "base_only",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}.",
+    "Les agrégats sont {choice#c1: o1=argile expansée | o2=chanvre*}.",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "base_only",
+    "o1=argile expansée* | o2=chanvre",
+    "o1=argile expansée | o2=chanvre*",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "moved variant default is base change",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::variant#v2 label=\"Chanvre\"\n\nChanvre. ^b6\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\"\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::variant#v2 label=\"Chanvre\" default\n\nChanvre. ^b6\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::variant#v2 label=\"Chanvre\"\n\nChanvre. ^b6\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'un béton de pente."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "base_only",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}.",
+    "Argile expansée: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}.",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "variant:v2",
+    "base_only",
+    "Chanvre: Chanvre.",
+    "Chanvre*: Chanvre.",
+    "Chanvre: Chanvre."
+   ],
+   [
+    "block:b6",
+    "same",
+    "Chanvre."
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "meta measure and added variant",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente isolant\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QP} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n:::variant#v2+ label=\"Liège\" sel\n\nLiège expansé. ^b17\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "base_only",
+    "Béton de pente",
+    "Béton de pente isolant",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'un béton de pente."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "variant:v2",
+    "new_in_project",
+    null,
+    null,
+    "Liège: Liège expansé."
+   ],
+   [
+    "block:b17",
+    "new_in_project",
+    null,
+    null,
+    "Liège expansé."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "base_only",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette | unit=m2 | nature=QP}",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "base_only",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette | unit=m2 | nature=QP}",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "a selected measurement is no change",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1 sel: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'un béton de pente."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "a selected measurement is no change (2)",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n- {measure#m2: Volume | unit=m3 | nature=QF} ^b21\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1 sel: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'un béton de pente."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "block:b21",
+    "new_in_base",
+    null,
+    "{measure#m2: Volume | unit=m3 | nature=QF}",
+    null
+   ],
+   [
+    "measure:m2",
+    "new_in_base",
+    null,
+    "{measure#m2: Volume | unit=m3 | nature=QF}",
+    null
+   ]
+  ]
+ },
+ {
+  "name": "blocks without ids by position",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nSans id un.\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nSans id deux.\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nSans id un.\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:?scope#1",
+    "base_only",
+    "Sans id un.",
+    "Sans id deux.",
+    "Sans id un."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "what prints before a block is compared",
+  "old": "## D {#scope}\n\n1. a ^b1",
+  "new": "## D {#scope}\n\n- a ^b1",
+  "project": "## D {#scope}\n\n1. a ^b1",
+  "changes": [
+   [
+    "rubric:scope.title",
+    "same",
+    "D"
+   ],
+   [
+    "block:b1",
+    "base_only",
+    "1. a",
+    "a",
+    "1. a"
+   ]
+  ]
+ },
+ {
+  "name": "what prints before a block is compared (2)",
+  "old": "## D {#scope}\n\n1. a ^b1",
+  "new": "## D {#scope}\n\n3. a ^b1",
+  "project": "## D {#scope}\n\n1. a ^b1",
+  "changes": [
+   [
+    "rubric:scope.title",
+    "same",
+    "D"
+   ],
+   [
+    "block:b1",
+    "base_only",
+    "1. a",
+    "3. a",
+    "1. a"
+   ]
+  ]
+ },
+ {
+  "name": "what prints before a block is compared (3)",
+  "old": "## D {#scope}\n\n1. a ^b1",
+  "new": "## D {#scope}\n\n1) a ^b1",
+  "project": "## D {#scope}\n\n1. a ^b1",
+  "changes": [
+   [
+    "rubric:scope.title",
+    "same",
+    "D"
+   ],
+   [
+    "block:b1",
+    "base_only",
+    "1. a",
+    "1) a",
+    "1. a"
+   ]
+  ]
+ },
+ {
+  "name": "what prints before a block is compared (4)",
+  "old": "## D {#scope}\n\n- [ ] a ^b1",
+  "new": "## D {#scope}\n\n- [x] a ^b1",
+  "project": "## D {#scope}\n\n- [ ] a ^b1",
+  "changes": [
+   [
+    "rubric:scope.title",
+    "same",
+    "D"
+   ],
+   [
+    "block:b1",
+    "base_only",
+    "[ ] a",
+    "[x] a",
+    "[ ] a"
+   ]
+  ]
+ },
+ {
+  "name": "what prints before a block is compared (5)",
+  "old": "## D {#scope}\n\n# h ^b1",
+  "new": "## D {#scope}\n\n##### h ^b1",
+  "project": "## D {#scope}\n\n# h ^b1",
+  "changes": [
+   [
+    "rubric:scope.title",
+    "same",
+    "D"
+   ],
+   [
+    "block:b1",
+    "base_only",
+    "# h",
+    "##### h",
+    "# h"
+   ]
+  ]
+ },
+ {
+  "name": "what prints before a block is compared (6)",
+  "old": "## D {#scope}\n\na ^b1",
+  "new": "## D {#scope}\n\n1. a ^b1",
+  "project": "## D {#scope}\n\na ^b1",
+  "changes": [
+   [
+    "rubric:scope.title",
+    "same",
+    "D"
+   ],
+   [
+    "block:b1",
+    "base_only",
+    "a",
+    "1. a",
+    "a"
+   ]
+  ]
+ },
+ {
+  "name": "what prints before a block is compared (7)",
+  "old": "## D {#scope}\n\n- a ^b1",
+  "new": "## D {#scope}\n\n* a ^b1",
+  "project": "## D {#scope}\n\n- a ^b1",
+  "changes": [
+   [
+    "rubric:scope.title",
+    "same",
+    "D"
+   ],
+   [
+    "block:b1",
+    "same",
+    "a"
+   ]
+  ]
+ },
+ {
+  "name": "a comment more shifts no block without id",
+  "old": "## D {#scope}\n\nUn.\n\nDeux.\n",
+  "new": "## D {#scope}\n\nUn.\n\nDeux.\n",
+  "project": "## D {#scope}\n\nUn.\n\n%% c %%\n\n---\n\nDeux.\n",
+  "changes": [
+   [
+    "rubric:scope.title",
+    "same",
+    "D"
+   ],
+   [
+    "block:?scope#1",
+    "same",
+    "Un."
+   ],
+   [
+    "comment:?scope#~1",
+    "new_in_project",
+    null,
+    null,
+    "%% c %%"
+   ],
+   [
+    "rule:?scope#~1",
+    "new_in_project",
+    null,
+    null,
+    "---"
+   ],
+   [
+    "block:?scope#2",
+    "same",
+    "Deux."
+   ]
+  ]
+ },
+ {
+  "name": "a selection in a table is no change",
+  "old": "## M {#materials}\n\n| a | {choice#c1: o1=x \\| o2=y} |\n\n^b1\n",
+  "new": "## M {#materials}\n\n| a | {choice#c1: o1=x \\| o2=y} |\n\n^b1\n",
+  "project": "## M {#materials}\n\n| a | {choice#c1 sel=o2: o1=x \\| o2=y} |\n\n^b1\n",
+  "changes": [
+   [
+    "rubric:materials.title",
+    "same",
+    "M"
+   ],
+   [
+    "block:b1",
+    "same",
+    "| a | {choice#c1: o1=x \\| o2=y} |"
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=x | o2=y"
+   ]
+  ]
+ },
+ {
+  "name": "a measurement element holds all but the selection",
+  "old": "## M {#measure}\n\n{measure#m1 sel: A | unit=m2 | nature=QF | when=v1,v2 | default}",
+  "new": "## M {#measure}\n\n{measure#m1 sel: A | unit=m2 | nature=QF | when=v1,v2 | default}",
+  "project": "## M {#measure}\n\n{measure#m1 sel: A | unit=m2 | nature=QF | when=v1,v2 | default}",
+  "changes": [
+   [
+    "rubric:measure.title",
+    "same",
+    "M"
+   ],
+   [
+    "block:?measure#1",
+    "same",
+    "{measure#m1: A | unit=m2 | nature=QF | when=v1,v2 | default}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: A | unit=m2 | nature=QF | when=v1,v2 | default}"
+   ]
+  ]
+ },
+ {
+  "name": "a measurement element holds all but the selection (2)",
+  "old": "## M {#measure}\n\n| {measure#m1 sel: A \\| unit=m2} |",
+  "new": "## M {#measure}\n\n| {measure#m1 sel: A \\| unit=m2} |",
+  "project": "## M {#measure}\n\n| {measure#m1 sel: A \\| unit=m2} |",
+  "changes": [
+   [
+    "rubric:measure.title",
+    "same",
+    "M"
+   ],
+   [
+    "block:?measure#1",
+    "same",
+    "| {measure#m1: A \\| unit=m2} |"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: A | unit=m2}"
+   ]
+  ]
+ },
+ {
+  "name": "blocks without id are matched by their text",
+  "old": "## M {#materials}\n\nLe béton est coulé en une fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.\n\nLes joints sont scellés au mortier.\n\n- premier point\n- deuxième point\n",
+  "new": "## M {#materials}\n\nAvant tout, le support est nettoyé.\n\nLe béton est coulé en deux fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.\n\nLes joints sont scellés au mortier.\n\n- premier point\n- deuxième point\n",
+  "project": "## M {#materials}\n\nLe béton est coulé en une fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.\n\nLes joints sont scellés au mortier de ciment.\n\n- premier point\n- deuxième point\n",
+  "changes": [
+   [
+    "rubric:materials.title",
+    "same",
+    "M"
+   ],
+   [
+    "block:?materials#1",
+    "base_only",
+    "Le béton est coulé en une fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.",
+    "Le béton est coulé en deux fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.",
+    "Le béton est coulé en une fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "block:?materials#2",
+    "project_only",
+    "Les joints sont scellés au mortier.",
+    "Les joints sont scellés au mortier.",
+    "Les joints sont scellés au mortier de ciment."
+   ],
+   [
+    "block:?materials#3",
+    "same",
+    "premier point"
+   ],
+   [
+    "block:?materials#4",
+    "same",
+    "deuxième point"
+   ],
+   [
+    "block:?materials#+1",
+    "new_in_base",
+    null,
+    "Avant tout, le support est nettoyé.",
+    null
+   ]
+  ]
+ },
+ {
+  "name": "a new edition that numbers its ids again",
+  "old": "## M {#materials}\n\nLe béton est coulé en une fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.\n\nLes joints sont scellés au mortier.\n\n- premier point\n- deuxième point\n",
+  "new": "## M {#materials}\n\nLe béton est coulé en une fois. L'épaisseur est de {fill#f2: épaisseur | unit=mm}.\n\nLes joints sont scellés au mortier.\n\n- premier point\n- deuxième point\n",
+  "project": "## M {#materials}\n\nLe béton est coulé en une fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}. ^b1\n\nLes joints sont scellés au mortier. ^b2\n\n- premier point\n- deuxième point\n",
+  "changes": [
+   [
+    "rubric:materials.title",
+    "same",
+    "M"
+   ],
+   [
+    "block:?materials#1",
+    "base_only",
+    "Le béton est coulé en une fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.",
+    "Le béton est coulé en une fois. L'épaisseur est de {fill#f2: épaisseur | unit=mm}.",
+    "Le béton est coulé en une fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "block:?materials#2",
+    "same",
+    "Les joints sont scellés au mortier."
+   ],
+   [
+    "block:?materials#3",
+    "same",
+    "premier point"
+   ],
+   [
+    "block:?materials#4",
+    "same",
+    "deuxième point"
+   ]
+  ]
+ },
+ {
+  "name": "what project and new base both add is one block",
+  "old": "## M {#materials}\n\nLe béton est coulé en une fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.\n\nLes joints sont scellés au mortier.\n\n- premier point\n- deuxième point\n",
+  "new": "## M {#materials}\n\nLe béton est coulé en une fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.\n\nLes joints sont scellés au mortier.\n\nTexte ajouté des deux côtés.\n\n- premier point\n- deuxième point\n",
+  "project": "## M {#materials}\n\nLe béton est coulé en une fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.\n\nLes joints sont scellés au mortier.\n\nTexte ajouté des deux côtés.\n\n- premier point\n- deuxième point\n",
+  "changes": [
+   [
+    "rubric:materials.title",
+    "same",
+    "M"
+   ],
+   [
+    "block:?materials#1",
+    "same",
+    "Le béton est coulé en une fois. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "block:?materials#2",
+    "same",
+    "Les joints sont scellés au mortier."
+   ],
+   [
+    "block:?materials#+1",
+    "same",
+    null,
+    "Texte ajouté des deux côtés.",
+    "Texte ajouté des deux côtés."
+   ],
+   [
+    "block:?materials#3",
+    "same",
+    "premier point"
+   ],
+   [
+    "block:?materials#4",
+    "same",
+    "deuxième point"
+   ]
+  ]
+ },
+ {
+  "name": "a block that moves to another rubric is the same block",
+  "old": "## A {#a}\n\nUn texte à déplacer.\n\n## B {#b}\n\nReste.\n",
+  "new": "## A {#a}\n\n## B {#b}\n\nReste.\n\nUn texte à déplacer.\n",
+  "project": "## A {#a}\n\nUn texte à déplacer.\n\n## B {#b}\n\nReste.\n",
+  "changes": [
+   [
+    "rubric:a.title",
+    "same",
+    "A"
+   ],
+   [
+    "block:?a#1",
+    "same",
+    "Un texte à déplacer."
+   ],
+   [
+    "rubric:b.title",
+    "same",
+    "B"
+   ],
+   [
+    "block:?b#1",
+    "same",
+    "Reste."
+   ]
+  ]
+ },
+ {
+  "name": "marks to review are rejected",
+  "old": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "new": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente. ^b1\n\n## Matériaux {#materials}\n\nLes agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\nÉpaisseur {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "project": "---\nid: demo:1\ntitle: Béton de pente\n---\n\n## Description {#scope}\n\nFourniture et pose d'un béton de pente{++ et de forme++}. ^b1\n\n## Matériaux {#materials}\n\n{--Les--} agrégats{>>à voir<<} sont {choice#c1: o1=argile expansée* | o2=chanvre}. ^b2\n\n- {prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0} ^b11\n- {prop#p5: Épaisseur minimale | unit=mm | fill} ^b12\n\n:::variant#v1 label=\"Argile expansée\" default\n\nClasse {choice#c2: o1=LAC 2* | o2=LAC 4}. ^b5\n\n:::\n\n:::optional#x1\n\nCoordination avec les travaux électriques. ^b9\n\n:::\n\n## Exécution {#execution}\n\n{~~Épaisseur~>Hauteur~~} {fill#f1: épaisseur minimale | unit=mm}. ^b3\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette | unit=m2 | nature=QF} ^b8\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Béton de pente"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'un béton de pente."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "Les agrégats sont {choice#c1: o1=argile expansée* | o2=chanvre}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=argile expansée* | o2=chanvre"
+   ],
+   [
+    "block:b11",
+    "same",
+    "{prop#p4: Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0}"
+   ],
+   [
+    "prop:p4",
+    "same",
+    "Réaction au feu | std=NBN EN 13501-1 | o1=A1* | o2=A2-s1,d0"
+   ],
+   [
+    "block:b12",
+    "same",
+    "{prop#p5: Épaisseur minimale | unit=mm | fill}"
+   ],
+   [
+    "prop:p5",
+    "same",
+    "Épaisseur minimale | unit=mm | fill"
+   ],
+   [
+    "variant:v1",
+    "same",
+    "Argile expansée*: Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "block:b5",
+    "same",
+    "Classe {choice#c2: o1=LAC 2* | o2=LAC 4}."
+   ],
+   [
+    "choice:c2.options",
+    "same",
+    "o1=LAC 2* | o2=LAC 4"
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "block:b9",
+    "same",
+    "Coordination avec les travaux électriques."
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution"
+   ],
+   [
+    "block:b3",
+    "same",
+    "Épaisseur {fill#f1: épaisseur minimale | unit=mm}."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b8",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "example: the project as it was copied and completed",
+  "old": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "new": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "project": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n  - \"Type: 21_Me-01\"\n  - \"Type: 27_To-03\"\nproject: EXAMPLE\nproject_lot: lot-01\nbase_scheme: DEMO\nbase_edition: \"1.0\"\nbase_code: \"26.41\"\nbase_id: \"demo:26-41\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1 sel=o1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1=160: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1 keep\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Isolation entre éléments d'ossature"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description – Définition / Comprend"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale"
+   ],
+   [
+    "block:b3",
+    "same",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}"
+   ],
+   [
+    "prop:p1",
+    "same",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK"
+   ],
+   [
+    "block:b4",
+    "same",
+    "{prop#p2: Réaction au feu | std=EN 13501-1 | value=E}"
+   ],
+   [
+    "prop:p2",
+    "same",
+    "Réaction au feu | std=EN 13501-1 | value=E"
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution / mise en œuvre"
+   ],
+   [
+    "block:b5",
+    "same",
+    "Les panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature."
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "block:b6",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b7",
+    "same",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ]
+  ],
+  "title": "26.41 Isolation",
+  "report": "# 26.41 Isolation\n\n| Status | Count |\n|---|---:|\n| same | 17 |\n| base_only | 0 |\n| project_only | 0 |\n| both | 0 |\n| new_in_base | 0 |\n| removed_in_base | 0 |\n| new_in_project | 0 |\n\nNo differences.\n"
+ },
+ {
+  "name": "example: a new edition",
+  "old": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "new": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.1\"\ncode: \"26.41\"\ntitle: \"Isolation thermique entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est composée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=cm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.036 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures comprises | unit=m2 | nature=QF} ^b7\n",
+  "project": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n  - \"Type: 21_Me-01\"\n  - \"Type: 27_To-03\"\nproject: EXAMPLE\nproject_lot: lot-01\nbase_scheme: DEMO\nbase_edition: \"1.0\"\nbase_code: \"26.41\"\nbase_id: \"demo:26-41\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1 sel=o1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1=160: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1 keep\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "changes": [
+   [
+    "meta.title",
+    "base_only",
+    "Isolation entre éléments d'ossature",
+    "Isolation thermique entre éléments d'ossature",
+    "Isolation entre éléments d'ossature"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description – Définition / Comprend"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "base_only",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.",
+    "L'isolation est composée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=cm}.",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale"
+   ],
+   [
+    "block:b3",
+    "base_only",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.036 | unit=W/mK}",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}"
+   ],
+   [
+    "prop:p1",
+    "base_only",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK",
+    "Conductivité thermique déclarée | op=<= | value=0.036 | unit=W/mK",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK"
+   ],
+   [
+    "block:b4",
+    "same",
+    "{prop#p2: Réaction au feu | std=EN 13501-1 | value=E}"
+   ],
+   [
+    "prop:p2",
+    "same",
+    "Réaction au feu | std=EN 13501-1 | value=E"
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution / mise en œuvre"
+   ],
+   [
+    "block:b5",
+    "same",
+    "Les panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature."
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "block:b6",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b7",
+    "base_only",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures comprises | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "base_only",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures comprises | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ]
+  ],
+  "title": "26.41",
+  "report": "# 26.41\n\n| Status | Count |\n|---|---:|\n| same | 11 |\n| base_only | 6 |\n| project_only | 0 |\n| both | 0 |\n| new_in_base | 0 |\n| removed_in_base | 0 |\n| new_in_project | 0 |\n\n| Element | Status | Old base | New base | Project |\n|---|---|---|---|---|\n| meta.title | base_only | Isolation entre éléments d'ossature | Isolation thermique entre éléments d'ossature | Isolation entre éléments d'ossature |\n| block:b2 | base_only | L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* \\| o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur \\| unit=mm}. | L'isolation est composée {choice#c1: o1=de panneaux en fibres de bois* \\| o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur \\| unit=cm}. | L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* \\| o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur \\| unit=mm}. |\n| block:b3 | base_only | {prop#p1: Conductivité thermique déclarée \\| op=<= \\| value=0.040 \\| unit=W/mK} | {prop#p1: Conductivité thermique déclarée \\| op=<= \\| value=0.036 \\| unit=W/mK} | {prop#p1: Conductivité thermique déclarée \\| op=<= \\| value=0.040 \\| unit=W/mK} |\n| prop:p1 | base_only | Conductivité thermique déclarée \\| op=<= \\| value=0.040 \\| unit=W/mK | Conductivité thermique déclarée \\| op=<= \\| value=0.036 \\| unit=W/mK | Conductivité thermique déclarée \\| op=<= \\| value=0.040 \\| unit=W/mK |\n| block:b7 | base_only | {measure#m1: Surface nette isolée, ouvertures déduites \\| unit=m2 \\| nature=QF} | {measure#m1: Surface nette isolée, ouvertures comprises \\| unit=m2 \\| nature=QF} | {measure#m1: Surface nette isolée, ouvertures déduites \\| unit=m2 \\| nature=QF} |\n| measure:m1 | base_only | {measure#m1: Surface nette isolée, ouvertures déduites \\| unit=m2 \\| nature=QF} | {measure#m1: Surface nette isolée, ouvertures comprises \\| unit=m2 \\| nature=QF} | {measure#m1: Surface nette isolée, ouvertures déduites \\| unit=m2 \\| nature=QF} |\n"
+ },
+ {
+  "name": "example: a new edition without block ids",
+  "old": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées.\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E}\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature.\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation.\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}\n",
+  "new": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.1\"\ncode: \"26.41\"\ntitle: \"Isolation thermique entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées.\n\n## Matériaux {#materials}\n\nL'isolation est composée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=cm}.\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.036 | unit=W/mK}\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E}\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature.\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation.\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures comprises | unit=m2 | nature=QF}\n",
+  "project": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n  - \"Type: 21_Me-01\"\n  - \"Type: 27_To-03\"\nproject: EXAMPLE\nproject_lot: lot-01\nbase_scheme: DEMO\nbase_edition: \"1.0\"\nbase_code: \"26.41\"\nbase_id: \"demo:26-41\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1 sel=o1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1=160: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1 keep\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "changes": [
+   [
+    "meta.title",
+    "base_only",
+    "Isolation entre éléments d'ossature",
+    "Isolation thermique entre éléments d'ossature",
+    "Isolation entre éléments d'ossature"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description – Définition / Comprend"
+   ],
+   [
+    "block:?scope#1",
+    "same",
+    "Fourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:?materials#1",
+    "base_only",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.",
+    "L'isolation est composée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=cm}.",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale"
+   ],
+   [
+    "block:?materials#2",
+    "base_only",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.036 | unit=W/mK}",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}"
+   ],
+   [
+    "prop:p1",
+    "base_only",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK",
+    "Conductivité thermique déclarée | op=<= | value=0.036 | unit=W/mK",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK"
+   ],
+   [
+    "block:?materials#3",
+    "same",
+    "{prop#p2: Réaction au feu | std=EN 13501-1 | value=E}"
+   ],
+   [
+    "prop:p2",
+    "same",
+    "Réaction au feu | std=EN 13501-1 | value=E"
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution / mise en œuvre"
+   ],
+   [
+    "block:?execution#1",
+    "same",
+    "Les panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature."
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "block:?execution#2",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:?measure#1",
+    "base_only",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures comprises | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "base_only",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures comprises | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "example: no block ids at all",
+  "old": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées.\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E}\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature.\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation.\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}\n",
+  "new": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.1\"\ncode: \"26.41\"\ntitle: \"Isolation thermique entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées.\n\n## Matériaux {#materials}\n\nL'isolation est composée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=cm}.\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.036 | unit=W/mK}\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E}\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature.\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation.\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures comprises | unit=m2 | nature=QF}\n",
+  "project": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n  - \"Type: 21_Me-01\"\n  - \"Type: 27_To-03\"\nproject: EXAMPLE\nproject_lot: lot-01\nbase_scheme: DEMO\nbase_edition: \"1.0\"\nbase_code: \"26.41\"\nbase_id: \"demo:26-41\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées.\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1 sel=o1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1=160: épaisseur | unit=mm}.\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E}\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature.\n\n:::optional#x1 keep\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation.\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}\n",
+  "changes": [
+   [
+    "meta.title",
+    "base_only",
+    "Isolation entre éléments d'ossature",
+    "Isolation thermique entre éléments d'ossature",
+    "Isolation entre éléments d'ossature"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description – Définition / Comprend"
+   ],
+   [
+    "block:?scope#1",
+    "same",
+    "Fourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:?materials#1",
+    "base_only",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.",
+    "L'isolation est composée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=cm}.",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale"
+   ],
+   [
+    "block:?materials#2",
+    "base_only",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.036 | unit=W/mK}",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}"
+   ],
+   [
+    "prop:p1",
+    "base_only",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK",
+    "Conductivité thermique déclarée | op=<= | value=0.036 | unit=W/mK",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK"
+   ],
+   [
+    "block:?materials#3",
+    "same",
+    "{prop#p2: Réaction au feu | std=EN 13501-1 | value=E}"
+   ],
+   [
+    "prop:p2",
+    "same",
+    "Réaction au feu | std=EN 13501-1 | value=E"
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution / mise en œuvre"
+   ],
+   [
+    "block:?execution#1",
+    "same",
+    "Les panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature."
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "block:?execution#2",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:?measure#1",
+    "base_only",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures comprises | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "base_only",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures comprises | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "example: constructs numbered again",
+  "old": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "new": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées.\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c4: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f9: épaisseur | unit=mm}.\n\n- {prop#p7: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E}\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature.\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation.\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}\n",
+  "project": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n  - \"Type: 21_Me-01\"\n  - \"Type: 27_To-03\"\nproject: EXAMPLE\nproject_lot: lot-01\nbase_scheme: DEMO\nbase_edition: \"1.0\"\nbase_code: \"26.41\"\nbase_id: \"demo:26-41\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1 sel=o1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1=160: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1 keep\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Isolation entre éléments d'ossature"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description – Définition / Comprend"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "base_only",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.",
+    "L'isolation est constituée {choice#c4: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f9: épaisseur | unit=mm}.",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "choice:c1.options",
+    "removed_in_base",
+    "o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale",
+    null,
+    "o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale"
+   ],
+   [
+    "block:b3",
+    "base_only",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}",
+    "{prop#p7: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}"
+   ],
+   [
+    "prop:p1",
+    "removed_in_base",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK",
+    null,
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK"
+   ],
+   [
+    "block:b4",
+    "same",
+    "{prop#p2: Réaction au feu | std=EN 13501-1 | value=E}"
+   ],
+   [
+    "prop:p2",
+    "same",
+    "Réaction au feu | std=EN 13501-1 | value=E"
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution / mise en œuvre"
+   ],
+   [
+    "block:b5",
+    "same",
+    "Les panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature."
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "block:b6",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b7",
+    "same",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "choice:c4.options",
+    "new_in_base",
+    null,
+    "o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale",
+    null
+   ],
+   [
+    "prop:p7",
+    "new_in_base",
+    null,
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK",
+    null
+   ]
+  ]
+ },
+ {
+  "name": "example: conflicts",
+  "old": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "new": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.1\"\ncode: \"26.41\"\ntitle: \"Isolation thermique entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est composée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=cm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.036 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures comprises | unit=m2 | nature=QF} ^b7\n",
+  "project": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n  - \"Type: 21_Me-01\"\n  - \"Type: 27_To-03\"\nproject: EXAMPLE\nproject_lot: lot-01\nbase_scheme: DEMO\nbase_edition: \"1.0\"\nbase_code: \"26.41\"\nbase_id: \"demo:26-41\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est faite {choice#c1 sel=o1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1=160: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.034 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1 keep\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "changes": [
+   [
+    "meta.title",
+    "base_only",
+    "Isolation entre éléments d'ossature",
+    "Isolation thermique entre éléments d'ossature",
+    "Isolation entre éléments d'ossature"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description – Définition / Comprend"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "both",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.",
+    "L'isolation est composée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=cm}.",
+    "L'isolation est faite {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale"
+   ],
+   [
+    "block:b3",
+    "both",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.036 | unit=W/mK}",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.034 | unit=W/mK}"
+   ],
+   [
+    "prop:p1",
+    "both",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK",
+    "Conductivité thermique déclarée | op=<= | value=0.036 | unit=W/mK",
+    "Conductivité thermique déclarée | op=<= | value=0.034 | unit=W/mK"
+   ],
+   [
+    "block:b4",
+    "same",
+    "{prop#p2: Réaction au feu | std=EN 13501-1 | value=E}"
+   ],
+   [
+    "prop:p2",
+    "same",
+    "Réaction au feu | std=EN 13501-1 | value=E"
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution / mise en œuvre"
+   ],
+   [
+    "block:b5",
+    "same",
+    "Les panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature."
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "block:b6",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b7",
+    "base_only",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures comprises | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "base_only",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures comprises | unit=m2 | nature=QF}",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "example: a block added in the middle of a list",
+  "old": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées.\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E}\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature.\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation.\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}\n",
+  "new": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées.\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}\n- Une couche supplémentaire de pare-vapeur\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E}\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature.\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation.\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}\n",
+  "project": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n  - \"Type: 21_Me-01\"\n  - \"Type: 27_To-03\"\nproject: EXAMPLE\nproject_lot: lot-01\nbase_scheme: DEMO\nbase_edition: \"1.0\"\nbase_code: \"26.41\"\nbase_id: \"demo:26-41\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1 sel=o1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1=160: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1 keep\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Isolation entre éléments d'ossature"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description – Définition / Comprend"
+   ],
+   [
+    "block:?scope#1",
+    "same",
+    "Fourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:?materials#1",
+    "same",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale"
+   ],
+   [
+    "block:?materials#2",
+    "same",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}"
+   ],
+   [
+    "prop:p1",
+    "same",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK"
+   ],
+   [
+    "block:?materials#3",
+    "same",
+    "{prop#p2: Réaction au feu | std=EN 13501-1 | value=E}"
+   ],
+   [
+    "prop:p2",
+    "same",
+    "Réaction au feu | std=EN 13501-1 | value=E"
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution / mise en œuvre"
+   ],
+   [
+    "block:?execution#1",
+    "same",
+    "Les panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature."
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "block:?execution#2",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:?measure#1",
+    "same",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "block:?materials#+1",
+    "new_in_base",
+    null,
+    "Une couche supplémentaire de pare-vapeur",
+    null
+   ]
+  ]
+ },
+ {
+  "name": "example: the part is gone, a variant comes",
+  "old": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "new": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::variant#v1 label=\"A \\\"b\\\"\" default\n\nPremier. ^b8\n\n:::\n\n:::variant#v2+ label=B\n\nSecond. ^b9\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "project": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n  - \"Type: 21_Me-01\"\n  - \"Type: 27_To-03\"\nproject: EXAMPLE\nproject_lot: lot-01\nbase_scheme: DEMO\nbase_edition: \"1.0\"\nbase_code: \"26.41\"\nbase_id: \"demo:26-41\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1 sel=o1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1=160: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1 keep\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Isolation entre éléments d'ossature"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description – Définition / Comprend"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "same",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale"
+   ],
+   [
+    "block:b3",
+    "same",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}"
+   ],
+   [
+    "prop:p1",
+    "same",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK"
+   ],
+   [
+    "block:b4",
+    "same",
+    "{prop#p2: Réaction au feu | std=EN 13501-1 | value=E}"
+   ],
+   [
+    "prop:p2",
+    "same",
+    "Réaction au feu | std=EN 13501-1 | value=E"
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution / mise en œuvre"
+   ],
+   [
+    "block:b5",
+    "same",
+    "Les panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature."
+   ],
+   [
+    "optional:x1",
+    "removed_in_base",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation.",
+    null,
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "block:b6",
+    "removed_in_base",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation.",
+    null,
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b7",
+    "same",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "variant:v1",
+    "new_in_base",
+    null,
+    "A \"b\"*: Premier.",
+    null
+   ],
+   [
+    "block:b8",
+    "new_in_base",
+    null,
+    "Premier.",
+    null
+   ],
+   [
+    "variant:v2",
+    "new_in_base",
+    null,
+    "B: Second.",
+    null
+   ],
+   [
+    "block:b9",
+    "new_in_base",
+    null,
+    "Second.",
+    null
+   ]
+  ]
+ },
+ {
+  "name": "example: options added by the project",
+  "old": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "new": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "project": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n  - \"Type: 21_Me-01\"\n  - \"Type: 27_To-03\"\nproject: EXAMPLE\nproject_lot: lot-01\nbase_scheme: DEMO\nbase_edition: \"1.0\"\nbase_code: \"26.41\"\nbase_id: \"demo:26-41\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1 multi sel=o1,o3: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale | o3+=chanvre}. L'épaisseur est de {fill#f1=160: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1 keep\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Isolation entre éléments d'ossature"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description – Définition / Comprend"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "project_only",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.",
+    "L'isolation est constituée {choice#c1 multi: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale"
+   ],
+   [
+    "block:b3",
+    "same",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}"
+   ],
+   [
+    "prop:p1",
+    "same",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK"
+   ],
+   [
+    "block:b4",
+    "same",
+    "{prop#p2: Réaction au feu | std=EN 13501-1 | value=E}"
+   ],
+   [
+    "prop:p2",
+    "same",
+    "Réaction au feu | std=EN 13501-1 | value=E"
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution / mise en œuvre"
+   ],
+   [
+    "block:b5",
+    "same",
+    "Les panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature."
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "block:b6",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b7",
+    "same",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "example: only options of the project left",
+  "old": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "new": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "project": "---\nspec_format: \"1.0\"\nid: \"demo:26-41\"\nscheme: DEMO\nedition: \"1.0\"\ncode: \"26.41\"\ntitle: \"Isolation entre éléments d'ossature\"\nkind: article\nlang: fr\nmain_lang: fr\nclassifications:\n  - \"SfB: (21)\"\n  - \"SfB: (27)\"\n  - \"Type: 21_Me-01\"\n  - \"Type: 27_To-03\"\nproject: EXAMPLE\nproject_lot: lot-01\nbase_scheme: DEMO\nbase_edition: \"1.0\"\nbase_code: \"26.41\"\nbase_id: \"demo:26-41\"\n---\n\n## Description – Définition / Comprend {#scope}\n\nFourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées. ^b1\n\n## Matériaux {#materials}\n\nL'isolation est constituée {choice#c1 sel=o3: o3+=de panneaux en laine minérale}. L'épaisseur est de {fill#f1=160: épaisseur | unit=mm}. ^b2\n\n- {prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK} ^b3\n- {prop#p2: Réaction au feu | std=EN 13501-1 | value=E} ^b4\n\n## Exécution / mise en œuvre {#execution}\n\nLes panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature. ^b5\n\n:::optional#x1 keep\n\nAvant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation. ^b6\n\n:::\n\n## Mesurage {#measure}\n\n- {measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF} ^b7\n",
+  "changes": [
+   [
+    "meta.title",
+    "same",
+    "Isolation entre éléments d'ossature"
+   ],
+   [
+    "rubric:scope.title",
+    "same",
+    "Description – Définition / Comprend"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Fourniture et pose d'une isolation thermique entre les éléments d'une ossature en bois, dans les murs extérieurs et les toitures inclinées."
+   ],
+   [
+    "rubric:materials.title",
+    "same",
+    "Matériaux"
+   ],
+   [
+    "block:b2",
+    "both",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.",
+    "L'isolation est constituée {choice#c1: o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}.",
+    "L'isolation est constituée {choice#c1:}. L'épaisseur est de {fill#f1: épaisseur | unit=mm}."
+   ],
+   [
+    "choice:c1.options",
+    "both",
+    "o1=de panneaux en laine minérale",
+    "o1=de panneaux en fibres de bois* | o2=de panneaux en laine minérale",
+    ""
+   ],
+   [
+    "block:b3",
+    "same",
+    "{prop#p1: Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK}"
+   ],
+   [
+    "prop:p1",
+    "same",
+    "Conductivité thermique déclarée | op=<= | value=0.040 | unit=W/mK"
+   ],
+   [
+    "block:b4",
+    "same",
+    "{prop#p2: Réaction au feu | std=EN 13501-1 | value=E}"
+   ],
+   [
+    "prop:p2",
+    "same",
+    "Réaction au feu | std=EN 13501-1 | value=E"
+   ],
+   [
+    "rubric:execution.title",
+    "same",
+    "Exécution / mise en œuvre"
+   ],
+   [
+    "block:b5",
+    "same",
+    "Les panneaux sont posés à joints serrés, sans vide ni compression, et remplissent toute l'épaisseur de l'ossature."
+   ],
+   [
+    "optional:x1",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "block:b6",
+    "same",
+    "Avant la fermeture des parois, l'auteur de projet contrôle la continuité de l'isolation."
+   ],
+   [
+    "rubric:measure.title",
+    "same",
+    "Mesurage"
+   ],
+   [
+    "block:b7",
+    "same",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ],
+   [
+    "measure:m1",
+    "same",
+    "{measure#m1: Surface nette isolée, ouvertures déduites | unit=m2 | nature=QF}"
+   ]
+  ]
+ },
+ {
+  "name": "every kind of block: nothing changes",
+  "old": "## Description {#scope}\n\nUn bloc avec {accolades}, un crochet [ et [[bloc^b2|lien]] suivi de `code {choice#c9: o1=a}` %%caché {fill#f9: x}%%. ^b1\n\n> [!note] Attention au *support*\n> Le support est sec.\n>\n> - et plan \\{sic\\}\n\n| Couche | Épaisseur |\n|---|---|\n| a \\| b | {fill#f1: épaisseur \\| unit=mm} |\n| c | {choice#c1: o1=x* \\| o2=y \\\\\\| z} |\n\n^b3\n\n![Coupe](media/coupe.png) ^b4\n\n```\n{choice#c8: o1=a}\n```\n\n## Sans clé\n\n1. un\n2. deux\n    - [x] fait\n    - [ ] à faire\n\n#### Sous-titre {ref#EN-1}\n\nTexte[^1] avec {prop#p1} et  {prop#p1=5 sel=o1: Nom \\| x | unit=m\\=2 | o1=a\\* | o2=b* | fill}.\n\n[^1]: Une note {fill#f2: note}.\n\n[lien]: https://example.org\n\n---\n\n## Sans clé\n\n> Citation\n\n<div>\nhtml\n</div>\n\n$$\na = b\n$$\n\n%% un commentaire %%\n\n> [!warning]\n",
+  "new": "## Description {#scope}\n\nUn bloc avec {accolades}, un crochet [ et [[bloc^b2|lien]] suivi de `code {choice#c9: o1=a}` %%caché {fill#f9: x}%%. ^b1\n\n> [!note] Attention au *support*\n> Le support est sec.\n>\n> - et plan \\{sic\\}\n\n| Couche | Épaisseur |\n|---|---|\n| a \\| b | {fill#f1: épaisseur \\| unit=mm} |\n| c | {choice#c1: o1=x* \\| o2=y \\\\\\| z} |\n\n^b3\n\n![Coupe](media/coupe.png) ^b4\n\n```\n{choice#c8: o1=a}\n```\n\n## Sans clé\n\n1. un\n2. deux\n    - [x] fait\n    - [ ] à faire\n\n#### Sous-titre {ref#EN-1}\n\nTexte[^1] avec {prop#p1} et  {prop#p1=5 sel=o1: Nom \\| x | unit=m\\=2 | o1=a\\* | o2=b* | fill}.\n\n[^1]: Une note {fill#f2: note}.\n\n[lien]: https://example.org\n\n---\n\n## Sans clé\n\n> Citation\n\n<div>\nhtml\n</div>\n\n$$\na = b\n$$\n\n%% un commentaire %%\n\n> [!warning]\n",
+  "project": "## Description {#scope}\n\nUn bloc avec {accolades}, un crochet [ et [[bloc^b2|lien]] suivi de `code {choice#c9: o1=a}` %%caché {fill#f9: x}%%. ^b1\n\n> [!note] Attention au *support*\n> Le support est sec.\n>\n> - et plan \\{sic\\}\n\n| Couche | Épaisseur |\n|---|---|\n| a \\| b | {fill#f1: épaisseur \\| unit=mm} |\n| c | {choice#c1: o1=x* \\| o2=y \\\\\\| z} |\n\n^b3\n\n![Coupe](media/coupe.png) ^b4\n\n```\n{choice#c8: o1=a}\n```\n\n## Sans clé\n\n1. un\n2. deux\n    - [x] fait\n    - [ ] à faire\n\n#### Sous-titre {ref#EN-1}\n\nTexte[^1] avec {prop#p1} et  {prop#p1=5 sel=o1: Nom \\| x | unit=m\\=2 | o1=a\\* | o2=b* | fill}.\n\n[^1]: Une note {fill#f2: note}.\n\n[lien]: https://example.org\n\n---\n\n## Sans clé\n\n> Citation\n\n<div>\nhtml\n</div>\n\n$$\na = b\n$$\n\n%% un commentaire %%\n\n> [!warning]\n",
+  "changes": [
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Un bloc avec \\{accolades\\}, un crochet [ et [[bloc^b2|lien]] suivi de `code {choice#c9: o1=a}` %%caché {fill#f9: x}%%."
+   ],
+   [
+    "callout:?scope#2",
+    "same",
+    "note: Attention au *support*"
+   ],
+   [
+    "block:?scope#2",
+    "same",
+    "Le support est sec."
+   ],
+   [
+    "block:?scope#3",
+    "same",
+    "et plan \\{sic\\}"
+   ],
+   [
+    "block:b3",
+    "same",
+    "| Couche | Épaisseur | |---|---| | a \\| b | {fill#f1: épaisseur \\| unit=mm} | | c | {choice#c1: o1=x* \\| o2=y \\\\| z} |"
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=x* | o2=y | z"
+   ],
+   [
+    "block:b4",
+    "same",
+    "![Coupe](media/coupe.png)"
+   ],
+   [
+    "block:?scope#6",
+    "same",
+    "``` {choice#c8: o1=a} ```"
+   ],
+   [
+    "rubric:?1.title",
+    "same",
+    "Sans clé"
+   ],
+   [
+    "block:??1#1",
+    "same",
+    "1. un"
+   ],
+   [
+    "block:??1#2",
+    "same",
+    "2. deux"
+   ],
+   [
+    "block:??1#3",
+    "same",
+    "[x] fait"
+   ],
+   [
+    "block:??1#4",
+    "same",
+    "[ ] à faire"
+   ],
+   [
+    "block:??1#5",
+    "same",
+    "#### Sous-titre {ref#EN-1}"
+   ],
+   [
+    "block:??1#6",
+    "same",
+    "Texte[^1] avec {prop#p1} et {prop#p1: Nom \\| x | unit=m=2 | o1=a\\* | o2=b* | fill}."
+   ],
+   [
+    "prop:p1",
+    "same",
+    "Nom | x | unit=m=2 | o1=a* | o2=b* | fill"
+   ],
+   [
+    "footnote:??1#1",
+    "same",
+    "Une note {fill#f2: note}."
+   ],
+   [
+    "linkdef:??1#1",
+    "same",
+    "[lien]: https://example.org"
+   ],
+   [
+    "rule:??1#1",
+    "same",
+    "---"
+   ],
+   [
+    "rubric:?2.title",
+    "same",
+    "Sans clé"
+   ],
+   [
+    "block:??2#1",
+    "same",
+    "Citation"
+   ],
+   [
+    "block:??2#2",
+    "same",
+    "<div> html </div>"
+   ],
+   [
+    "block:??2#3",
+    "same",
+    "$$ a = b $$"
+   ],
+   [
+    "comment:??2#1",
+    "same",
+    "%% un commentaire %%"
+   ],
+   [
+    "callout:??2",
+    "same",
+    "warning:"
+   ]
+  ]
+ },
+ {
+  "name": "every kind of block: selections",
+  "old": "## Description {#scope}\n\nUn bloc avec {accolades}, un crochet [ et [[bloc^b2|lien]] suivi de `code {choice#c9: o1=a}` %%caché {fill#f9: x}%%. ^b1\n\n> [!note] Attention au *support*\n> Le support est sec.\n>\n> - et plan \\{sic\\}\n\n| Couche | Épaisseur |\n|---|---|\n| a \\| b | {fill#f1: épaisseur \\| unit=mm} |\n| c | {choice#c1: o1=x* \\| o2=y \\\\\\| z} |\n\n^b3\n\n![Coupe](media/coupe.png) ^b4\n\n```\n{choice#c8: o1=a}\n```\n\n## Sans clé\n\n1. un\n2. deux\n    - [x] fait\n    - [ ] à faire\n\n#### Sous-titre {ref#EN-1}\n\nTexte[^1] avec {prop#p1} et  {prop#p1=5 sel=o1: Nom \\| x | unit=m\\=2 | o1=a\\* | o2=b* | fill}.\n\n[^1]: Une note {fill#f2: note}.\n\n[lien]: https://example.org\n\n---\n\n## Sans clé\n\n> Citation\n\n<div>\nhtml\n</div>\n\n$$\na = b\n$$\n\n%% un commentaire %%\n\n> [!warning]\n",
+  "new": "## Description {#scope}\n\nUn bloc avec {accolades}, un crochet [ et [[bloc^b2|lien]] suivi de `code {choice#c9: o1=a}` %%caché {fill#f9: x}%%. ^b1\n\n> [!note] Attention au *support*\n> Le support est sec.\n>\n> - et plan \\{sic\\}\n\n| Couche | Épaisseur |\n|---|---|\n| a \\| b | {fill#f1: épaisseur \\| unit=mm} |\n| c | {choice#c1: o1=x* \\| o2=y \\\\\\| z} |\n\n^b3\n\n![Coupe](media/coupe.png) ^b4\n\n```\n{choice#c8: o1=a}\n```\n\n## Sans clé\n\n1. un\n2. deux\n    - [x] fait\n    - [ ] à faire\n\n#### Sous-titre {ref#EN-1}\n\nTexte[^1] avec {prop#p1} et  {prop#p1=5 sel=o1: Nom \\| x | unit=m\\=2 | o1=a\\* | o2=b* | fill}.\n\n[^1]: Une note {fill#f2: note}.\n\n[lien]: https://example.org\n\n---\n\n## Sans clé\n\n> Citation\n\n<div>\nhtml\n</div>\n\n$$\na = b\n$$\n\n%% un commentaire %%\n\n> [!warning]\n",
+  "project": "## Description {#scope}\n\nUn bloc avec \\{accolades\\}, un crochet [ et [[bloc^b2|lien]] suivi de `code {choice#c9: o1=a}` %%caché {fill#f9: x}%%. ^b1\n\n> [!note] Attention au *support*\n> Le support est sec.\n>\n> - et plan \\{sic\\}\n\n| Couche | Épaisseur |\n|---|---|\n| a \\| b | {fill#f1=60: épaisseur \\| unit=mm} |\n| c | {choice#c1 sel=o2: o1=x* \\| o2=y \\\\\\| z} |\n\n^b3\n\n![Coupe](media/coupe.png) ^b4\n\n```\n{choice#c8: o1=a}\n```\n\n## Sans clé\n\n1. un\n2. deux\n    - [x] fait\n    - [ ] à faire\n\n#### Sous-titre {ref#EN-1}\n\nTexte[^1] avec {prop#p1} et  {prop#p1=7 sel=o2: Nom \\| x | unit=m\\=2 | o1=a\\* | o2=b* | fill}.\n\n[^1]: Une note {fill#f2: note}.\n\n[lien]: https://example.org\n\n---\n\n## Sans clé\n\n> Citation\n\n<div>\nhtml\n</div>\n\n$$\na = b\n$$\n\n%% un commentaire %%\n\n> [!warning]\n",
+  "changes": [
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Un bloc avec \\{accolades\\}, un crochet [ et [[bloc^b2|lien]] suivi de `code {choice#c9: o1=a}` %%caché {fill#f9: x}%%."
+   ],
+   [
+    "callout:?scope#2",
+    "same",
+    "note: Attention au *support*"
+   ],
+   [
+    "block:?scope#2",
+    "same",
+    "Le support est sec."
+   ],
+   [
+    "block:?scope#3",
+    "same",
+    "et plan \\{sic\\}"
+   ],
+   [
+    "block:b3",
+    "same",
+    "| Couche | Épaisseur | |---|---| | a \\| b | {fill#f1: épaisseur \\| unit=mm} | | c | {choice#c1: o1=x* \\| o2=y \\\\| z} |"
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=x* | o2=y | z"
+   ],
+   [
+    "block:b4",
+    "same",
+    "![Coupe](media/coupe.png)"
+   ],
+   [
+    "block:?scope#6",
+    "same",
+    "``` {choice#c8: o1=a} ```"
+   ],
+   [
+    "rubric:?1.title",
+    "same",
+    "Sans clé"
+   ],
+   [
+    "block:??1#1",
+    "same",
+    "1. un"
+   ],
+   [
+    "block:??1#2",
+    "same",
+    "2. deux"
+   ],
+   [
+    "block:??1#3",
+    "same",
+    "[x] fait"
+   ],
+   [
+    "block:??1#4",
+    "same",
+    "[ ] à faire"
+   ],
+   [
+    "block:??1#5",
+    "same",
+    "#### Sous-titre {ref#EN-1}"
+   ],
+   [
+    "block:??1#6",
+    "same",
+    "Texte[^1] avec {prop#p1} et {prop#p1: Nom \\| x | unit=m=2 | o1=a\\* | o2=b* | fill}."
+   ],
+   [
+    "prop:p1",
+    "same",
+    "Nom | x | unit=m=2 | o1=a* | o2=b* | fill"
+   ],
+   [
+    "footnote:??1#1",
+    "same",
+    "Une note {fill#f2: note}."
+   ],
+   [
+    "linkdef:??1#1",
+    "same",
+    "[lien]: https://example.org"
+   ],
+   [
+    "rule:??1#1",
+    "same",
+    "---"
+   ],
+   [
+    "rubric:?2.title",
+    "same",
+    "Sans clé"
+   ],
+   [
+    "block:??2#1",
+    "same",
+    "Citation"
+   ],
+   [
+    "block:??2#2",
+    "same",
+    "<div> html </div>"
+   ],
+   [
+    "block:??2#3",
+    "same",
+    "$$ a = b $$"
+   ],
+   [
+    "comment:??2#1",
+    "same",
+    "%% un commentaire %%"
+   ],
+   [
+    "callout:??2",
+    "same",
+    "warning:"
+   ]
+  ]
+ },
+ {
+  "name": "every kind of block: changes",
+  "old": "## Description {#scope}\n\nUn bloc avec {accolades}, un crochet [ et [[bloc^b2|lien]] suivi de `code {choice#c9: o1=a}` %%caché {fill#f9: x}%%. ^b1\n\n> [!note] Attention au *support*\n> Le support est sec.\n>\n> - et plan \\{sic\\}\n\n| Couche | Épaisseur |\n|---|---|\n| a \\| b | {fill#f1: épaisseur \\| unit=mm} |\n| c | {choice#c1: o1=x* \\| o2=y \\\\\\| z} |\n\n^b3\n\n![Coupe](media/coupe.png) ^b4\n\n```\n{choice#c8: o1=a}\n```\n\n## Sans clé\n\n1. un\n2. deux\n    - [x] fait\n    - [ ] à faire\n\n#### Sous-titre {ref#EN-1}\n\nTexte[^1] avec {prop#p1} et  {prop#p1=5 sel=o1: Nom \\| x | unit=m\\=2 | o1=a\\* | o2=b* | fill}.\n\n[^1]: Une note {fill#f2: note}.\n\n[lien]: https://example.org\n\n---\n\n## Sans clé\n\n> Citation\n\n<div>\nhtml\n</div>\n\n$$\na = b\n$$\n\n%% un commentaire %%\n\n> [!warning]\n",
+  "new": "## Description {#scope}\n\nUn bloc avec {accolades}, un crochet [ et [[bloc^b2|lien]] suivi de `code {choice#c9: o1=a}` %%caché {fill#f9: x}%%. ^b1\n\n> [!note] Attention à ce *support*\n> Le support est sec.\n>\n> - et plan \\{sic\\}\n\n| Couche | Épaisseur |\n|---|---|\n| a \\| b | {fill#f1: épaisseur \\| unit=mm} |\n| d | {choice#c1: o1=x* \\| o2=y \\\\\\| z} |\n\n^b3\n\n![Coupe](media/coupe2.png) ^b4\n\n```\n{choice#c8: o1=a}\n```\n\n## Sans clé\n\n1. un\n2. deux et demi\n    - [ ] fait\n    - [ ] à faire\n\n#### Sous-titre {ref#EN-1}\n\nTexte[^1] avec {prop#p1} et  {prop#p1=5 sel=o1: Nom \\| x | unit=m\\=2 | o1=a\\* | o2=b* | fill}.\n\n[^1]: Une note {fill#f2: note}.\n\n[lien]: https://example.org\n\n---\n\n## Sans clé\n\n> Citation changée\n\n<div>\nHTML\n</div>\n\n$$\na = c\n$$\n\n%% un commentaire %%\n\n> [!warning]\n",
+  "project": "## Description {#scope}\n\nUn bloc avec {accolades}, un crochet [ et [[bloc^b2|lien]] suivi de `code {choice#c9: o1=a}` %%caché {fill#f9: x}%%. ^b1\n\n> [!important] Attention au *support*\n> Le support est sec.\n>\n> - et plan \\{sic\\}\n\n| Couche | Épaisseur |\n|---|---|\n| a \\| b | {fill#f1: épaisseur \\| unit=mm} |\n| c | {choice#c1: o1=x* \\| o2=y \\\\\\| z} |\n\n^b3\n\n![Coupe](media/coupe.png) ^b4\n\n```\n{choice#c8: o1=a}\n```\n\n## Sans clé\n\n3. un\n2. deux\n    - [x] fait\n    - [ ] à faire\n\n##### Sous-titre {ref#EN-1}\n\nTexte[^1] avec {prop#p1} et  {prop#p1=5 sel=o1: Nom \\| x | unit=m\\=2 | o1=a\\* | o2=b* | fill}.\n\n[^1]: Deux notes {fill#f2: note}.\n\n[lien]: https://example.com\n\n---\n\n## Sans clé\n\n> Citation\n\n<div>\nhtml\n</div>\n\n$$\na = b\n$$\n\n%% un autre commentaire %%\n\n> [!warning] Titre\n",
+  "changes": [
+   [
+    "rubric:scope.title",
+    "same",
+    "Description"
+   ],
+   [
+    "block:b1",
+    "same",
+    "Un bloc avec \\{accolades\\}, un crochet [ et [[bloc^b2|lien]] suivi de `code {choice#c9: o1=a}` %%caché {fill#f9: x}%%."
+   ],
+   [
+    "callout:?scope#2",
+    "both",
+    "note: Attention au *support*",
+    "note: Attention à ce *support*",
+    "important: Attention au *support*"
+   ],
+   [
+    "block:?scope#2",
+    "same",
+    "Le support est sec."
+   ],
+   [
+    "block:?scope#3",
+    "same",
+    "et plan \\{sic\\}"
+   ],
+   [
+    "block:b3",
+    "base_only",
+    "| Couche | Épaisseur | |---|---| | a \\| b | {fill#f1: épaisseur \\| unit=mm} | | c | {choice#c1: o1=x* \\| o2=y \\\\| z} |",
+    "| Couche | Épaisseur | |---|---| | a \\| b | {fill#f1: épaisseur \\| unit=mm} | | d | {choice#c1: o1=x* \\| o2=y \\\\| z} |",
+    "| Couche | Épaisseur | |---|---| | a \\| b | {fill#f1: épaisseur \\| unit=mm} | | c | {choice#c1: o1=x* \\| o2=y \\\\| z} |"
+   ],
+   [
+    "choice:c1.options",
+    "same",
+    "o1=x* | o2=y | z"
+   ],
+   [
+    "block:b4",
+    "base_only",
+    "![Coupe](media/coupe.png)",
+    "![Coupe](media/coupe2.png)",
+    "![Coupe](media/coupe.png)"
+   ],
+   [
+    "block:?scope#6",
+    "same",
+    "``` {choice#c8: o1=a} ```"
+   ],
+   [
+    "rubric:?1.title",
+    "same",
+    "Sans clé"
+   ],
+   [
+    "block:??1#1",
+    "project_only",
+    "1. un",
+    "1. un",
+    "3. un"
+   ],
+   [
+    "block:??1#2",
+    "both",
+    "2. deux",
+    "2. deux et demi",
+    "4. deux"
+   ],
+   [
+    "block:??1#3",
+    "removed_in_base",
+    "[x] fait",
+    null,
+    "[x] fait"
+   ],
+   [
+    "block:??1#4",
+    "same",
+    "[ ] à faire"
+   ],
+   [
+    "block:??1#5",
+    "project_only",
+    "#### Sous-titre {ref#EN-1}",
+    "#### Sous-titre {ref#EN-1}",
+    "##### Sous-titre {ref#EN-1}"
+   ],
+   [
+    "block:??1#6",
+    "same",
+    "Texte[^1] avec {prop#p1} et {prop#p1: Nom \\| x | unit=m=2 | o1=a\\* | o2=b* | fill}."
+   ],
+   [
+    "prop:p1",
+    "same",
+    "Nom | x | unit=m=2 | o1=a* | o2=b* | fill"
+   ],
+   [
+    "footnote:??1#1",
+    "project_only",
+    "Une note {fill#f2: note}.",
+    "Une note {fill#f2: note}.",
+    "Deux notes {fill#f2: note}."
+   ],
+   [
+    "linkdef:??1#1",
+    "project_only",
+    "[lien]: https://example.org",
+    "[lien]: https://example.org",
+    "[lien]: https://example.com"
+   ],
+   [
+    "rule:??1#1",
+    "same",
+    "---"
+   ],
+   [
+    "rubric:?2.title",
+    "same",
+    "Sans clé"
+   ],
+   [
+    "block:??2#1",
+    "base_only",
+    "Citation",
+    "Citation changée",
+    "Citation"
+   ],
+   [
+    "block:??2#2",
+    "base_only",
+    "<div> html </div>",
+    "<div> HTML </div>",
+    "<div> html </div>"
+   ],
+   [
+    "block:??2#3",
+    "base_only",
+    "$$ a = b $$",
+    "$$ a = c $$",
+    "$$ a = b $$"
+   ],
+   [
+    "comment:??2#1",
+    "project_only",
+    "%% un commentaire %%",
+    "%% un commentaire %%",
+    "%% un autre commentaire %%"
+   ],
+   [
+    "callout:??2",
+    "project_only",
+    "warning:",
+    "warning:",
+    "warning: Titre"
+   ],
+   [
+    "block:??1#+1",
+    "new_in_base",
+    null,
+    "[ ] fait",
+    null
+   ]
+  ]
+ },
+ {
+  "name": "text before the first heading",
+  "old": "Avant.\n\n## A {#a}\n\nUn.\n",
+  "new": "Avant tout.\n\n## A {#a}\n\nUn.\n",
+  "project": "---\ntitle: 01.10\n---\n\nAvant.\n\n### B {#a.b .noprint}\n\nUn.\n",
+  "changes": [
+   [
+    "meta.title",
+    "new_in_project",
+    null,
+    null,
+    "01.10"
+   ],
+   [
+    "rubric:?1.title",
+    "same",
+    ""
+   ],
+   [
+    "block:??1#1",
+    "removed_in_base",
+    "Avant.",
+    null,
+    "Avant."
+   ],
+   [
+    "rubric:a.b.title",
+    "new_in_project",
+    null,
+    null,
+    "B"
+   ],
+   [
+    "block:?a#1",
+    "same",
+    "Un."
+   ],
+   [
+    "block:??1#+1",
+    "new_in_base",
+    null,
+    "Avant tout.",
+    null
+   ],
+   [
+    "rubric:a.title",
+    "project_only",
+    "A",
+    "A",
+    null
+   ]
+  ]
+ },
+ {
+  "name": "an id that stands twice",
+  "old": "## A {#a}\n\nUn. ^b1\n\nDeux. ^b1\n",
+  "new": "## A {#a}\n\nUn. ^b1\n\nDeux. ^b2\n",
+  "project": "## A {#a}\n\nDeux. ^b1\n\nUn. ^b1\n",
+  "changes": [
+   [
+    "rubric:a.title",
+    "same",
+    "A"
+   ],
+   [
+    "block:b1",
+    "project_only",
+    "Un.",
+    "Un.",
+    "Deux."
+   ],
+   [
+    "block:?a#~1",
+    "new_in_project",
+    null,
+    null,
+    "Un."
+   ],
+   [
+    "block:b2",
+    "new_in_base",
+    null,
+    "Deux.",
+    null
+   ]
+  ]
+ },
+ {
+  "name": "empty articles",
+  "old": "",
+  "new": "## A {#a}\n",
+  "project": "",
+  "changes": [
+   [
+    "rubric:a.title",
+    "new_in_base",
+    null,
+    "A",
+    null
+   ]
+  ]
+ },
+ {
+  "name": "equal texts in one rubric",
+  "old": "## A {#a}\n\nMême.\n\nMême.\n\nAutre.\n",
+  "new": "## A {#a}\n\nMême.\n\nAutre.\n\nMême.\n",
+  "project": "## A {#a}\n\nMême.\n\nNeuf.\n\nMême.\n\nMême.\n",
+  "changes": [
+   [
+    "rubric:a.title",
+    "same",
+    "A"
+   ],
+   [
+    "block:?a#1",
+    "same",
+    "Même."
+   ],
+   [
+    "block:?a#~1",
+    "new_in_project",
+    null,
+    null,
+    "Neuf."
+   ],
+   [
+    "block:?a#2",
+    "same",
+    "Même."
+   ],
+   [
+    "block:?a#~2",
+    "new_in_project",
+    null,
+    null,
+    "Même."
+   ],
+   [
+    "block:?a#3",
+    "project_only",
+    "Autre.",
+    "Autre.",
+    null
+   ]
+  ]
+ },
+ {
+  "name": "a move into a part",
+  "old": "## A {#a}\n\nUn texte à placer.\n\n:::optional#x1\n\nReste.\n\n:::\n",
+  "new": "## A {#a}\n\n:::optional#x1\n\nReste.\n\nUn texte à placer.\n\n:::\n",
+  "project": "## A {#a}\n\nUn texte à placer.\n\n:::optional#x1 drop\n\nReste.\n\n:::\n",
+  "changes": [
+   [
+    "rubric:a.title",
+    "same",
+    "A"
+   ],
+   [
+    "block:?a#1",
+    "same",
+    "Un texte à placer."
+   ],
+   [
+    "optional:x1",
+    "base_only",
+    "Reste.",
+    "Reste. / Un texte à placer.",
+    "Reste."
+   ],
+   [
+    "block:?a#2",
+    "same",
+    "Reste."
+   ]
+  ]
+ }
+]

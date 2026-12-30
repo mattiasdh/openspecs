@@ -17,18 +17,24 @@ import { parseDoc } from 'openspecs-core/model/doc';
 import { readError } from 'openspecs-core/readable';
 import { BETWEEN_VARIANTS, shownOf, variantGroups } from 'openspecs-core/model/variants';
 import { calloutLabel } from 'openspecs-core/notation/callout';
-import { parseConstruct, parseMeasurement, type Construct, type FillModel, type MeasureModel, type PropModel } from 'openspecs-core/notation/constructs';
-import type { OptionModel } from 'openspecs-core/notation/notation';
+import { parseConstruct, parseMeasurement, type Construct, type MeasureModel, type PropModel } from 'openspecs-core/notation/constructs';
 import { cellText, constructSpans, tableCells } from 'openspecs-core/notation/scan';
 import { MEASURE_LABELS, NATURES, UNITS, type Codes } from 'openspecs-core/office';
 import { rubricDef } from 'openspecs-core/rubrics';
-import { formatNumber } from 'openspecs-core/render/format';
 import { inlineRuns, linkLabel, mdPlain, mergeRuns, plainAddress, plainRun, pyTrim, titleRuns, valueText, type InlineGap, type InlineOptions } from 'openspecs-core/render/runs';
 import type { Block, Frame, Gap, Place, Run } from 'openspecs-core/render/types';
+import { constructPrinter, DEFAULT_MARK, ELLIPSIS, joined, uiLangOf, type UiLang } from './constructs.ts';
 
 /** Whose title it is, for one that belongs to no article. */
-export type TitleOwner = { kind: 'document' } | { kind: 'heading'; title: string; number?: string };
-const ownerName = (t: TitleOwner): string => (t.kind === 'document' ? 'the document' : `heading ${t.number ?? JSON.stringify(t.title)}`);
+export type TitleOwner = { kind: 'document' } | { kind: 'heading'; title: string; number?: string } | { kind: 'lot'; key: string } | { kind: 'node'; number: string };
+function ownerName(t: TitleOwner): string {
+  switch (t.kind) {
+    case 'document': return 'the document';
+    case 'heading': return `heading ${t.number ?? JSON.stringify(t.title)}`;
+    case 'lot': return `lot ${t.key}`;
+    case 'node': return `node ${t.number}`;
+  }
+}
 
 /** A text or title holds a CriticMarkup mark, open or broken: it is not settled. `article` '' = the title of `title`. */
 export class OpenMarkError extends Error {
@@ -45,17 +51,13 @@ interface Options {
   articleId: string;
   /** `base`: every option, variant and measurement, as a library shows them; else what was chosen. */
   mode?: 'base' | 'project';
+  /** Is told each choice and property (not a reference to one) that prints, in order. */
+  onPrinted?: (c: Extract<Construct, { type: 'choice' | 'prop' }>) => void;
   /** How units and natures are written, with the aliases of a library or project. */
   codes?: Codes;
 }
 
-type UiLang = 'fr' | 'nl' | 'en';
-
-const ELLIPSIS = '…';
-const OPS: Record<string, string> = { '<=': '≤', '>=': '≥', '&lt;=': '≤', '&gt;=': '≥' };
 const UNSELECTED = { fr: 'variante à choisir', nl: 'te kiezen variant', en: 'variant to select' };
-// French for a language that has no word here
-const DEFAULT_MARK = { fr: 'par défaut', nl: 'standaard', en: 'par défaut' };
 
 /** Kinds that print nothing, which is no gap. */
 const SILENT: ReadonlySet<string> = new Set(['comment', 'linkdef']);
@@ -63,7 +65,6 @@ const SILENT: ReadonlySet<string> = new Set(['comment', 'linkdef']);
 const DRAWN: ReadonlySet<string> = new Set(['mermaid', 'dataview', 'dataviewjs', 'query']);
 
 const words = (runs: readonly Run[]): string => runs.map((r) => r.text).join('');
-const joined = (parts: Run[][], sign: string): Run[] => parts.flatMap((p, i) => [...(i ? [plainRun(sign)] : []), ...p]);
 
 // ------------------------------------------------------------------ measurements
 
@@ -146,7 +147,7 @@ function definitions(blocks: readonly RawBlock[]): { links: Map<string, string>;
 }
 
 /** The article's text in `lang` as blocks, with its gaps. Throws OpenMarkError, and ArticleError for a text that is not readable. */
-export function renderArticle(source: string, { lang, refs, articleId, mode = 'project', codes }: Options): { blocks: Block[]; gaps: Gap[] } {
+export function renderArticle(source: string, { lang, refs, articleId, mode = 'project', codes, onPrinted }: Options): { blocks: Block[]; gaps: Gap[] } {
   const md = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   if (hasCriticOpener(splitFrontMatter(md).body)) throw new OpenMarkError(articleId);
   const bad = readError(md);
@@ -156,7 +157,7 @@ export function renderArticle(source: string, { lang, refs, articleId, mode = 'p
   const { rubrics } = parseTree(md);
   const { links, notes, props } = definitions(rubrics.flatMap((r) => r.items.flatMap((it) => (isRawDiv(it) ? it.blocks : [it]))));
   const base = mode === 'base';
-  const uiLang: UiLang = lang === 'fr' || lang === 'nl' ? lang : 'en';
+  const uiLang = uiLangOf(lang);
   const doc = md.includes('{measure#') ? parseDoc(md) : null;
   const use = base || !doc ? null : measureUse(doc);
   /** An id can stand twice (`E-MEASURE`): the first is the one in use. */
@@ -179,31 +180,7 @@ export function renderArticle(source: string, { lang, refs, articleId, mode = 'p
 
   // ---- constructs
 
-  const chosen = (kind: 'choice' | 'prop', m: { id: string; sel: string[] | null; options: OptionModel[] }): Run[] => {
-    if (base) return joined(m.options.map((o) => [...valueText(o.label), ...(o.isDefault ? [plainRun(` (${DEFAULT_MARK[uiLang]})`)] : [])]), ' / ');
-    const on = m.sel?.length ? m.options.filter((o) => m.sel!.includes(o.key)) : m.options.filter((o) => o.isDefault);
-    return on.length ? joined(on.map((o) => valueText(o.label)), ', ') : blank(kind, m.id);
-  };
-  /** A value with its unit; null or '' = undecided. */
-  const quantity = (kind: 'fill' | 'prop', id: string, raw: string | null | undefined, at: ReadonlyMap<string, string>): Run[] => {
-    const unit = at.get('unit');
-    const text = raw ? valueText(unit || at.get('type') === 'number' ? formatNumber(raw) : raw) : blank(kind, id);
-    if (!unit) return text;
-    const def = lang === 'fr' || lang === 'nl' ? UNITS.find((u) => u.key === unit)?.[lang] : undefined;
-    return [...text, plainRun(` ${def || unit}`)];
-  };
-  const fill = (m: FillModel): Run[] => quantity('fill', m.id, base ? null : m.value, new Map(m.attrs));
-  const prop = (m: PropModel, withName: boolean): Run[] => {
-    const at = new Map(m.attrs);
-    const op = at.get('op');
-    const std = at.get('std');
-    return joined([
-      ...(withName ? [valueText(m.name)] : []),
-      ...(op && !m.options.length ? [[plainRun(OPS[op] ?? op)]] : []),
-      m.options.length ? chosen('prop', m) : quantity('prop', m.id, m.value ?? at.get('value'), at),
-      ...(std ? [[plainRun(`(${std})`)]] : []),
-    ], ' ');
-  };
+  const { chosen, fill, prop } = constructPrinter({ lang, base, blank });
   /** How many measurements the block being read holds, and whether the one in use is among them. */
   let inBlock = { all: 0, used: false };
   const measure = (m: MeasureModel): Run[] => {
@@ -217,6 +194,7 @@ export function renderArticle(source: string, { lang, refs, articleId, mode = 'p
     return constructSpans(text).some((s) => s.kind === 'measure' && parseMeasurement(text.slice(s.start, s.end)).id === use?.used?.id);
   };
   const construct = (c: Construct): Run[] => {
+    if (c.type === 'choice' || c.type === 'prop') onPrinted?.(c);
     switch (c.type) {
       case 'choice': return chosen('choice', c.model);
       case 'fill': return fill(c.model);

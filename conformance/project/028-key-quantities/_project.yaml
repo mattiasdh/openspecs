@@ -1,0 +1,8 @@
+spec_format: '1.0'
+code: CONF
+languages:
+- fr
+lots:
+- key: quantities
+  title:
+    fr: Toitures

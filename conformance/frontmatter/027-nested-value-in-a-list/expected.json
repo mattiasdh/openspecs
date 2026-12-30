@@ -10,7 +10,6 @@
     "main_lang": "fr",
     "x-totem": [{"element": "toiture"}, "mur"]
   },
-  "old": false,
   "readable": ["W-FRONT-NESTED"],
   "ready": [],
   "written": "---\nspec_format: '1.0'\nid: aa:1\nscheme: AA\nedition: '1'\ncode: '01.10'\ntitle: Porte\nlang: fr\nmain_lang: fr\nx-totem:\n- element: toiture\n- mur\n---\n"

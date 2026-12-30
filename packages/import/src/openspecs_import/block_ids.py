@@ -20,7 +20,7 @@ from functools import partial
 from multiprocessing import Pool
 from pathlib import Path
 
-from .article import Article, has_nested_front_matter, parse_article, split_article, write_article
+from .article import Article, parse_article, split_article, write_article
 
 __all__ = ["Stripped", "numbered", "numbers", "strip_ids", "strip_library"]
 
@@ -70,9 +70,6 @@ def _strip_file(root: Path, job: tuple[str, set[str]]) -> tuple[str, dict[str, s
     path = root / rel
     try:
         text = path.read_bytes().decode("utf-8")
-        meta = split_article(text.removeprefix("\ufeff").replace("\r\n", "\n"))[0]
-        if meta is not None and has_nested_front_matter(meta):
-            return rel, None, False, "front matter that is not of format 1.0"
         known = numbers(parse_article(text.removeprefix("\ufeff")))
         new = strip_ids(text, keep) if known or "^" in text else text
         if new != text:

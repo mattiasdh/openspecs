@@ -176,16 +176,27 @@ def test_pack_refuses_bad_front_matter_naming_the_file(tmp_path):
     assert not (tmp_path / "o.spec").exists()
 
 
-@pytest.mark.parametrize("head", ["project:\n  code: P1\n", "", "spec_format: '2.0'\n"])
+@pytest.mark.parametrize("head", ["", "spec_format: '2.0'\n", "spec_format: {a: b}\n"])
 def test_pack_refuses_another_format(tmp_path, head):
     """A library whose articles are not in format 1.0 never becomes a package."""
     src = tmp_path / "lib"
     shutil.copytree(MINI, src)
     p = src / "32" / "32.fr.md"
     p.write_text(p.read_text(encoding="utf-8").replace("spec_format: '1.0'\n", head), encoding="utf-8")
-    with pytest.raises(ValueError, match=r"32/32\.fr\.md: .*(not of format 1.0|spec_format)"):
+    with pytest.raises(ValueError, match=r"32/32\.fr\.md: .*spec_format"):
         pack_reference(src, tmp_path / "o.spec", user="u")
     assert not (tmp_path / "o.spec").exists()
+
+
+def test_a_nested_value_is_not_read_into_the_manifest(tmp_path):
+    src = tmp_path / "lib"
+    shutil.copytree(MINI, src)
+    p = src / "32" / "32.fr.md"
+    lines = [ln for ln in p.read_text(encoding="utf-8").split("\n") if not ln.startswith(("kind:", "parent:"))]
+    lines[1:1] = ["kind: {a: b}", "parent: [{a: b}]"]
+    p.write_text("\n".join(lines), encoding="utf-8")
+    got = [a for a in pack_reference(src, tmp_path / "o.spec", user="u")["articles"] if a["path"] == "32/32.fr.md"]
+    assert got[0]["kind"] == "" and got[0]["parent"] is None
 
 
 def test_verify_valid(packed):
