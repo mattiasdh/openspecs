@@ -124,6 +124,10 @@ function articleTerm(p: Property | null, raw: string, unit: string | null, model
   return { text, number, unit: beside, shown: number === null ? text : withUnit(number, beside) };
 }
 
+/** Whether the article gives a value that is no number. */
+export const saysNoNumber = (a: Answer, p: Property | null, unit: string | null): boolean =>
+  a.kind === 'value' && articleTerm(p, a.text, a.unit, unit, true).number === null;
+
 /** What the model has to say. Where the article offers an option for "no value", an element without one stands for it. */
 function modelTerms(a: Answer | null, p: Property | null, unit: string | null, values: readonly PropertyValue[]): Term[] {
   const none = a?.kind === 'options' || a?.kind === 'open' ? a.offered.find((label) => meansEmpty(p ?? undefined, plainValue(label))) : undefined;

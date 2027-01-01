@@ -14,7 +14,7 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 ### Changed
 
 - **Format 1.0**: programs write the YAML files of a project in block style, without `{…}` and `[…]`, and a reader accepts both; the examples follow.
-- **openspecs-project 0.2.0**: `YamlReader` takes from its caller the way to refuse a file, and says where a place stands (`find`). It tells keys apart by their text: `1.1` and `1.10` are two, `1` and `'1'` one.
+- **openspecs-project 0.2.0**: `YamlReader` takes from its caller the way to refuse a file, and says where a place stands (`find`). It tells keys apart by their text: `1.1` and `1.10` are two, `1` and `'1'` or `yes` and `Yes` one.
 - **openspecs 0.2.0**: every command prints its issues and refusals without control characters.
 
 ### Removed

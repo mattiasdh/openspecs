@@ -40,7 +40,7 @@ const posts = (c: Comparison, ids: readonly string[]) =>
   Object.fromEntries(ids.map((id) => [id, c.posts.get(id)!.map((p) => [p.letter, p.label, count(p.reached.map((r) => r.element))])]));
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(27));
+  it('are there', () => expect(CASES.length).toBe(28));
   it.each(CASES)('%s', (name) => {
     const file = parseElements(read(name, '_elements.yaml'));
     const articles = articlesOf(name);
@@ -215,6 +215,15 @@ describe('compareModel', () => {
     expect(of(reports, 'values-differ')).toEqual([]);
     // nothing is left to compare: that is no report of its own
     expect(of(rated('about', '').reports, 'not-comparable')).toEqual([apart('about', '1')]);
+  });
+
+  it('reports a pair once where the article can be compared with none of the values', () => {
+    const noted = article('x', text('{prop#c1: rf | op=>= | value=voir note | unit=dB}'));
+    const { reports } = run(`links:\n${link('k', CHECK.replace('fire', 'finish'))}`, ['30', '31', 'ca. 35', ''].map((finish, i) => door(String(i + 1), { finish })), [noted]);
+    expect(of(reports, 'not-comparable')).toEqual([{
+      kind: 'not-comparable', article: 'demo:x', construct: 'c1', property: 'finish', elements: refs('1', '2', '3', '4'),
+      reason: "the article says 'voir note' and the model '30': one is a number, the other is not",
+    }]);
   });
 
   it('reports several values within a limit where one of them cannot be compared with it', () => {

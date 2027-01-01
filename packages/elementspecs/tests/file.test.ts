@@ -32,7 +32,7 @@ const ONE_LINK = `${HEAD}links:\n- key: door\n  article: demo:55-10\n  elements:
 const withExclude = (value: string): string => `${HEAD}properties:\n  access:\nlimits:\n- exclude:\n    access: ${value}\n`;
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(27));
+  it('are there', () => expect(CASES.length).toBe(28));
   it.each(CASES)('%s', (name) => expect(outcome(read(name, '_elements.yaml'))).toEqual(JSON.parse(read(name, 'expected.json'))));
 });
 
@@ -86,7 +86,7 @@ describe('keys', () => {
     const codes = parseElements(`${HEAD}properties:\n  code:\n    values:\n      1.1:\n      1.10:\n      01:\n      '1':\n`).properties.get('code')!.values!;
     expect([...codes.keys()]).toEqual(['1.1', '1.10', '01', '1']);
   });
-  it.each([['1', "'1'"], ["'1.10'", '1.10'], ['no', "'no'"]])('refuses one text twice: %s and %s', (a, b) => {
+  it.each([['1', "'1'"], ["'1.10'", '1.10'], ['no', "'no'"], ['yes', 'Yes'], ['no', 'false'], ['null', '~']])('refuses one key twice: %s and %s', (a, b) => {
     const values = `      ${a}:\n      - a\n      ${b}:\n      - b\n`;
     expect(outcome(`${HEAD}properties:\n  code:\n    values:\n${values}`)).toEqual({ issues: ['E-ELEM'], where: 'line 7' });
   });

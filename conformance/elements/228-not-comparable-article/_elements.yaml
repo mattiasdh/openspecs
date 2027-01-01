@@ -1,0 +1,11 @@
+spec_format: '1.0'
+properties:
+  rw:
+    unit: dB
+links:
+- key: door
+  article: demo:55-10
+  elements:
+    id: 32_Pi*
+  check:
+    rw: p1

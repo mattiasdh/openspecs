@@ -7,7 +7,7 @@
 
 // What the articles answer against what the model holds: the comparing reports (design of ElementSpecs, section 5).
 import type { Doc } from 'openspecs-core/model/doc';
-import { answerOf, compareAnswer, differentValues, type Answer, type Verdict } from './article.ts';
+import { answerOf, compareAnswer, differentValues, saysNoNumber, type Answer, type Verdict } from './article.ts';
 import type { ProjectArticle } from './checks.ts';
 import type { Elements, Link } from './file.ts';
 import type { ModelElement } from './list.ts';
@@ -110,6 +110,12 @@ function comparison(ctx: Linked, doc: Doc, construct: string, property: string, 
   if (!applies.some(({ value }) => value.state === 'empty' || (value.state === 'value' && value.known))) return [];
   const one = onItsOwn(ctx.file, property, answer);
   const { apart, rest } = setApart(one, answer, applies);
+  const [first] = apart.keys();
+  // where no value can be held against a text of the article, it is the article, whatever each reason names
+  if (first !== undefined && saysNoNumber(answer, propertyOf(ctx.file, property), unitOf(ctx.file, property))
+    && !rest.some(({ value }) => value.state === 'value' && value.known)) {
+    return [{ limit, elements: applies.map((h) => h.element), verdict: { notComparable: first } }];
+  }
   const notCompared = [...apart].map(([reason, elements]): Found => ({ limit, elements, verdict: { notComparable: reason } }));
   // what may stand on an element that a link could not be decided for, or has a value set apart, is not said to be missing
   const unsure = apart.size || links.some((l) => ctx.undecided.get(l)?.length) ? [{ state: 'unreadable' } as const] : [];

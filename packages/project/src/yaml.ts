@@ -22,8 +22,9 @@ export function keepSpelling(n: Scalar, also?: 'boolean'): void {
 /** The text of a scalar as the file has it; `1` and `'1'` are one. */
 const written = (n: Scalar): string => (typeof n.value === 'string' ? n.value : (n.source ?? String(n.value)));
 
-/** One key given twice: by its text, as `1.1` and `1.10` are two numbers of one value. */
-const sameKey = (a: unknown, b: unknown): boolean => a === b || (isScalar(a) && isScalar(b) && written(a) === written(b));
+/** One key given twice: by its text, and else by its value, as `yes` and `Yes`; not by a number, as `1.1` and `1.10` are two codes. */
+const sameKey = (a: unknown, b: unknown): boolean =>
+  a === b || (isScalar(a) && isScalar(b) && (written(a) === written(b) || (a.value === b.value && typeof a.value !== 'number')));
 
 /** How the caller refuses its file: by throwing its own error, with the place. */
 export type Refuse = (where: string, what: string, detail?: OutlineDetail) => never;

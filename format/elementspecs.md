@@ -102,7 +102,7 @@ Of the doors with an Element ID `32_Pi*`, each goes to `demo:55-10`, divided by 
 - A key that this text does not name is passed over, so that a later version or another program may add one. At the top level, and in a model, a limit, a link and an entry of `without_model`, it is passed over with a warning (`W-ELEM-KEY`), since a misspelt `part` or `limits` changes the result. A property may hold any other key, for a program (chapter 3.2).
 - Programs write the file in block style, without `{…}` and `[…]`, as every YAML file of a project; a reader accepts both. An empty list or mapping is the exception, since block style has no form for it.
 - Every value is the text as written: `01` stays `01`, `1.10` stays `1.10`, `no` stays `no`. An empty value, `null` or `~` is none.
-- A key given twice, as `1` and `'1'` are, an anchor, an alias or a merge key makes the file unreadable, as does a value of the wrong kind (`E-ELEM`).
+- A key given twice, as `1` and `'1'` or `yes` and `Yes` are, an anchor, an alias or a merge key makes the file unreadable, as does a value of the wrong kind (`E-ELEM`).
 
 ## 3. Properties
 
@@ -385,7 +385,7 @@ The values are those of every element that the links checking this id reach, tak
 - **Empty values** count where the article offers an option that is one of the texts of `empty`; elsewhere an element without value is left out.
 - **Unknown values** are left out: they have their own report. Where a value of the model cannot be read, or an element is undecided, an option or a value with `=` is not said to be lacking in the model.
 - The comparison is **not made** where every value is unreadable or unknown, which `not-readable` or `unknown-value` says. A pair as a whole is not comparable where the property does not apply, no value is left to compare, the operator is unknown, the definition in the article cannot be read, or the id stands twice in the article with different answers.
-- **A value that cannot be compared**, such as a text beside a number, a number in another unit or a text that differs under `<=` or `>=`, does not hide the others. Each different value of the model is first compared on its own. Those that cannot be are reported as `not-comparable` with their elements, one report for each reason. The others are compared as usual, and an option or a value with `=` is then not said to be lacking in the model.
+- **A value that cannot be compared**, such as a text beside a number, a number in another unit or a text that differs under `<=` or `>=`, does not hide the others. Each different value of the model is first compared on its own. Those that cannot be are reported as `not-comparable` with their elements, one report for each reason. The others are compared as usual, and an option or a value with `=` is then not said to be lacking in the model. Where the value of the article is no number and no value of the model can be compared with it, the pair as a whole is not comparable, with the reason of the first value.
 
 ### 10.2 The reports
 
