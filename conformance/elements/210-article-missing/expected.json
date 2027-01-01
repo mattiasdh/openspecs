@@ -1,0 +1,15 @@
+{
+  "issues": [
+    {
+      "code": "E-ELEM-ARTICLE",
+      "link": "gone",
+      "article": "demo:99-10"
+    },
+    {
+      "code": "E-ELEM-ARTICLE",
+      "link": "half",
+      "article": "demo:99-20"
+    }
+  ],
+  "reports": []
+}

@@ -1,0 +1,19 @@
+spec_format: '1.0'
+
+properties:
+  access:
+    archicad: Doors/Access control
+
+links:
+- key: stone
+  group: g
+  article: demo:stone
+  elements:
+    access: '*'
+  part:
+    material: Stone*
+- key: system
+  group: g
+  article: demo:system
+  elements:
+    kind: wall

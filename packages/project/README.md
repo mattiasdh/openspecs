@@ -36,7 +36,7 @@ Every module can be imported by its path:
 | `checks`, `outline-issues`, `issues` | what does not fit between the outline, the articles and the quantities; the codes and their levels |
 | `compare` | an article of a project against the old and the new edition of its base, and a report in Markdown |
 | `locks` | taking, reading and releasing the lock of an article; by its path only (`openspecs-project/locks`) |
-| `keys`, `names`, `yaml` | the place of a key among others; the name of a language file; YAML as typed values |
+| `keys`, `names`, `yaml` | the place of a key among others; the name of a language file; YAML as typed values, where the caller says how a file is refused |
 
 ## Keys of your own
 

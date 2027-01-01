@@ -1,0 +1,53 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "Z1",
+      "model": "nq",
+      "kind": "zone",
+      "values": {
+        "floor_finish": "43_FS_02",
+        "storey": "00"
+      }
+    },
+    {
+      "guid": "W1",
+      "model": "nq",
+      "kind": "wall",
+      "values": {
+        "build_up": "Métré_Contour_sol",
+        "storey": "00"
+      },
+      "parts": [
+        {
+          "material": "Carrelage 30x30",
+          "thickness": 10
+        }
+      ]
+    },
+    {
+      "guid": "W2",
+      "model": "nq",
+      "kind": "wall",
+      "values": {
+        "build_up": "Métré_Contour_sol",
+        "storey": "01"
+      },
+      "parts": [
+        {
+          "material": "Carrelage 30x30",
+          "thickness": 10
+        }
+      ]
+    },
+    {
+      "guid": "Z2",
+      "model": "nq",
+      "kind": "zone",
+      "values": {
+        "floor_finish": "43_FS_02",
+        "storey": "02"
+      }
+    }
+  ]
+}

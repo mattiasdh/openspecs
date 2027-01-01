@@ -1,0 +1,12 @@
+spec_format: '1.0'
+properties:
+  finish_code:
+    values:
+      1.1:
+      - one and one
+      1.10:
+      - one and ten
+      1:
+      - one
+      '1':
+      - uno

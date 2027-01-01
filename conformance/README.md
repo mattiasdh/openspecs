@@ -275,6 +275,31 @@ substitution ends at its first `~~}`, even without a `~>` before it (`072`; the 
   - `044`: the choice in the table is written with `\|`. `055`: `<sub>`, `<sup>`.
   - `_article.md` has `spec_format`.
 
+## `elements/`: ElementSpecs
+
+The rules of [ElementSpecs](../format/elementspecs.md). Each case is a folder `<NNN-slug>/` with `_elements.yaml` and
+`expected.json`; the hundred in its number says what is compared.
+
+- `0xx`, reading the file. `expected.json`: `issues`, empty or the one code with which the file is refused
+  (`E-ELEM`, `E-ELEM-FORMAT`), and with such a code `where`, the place: `links[0].elements.door_fire`, `line 3`, or `''`
+  for the file as a whole. For a file that is read and holds keys that are not, `issues` is `W-ELEM-KEY` and `unread`
+  lists their places, as `links[0].demo_note` (`023`).
+- `1xx`, matching. Beside the file stands `elements.json`, a list of model elements. `expected.json`:
+  - `articles`: the ids that the project holds; without it, every article that a link names is there (`114`).
+  - `reached`: by link, the guids that it reaches, in the order of the list; `W1#0,2` stands for the layers 0 and 2
+    of `W1`, counted from 0. Only links that reach something stand in it.
+  - Then, each only where it is not empty: `excluded`, the guids that each limit leaves out, one list per limit;
+    `undecided`, `"<guid> <property>"` for a rule or limit that cannot be decided; `noValue`,
+    `"<guid> <property>"`; `alone`, the guids without article; `partsAlone`, the layers without article, as in
+    `reached`.
+- `2xx`, checks and reports. Beside the file stand `elements.json` and a small project: `_project.yaml` and the
+  articles in `lot-01/`. `expected.json`:
+  - `issues`: `W-ELEM-KEY` (`227`), with its `link` where it stands in one, then `E-ELEM-ARTICLE` and `E-ELEM-CHECK`,
+    each as `code`, `link` and `article`, in the order of the links.
+  - `reports`: every report in order, with the fields of section 10 that it has.
+  - `posts`, only in some cases: by article id, its sub-posts as `[letter, label, number of elements]`, with
+    `no value` and `not readable` as words of a label.
+
 ## `notation/`: sub- and superscripts, callouts
 
 - `<NNN-slug>/input.md`: an article body, rubric heading included; reading then writing it gives it

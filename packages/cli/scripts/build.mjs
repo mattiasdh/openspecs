@@ -6,14 +6,14 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 // The program as one file, dist/openspecs.mjs: with the libraries, so that it runs without
-// node_modules, and with the neutral Word template. Beside it the licences of all that it holds. The three
+// node_modules, and with the neutral Word template. Beside it the licences of all that it holds. The four
 // libraries of this repository have to be built.
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import { build } from 'esbuild';
 
 const root = join(import.meta.dirname, '..');
-const OWN = ['openspecs-core', 'openspecs-project', 'openspecs-export'];
+const OWN = ['openspecs-core', 'openspecs-project', 'openspecs-export', 'elementspecs'];
 const exportFolder = join(root, 'node_modules', 'openspecs-export');
 
 rmSync(join(root, 'dist'), { recursive: true, force: true });

@@ -1,0 +1,6 @@
+spec_format: '1.0'
+limits:
+- exclude:
+    layer: &work TR_*
+- exclude:
+    layer: *work

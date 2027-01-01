@@ -1,0 +1,25 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "not-readable",
+      "property": "phase",
+      "limit": 0,
+      "elements": [
+        {
+          "guid": "D1"
+        }
+      ]
+    },
+    {
+      "kind": "not-readable",
+      "property": "phase",
+      "limit": 1,
+      "elements": [
+        {
+          "guid": "D1"
+        }
+      ]
+    }
+  ]
+}

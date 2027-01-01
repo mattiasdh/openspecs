@@ -1,0 +1,18 @@
+spec_format: '1.0'
+models:
+- key: nq
+properties:
+  floor_finish:
+links:
+- key: tiles-zone
+  article: demo:43-10
+  elements:
+    kind: zone
+    floor_finish: 43_FS_02
+- key: tiles-contour
+  article: demo:43-10
+  elements:
+    kind: wall
+    build_up: Métré_Contour*
+  part:
+    material: Carrelage*

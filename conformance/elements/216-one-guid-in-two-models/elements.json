@@ -1,0 +1,21 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "D1",
+      "kind": "door",
+      "values": {
+        "id": "99_X"
+      },
+      "model": "n"
+    },
+    {
+      "guid": "D1",
+      "kind": "door",
+      "values": {
+        "id": "99_X"
+      },
+      "model": "z"
+    }
+  ]
+}

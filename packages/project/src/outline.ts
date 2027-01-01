@@ -130,7 +130,9 @@ function readLots(r: YamlReader, n: unknown): Lot[] {
 export function parseOutline(text: string): Outline {
   const bom = text.startsWith('\uFEFF');
   const body = bom ? text.slice(1) : text;
-  const r = new YamlReader(body);
+  const r = new YamlReader(body, (where, what, detail) => {
+    throw new OutlineError('E-PROJECT', where, what, detail);
+  });
   if (r.isNull(r.root)) r.fail('', 'is empty');
   const top = r.map(r.root, '');
   const has = (key: string): boolean => !r.isNull(top.get(key));

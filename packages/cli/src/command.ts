@@ -26,6 +26,12 @@ export interface Command {
   run(args: string[], values: Values): ExitCode | Promise<ExitCode>;
 }
 
+/**
+ * A line as it goes to a terminal: nothing that a file holds may break it, move the cursor or turn the direction of the text.
+ */
+export const safe = (line: string): string =>
+  line.replace(/[\t\n\v\f\r\u0085\u2028\u2029]/g, ' ').replace(/[\p{Cc}\u202A-\u202E\u2066-\u2069]/gu, '\uFFFD');
+
 /** The value of an option that takes a text. */
 export const text = (values: Values, name: string): string | undefined => values[name] as string | undefined;
 

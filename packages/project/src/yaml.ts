@@ -5,13 +5,13 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-// The YAML of an outline as typed values, each fault with its place. Read with the `yaml` library as
-// PyYAML's safe_load reads (YAML 1.1; dates stay text). What the format names is text and takes the
+// A YAML file of a project, as its outline or `_elements.yaml`, as typed values, each fault with its place. Read
+// with the `yaml` library as PyYAML's safe_load reads (YAML 1.1; dates stay text). What the format names is text and takes the
 // characters of the file, so an id or title that looks like a number (`1.10`) keeps its spelling.
 import { isMap, isScalar, isSeq, parseDocument, visit, type Document, type Node, type Pair, type Scalar } from 'yaml';
 import { dumpYaml, type YamlValue } from 'openspecs-core/yaml/pyyaml';
 import { PROJECT_SCHEMA } from 'openspecs-core/yaml/schema';
-import { OutlineError, type OutlineDetail } from './errors.ts';
+import { type OutlineDetail } from './errors.ts';
 import { setOwn } from './keys.ts';
 
 /** A number that would be written another way (`1.10`, `007`) becomes the text it is; with `also`, a boolean (`no`) too. */
@@ -19,24 +19,34 @@ export function keepSpelling(n: Scalar, also?: 'boolean'): void {
   if ((typeof n.value === 'number' || typeof n.value === also) && n.source !== undefined && dumpYaml([n.value as number | boolean], 'project') !== `- ${n.source}\n`) n.value = n.source;
 }
 
+/** The text of a scalar as the file has it; `1` and `'1'` are one. */
+const written = (n: Scalar): string => (typeof n.value === 'string' ? n.value : (n.source ?? String(n.value)));
+
+/** One key given twice: by its text, and else by its value, as `yes` and `Yes`; not by a number, as `1.1` and `1.10` are two codes. */
+const sameKey = (a: unknown, b: unknown): boolean =>
+  a === b || (isScalar(a) && isScalar(b) && (written(a) === written(b) || (a.value === b.value && typeof a.value !== 'number')));
+
+/** How the caller refuses its file: by throwing its own error, with the place. */
+export type Refuse = (where: string, what: string, detail?: OutlineDetail) => never;
+
 export class YamlReader {
   private readonly doc: Document;
 
-  constructor(text: string) {
-    this.doc = parseDocument(text, PROJECT_SCHEMA);
+  constructor(private readonly source: string, private readonly refuse: Refuse) {
+    this.doc = parseDocument(source, { ...PROJECT_SCHEMA, uniqueKeys: sameKey });
     const error = this.doc.errors[0];
     if (error) {
       const line = error.linePos?.[0].line;
-      throw new OutlineError('E-PROJECT', line ? `line ${line}` : '', `is not valid YAML: ${error.message.split('\n')[0]!.replace(/ at line \d+, column \d+:?$/, '')}`);
+      this.fail(line ? `line ${line}` : '', `is not valid YAML: ${error.message.split('\n')[0]!.replace(/ at line \d+, column \d+:?$/, '')}`);
     }
-    // An outline holds no anchors, aliases or merge keys: refused before anything is expanded.
-    const refuse = (n: Node, what: string): never => this.fail(`line ${text.slice(0, n.range?.[0]).split('\n').length}`, `holds ${what}`);
+    // No file holds anchors, aliases or merge keys: refused before anything is expanded.
+    const holds = (n: Node, what: string): never => this.fail(`line ${this.lineAt(n.range?.[0])}`, `holds ${what}`);
     visit(this.doc, {
-      Alias: (_key, n) => refuse(n, `an alias (*${n.source})`),
-      Collection: (_key, n) => (n.anchor ? refuse(n, `an anchor (&${n.anchor})`) : undefined),
-      Pair: (_key, { key }) => (isScalar(key) && key.type === 'PLAIN' && key.source === '<<' ? refuse(key, 'a merge key (<<)') : undefined),
+      Alias: (_key, n) => holds(n, `an alias (*${n.source})`),
+      Collection: (_key, n) => (n.anchor ? holds(n, `an anchor (&${n.anchor})`) : undefined),
+      Pair: (_key, { key }) => (isScalar(key) && key.type === 'PLAIN' && key.source === '<<' ? holds(key, 'a merge key (<<)') : undefined),
       Scalar: (_key, n) => {
-        if (n.anchor) refuse(n, `an anchor (&${n.anchor})`);
+        if (n.anchor) holds(n, `an anchor (&${n.anchor})`);
         keepSpelling(n);
       },
     });
@@ -46,8 +56,44 @@ export class YamlReader {
     return this.doc.contents;
   }
 
+  private lineAt(offset = 0): number {
+    return this.source.slice(0, offset).split('\n').length;
+  }
+
+  /**
+   * The node at a place, as `links[2].split[0]`, and its line. Where the file does not go that far, the last node
+   * on the way, with the `rest` of the place; no line where not even its start is there.
+   */
+  find(where: string): { node: unknown; line: number | null; rest: string } {
+    let node: unknown = this.doc.contents;
+    let line: number | null = null;
+    let rest = where;
+    for (;;) {
+      let at: unknown;
+      if (isSeq(node)) {
+        const [step, i] = /^\[(\d+)\]/.exec(rest) ?? [];
+        at = step === undefined ? undefined : node.items[Number(i)];
+        if (at === undefined) break;
+        node = at;
+        rest = rest.slice(step!.length);
+      } else if (isMap(node)) {
+        const path = rest.replace(/^\./, '');
+        // a name may hold '.' or '[': the longest key that fits
+        const fits = (node.items as Pair<Scalar, unknown>[])
+          .filter(({ key }) => path === written(key) || ['.', '[', ':'].some((end) => path.startsWith(written(key) + end)))
+          .sort((a, b) => written(b.key).length - written(a.key).length)[0];
+        if (!fits) break;
+        at = fits.key;
+        node = fits.value;
+        rest = path.slice(written(fits.key).length);
+      } else break;
+      line = this.lineAt((at as Node).range?.[0]);
+    }
+    return { node, line, rest };
+  }
+
   fail(where: string, what: string, detail?: OutlineDetail): never {
-    throw new OutlineError('E-PROJECT', where, what, detail);
+    return this.refuse(where, what, detail);
   }
 
   isNull(n: unknown): boolean {
@@ -57,7 +103,7 @@ export class YamlReader {
   /** A scalar as text: strings as read, other scalars as written in the file. */
   text(n: unknown, where: string): string {
     if (!isScalar(n) || n.value === null || typeof n.value === 'object') this.fail(where, 'must be a text');
-    return typeof n.value === 'string' ? n.value : (n.source ?? String(n.value));
+    return written(n);
   }
 
   /** The items of a list; none for an empty value. */

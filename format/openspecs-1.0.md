@@ -150,24 +150,20 @@ A minor version of the format (`"1.1"`) is read as 1.0. Another major version is
 classifications:
   - "SfB: (21)"
   - "SfB: (27)"
-  - "Type: 21_Me-01"
-  - "Type: 27_To-03"
 ```
 
 | Line | What it says |
 |---|---|
 | `SfB: (21)` | the article applies to element (21) of SfB, the external walls |
 | `SfB: (27)` | it also applies to element (27), the roofs |
-| `Type: 21_Me-01` | it applies to the wall type with the code `21_Me-01` in this project |
-| `Type: 27_To-03` | it applies to the roof type with the code `27_To-03` in this project |
 
 `SfB` is the [joint classification for the Netherlands and Belgium](https://ketenstandaard.nl/sfb-facts/geschiedenis-en-beheer-van-de-sfb-standaard/) developed by Ketenstandaard, Buildwise and digiGO, earlier known as NLBE-SfB. Its version 1.0 is upcoming; the codes follow that version once it is published.
 
-A project may also give the code of a type, such as a wall type or a roof type, using the same code as its BIM model. It is written in the same way, under a system name that the profile or the `_scheme.yaml` of the project declares, here with `classification_systems: [Type]`. A system that is not declared gives `E-CLASS`.
+The system of a code is one that the profile or the `_scheme.yaml` declares under `classification_systems`; another gives `E-CLASS`.
+
+Which model elements an article describes is no matter for its front matter: see the optional extension [ElementSpecs](elementspecs.md).
 
 A program that collects the articles with one code gets the articles of that element. The codes do not record the order and thickness of layers, which stay in the model or the drawing. Quantities stay with the measurement of the article: a code adds none.
-
-A separate description of an element, which refers to its articles, may be added in a later version of the format.
 
 ## 4. Blocks
 
@@ -628,26 +624,46 @@ The format itself knows no Belgian, German or office rule. These stand in a prof
 name: atelier-nord
 main_lang: de
 rubrics:
-  scope: {de: Beschreibung}
-  materials: {de: Baustoffe}
-  measure: {de: Aufmaß}
-  notes: {de: Hinweise, print: false}
+  scope:
+    de: Beschreibung
+  materials:
+    de: Baustoffe
+  measure:
+    de: Aufmaß
+  notes:
+    de: Hinweise
+    print: false
 units:
-  m2: {de: m²}
-  st: {de: St}
-unit_aliases: {Stk: st}
+  m2:
+    de: m²
+  st:
+    de: St
+unit_aliases:
+  Stk: st
 natures:
-  EP: {de: Einheitspreis}
+  EP:
+    de: Einheitspreis
 measure_labels:
-  unit: {de: Einheit}
-  method: {de: Aufmaßregel}
-  nature: {de: Vertragsart}
-classification_systems: [DIN 276]
-required_front_matter: [spec_format, id, code, title, lang]
+  unit:
+    de: Einheit
+  method:
+    de: Aufmaßregel
+  nature:
+    de: Vertragsart
+classification_systems:
+- DIN 276
+required_front_matter:
+- spec_format
+- id
+- code
+- title
+- lang
 block_id: "[a-z]+-[0-9]+"
 callouts:
-  note: {de: Hinweis}
-levels: {W-LINK: "off"}
+  note:
+    de: Hinweis
+levels:
+  W-LINK: "off"
 ```
 
 | Key | Meaning |
@@ -678,6 +694,7 @@ An article can stand alone. Programs that work on many expect:
 | `_scheme.yaml` | `scheme`, `edition`, `title`, `order`, and what the library adds to its profile |
 | `_references.yaml` | the documents that `{ref#…}` names: `code`, `title`, `date`, `publisher`, `link` |
 | `_project.yaml` | in a project: its outline, see section 11.2 |
+| `_elements.yaml` | optional, in a project or a mother specification: which article describes which model elements, see [ElementSpecs](elementspecs.md) |
 | `<name>.<lang>.md` | the articles. The language files of one article share their `id` |
 
 In a translation the ids of constructs, variants and measurements are those of the original. So are those of its blocks: they are written in both files when the translation is made. The quantity files that the reference implementation reads are outside this version of the text.
@@ -687,7 +704,18 @@ In a translation the ids of constructs, variants and measurements are those of t
 ```yaml
 scheme: CCTB
 edition: '01.13'
-order: [A, '0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+order:
+- A
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+- '9'
 ```
 
 ### 11.1 The `.spec` package
@@ -760,13 +788,19 @@ The file `_project.yaml` says which articles a project holds, in which order and
 spec_format: '1.0'
 code: DEMO
 title: Demonstration project
-languages: [fr, nl]
+languages:
+- fr
+- nl
 lots:
 - key: lot-01
   code: '1'
-  title: {fr: Toitures, nl: Daken}
+  title:
+    fr: Toitures
+    nl: Daken
   children:
-  - title: {fr: Toitures plates, nl: Platte daken}
+  - title:
+      fr: Toitures plates
+      nl: Platte daken
     children:
     - article: cctb:147355
 ```
@@ -797,6 +831,8 @@ A node holds:
 - **Text at level 1** may hold every rubric, but no measurement: what is measured starts at level 2.
 - **Other keys**, at the top or in a node, are kept with their values, in their place. Below level 1, `key` is such a key.
 - **No anchors.** The file holds no anchors (`&a`), aliases (`*a`) or merge keys (`<<`).
+
+Programs write the YAML files of a project in block style, without `{…}` and `[…]`; a reader accepts both. Only an empty list or mapping is written `[]` or `{}`, since block style has no form for it.
 
 A code, a key, an `id` or a title that YAML would read as a number is written between quotes. A program that reads one without quotes takes the characters as they stand: `1.10` is the text 1.10. A program that writes the file may lay out the YAML anew, and need not keep its comments.
 
@@ -862,6 +898,7 @@ Two readings of this format are not documented by Obsidian. That a single `~x~` 
 | callouts | [Obsidian, callouts](https://obsidian.md/help/callouts) | an unknown kind keeps its name |
 | block ids, links to notes | [Obsidian, links](https://obsidian.md/help/links) | ids also within quotes and callouts; a link may name a clause |
 | front matter | [Obsidian, properties](https://obsidian.md/help/properties) | values are text |
+| block style of YAML files | [StrictYAML](https://hitchdev.com/strictyaml/) | programs write block style; a reader also accepts flow style |
 | formulas, diagrams | [Obsidian, advanced syntax](https://obsidian.md/help/advanced-syntax) | kept, not printed |
 | `<sub>`, `<sup>` | HTML, as [users of Obsidian advise](https://forum.obsidian.md/t/question-about-superscripts-and-subscripts/25941) | no construct inside |
 | `{#key}` after a heading | [Pandoc, header attributes](https://pandoc.org/MANUAL.html#extension-header_attributes) | key and classes only |

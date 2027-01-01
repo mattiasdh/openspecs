@@ -1,0 +1,8 @@
+spec_format: '1.0'
+properties:
+  phase:
+limits:
+- exclude:
+    phase: a
+- exclude:
+    phase: b

@@ -1,0 +1,28 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "several-values",
+      "link": "door",
+      "article": "demo:55-10",
+      "construct": "p1",
+      "property": "width",
+      "inModel": [
+        "930 mm",
+        "1000 mm",
+        ""
+      ],
+      "elements": [
+        {
+          "guid": "D1"
+        },
+        {
+          "guid": "D2"
+        },
+        {
+          "guid": "D3"
+        }
+      ]
+    }
+  ]
+}

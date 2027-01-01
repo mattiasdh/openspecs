@@ -1,0 +1,54 @@
+spec_format: '1.0'
+
+properties:
+  insulation:
+    title:
+      fr: Isolant
+    archicad: Exemple/Isolant
+    values:
+      de panneaux en fibres de bois:
+      - fibres de bois
+      de panneaux en laine minérale:
+      - laine minérale
+  wall_finish:
+    title:
+      fr: Finition des murs
+    archicad: Exemple/Finition des murs
+    values:
+      peinture:
+      - peint
+
+limits:
+- exclude:
+    layer: TR_*
+  reason:
+    fr: Calques de travail
+- exclude:
+    renovation: existing
+  reason:
+    fr: Existant conservé
+
+defaults:
+  renovation: new
+
+links:
+- key: insulation
+  article: demo:26-41
+  elements:
+    kind:
+    - wall
+    - roof
+    id:
+    - 21_Me-01
+    - 27_To-03
+  part:
+    material: Isolation*
+  split:
+  - insulation
+  check:
+    insulation: c1
+- key: paint
+  article: example:1
+  elements:
+    kind: zone
+    wall_finish: peinture

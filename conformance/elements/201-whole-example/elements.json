@@ -1,0 +1,32 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "D1",
+      "kind": "door",
+      "values": {
+        "id": "32_Pi_01",
+        "door_fire": "EI30",
+        "width": 930
+      }
+    },
+    {
+      "guid": "D2",
+      "kind": "door",
+      "values": {
+        "id": "32_Pi_01",
+        "door_fire": "EI₁ 30",
+        "width": 930.0000001
+      }
+    },
+    {
+      "guid": "D3",
+      "kind": "door",
+      "values": {
+        "id": "32_Pi_01",
+        "door_fire": "EI1 60",
+        "width": 1030
+      }
+    }
+  ]
+}

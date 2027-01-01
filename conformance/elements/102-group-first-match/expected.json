@@ -1,0 +1,13 @@
+{
+  "reached": {
+    "door-wood": [
+      "D1"
+    ],
+    "door-metal": [
+      "D2"
+    ],
+    "door-other": [
+      "D3"
+    ]
+  }
+}

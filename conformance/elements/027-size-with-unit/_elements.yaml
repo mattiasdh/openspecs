@@ -1,0 +1,7 @@
+spec_format: '1.0'
+links:
+- key: door
+  article: demo:55-10
+  elements:
+    kind: door
+    width: 930 mm

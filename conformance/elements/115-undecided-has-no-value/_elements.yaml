@@ -1,0 +1,15 @@
+spec_format: '1.0'
+properties:
+  door_fire:
+links:
+- key: unrated
+  group: door
+  article: demo:unrated
+  elements:
+    kind: door
+    door_fire: ''
+- key: door
+  group: door
+  article: demo:door
+  elements:
+    kind: door

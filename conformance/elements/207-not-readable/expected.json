@@ -1,0 +1,27 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "not-readable",
+      "property": "door_fire",
+      "link": "door",
+      "elements": [
+        {
+          "guid": "D1"
+        },
+        {
+          "guid": "D2"
+        }
+      ]
+    }
+  ],
+  "posts": {
+    "demo:55-10": [
+      [
+        "A",
+        "not readable · 930 mm",
+        2
+      ]
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+spec_format: '1.0'
+models:
+- key: n
+- key: z
+limits:
+- exclude:
+    layer:
+    - TR_*
+    - GE_*
+  reason:
+    en: Working layers
+- exclude:
+    renovation: existing
+  reason:
+    en: Existing, kept
+- exclude:
+    model: z
+    storey: B01
+  reason:
+    en: Not in the contract
+links:
+- key: wall
+  article: demo:wall
+  elements:
+    kind: wall

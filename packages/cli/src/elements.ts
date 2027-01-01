@@ -1,0 +1,228 @@
+// SPDX-License-Identifier: MPL-2.0
+// Copyright (c) 2027 Mattias D'Hooghe
+//
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+// `openspecs elements`: `_elements.yaml` against the project, and against the elements of a model.
+import { join } from 'node:path';
+import {
+  articleDoc, checkElements, compareModel, ElementListError, ElementsError, parseElements, readElementList, valueOf,
+  type Comparison, type ElementRef, type Elements, type ModelElement, type ProjectArticle, type Report,
+} from 'elementspecs';
+import { textOf } from 'openspecs-core/meta';
+import { ArticleError } from 'openspecs-core/model/blocks';
+import { computeNumbers, flatNodes, issue, manualNumbers, outlineIssues, type Issue } from 'openspecs-project';
+import { safe, type Command, type ExitCode } from './command.ts';
+import { isFile, readText, Refused } from './files.ts';
+import { schemeCodes } from './folder.ts';
+import { loadProject, printIssues, type Project } from './project.ts';
+
+const FILE = '_elements.yaml';
+/** The names on one line of a report. */
+const MOST = 5;
+
+/** An article of the outline as it is read and printed. */
+interface Read extends ProjectArticle { number: string }
+
+/** The articles of the outline, each in its main language; without a text where that cannot be read, and told why. */
+function articlesOf({ outline, files, index }: Project): { articles: Read[]; issues: Issue[] } {
+  const issues = outlineIssues(outline, index).filter((i) => i.level === 'error' || i.code === 'W-ARTICLE-FILE');
+  const otherFormat = new Set(index.warnings.flatMap((w) => (w.kind === 'format-file' ? [w.rel] : [])));
+  const numbers = computeNumbers(outline, manualNumbers(index));
+  const languages = outline.languages;
+  const articles = flatNodes(outline).flatMap(({ node, number }): Read[] => {
+    const id = node.article;
+    if (!id) return [];
+    const entry = index.byId.get(id);
+    const rel = entry?.mainRel ?? null;
+    let text = rel === null || otherFormat.has(rel) ? null : files.get(rel)!;
+    if (text !== null) {
+      try {
+        articleDoc(text);
+      } catch (e) {
+        if (!(e instanceof ArticleError)) throw e;
+        issues.push(issue('E-ARTICLE-MISSING', `${id}: the article cannot be read, ${e.message}`, { article: id, file: rel! }));
+        text = null;
+      }
+    }
+    const titles = { ...node.title, ...entry?.title };
+    const title = titles[textOf(entry?.meta.lang)] || languages.map((l) => titles[l]).find(Boolean) || '-';
+    return [{ id, code: textOf(entry?.meta.code), title, file: rel ?? '', text, number: numbers.get(id) || number }];
+  });
+  return { articles, issues };
+}
+
+function readElements(root: string): Elements {
+  const path = join(root, FILE);
+  if (!isFile(path)) throw new Refused(`${root}: no ${FILE}`);
+  try {
+    return parseElements(readText(path));
+  } catch (e) {
+    if (!(e instanceof ElementsError)) throw e;
+    throw new Refused(`${e.code} ${path}${e.line === null ? '' : `:${e.line}`}: ${e.message.replace(`${FILE}: `, '')}`);
+  }
+}
+
+function readList(path: string, file: Elements): ModelElement[] {
+  try {
+    return readElementList(readText(path), file);
+  } catch (e) {
+    throw e instanceof ElementListError ? new Refused(`${path}: ${e.message}`) : e;
+  }
+}
+
+// ------------------------------------------------------------------ words
+
+type Name = (ref: ElementRef) => string;
+/** The number, id and title of an article, as a line of the list above the reports. */
+type Heading = (id: string) => string;
+
+const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
+const quoted = (value: string): string => (value ? `« ${value} »` : 'no value');
+
+/** At most five, each once, then how many more. */
+function values(list: readonly string[]): string {
+  const all = [...new Set(list.map(quoted))];
+  return all.slice(0, MOST).join(', ') + (all.length > MOST ? ` and ${all.length - MOST} more` : '');
+}
+
+/** At most five names, each once with the number of elements that have it, then the number of elements not named. */
+function names(elements: readonly ElementRef[], name: Name): string {
+  const held = new Map<string, number>();
+  for (const of of elements.map(name)) held.set(of, (held.get(of) ?? 0) + 1);
+  const shown = [...held].slice(0, MOST);
+  const rest = shown.reduce((n, [, count]) => n - count, elements.length);
+  return shown.map(([of, count]) => (count > 1 ? `${of} ×${count}` : of)).join(', ') + (rest ? ` and ${plural(rest, 'more element')}` : '');
+}
+
+/** The number of elements; behind it their models, where the report gives any, as an Element ID may stand in several. */
+function counted(elements: readonly ElementRef[]): string {
+  const count = plural(elements.length, 'element');
+  if (!elements.some((e) => e.model)) return count;
+  return `${count} (${names(elements, ({ model }) => (model ? `[${model}]` : 'no model'))})`;
+}
+
+/** What the report is about, and what it says of it. */
+function parts(r: Report, name: Name, heading: Heading): [about: (string | undefined)[], says?: string] {
+  const elements = r.elements ?? [];
+  const named = names(elements, name);
+  const count = plural(elements.length, 'element');
+  const article = r.construct ? `${r.article} ${r.construct}` : r.article;
+  const link = r.link === undefined ? undefined : `link ${r.link}`;
+  const kind = [r.elementKind, r.id].filter(Boolean).join(' ');
+  switch (r.kind) {
+    // without an Element ID, as a zone is, only the names say which elements these are
+    case 'element-without-article': return [[kind], r.id === undefined ? `${count} (${named})` : counted(elements)];
+    case 'layer-without-article': return [[r.material ?? 'no material'], `${count} (${named})`];
+    case 'article-without-element': return [[heading(r.article!)]];
+    case 'unknown-value': return [[`${r.property} ${quoted(r.value ?? '')}`], named];
+    case 'no-value': return [[r.property, kind], r.id === undefined ? `${count} (${named})` : counted(elements)];
+    case 'not-readable': return [[link ?? `limits[${r.limit}]`, r.property], named];
+    case 'rule-without-elements': return [[link]];
+    case 'values-differ': {
+      // the elements are those of the values of the model
+      const sides = [
+        ...(r.inArticle?.length ? [`only in the article ${values(r.inArticle)}`] : []),
+        ...(r.inModel?.length ? [`only in the model ${values(r.inModel)} (${named})`] : []),
+      ];
+      return [[article, r.property], sides.join('; ')];
+    }
+    case 'several-values': return [[article, link, r.property], `${values(r.inModel ?? [])} (${named})`];
+    case 'counted-twice': return [[article, r.model && `model ${r.model}`, r.storey && `storey ${r.storey}`], named];
+    case 'decision-open': return [[article, r.property], r.inModel?.length ? `the model has ${values(r.inModel)}` : 'the model gives no value'];
+    case 'not-comparable': return [[article, r.property], `${r.reason} (${named})`];
+  }
+}
+
+/** One line: the kind, what it is about, then the elements or the two sides. `name`: the Element ID of an element, else its guid. */
+export function wordReport(report: Report, name: Name, heading: Heading): string {
+  const [about, says] = parts(report, name, heading);
+  const subject = about.filter(Boolean).join(', ');
+  return `${report.kind.padEnd(26)}${says ? `${subject}: ${says}` : subject}`;
+}
+
+/** The name of an element of a report, with its model where the file has several: a report then gives it. */
+function namer(file: Elements, elements: readonly ModelElement[]): Name {
+  const several = file.models.length > 1;
+  const key = (guid: string, model = ''): string => JSON.stringify([guid, model]);
+  const byKey = new Map(elements.map((e) => [key(e.guid, several ? e.model : ''), e]));
+  return ({ guid, model }) => {
+    const id = valueOf(file, byKey.get(key(guid, model))!, 'id');
+    return `${id.state === 'value' ? id.text : guid}${model ? ` [${model}]` : ''}`;
+  };
+}
+
+function headLine(file: Elements, total: number, { match }: Comparison, language: string): string {
+  const left = match.excluded.flatMap((out, i) => {
+    const reason = file.limits[i]!.reason;
+    return out.length ? [`${out.length} ${reason[language] || Object.values(reason).find(Boolean) || `limits[${i}]`}`] : [];
+  });
+  const out = match.excluded.reduce((n, list) => n + list.length, 0);
+  return `${plural(total, 'element')}${out ? `, ${out} left out: ${left.join(', ')}` : ''}`;
+}
+
+function headings(articles: readonly Read[]): Heading {
+  const lines = new Map(articles.map((a) => [a.id, `${a.number}  ${a.id}  ${a.title}`]));
+  return (id) => lines.get(id)!;
+}
+
+/** Each article that an element reaches, with its sub-posts. Counts are of different elements. */
+function postLines(articles: readonly Read[], { posts }: Comparison, heading: Heading): string[] {
+  const numbers = new Map(articles.map((a) => [a.id, a.number]));
+  return [...posts].filter(([, list]) => list.length).flatMap(([id, list]) => {
+    const indent = ' '.repeat(numbers.get(id)!.length + 2);
+    const undivided = list.some((p) => p.letter) ? 'not divided: ' : '';
+    return [
+      heading(id),
+      ...list.map(({ letter, label, reached }) => {
+        const count = plural(new Set(reached.map((r) => r.element)).size, 'element');
+        return `${indent}${letter ? `${letter}  ${label}: ` : undivided}${count}`;
+      }),
+    ];
+  });
+}
+
+function comparisonText(file: Elements, articles: readonly Read[], elements: readonly ModelElement[], found: Comparison, language: string): string {
+  const lettered = [...found.posts.values()].some((list) => list.some((p) => p.letter));
+  const head = [headLine(file, elements.length, found, language), ...(lettered ? ['The letters are provisional.'] : [])];
+  const name = namer(file, elements);
+  const heading = headings(articles);
+  const reports = found.reports.map((r) => wordReport(r, name, heading));
+  const blocks = [head, postLines(articles, found, heading), reports, [plural(found.reports.length, 'report')]];
+  return blocks.filter((b) => b.length).map((b) => b.map(safe).join('\n')).join('\n\n');
+}
+
+function check(root: string, list: string | undefined): ExitCode {
+  const project = loadProject(root);
+  const file = readElements(root);
+  const elements = list === undefined ? null : readList(list, file);
+  const { articles, issues } = articlesOf(project);
+  const all = [...issues, ...checkElements(file, articles)];
+  if (!elements) return printIssues(root, all);
+  let code: ExitCode = 0;
+  if (all.length) {
+    code = printIssues(root, all);
+    console.log('');
+  }
+  const found = compareModel(file, articles, elements, { codes: schemeCodes([root]) });
+  console.log(comparisonText(file, articles, elements, found, project.outline.languages[0] ?? 'fr'));
+  return code;
+}
+
+export const elements: Command = {
+  usage: '<project> [<elements.json>]',
+  about: 'check _elements.yaml, and compare a list of model elements with the project',
+  help: `Without a list, only _elements.yaml is checked against the project. With one, the program prints
+what is left out, the sub-posts of each article that elements reach, and what model and
+specification do not agree on. Articles are read in their main language. Nothing is written.
+
+A report is no error in a text and does not change the exit code: 1 is for E-ELEM-ARTICLE,
+E-ELEM-CHECK and an article that cannot be read. A key that is not read (W-ELEM-KEY) is a warning.`,
+  options: {},
+  takes: [1, 2],
+  run([root, list]) {
+    return check(root!, list);
+  },
+};

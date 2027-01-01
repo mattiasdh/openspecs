@@ -18,6 +18,7 @@ import { parse } from 'yaml';
 import { frontText, readFrontMatter } from 'openspecs-core/meta';
 import { readImage, type Image } from 'openspecs-export';
 import { isMissing } from 'openspecs-project/locks';
+import { safe } from './command.ts';
 import { Refused } from './files.ts';
 
 export interface Article { path: string; text: string; id: string; code: string; parent: string }
@@ -238,7 +239,7 @@ export function schemeCodes(folders: readonly string[]): Codes {
     }
     const own = ([[UNITS, scheme.units], [NATURES, scheme.natures]] as const)
       .flatMap(([table, declared]) => Object.entries(mapping(declared)).filter(([key, labels]) => ownLabel(table, key, labels)).map(([key]) => key));
-    if (own.length) console.error(`${join(folder, '_scheme.yaml')}: own labels of units and natures are not used: ${own.join(', ')}`);
+    if (own.length) console.error(safe(`${join(folder, '_scheme.yaml')}: own labels of units and natures are not used: ${own.join(', ')}`));
   }
   return codesWith(units, natures);
 }

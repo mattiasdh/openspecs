@@ -1,0 +1,14 @@
+spec_format: '1.0'
+demo_note: kept by a writer
+properties:
+  door_fire:
+    revit: Fire Rating
+    demo_note:
+      by: nobody
+links:
+- key: door
+  article: demo:55-10
+  elements:
+    kind: door
+  demo_note:
+  - one

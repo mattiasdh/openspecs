@@ -1,0 +1,53 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "Z1",
+      "kind": "zone",
+      "values": {
+        "id": "0.01",
+        "floor_finish": "43_FS_02"
+      }
+    },
+    {
+      "guid": "Z2",
+      "kind": "zone",
+      "values": {
+        "id": "0.02",
+        "floor_finish": "x"
+      }
+    },
+    {
+      "guid": "Z3",
+      "kind": "zone",
+      "values": {
+        "id": "0.03",
+        "floor_finish": "x"
+      }
+    },
+    {
+      "guid": "Z4",
+      "kind": "zone",
+      "values": {
+        "id": "0.04",
+        "floor_finish": null
+      }
+    },
+    {
+      "guid": "Z5",
+      "kind": "zone",
+      "values": {
+        "id": "0.05",
+        "floor_finish": null
+      }
+    },
+    {
+      "guid": "D1",
+      "kind": "door",
+      "values": {
+        "id": "0.01",
+        "floor_finish": "x"
+      }
+    }
+  ]
+}

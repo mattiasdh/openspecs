@@ -1,0 +1,7 @@
+spec_format: '1.0'
+properties:
+  door_fire:
+    values:
+      EI₁ 30:
+      - EI 30
+      EI 30:

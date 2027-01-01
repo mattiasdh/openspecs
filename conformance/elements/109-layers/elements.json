@@ -1,0 +1,26 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "W1",
+      "kind": "wall",
+      "values": {
+        "build_up": "Métré_Contour carrelage"
+      },
+      "parts": [
+        {
+          "material": "Carrelage mural",
+          "thickness": 10
+        },
+        {
+          "material": "Colle carrelage",
+          "thickness": 10
+        },
+        {
+          "material": "Enduit plâtre",
+          "thickness": 10
+        }
+      ]
+    }
+  ]
+}

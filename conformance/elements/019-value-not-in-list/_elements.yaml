@@ -1,0 +1,13 @@
+spec_format: '1.0'
+properties:
+  door_fire:
+    values:
+      EI₁ 30:
+      - EI30
+      - EI1 30
+links:
+- key: door
+  article: demo:55-10
+  elements:
+    kind: door
+    door_fire: EI45

@@ -1,0 +1,17 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "not-comparable",
+      "article": "demo:43-10",
+      "construct": "f1",
+      "property": "width",
+      "reason": "the property does not apply to these elements",
+      "elements": [
+        {
+          "guid": "Z1"
+        }
+      ]
+    }
+  ]
+}

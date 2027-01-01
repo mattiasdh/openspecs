@@ -1,0 +1,13 @@
+{
+  "reached": {
+    "wall-tiles": [
+      "W1#0"
+    ],
+    "wall-plaster": [
+      "W1#2"
+    ]
+  },
+  "partsAlone": [
+    "W1#1"
+  ]
+}

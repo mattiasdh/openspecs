@@ -1,0 +1,8 @@
+spec_format: '1.0'
+properties:
+  access:
+links:
+- key: without-access
+  article: demo:without-access
+  elements:
+    access: ''

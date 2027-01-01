@@ -1,0 +1,55 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "element-without-article",
+      "elementKind": "door",
+      "id": "99_X",
+      "elements": [
+        {
+          "guid": "D2"
+        },
+        {
+          "guid": "D4"
+        }
+      ]
+    },
+    {
+      "kind": "element-without-article",
+      "elementKind": "door",
+      "id": "98_Y",
+      "elements": [
+        {
+          "guid": "D3"
+        }
+      ]
+    },
+    {
+      "kind": "element-without-article",
+      "elementKind": "door",
+      "elements": [
+        {
+          "guid": "D5"
+        }
+      ]
+    },
+    {
+      "kind": "article-without-element",
+      "article": "demo:06-10"
+    },
+    {
+      "kind": "no-value",
+      "property": "id",
+      "elementKind": "door",
+      "elements": [
+        {
+          "guid": "D5"
+        }
+      ]
+    },
+    {
+      "kind": "rule-without-elements",
+      "link": "door-removal"
+    }
+  ]
+}

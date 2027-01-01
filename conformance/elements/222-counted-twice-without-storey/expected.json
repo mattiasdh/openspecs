@@ -1,0 +1,17 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "counted-twice",
+      "article": "demo:43-10",
+      "elements": [
+        {
+          "guid": "Z1"
+        },
+        {
+          "guid": "W1"
+        }
+      ]
+    }
+  ]
+}

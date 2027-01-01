@@ -1,0 +1,17 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "W1",
+      "kind": "wall",
+      "values": {},
+      "parts": null
+    },
+    {
+      "guid": "W2",
+      "kind": "wall",
+      "values": {},
+      "parts": []
+    }
+  ]
+}

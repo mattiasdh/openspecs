@@ -1,0 +1,15 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "not-readable",
+      "property": "acc",
+      "link": "access",
+      "elements": [
+        {
+          "guid": "D2"
+        }
+      ]
+    }
+  ]
+}

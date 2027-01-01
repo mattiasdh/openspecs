@@ -1,0 +1,41 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "D1",
+      "kind": "door",
+      "values": {
+        "id": "32_Pi_01",
+        "door_fire": "EI30",
+        "renovation": "new"
+      }
+    },
+    {
+      "guid": "D2",
+      "kind": "door",
+      "values": {
+        "id": "32_Pi_01",
+        "door_fire": "EI₂ 30",
+        "renovation": "new"
+      }
+    },
+    {
+      "guid": "D3",
+      "kind": "door",
+      "values": {
+        "id": "03_1",
+        "door_fire": "Rf 30",
+        "renovation": "demolish"
+      }
+    },
+    {
+      "guid": "W1",
+      "kind": "wall",
+      "values": {
+        "id": "21",
+        "door_fire": "REI 60",
+        "renovation": "new"
+      }
+    }
+  ]
+}

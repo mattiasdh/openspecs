@@ -1,0 +1,13 @@
+{
+  "reached": {
+    "system": [
+      "W1"
+    ],
+    "boards": [
+      "W2#0,2"
+    ],
+    "insulation": [
+      "W2#1"
+    ]
+  }
+}

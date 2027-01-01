@@ -1,0 +1,20 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "W1",
+      "kind": "wall",
+      "values": {},
+      "parts": [
+        {
+          "material": "Carrelage mural",
+          "thickness": 10
+        },
+        {
+          "material": "Enduit plâtre",
+          "thickness": 10
+        }
+      ]
+    }
+  ]
+}

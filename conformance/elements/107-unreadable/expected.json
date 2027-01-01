@@ -1,0 +1,14 @@
+{
+  "reached": {
+    "door-plain": [
+      "D2"
+    ],
+    "door-access": [
+      "D1"
+    ]
+  },
+  "undecided": [
+    "D1 door_fire",
+    "D3 door_fire"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "W1",
+      "kind": "wall",
+      "values": {
+        "id": "21",
+        "thickness": 340
+      },
+      "parts": [
+        {
+          "material": "PIR",
+          "thickness": 120
+        }
+      ]
+    },
+    {
+      "guid": "W2",
+      "kind": "wall",
+      "values": {
+        "id": "21",
+        "thickness": 400
+      },
+      "parts": [
+        {
+          "material": "PIR",
+          "thickness": 120
+        },
+        {
+          "material": "PIR",
+          "thickness": 60
+        }
+      ]
+    }
+  ]
+}

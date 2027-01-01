@@ -1,0 +1,53 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "several-values",
+      "link": "door",
+      "article": "demo:55-10",
+      "construct": "p1",
+      "property": "rw",
+      "inModel": [
+        "30 dB",
+        "31 dB",
+        "32 dB",
+        "ca. 35"
+      ],
+      "elements": [
+        {
+          "guid": "D1"
+        },
+        {
+          "guid": "D2"
+        },
+        {
+          "guid": "D3"
+        },
+        {
+          "guid": "D4"
+        }
+      ]
+    },
+    {
+      "kind": "not-comparable",
+      "article": "demo:55-10",
+      "construct": "p1",
+      "property": "rw",
+      "elements": [
+        {
+          "guid": "D1"
+        },
+        {
+          "guid": "D2"
+        },
+        {
+          "guid": "D3"
+        },
+        {
+          "guid": "D4"
+        }
+      ],
+      "reason": "the article says 'voir note' and the model '30': one is a number, the other is not"
+    }
+  ]
+}

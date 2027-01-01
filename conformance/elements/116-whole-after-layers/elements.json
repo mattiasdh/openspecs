@@ -1,0 +1,18 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "W1",
+      "kind": "wall",
+      "values": {},
+      "parts": [
+        {
+          "material": "Tile"
+        },
+        {
+          "material": "Glue"
+        }
+      ]
+    }
+  ]
+}

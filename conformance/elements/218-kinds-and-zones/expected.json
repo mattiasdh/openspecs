@@ -1,0 +1,46 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "element-without-article",
+      "elementKind": "zone",
+      "elements": [
+        {
+          "guid": "Z2"
+        },
+        {
+          "guid": "Z3"
+        },
+        {
+          "guid": "Z4"
+        },
+        {
+          "guid": "Z5"
+        }
+      ]
+    },
+    {
+      "kind": "element-without-article",
+      "elementKind": "door",
+      "id": "0.01",
+      "elements": [
+        {
+          "guid": "D1"
+        }
+      ]
+    },
+    {
+      "kind": "no-value",
+      "property": "floor_finish",
+      "elementKind": "zone",
+      "elements": [
+        {
+          "guid": "Z4"
+        },
+        {
+          "guid": "Z5"
+        }
+      ]
+    }
+  ]
+}

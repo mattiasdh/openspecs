@@ -1,0 +1,98 @@
+spec_format: '1.0'
+
+models:
+- key: a
+  title: Main building
+- key: b
+  title: Annex
+
+properties:
+  building:
+    title:
+      fr: Bâtiment
+      nl: Gebouw
+    archicad: General/Building
+  door_fire:
+    title:
+      fr: Résistance au feu de la porte
+      nl: Brandweerstand van de deur
+    archicad: Properties/Fire rating
+    ifc: Pset_*Common.FireRating
+    values:
+      EI₁ 30:
+      - EI30
+      - EI1 30
+      - EI₁ 30min
+      EI₁ 60:
+      - EI60
+      - EI1 60
+      - EI₁ 60min
+  door_material:
+    title:
+      fr: Matériau porte
+      nl: Deurmateriaal
+    archicad: Doors/Material
+    values:
+      wood:
+      - Bois
+      metal:
+      - Métal
+  access:
+    title:
+      fr: Contrôle d'accès
+      nl: Toegangscontrole
+    archicad: Doors/Access control
+
+limits:
+- exclude:
+    layer:
+    - TR_*
+    - GE_*
+    - 00_*
+  reason:
+    fr: Calques de travail
+- exclude:
+    renovation: existing
+  reason:
+    fr: Existant conservé
+- exclude:
+    model: b
+    storey: B01
+  reason:
+    fr: Hors marché
+
+defaults:
+  renovation: new
+
+links:
+- key: door-wood
+  article: demo:55-10
+  elements:
+    id: 32_Pi*
+    door_material: wood
+  split:
+  - door_fire
+  - width
+  check:
+    door_fire: c37
+- key: door-access
+  article: demo:access-control
+  elements:
+    id: 32_Pi*
+    access: '*'
+- key: door-removal
+  article: demo:removal
+  elements:
+    id: 03*
+    kind: door
+    renovation: demolish
+- key: wall-tiles-contour
+  article: demo:wall-tiles
+  elements:
+    kind: wall
+    build_up: Métré_Contour*
+  part:
+    material: Carrelage*
+
+without_model:
+- article: demo:site-installation

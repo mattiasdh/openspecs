@@ -1,0 +1,13 @@
+{
+  "reached": {
+    "door": [
+      "D1"
+    ],
+    "door-removal": [
+      "D2"
+    ]
+  },
+  "alone": [
+    "D3"
+  ]
+}

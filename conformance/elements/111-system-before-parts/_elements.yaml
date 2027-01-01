@@ -1,0 +1,22 @@
+spec_format: '1.0'
+links:
+- key: system
+  group: partition
+  article: demo:system
+  elements:
+    kind: wall
+    id: 22_*
+- key: boards
+  group: partition
+  article: demo:boards
+  elements:
+    kind: wall
+  part:
+    material: Plaque*
+- key: insulation
+  group: partition
+  article: demo:insulation
+  elements:
+    kind: wall
+  part:
+    material: Laine*
