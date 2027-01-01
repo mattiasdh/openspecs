@@ -12,7 +12,7 @@ import { codesWith } from 'openspecs-core/office';
 import { indexArticles, lotArticles, parseOutline } from 'openspecs-project';
 import { describe, expect, it } from 'vitest';
 import {
-  checkElements, compareModel, parseElements, readElementList, type Comparison, type ModelElement, type ProjectArticle, type Report, type ReportKind,
+  checkElements, compareModel, elementTypes, parseElements, readElementList, type Comparison, type Described, type ElementType, type ModelElement, type ProjectArticle, type Report, type ReportKind,
 } from '../src/index.ts';
 
 const DIR = join(import.meta.dirname, '../../../conformance/elements');
@@ -39,16 +39,31 @@ const refs = (...ids: string[]) => ids.map((guid) => ({ guid }));
 const posts = (c: Comparison, ids: readonly string[]) =>
   Object.fromEntries(ids.map((id) => [id, c.posts.get(id)!.map((p) => [p.letter, p.label, count(p.reached.map((r) => r.element))])]));
 
+/** The types of element as `expected.json` writes them, one for each way in which its elements are described. */
+const types = (list: readonly ElementType[]) => {
+  const given = (d: readonly Described[]) => d.map(({ article, supplement, posts: p }) => [article, supplement, p.map((x) => x.letter)]);
+  return list.flatMap(({ kind, id, makeUps }) => makeUps.map((m) => ({
+    kind,
+    ...(id !== undefined && { id }),
+    elements: m.elements.map((e) => e.guid),
+    state: m.state,
+    articles: given(m.articles),
+    layers: m.layers && m.layers.map((l) => [l.material, l.thickness, l.state, given(l.articles)]),
+  })));
+};
+
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(29));
+  it('are there', () => expect(CASES.length).toBe(30));
   it.each(CASES)('%s', (name) => {
     const file = parseElements(read(name, '_elements.yaml'));
     const articles = articlesOf(name);
-    const expected = JSON.parse(read(name, 'expected.json')) as { issues: unknown[]; reports: Report[]; posts?: Record<string, unknown> };
-    const comparison = compareModel(file, articles, readElementList(read(name, 'elements.json'), file));
+    const expected = JSON.parse(read(name, 'expected.json')) as { issues: unknown[]; reports: Report[]; posts?: Record<string, unknown>; types?: unknown };
+    const elements = readElementList(read(name, 'elements.json'), file);
+    const comparison = compareModel(file, articles, elements);
     expect(checkElements(file, articles).map(({ code, link, article }) => ({ code, link, article }))).toEqual(expected.issues);
     expect(comparison.reports).toEqual(expected.reports);
     if (expected.posts) expect(posts(comparison, Object.keys(expected.posts))).toEqual(expected.posts);
+    if (expected.types) expect(types(elementTypes(file, elements, comparison))).toEqual(expected.types);
   });
 });
 

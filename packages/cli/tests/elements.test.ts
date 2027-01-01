@@ -64,6 +64,38 @@ describe('elements', () => {
     expect(compare().stdout).toMatch(/^8 elements, 2 left out: 1 limits\[0\], 1 Existant conservé\n/);
   });
 
+  it('shows the specification by element', () => {
+    withList();
+    const r = run('elements', 'ex', 'elements.json', '--by-element');
+    const article = "1.1.1  demo:26-41  Isolation entre éléments d'ossature";
+    expect(r).toEqual({ status: 0, stderr: '', stdout: EXPECTED.replace(/1\.1\.1[^]*?\n\n/, `wall 21_Me-01: 1 element
+       1  Isolation fibres de bois, 160 mm  ${article} [A de panneaux en fibres de bois]
+wall 21_Me-03: 1 element
+       no article
+roof 27_To-03: 1 element
+       1  Isolation fibres de bois, 160 mm  ${article} [A de panneaux en fibres de bois]
+roof 27_To-03: 1 element
+       1  Isolation laine minérale, 160 mm  ${article} [B de panneaux en laine minérale]
+zone: 2 elements
+       2.1.1  example:1  Peinture des parois intérieures
+
+`) });
+  });
+
+  it('marks a supplement, and a layer without article', () => {
+    withList();
+    edit('ex/_elements.yaml', 'links:\n', 'links:\n- key: paint-too\n  article: example:1\n  supplement: true\n  elements:\n    id: 21_Me-0*\n');
+    edit('elements.json', '"material": "Isolation fibres de bois",\n          "thickness": 160\n        }', '"material": "Isolation fibres de bois"\n        },\n        {\n          "thickness": 15\n        }');
+    const { stdout } = run('elements', 'ex', 'elements.json', '--by-element');
+    expect(stdout).toContain('wall 21_Me-01: 1 element\n       + 2.1.1  example:1  Peinture des parois intérieures\n       1  Isolation fibres de bois  1.1.1  ');
+    expect(stdout).toContain('\n       2  no material, 15 mm        no article\nwall 21_Me-03: 1 element\n       no article\n       + 2.1.1  example:1  ');
+  });
+
+  it('refuses --by-element without a list', () => {
+    example();
+    expect(run('elements', 'ex', '--by-element')).toEqual({ status: 2, stdout: '', stderr: 'error: --by-element needs a list of model elements\n' });
+  });
+
   it('only checks the file without a list', () => {
     example();
     expect(run('elements', 'ex')).toEqual({ status: 0, stderr: '', stdout: '0 errors, 0 warnings\n' });

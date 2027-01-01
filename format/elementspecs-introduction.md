@@ -1,75 +1,84 @@
-# ElementSpecs: an introduction
+# ElementSpecs: introduction
 
-For architects, specification writers and BIM coordinators. No knowledge of file formats is needed. The exact rules are in [ElementSpecs](elementspecs.md).
+This introduction is intended for architects, specification writers, BIM coordinators and clients. It requires no knowledge of file formats. The complete rules are set out in [ElementSpecs](elementspecs.md).
 
-## Two ways to order a specification
+## Summary
 
-**By work section.** Most specifications follow the trades: masonry, insulation, plastering, joinery. So do the Belgian model specifications CCTB and BBW. This suits contractors, who price and carry out the work by trade.
+ElementSpecs is an optional extension of OpenSpecs for element-based specification. It adds the building element to a specification ordered by work section: each article remains in its own chapter, and a separate list records which elements it describes. The specification can then be consulted by article and by element, and compared with the building model.
 
-**By element.** Designers think in parts of the building: an external wall, a floor, a roof, a door. The building model is made of the same parts. An element-based specification says for each part what it is made of and what it has to achieve.
+## Work sections and elements
 
-One external wall shows the difference. In a specification by work section it is spread over several chapters. By element, it is described in one place:
+A construction specification can be ordered in two ways.
 
-| By element | By work section |
+- **By work section.** The chapters follow the trades, such as masonry, insulation and joinery. The Belgian model specifications CCTB and BBW are organised in this way. It corresponds to how contractors price and carry out the work.
+- **By element.** The chapters follow the parts of the building, such as external walls, floors, roofs and doors. This corresponds to how a building is designed and modelled, and to element classifications such as SfB.
+
+The two orders complement each other. An external wall consists of work from several sections, and one type of insulation may be used in walls, roofs and floors. A specification written entirely by element would therefore repeat the same clauses, with the risk that the copies diverge.
+
+ElementSpecs combines both orders without duplicating text. The work sections hold the clauses; the elements refer to them.
+
+## Principles
+
+- **Each article occurs once.** An element refers to one or more articles, and an article may describe several elements.
+- **Differences become sub-posts.** Doors that differ only in dimensions or fire resistance are sub-posts of a single article.
+- **The codes remain separate.** The element keeps its own code, for example an SfB code, and the article its own number.
+- **The project decides.** The program reports findings. It does not modify the model or the specification.
+
+## Example: an external wall
+
+A school has two types of new external wall. Both consist of facing brick, insulation, concrete block and plaster. The first is insulated with wood fibre, the second with mineral wool. The specification contains an article for the brickwork, the insulation and the blockwork; in the insulation article, wood fibre has been selected.
+
+**View by element.** Each type of wall is shown with the articles that describe its layers:
+
+| Layer | 21_Wall-01 (8 walls) | 21_Wall-02 (2 walls) |
+|---|---|---|
+| Facing brick, 100 mm | 1.1.1 Facing brickwork | 1.1.1 Facing brickwork |
+| Insulation, 160 mm | 1.2.1 Cavity wall insulation, A: wood fibre | 1.2.1 Cavity wall insulation, B: mineral wool |
+| Concrete block, 140 mm | 1.1.2 Load-bearing blockwork | 1.1.2 Load-bearing blockwork |
+| Plaster, 15 mm | **no article** | **no article** |
+
+**View by article.** The same information is shown from the other side, for instance as a basis for the bill of quantities:
+
+| Article | Elements |
 |---|---|
-| **External wall** (SfB 21) | |
-| facing brick | Masonry: *Facing brickwork* |
-| insulation | Insulation: *Cavity wall insulation* |
-| concrete block | Masonry: *Load-bearing blockwork* |
-| plaster | Plastering: *Interior plaster* |
+| 1.1.1 Facing brickwork | 10 walls |
+| 1.1.2 Load-bearing blockwork | 10 walls |
+| 1.2.1 Cavity wall insulation | A: wood fibre, 8 walls; B: mineral wool, 2 walls |
 
-Rewriting a specification by element would mean repeating articles: the same insulation stands in the wall, the roof and the floor.
+**Findings.** The comparison identifies two points to be resolved before the tender:
 
-## What ElementSpecs does
+- The plaster is modelled but not specified.
+- Two walls are modelled with mineral wool, whereas the article prescribes wood fibre only.
 
-ElementSpecs adds the element to a specification by work section. **Every article stays once, in its own chapter, and a separate list says which elements it describes.** The same specification can then be followed both ways: from an article to its elements, and from an element to its articles.
+## Content of the list
 
-An element may have several articles, as the wall above, and an article may serve several elements, as the insulation does. Codes such as SfB tell what kind of element it is. The article keeps its own number.
+The list is a text file in the project folder, `_elements.yaml`. It contains:
 
-Since the model is made of elements too, the list also links the specification to the model. A program can then compare the two before the tender, which is otherwise done by eye.
+| Part | Content | Example |
+|---|---|---|
+| Properties | the characteristics that distinguish elements, where the model holds them, and the spellings in use | the fire resistance of a door; `EI30` in the model stands for EI₁ 30 |
+| Limits | the parts of the model that fall outside the specification | existing walls that are retained; working layers |
+| Links | the article or articles for each type of element, or for one of its layers | the insulation layer of external walls: *Cavity wall insulation* |
+| Articles without an element | the articles that no model shows | site installation |
 
-ElementSpecs is an optional part of OpenSpecs. A specification without it is complete.
+An article may also supplement another. Access control, for example, is added to a door that has an article of its own. A door with access control only is reported as having no article.
 
-## An example: the external walls of a school
+## Use in a project
 
-The model has fourteen external walls. Four exist and stay. The ten new ones have the layers of the table above: eight with wood fibre insulation, two with mineral wool.
+1. The office maintains a list with its usual properties, limits and links alongside its standard specification. A project starts from a copy, which is made by hand for the time being.
+2. The BIM coordinator adapts the list to the structure of the project model.
+3. The specification writer selects the articles and completes their options, as in any OpenSpecs project.
+4. Both review the findings and correct the model, the specification or the list.
 
-The specification has articles for the brick, the insulation and the blocks. In the insulation article, wood fibre is chosen.
+## Limitations
 
-The list of the project says: in new external walls, the layer of brick belongs to *Facing brickwork*, the layer of insulation to *Cavity wall insulation*, and the layer of block to *Load-bearing blockwork*. The comparison then shows:
+- ElementSpecs does not replace the work sections, and it does not affect pricing or the division into lots.
+- It compares the model with the specification, but does not assess whether either meets the applicable requirements. An error that occurs in both is not detected.
+- A value that cannot be read from the model is reported as such. It is not treated as the absence of a requirement.
+- Elements are counted. Areas, lengths and volumes are not yet calculated.
 
-- **The four existing walls are left out.**
-- **Each of the three articles has its ten walls.** The insulation article is divided into two sub-posts: A, wood fibre, eight walls; B, mineral wool, two walls.
-- **Model and article differ.** Two walls have mineral wool, and the article asks for wood fibre only. Is the model wrong, or the article incomplete?
-- **The plaster has no article.** It is drawn in ten walls, and nobody has specified it.
+## Status
 
-The last two are what a contractor would otherwise find, or price wrongly.
+ElementSpecs is a draft, version 0.1. Both views and the comparison are available on the command line, for a list of model elements in the format described in [ElementSpecs](elementspecs.md). A program that extracts this list from an Archicad, Revit or IFC model does not exist yet, and the rules have not been tested on a building project.
 
-## What you write down
-
-The list is one text file of the project, `_elements.yaml`. It answers four questions.
-
-1. **Which elements are there, and what tells them apart?** Their code, and the properties that matter, such as the insulation or the fire rating of a door. Also how your office writes them in the model.
-2. **Which articles describe them?** One rule for each case, for a whole element or for one of its layers.
-3. **What does not count?** Working layers, existing parts that stay, a neighbouring building.
-4. **Which articles have no element?** Site installation or a study is never drawn.
-
-An office can keep such a file beside its standard specification, with its usual elements and rules. A project starts from a copy, made by hand for now.
-
-## Good to know
-
-- **No copies of articles.** Doors that differ only in size or fire rating are sub-posts of one article.
-- **Some articles come on top.** Access control is added to a door that already has an article. If such a *supplement* is all that a door has, the door is still reported as having no article.
-- **A missing value is not a "no".** When the fire rating of a door cannot be read, the report says so. It never assumes that the door needs none.
-
-## What it does not do
-
-- It does not replace the work sections, and it does not change how the work is priced or divided into lots.
-- It changes nothing in the model or in the specification. It lists differences, and you decide which side is right. If both make the same mistake, they agree.
-- It does not calculate quantities. It counts elements; areas and lengths are a later step.
-
-## What works today
-
-ElementSpecs is a draft. The comparison works from the command line, on a list of model elements, and shows its result **by article**. The list of rules holds what a view **by element** needs, but no program prints that view yet. Nor does any program make the list of elements from an Archicad, Revit or IFC model. The rules have not been tried on a real project.
-
-Those who want to try it find a small project in [`examples`](../examples/README.md).
+An example project is available in [`examples`](../examples/README.md).

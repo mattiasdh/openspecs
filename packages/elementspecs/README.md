@@ -18,6 +18,7 @@ valueOf(rules, elements[0], 'width');                                 // a value
 matchElements(rules, elements, (id) => ids.has(id));                  // which rule reaches which element
 checkElements(rules, articles);                                       // E-ELEM-ARTICLE, E-ELEM-CHECK and W-ELEM-KEY
 compareModel(rules, articles, elements);                              // the match, the sub-posts and the reports
+elementTypes(rules, elements, comparison);                            // the specification by element
 ```
 
 `articles` are those of the project, in the order of its outline: `id`, `code`, `title`, `file` and `text`, the
@@ -33,6 +34,7 @@ Every module can be imported by its path:
 | `values` | the built-in properties, the kinds of element, and the value of a property on an element |
 | `match` | which rules reach which elements and layers, and which elements are left over |
 | `posts` | the sub-posts of an article |
+| `types` | the types of element, each with the articles that describe it, layer by layer |
 | `article` | what an article answers, and how that compares with the values of the model |
 | `checks` | what is wrong in `_elements.yaml` against the articles of the project |
 | `compare`, `report` | what model and specification do not agree on |

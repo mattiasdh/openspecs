@@ -35,7 +35,7 @@ Below, `openspecs` stands for `node <path>/openspecs.mjs`.
 | `copy <library article> <project> --lot <key> [--code] [--commit]` | an article of a library, in all its languages, into a lot |
 | `renumber <project>` | the number of each article into its files |
 | `quantities <project>` | the check of the measurements and the quantity files; an article that cannot be read is an error |
-| `elements <project> [<elements.json>]` | `_elements.yaml` checked against the project; with a list of model elements, what model and specification do not agree on |
+| `elements <project> [<elements.json> [--by-element]]` | `_elements.yaml` checked against the project; with a list of model elements, what model and specification do not agree on |
 | `compare <old base> <new base> <project article> [-o report.md]` | an article against two editions of its base; `-o` writes a new file only. The order of paragraphs is not compared |
 | `marks <article or folder>` | the review marks |
 | `resolve <article or folder> --accept \| --reject [--author]` | accepting or rejecting them |
@@ -130,8 +130,9 @@ name, would count twice: that is the error `E-QTY-SOURCE`, and no Excel file is 
 `openspecs elements` reads `_elements.yaml` of a project, the rules of ElementSpecs that say which article describes
 which model elements, and, when it is given one, a JSON list of the elements of a model
 ([`examples/`](../../examples/) has both). It prints what the limits of the file leave out, the sub-posts of each
-article that elements reach, and a line for each thing on which model and specification do not agree. The letters of
-the sub-posts are provisional. Such a line is no error in a text and does not change the exit code; `E-ELEM-ARTICLE`,
+article that elements reach, and a line for each thing on which model and specification do not agree. With
+`--by-element` it prints each type of element with the articles that describe it, layer by layer, instead of each
+article; `+` marks an article that comes on top of another. The letters of the sub-posts are provisional. Such a line is no error in a text and does not change the exit code; `E-ELEM-ARTICLE`,
 `E-ELEM-CHECK` and an article that cannot be read give 1. A key of the file that is not read is a warning,
 `W-ELEM-KEY`. Without `_elements.yaml`, with a file or a list that is not
 read, the command is refused. The other commands do not look at the file.

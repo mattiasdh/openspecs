@@ -1,0 +1,190 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "Z1",
+      "kind": "zone",
+      "values": {
+        "id": "0.01"
+      }
+    },
+    {
+      "guid": "D1",
+      "kind": "door",
+      "values": {
+        "renovation": "new",
+        "id": "32_B",
+        "width": 930,
+        "access": null,
+        "leaf": "wood"
+      }
+    },
+    {
+      "guid": "D2",
+      "kind": "door",
+      "values": {
+        "renovation": "new",
+        "id": "32_B",
+        "width": 830,
+        "access": null,
+        "leaf": "wood"
+      }
+    },
+    {
+      "guid": "D3",
+      "kind": "door",
+      "values": {
+        "renovation": "new",
+        "id": "32_B",
+        "width": 830,
+        "access": "badge",
+        "leaf": "wood"
+      }
+    },
+    {
+      "guid": "D4",
+      "kind": "door",
+      "values": {
+        "renovation": "new",
+        "id": "32_C",
+        "width": 830,
+        "access": "badge",
+        "leaf": "metal"
+      }
+    },
+    {
+      "guid": "D5",
+      "kind": "door",
+      "values": {
+        "renovation": "new",
+        "id": "32_D",
+        "width": 830,
+        "access": null
+      }
+    },
+    {
+      "guid": "D6",
+      "kind": "door",
+      "values": {
+        "renovation": "new",
+        "width": 830,
+        "access": null,
+        "leaf": "wood"
+      }
+    },
+    {
+      "guid": "W1",
+      "kind": "wall",
+      "values": {
+        "renovation": "new",
+        "id": "21_A",
+        "access": null
+      },
+      "parts": [
+        {
+          "material": "Brique",
+          "thickness": 100
+        },
+        {
+          "material": "Isolant",
+          "thickness": 160
+        },
+        {
+          "material": "Enduit",
+          "thickness": 15
+        }
+      ]
+    },
+    {
+      "guid": "W2",
+      "kind": "wall",
+      "values": {
+        "renovation": "new",
+        "id": "21_A",
+        "access": null
+      },
+      "parts": [
+        {
+          "material": "Brique",
+          "thickness": 100
+        },
+        {
+          "material": "Isolant",
+          "thickness": 160
+        },
+        {
+          "material": "Enduit",
+          "thickness": 15
+        }
+      ]
+    },
+    {
+      "guid": "W3",
+      "kind": "wall",
+      "values": {
+        "renovation": "new",
+        "id": "21_A",
+        "access": null
+      },
+      "parts": [
+        {
+          "material": "Brique",
+          "thickness": 100
+        },
+        {
+          "material": "Isolant",
+          "thickness": 120
+        },
+        {
+          "material": "Enduit",
+          "thickness": 15
+        }
+      ]
+    },
+    {
+      "guid": "W4",
+      "kind": "wall",
+      "values": {
+        "renovation": "new",
+        "id": "21_A"
+      },
+      "parts": [
+        {
+          "material": "Brique",
+          "thickness": 100
+        },
+        {
+          "material": "Isolant",
+          "thickness": 160
+        },
+        {
+          "material": "Enduit",
+          "thickness": 15
+        }
+      ]
+    },
+    {
+      "guid": "W5",
+      "kind": "wall",
+      "values": {
+        "renovation": "existing",
+        "id": "21_A",
+        "access": null
+      },
+      "parts": [
+        {
+          "material": "Brique",
+          "thickness": 100
+        },
+        {
+          "material": "Isolant",
+          "thickness": 160
+        },
+        {
+          "material": "Enduit",
+          "thickness": 15
+        }
+      ]
+    }
+  ]
+}

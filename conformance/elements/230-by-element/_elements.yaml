@@ -1,0 +1,38 @@
+spec_format: '1.0'
+properties:
+  access:
+  leaf:
+limits:
+- exclude:
+    renovation: existing
+links:
+- key: access
+  article: demo:access
+  supplement: true
+  elements:
+    kind: door
+    access: '*'
+- key: door
+  article: demo:door
+  elements:
+    kind: door
+    leaf: wood
+  split:
+  - width
+- key: brick
+  group: wall
+  article: demo:brick
+  elements:
+    kind: wall
+    id: 21_*
+  part:
+    material: Brique*
+- key: insulation
+  group: wall
+  article: demo:insulation
+  elements:
+    kind: wall
+    id: 21_*
+    access: ''
+  part:
+    material: Isolant*

@@ -16,3 +16,4 @@ export { BUILT_IN, fold, KINDS, matchesText, spelled, valueOf, type Kind, type P
 export { subPosts, type PostWords, type SubPost } from './posts.ts';
 export { checkElements, type ElementIssue, type ProjectArticle } from './checks.ts';
 export { compareModel, type CompareOptions, type Comparison, type ElementRef, type Report, type ReportKind } from './report.ts';
+export { elementTypes, type Described, type ElementType, type Layer, type MakeUp, type State } from './types.ts';

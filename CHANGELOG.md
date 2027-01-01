@@ -6,8 +6,8 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 
 ### Added
 
-- **ElementSpecs 0.1.0**: an optional extension of the format that adds the building element to a specification ordered by work section, [`format/elementspecs.md`](format/elementspecs.md), and a new TypeScript package, `elementspecs`: it reads `_elements.yaml` and a list of model elements, says which article describes which element, and which only comes on top of it (`supplement`), divides an article into sub-posts, and reports what model and specification do not agree on. Conformance cases in `elements/`. An [introduction](format/elementspecs-introduction.md) explains it without technical detail.
-- **openspecs 0.2.0** (command line): `openspecs elements` checks `_elements.yaml` against a project and compares a list of model elements with it. A key of `_elements.yaml` that is not read gets the warning `W-ELEM-KEY`.
+- **ElementSpecs 0.1.0**: an optional extension of the format that adds the building element to a specification ordered by work section, [`format/elementspecs.md`](format/elementspecs.md), and a new TypeScript package, `elementspecs`: it reads `_elements.yaml` and a list of model elements, says which article describes which element, and which only comes on top of it (`supplement`), divides an article into sub-posts, shows the specification by element, each type with the articles of its layers, and reports what model and specification do not agree on. Conformance cases in `elements/`. An [introduction](format/elementspecs-introduction.md) explains it without technical detail.
+- **openspecs 0.2.0** (command line): `openspecs elements` checks `_elements.yaml` against a project and compares a list of model elements with it, by article or, with `--by-element`, by element. A key of `_elements.yaml` that is not read gets the warning `W-ELEM-KEY`.
 - **openspecs-core 0.3.0**: `printedBlocks` (`openspecs-core/measure`), the blocks that a project prints.
 - **Examples**: `_elements.yaml` in `examples/project`, and a list of model elements, `project-elements.json`.
 

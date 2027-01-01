@@ -92,7 +92,7 @@ function textOf(file: Elements, e: ModelElement, property: string): string | und
 }
 
 /** What tells elements apart in a report: the kind and the Element ID. The id of a zone is the number of its room. */
-function named(file: Elements, e: ModelElement): { elementKind: Kind; id?: string } {
+export function named(file: Elements, e: ModelElement): { elementKind: Kind; id?: string } {
   const id = e.kind === 'zone' ? undefined : textOf(file, e, 'id');
   return { elementKind: e.kind, ...(id !== undefined && { id }) };
 }

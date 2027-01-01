@@ -364,6 +364,25 @@ The letters are provisional: they follow the values of the list of elements. A l
 
 An article answers with every value that occurs: both `EI₁ 30` and `EI₁ 60` selected in one choice. The format allows several options in `sel`.
 
+### 9.1 The view by element
+
+The sub-posts show a specification from its articles. The same match read from the elements gives the specification **by element**: for each type of element, the articles that describe it.
+
+```text
+wall 21_Me_01: 8 elements
+  1  Brick, 100 mm        demo:facing
+  2  Insulation, 160 mm   demo:insulation   A  wood fibre
+  3  Plaster, 15 mm       no article
+```
+
+- A **type of element** is a kind with an Element ID; the zones are one type. What a limit takes out is in no type. The types are ordered by Element ID, by character code, so that the elements of one class stand together; then come the elements without an Element ID, and then the zones.
+- Elements of one type are shown together when the same articles describe them and, where layers are shown, these are the same in material and thickness, in the same order. Where that is not so, the type is shown in parts, in the order of the list. Sub-posts make no difference: a part names all those in which its elements stand.
+- The articles of the element as a whole come first, in the order of the outline. Its layers are shown where a link takes at least one of them, in the order of the list of elements, each with its own articles.
+- An article that only supplements lead to is marked as one.
+- An element, or a layer, is **without article** as in rules 9 and 10 of chapter 8. It is **not decided** where no article describes it and an undecided link, or for an element an undecided limit, leaves that open. Of a layer nothing is said where the element as a whole has an article, or none that is no supplement.
+
+The view adds no finding of its own: the reports of chapter 10 are the same in both.
+
 ## 10. Comparing and reports
 
 ### 10.1 What is compared
