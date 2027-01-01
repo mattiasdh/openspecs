@@ -9,4 +9,5 @@
 // its path (`elementspecs/file`).
 export { ElementListError, ElementsError, type ElementsCode } from './errors.ts';
 export { parseElements, QUANTITIES, type Conditions, type Elements, type Limit, type Link, type Model, type Property } from './file.ts';
-export { BUILT_IN, fold, KINDS, spelled, type Kind } from './values.ts';
+export { readElementList, type ModelElement, type Part } from './list.ts';
+export { BUILT_IN, fold, KINDS, matchesText, numberIn, spelled, valueOf, type Kind, type PropertyValue } from './values.ts';

@@ -9,9 +9,11 @@ It is written in TypeScript and compiled to ES modules with types. It depends on
 `openspecs-project`, reads no files and uses no network: the program that uses it passes the text.
 
 ```js
-import { parseElements } from 'elementspecs';
+import { parseElements, readElementList, valueOf } from 'elementspecs';
 
 const rules = parseElements(text);                                    // throws ElementsError: code, place, message
+const elements = readElementList(json, rules);                        // throws ElementListError
+valueOf(rules, elements[0], 'width');                                 // a value, empty, unreadable or none
 ```
 
 Every module can be imported by its path:
@@ -19,5 +21,6 @@ Every module can be imported by its path:
 | Module | What |
 |---|---|
 | `file` | `_elements.yaml` to a model, with what keeps it from being read |
-| `values` | the built-in properties, the kinds of element, and the spellings of a value |
+| `list` | the JSON list of the elements of a model |
+| `values` | the built-in properties, the kinds of element, and the value of a property on an element |
 | `errors` | why a file or a list of elements is not read |

@@ -6,7 +6,8 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 // The properties of a model element and the spellings of their values (design of ElementSpecs, section 4.1).
-import type { Property } from './file.ts';
+import type { Elements, Property } from './file.ts';
+import type { ModelElement } from './list.ts';
 
 export const KINDS = [
   'wall', 'slab', 'roof', 'column', 'beam', 'stair', 'railing', 'curtain-wall', 'door', 'window', 'skylight', 'zone', 'object', 'other',
@@ -18,6 +19,23 @@ export const BUILT_IN: readonly string[] = [
   'model', 'kind', 'id', 'layer', 'storey', 'host_layer', 'renovation', 'build_up', 'width', 'height', 'thickness', 'material',
 ];
 
+const OPENINGS: readonly Kind[] = ['door', 'window', 'skylight'];
+const BUILT_UP: readonly Kind[] = ['wall', 'slab', 'roof', 'column', 'beam'];
+const WIDE: readonly Kind[] = [...OPENINGS, 'curtain-wall', 'column', 'beam', 'object', 'other'];
+
+/** The kinds that a built-in property applies to; a property that is not here applies to all. */
+const APPLIES = new Map<string, readonly Kind[]>([
+  ['host_layer', OPENINGS],
+  ['renovation', KINDS.filter((k) => k !== 'zone')],
+  ['build_up', BUILT_UP],
+  ['thickness', BUILT_UP],
+  ['width', WIDE],
+  ['height', [...WIDE, 'wall', 'railing']],
+]);
+
+/** The built-in properties that hold a number of mm. */
+export const SIZES: readonly string[] = ['width', 'height', 'thickness'];
+
 /** A text as spellings are compared: without regard to capitals and blanks; accents count, however they are typed. */
 export const fold = (s: string): string => s.normalize('NFC').toLowerCase().replace(/\s+/gu, '');
 
@@ -27,4 +45,69 @@ export function spelled(p: Property | undefined, text: string): { text: string; 
   const wanted = fold(text);
   for (const [value, others] of p.values) if ([value, ...others].some((s) => fold(s) === wanted)) return { text: value, known: true };
   return { text, known: false };
+}
+
+/** Whether the text is the pattern, both folded; `*` stands for any characters, but `*` alone asks for a text. */
+export function matchesText(pattern: string, text: string): boolean {
+  const t = fold(text);
+  const [first = '', ...rest] = fold(pattern).split('*');
+  const last = rest.pop();
+  if (last === undefined) return t === first;
+  if (!t || t.length < first.length + last.length || !t.startsWith(first) || !t.endsWith(last)) return false;
+  // no regex: a name may hold any character, and each piece is taken where it stands first
+  let at = first.length;
+  for (const piece of rest) {
+    const found = t.indexOf(piece, at);
+    if (found < 0) return false;
+    at = found + piece.length;
+  }
+  return at <= t.length - last.length;
+}
+
+/** The number of a text as a model writes it: `0,24`, or `35 dB` where the unit is dB. Null where there is none to compare. */
+export function numberIn(text: string, unit: string | null): number | null {
+  const [, digits, after] = /^(-?\d+(?:[.,]\d+)?)\s*(.*)$/su.exec(text.trim()) ?? [];
+  if (digits === undefined || after === undefined) return null;
+  if (after && (unit === null || fold(after) !== fold(unit))) return null;
+  // '1.000' may be one or a thousand
+  if (/^-?[1-9]\d{0,2}\.\d{3}$/.test(digits)) return null;
+  return Number(digits.replace(',', '.'));
+}
+
+export type PropertyValue =
+  /** `text`: the value of the list where the property has one; `known` is false where the list lacks it. */
+  | { state: 'value'; text: string; number: number | null; known: boolean }
+  | { state: 'empty' }
+  | { state: 'unreadable' }
+  /** The property does not apply to the element. */
+  | { state: 'none' };
+
+const value = (text: string, number: number | null = null, known = true): PropertyValue => ({ state: 'value', text, number, known });
+
+const applies = (e: ModelElement, property: string): boolean => !e.notApplicable.has(property) && (APPLIES.get(property)?.includes(e.kind) ?? true);
+
+/** The value of a property that `file` declares: in the spelling of its list, with the number where it is one. */
+function declared(p: Property | undefined, raw: string | number | boolean): PropertyValue {
+  const text = String(raw);
+  if (p?.empty.some((e) => fold(e) === fold(text))) return { state: 'empty' };
+  const s = spelled(p, text);
+  if (p?.values) return value(s.text, null, s.known);
+  const number = typeof raw === 'number' ? raw : typeof raw === 'string' ? numberIn(raw, p?.unit ?? null) : null;
+  return value(text, number);
+}
+
+/** What the element holds for the property. `material` belongs to a layer and is not asked here. */
+export function valueOf(file: Elements, e: ModelElement, property: string): PropertyValue {
+  if (property === 'kind') return value(e.kind);
+  if (property === 'model') return e.model ? value(e.model) : { state: 'empty' };
+  if (!applies(e, property)) return { state: 'none' };
+  const raw = e.values.get(property);
+  if (raw === undefined) return { state: 'unreadable' };
+  if (raw === null || (typeof raw === 'string' && !fold(raw))) return { state: 'empty' };
+  if (SIZES.includes(property) && typeof raw === 'number') {
+    const mm = Math.round(raw * 10) / 10;
+    return value(String(mm), mm);
+  }
+  // a built-in text is as the model writes it
+  return BUILT_IN.includes(property) ? value(String(raw)) : declared(file.properties.get(property), raw);
 }
