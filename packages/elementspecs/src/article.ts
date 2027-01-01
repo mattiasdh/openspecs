@@ -60,7 +60,7 @@ const OPS = new Map<string, '=' | '<=' | '>='>([
 const optionsOf = (c: Definition) => (c.type === 'fill' ? [] : c.model.options);
 
 function answerIn(c: Definition | null): Answer {
-  if (!c) return { kind: 'unclear', reason: 'cannot be read' };
+  if (!c) return { kind: 'unclear', reason: 'the definition in the article cannot be read' };
   const options = optionsOf(c);
   const offered = options.map((o) => o.label);
   const open: Answer = { kind: 'open', offered };

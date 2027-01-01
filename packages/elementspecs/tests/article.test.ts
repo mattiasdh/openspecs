@@ -270,7 +270,7 @@ describe('answerOf, what cannot be read as one answer', () => {
     expect(answer('{prop#p1: x | value=  | unit=mm}', 'p1')).toEqual({ kind: 'open', offered: [] });
   });
   it('says that a construct cannot be read, and null only for an id that is not there', () => {
-    const broken = { kind: 'unclear', reason: 'cannot be read' };
+    const broken = { kind: 'unclear', reason: 'the definition in the article cannot be read' };
     expect(answer('{choice#c1: cork}', 'c1')).toEqual(broken);
     expect(answer('{fill#f1}', 'f1')).toEqual(broken);
     expect(answer(':::optional#x1 drop\n\n{fill#f1}\n\n:::\n', 'f1')).toEqual({ kind: 'open', offered: [] });

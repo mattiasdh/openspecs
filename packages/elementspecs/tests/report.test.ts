@@ -40,7 +40,7 @@ const posts = (c: Comparison, ids: readonly string[]) =>
   Object.fromEntries(ids.map((id) => [id, c.posts.get(id)!.map((p) => [p.letter, p.label, count(p.reached.map((r) => r.element))])]));
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(25));
+  it('are there', () => expect(CASES.length).toBe(26));
   it.each(CASES)('%s', (name) => {
     const file = parseElements(read(name, '_elements.yaml'));
     const articles = articlesOf(name);
@@ -188,6 +188,39 @@ describe('compareModel', () => {
     expect(reports).toEqual([{
       kind: 'not-comparable', article: 'demo:x', construct: 'c1', property: 'fire', elements: refs('1'), reason: "has the op '~', which is not read",
     }]);
+  });
+
+  it('reports apart what cannot be compared, with its elements, and compares the others', () => {
+    const atLeast = article('x', text('{prop#c1: rf | op=>= | value=35 | unit=dB}'));
+    const rated = (...given: string[]) => run(`links:\n${link('k', CHECK.replace('fire', 'finish'))}`, given.map((finish, i) => door(String(i + 1), { finish })), [atLeast]);
+    const about = { article: 'demo:x', construct: 'c1', property: 'finish' };
+    const apart = (value: string, ...ids: string[]) =>
+      ({ kind: 'not-comparable', ...about, elements: refs(...ids), reason: `the article says '35' and the model '${value}': one is a number, the other is not` });
+    // without a unit of the property the numbers of the model are in none: one reason, one report
+    const { reports } = rated('30', 'ca. 35', '31', 'ca. 35', 'about');
+    expect(of(reports, 'not-comparable')).toEqual([
+      { kind: 'not-comparable', ...about, elements: refs('1', '3'), reason: 'the article is in dB and the model in no unit' },
+      apart('ca. 35', '2', '4'),
+      apart('about', '5'),
+    ]);
+    expect(of(reports, 'values-differ')).toEqual([]);
+    // nothing is left to compare: that is no report of its own
+    expect(of(rated('about', '').reports, 'not-comparable')).toEqual([apart('about', '1')]);
+  });
+
+  it('reports several values within a limit where one of them cannot be compared with it', () => {
+    const atMost = article('x', text('{prop#c1: rf | op=<= | value=40 | unit=dB}'));
+    const { reports } = run(`links:\n${link('k', CHECK.replace('fire', 'finish'))}`, [door('1', { finish: '30 mm' }), door('2', { finish: 'about' })], [atMost]);
+    expect(reports.map((r) => r.kind)).toEqual(['several-values', 'not-comparable', 'not-comparable']);
+  });
+
+  it('says nothing to be lacking in the model beside a value that cannot be compared', () => {
+    const both = article('x', text('{choice#c1 multi sel=o1,o2: o1=930 mm | o2=830 mm}'));
+    const { reports } = run(`links:\n${link('k', CHECK.replace('fire', 'finish'))}`, [door('1', { finish: '1.000' }), door('2', { finish: 'wide' })], [both]);
+    expect(of(reports, 'values-differ')).toEqual([
+      { kind: 'values-differ', article: 'demo:x', construct: 'c1', property: 'finish', inArticle: [], inModel: ['wide'], elements: refs('2') },
+    ]);
+    expect(of(reports, 'not-comparable').map((r) => r.elements)).toEqual([refs('1')]);
   });
 
   it('counts twice only a zone and another element on one storey of one model', () => {

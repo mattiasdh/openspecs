@@ -196,7 +196,7 @@ describe('wordReport', () => {
       'demo:1 c1, link doors, door_fire: « EI₁ 30 », « EI₁ 60 » (W1, W2)'],
     'counted-twice': [{ article: 'demo:1', model: 'nq', storey: '00', elements: of('a', 'b') }, 'demo:1, model nq, storey 00: W1, W2'],
     'decision-open': [{ ...article, inModel: ['EI₁ 30'], elements: of('a') }, 'demo:1 c1, door_fire: the model has « EI₁ 30 »'],
-    'not-comparable': [{ ...article, reason: 'the model gives no value to compare', elements: of('a') }, 'demo:1 c1, door_fire: the model gives no value to compare'],
+    'not-comparable': [{ ...article, reason: 'the model gives no value to compare', elements: of('a') }, 'demo:1 c1, door_fire: the model gives no value to compare (W1)'],
   };
 
   it.each(Object.entries(CASES))('%s', (kind, [report, text]) => {

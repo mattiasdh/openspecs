@@ -383,7 +383,8 @@ The values are those of every element that the links checking this id reach, tak
 - **Codes** are compared as texts: the values of a list, a text with a superscript and a text of `empty`.
 - **Empty values** count where the article offers an option that is one of the texts of `empty`; elsewhere an element without value is left out.
 - **Unknown values** are left out: they have their own report. Where a value of the model cannot be read, or an element is undecided, an option or a value with `=` is not said to be lacking in the model.
-- The comparison is **not made** where every value is unreadable or unknown, which `not-readable` or `unknown-value` says. A pair is also not comparable where the property does not apply, no value is left to compare, texts that differ stand under `<=` or `>=`, the operator is unknown, or the id stands twice in the article with different answers.
+- The comparison is **not made** where every value is unreadable or unknown, which `not-readable` or `unknown-value` says. A pair as a whole is not comparable where the property does not apply, no value is left to compare, the operator is unknown, the definition in the article cannot be read, or the id stands twice in the article with different answers.
+- **A value that cannot be compared**, such as a text beside a number, a number in another unit or a text that differs under `<=` or `>=`, does not hide the others. Each different value of the model is first compared on its own. Those that cannot be are reported as `not-comparable` with their elements, one report for each reason. The others are compared as usual, and an option or a value with `=` is then not said to be lacking in the model.
 
 ### 10.2 The reports
 
@@ -402,13 +403,13 @@ A report is data: a program words it. It is no error in a text.
 | `several-values` | a `check` property that is not in `split` holds more than one value within one link, no value counting as one. Not where the values all satisfy the `<=` or `>=` of the article | link and property | `link`, `article`, `construct`, `property`, `inModel`, `elements` |
 | `counted-twice` | one article gets a zone and an element that is no zone on the same storey of one model, or where neither has a storey that can be read | article, model and storey | `article`, `model`, `storey`, `elements` |
 | `decision-open` | the article has no answer yet; the values of the model are a proposal | article, id and property | `article`, `construct`, `property`, `inModel`, `elements` |
-| `not-comparable` | the two sides cannot be compared | article, id and property | `article`, `construct`, `property`, `reason`, `elements` |
+| `not-comparable` | the two sides, or some values of the model, cannot be compared | article, id, property and reason | `article`, `construct`, `property`, `reason`, `elements` |
 
 The reports stand in this order, and within a kind in the order of the outline, of the file and of the list. Each has the field `kind`, and those of its row. `id` is left out for zones and where there is no Element ID, `material`, `model` and `storey` where there is none.
 
 - `limit`: the place of the limit in the file, counted from 0.
 - `construct`: the id in the article.
-- `elements`: each element as `guid`, with `model` when the file has several models. In `values-differ`, those that hold a value of `inModel`, or all that were compared when that is empty.
+- `elements`: each element as `guid`, with `model` when the file has several models. In `values-differ`, those that hold a value of `inModel`, or all that were compared when that is empty. In `not-comparable`, those with a value that cannot be compared, or all where the pair as a whole cannot.
 - `inArticle`: what the article selects, or its value with `=`, that no element has; nothing when a value cannot be read. With `<=` or `>=`, the limit with its sign, also then.
 - `inModel`: in `values-differ`, the values of the model that do not agree. In `several-values`, all its values, `''` for none. In `decision-open`, the values that the list of the property knows, an empty one only as the option that says "no value".
 
@@ -507,7 +508,7 @@ The format of the list does not carry quantities: a later version adds them.
 | `E-ELEM` | error | the file is not well formed: a wrong kind of value, a key given twice, an unknown property, a spelling under two values, a condition that could never match | the file is not read |
 | `E-ELEM-FORMAT` | error | no `spec_format`, or another major version | the file is not read |
 | `E-ELEM-ARTICLE` | error | a link names an article that is not in the project, once for each link and article | the rest is read and compared |
-| `E-ELEM-CHECK` | error | `check` names an id that is no choice, fill or property of the article that can be read | that pair is not compared |
+| `E-ELEM-CHECK` | error | `check` names an id that the article has no choice, fill or property with; a construct without its closing brace is none | that pair is not compared. A definition that is there and cannot be read gives `not-comparable` instead |
 
 The messages name the place in the file. None of these codes makes an article or a project less than *ready*. In a mother specification they are given as in a project.
 

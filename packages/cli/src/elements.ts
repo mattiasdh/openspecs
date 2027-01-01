@@ -125,7 +125,7 @@ function parts(r: Report, name: Name, heading: Heading): [about: (string | undef
     case 'several-values': return [[article, link, r.property], `${values(r.inModel ?? [])} (${named})`];
     case 'counted-twice': return [[article, r.model && `model ${r.model}`, r.storey && `storey ${r.storey}`], named];
     case 'decision-open': return [[article, r.property], r.inModel?.length ? `the model has ${values(r.inModel)}` : 'the model gives no value'];
-    case 'not-comparable': return [[article, r.property], r.reason];
+    case 'not-comparable': return [[article, r.property], `${r.reason} (${named})`];
   }
 }
 

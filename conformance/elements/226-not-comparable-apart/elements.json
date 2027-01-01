@@ -1,0 +1,37 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "D1",
+      "kind": "door",
+      "values": {
+        "id": "32_Pi_01",
+        "rw": 30
+      }
+    },
+    {
+      "guid": "D2",
+      "kind": "door",
+      "values": {
+        "id": "32_Pi_01",
+        "rw": "ca. 35"
+      }
+    },
+    {
+      "guid": "D3",
+      "kind": "door",
+      "values": {
+        "id": "32_Pi_01",
+        "rw": 30
+      }
+    },
+    {
+      "guid": "D4",
+      "kind": "door",
+      "values": {
+        "id": "32_Pi_01",
+        "rw": 40
+      }
+    }
+  ]
+}

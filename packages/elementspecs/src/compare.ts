@@ -66,36 +66,62 @@ const held = (ctx: Linked, links: readonly Link[], property: string): Held[] => 
 
 const checking = (ctx: Linked, article: string): Link[] => ctx.links.filter((l) => l.check.size && l.articles.includes(article));
 
-/** The elements whose value is one of those that the comparison names: each different value is compared on its own. */
-function holding(file: Elements, property: string, answer: Answer, values: readonly Held[], named: readonly string[]): ModelElement[] {
-  const wanted = new Set(named.map(fold));
-  const known = new Map<string, boolean>();
-  const holds = (value: PropertyValue): boolean => entry(known, JSON.stringify(value), () => {
-    const one = compareAnswer(answer, propertyOf(file, property), unitOf(file, property), [value]);
-    return 'agrees' in one && !one.agrees && one.inModel.some((v) => wanted.has(fold(v)));
-  });
-  return values.filter((h) => holds(h.value)).map((h) => h.element);
+/** Each different value compared on its own, once. */
+function onItsOwn(file: Elements, property: string, answer: Answer): (value: PropertyValue) => Verdict {
+  const known = new Map<string, Verdict>();
+  return (value) => entry(known, JSON.stringify(value), () => compareAnswer(answer, propertyOf(file, property), unitOf(file, property), [value]));
 }
 
-/** One property of one choice, with the values of all links that check it together; null where there is nothing to say. */
-function comparison(ctx: Linked, doc: Doc, construct: string, property: string, links: readonly Link[]): Omit<Checked, 'article' | 'construct' | 'property'> | null {
+/** The elements whose value is one of those that the comparison names. */
+function holding(one: (value: PropertyValue) => Verdict, values: readonly Held[], named: readonly string[]): ModelElement[] {
+  const wanted = new Set(named.map(fold));
+  const holds = (v: Verdict): boolean => 'agrees' in v && !v.agrees && v.inModel.some((m) => wanted.has(fold(m)));
+  return values.filter((h) => holds(one(h.value))).map((h) => h.element);
+}
+
+/**
+ * The values that cannot be compared with the answer, by reason, and the others. An answer that cannot be read is no
+ * matter of a value.
+ */
+function setApart(one: (value: PropertyValue) => Verdict, answer: Answer, values: readonly Held[]): { apart: Map<string, ModelElement[]>; rest: Held[] } {
+  const apart = new Map<string, ModelElement[]>();
+  const rest = values.filter((h) => {
+    // without a value of its own there is nothing to compare, which is no reason
+    if (answer.kind === 'unclear' || h.value.state !== 'value' || !h.value.known) return true;
+    const verdict = one(h.value);
+    if (!('notComparable' in verdict)) return true;
+    entry(apart, verdict.notComparable, () => []).push(h.element);
+    return false;
+  });
+  return { apart, rest };
+}
+
+type Found = Omit<Checked, 'article' | 'construct' | 'property'>;
+
+/** One property of one choice, with the values of all links that check it together; none where there is nothing to say. */
+function comparison(ctx: Linked, doc: Doc, construct: string, property: string, links: readonly Link[]): Found[] {
   const all = held(ctx, links, property);
   const answer = answerOf(doc, construct);
-  if (!all.length || !answer) return null;
+  if (!all.length || !answer) return [];
   const limit = answer.kind === 'value' && answer.op !== '=';
   const applies = all.filter((h) => h.value.state !== 'none');
   if (!applies.length) {
-    return { limit, elements: all.map((h) => h.element), verdict: { notComparable: 'the property does not apply to these elements' } };
+    return [{ limit, elements: all.map((h) => h.element), verdict: { notComparable: 'the property does not apply to these elements' } }];
   }
   // without a value to hold against it, `not-readable` or `unknown-value` says what is wrong
-  if (!applies.some(({ value }) => value.state === 'empty' || (value.state === 'value' && value.known))) return null;
-  // what may stand on an element that a link could not be decided for is not said to be missing
-  const unsure = [...new Set(links.flatMap((l) => ctx.undecided.get(l) ?? []))].map((): PropertyValue => ({ state: 'unreadable' }));
-  const verdict = compareAnswer(answer, propertyOf(ctx.file, property), unitOf(ctx.file, property), [...applies.map((h) => h.value), ...unsure]);
+  if (!applies.some(({ value }) => value.state === 'empty' || (value.state === 'value' && value.known))) return [];
+  const one = onItsOwn(ctx.file, property, answer);
+  const { apart, rest } = setApart(one, answer, applies);
+  const notCompared = [...apart].map(([reason, elements]): Found => ({ limit, elements, verdict: { notComparable: reason } }));
+  // what may stand on an element that a link could not be decided for, or has a value set apart, is not said to be missing
+  const unsure = apart.size || links.some((l) => ctx.undecided.get(l)?.length) ? [{ state: 'unreadable' } as const] : [];
+  const verdict = compareAnswer(answer, propertyOf(ctx.file, property), unitOf(ctx.file, property), [...rest.map((h) => h.value), ...unsure]);
+  // of what is left, only that it has no value to compare can be said, which the reports above say better
+  if (apart.size && 'notComparable' in verdict) return notCompared;
   const elements = 'agrees' in verdict && !verdict.agrees && verdict.inModel.length
-    ? holding(ctx.file, property, answer, applies, verdict.inModel)
-    : applies.map((h) => h.element);
-  return { limit, elements, verdict };
+    ? holding(one, rest, verdict.inModel)
+    : rest.map((h) => h.element);
+  return [{ limit, elements, verdict }, ...notCompared];
 }
 
 /** By article in the order of the outline, then by what is checked in the order of the file. */
@@ -107,10 +133,8 @@ export function compare(ctx: Linked): Checked[] {
     for (const link of checking(ctx, id)) {
       for (const [property, construct] of link.check) entry(checked, JSON.stringify([construct, property]), () => ({ construct, property, links: [] })).links.push(link);
     }
-    return [...checked.values()].flatMap(({ construct, property, links }) => {
-      const found = comparison(ctx, doc, construct, property, links);
-      return found ? [{ article: id, construct, property, ...found }] : [];
-    });
+    return [...checked.values()].flatMap(({ construct, property, links }) =>
+      comparison(ctx, doc, construct, property, links).map((found) => ({ article: id, construct, property, ...found })));
   });
 }
 
@@ -122,12 +146,14 @@ export const valuesDiffer = ({ file, compared }: Comparing): Report[] => compare
 
 /** By rule: a `check` property that does not divide the article, and holds more than one value. */
 export function severalValues(ctx: Comparing): Report[] {
-  // within a limit, values may differ; none at all is another matter
-  const within = new Set(ctx.compared.filter((c) => c.limit && 'agrees' in c.verdict && c.verdict.agrees).map((c) => JSON.stringify([c.article, c.construct, c.property])));
+  // within a limit, values may differ; none at all is another matter, and so is one that cannot be compared with it
+  const pair = (article: string, construct: string, property: string): string => JSON.stringify([article, construct, property]);
+  const within = new Set(ctx.compared.filter((c) => c.limit && 'agrees' in c.verdict && c.verdict.agrees).map((c) => pair(c.article, c.construct, c.property)));
+  for (const c of ctx.compared) if ('notComparable' in c.verdict) within.delete(pair(c.article, c.construct, c.property));
   return ctx.articles.flatMap(({ id }) => checking(ctx, id).flatMap((link) => [...link.check].flatMap(([property, construct]): Report[] => {
     if (link.split.includes(property)) return [];
     const applies = held(ctx, [link], property).filter((h) => h.value.state !== 'none');
-    if (within.has(JSON.stringify([id, construct, property])) && !applies.some((h) => h.value.state === 'empty')) return [];
+    if (within.has(pair(id, construct, property)) && !applies.some((h) => h.value.state === 'empty')) return [];
     const inModel = differentValues(propertyOf(ctx.file, property), unitOf(ctx.file, property), applies.map((h) => h.value));
     if (inModel.length < 2) return [];
     return [{ kind: 'several-values', link: link.key, ...about(ctx.file, { article: id, construct, property, elements: applies.map((h) => h.element) }), inModel }];
