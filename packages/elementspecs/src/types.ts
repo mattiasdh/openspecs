@@ -11,13 +11,13 @@ import type { Elements } from './file.ts';
 import type { ModelElement } from './list.ts';
 import type { SubPost } from './posts.ts';
 import { named, type Comparison } from './report.ts';
-import { fold, KINDS, type Kind } from './values.ts';
+import { fold, KINDS, rounded, type Kind } from './values.ts';
 
 /** An article of an element or a layer. `supplement`: only links that are supplements lead to it. */
 export interface Described {
   article: string;
   supplement: boolean;
-  /** The sub-posts in which the elements stand, in their order; those without a letter are left out. */
+  /** The sub-posts in which the elements stand, in their order; the one without a letter holds what is not divided. */
   posts: readonly SubPost[];
 }
 
@@ -49,7 +49,7 @@ function describedBy(given: readonly Given[]): Described[] {
   for (const { article, post, supplement } of given) {
     const d = entry(out, article, () => ({ article, supplement: true, posts: [] }));
     d.supplement &&= supplement;
-    if (post.letter !== null && !d.posts.includes(post)) d.posts.push(post);
+    if (!d.posts.includes(post)) d.posts.push(post);
   }
   return [...out.values()];
 }
@@ -61,7 +61,7 @@ function makeUpOf(e: ModelElement, given: readonly Given[], undecided: boolean, 
   const layers = given.length === whole.length ? null : e.parts!.map(({ material, thickness }, i): Layer => {
     const articles = describedBy(given.filter((g) => g.parts?.includes(i)));
     const state = articles.some((a) => !a.supplement) ? 'described' : left.includes(i) ? 'open' : byLayer ? 'undecided' : null;
-    return { material: material?.normalize('NFC') || null, thickness, articles, state };
+    return { material: material?.normalize('NFC') || null, thickness: thickness === null ? null : rounded(thickness), articles, state };
   });
   return { elements: [e], articles: describedBy(whole), layers, state: main ? 'described' : undecided ? 'undecided' : 'open' };
 }

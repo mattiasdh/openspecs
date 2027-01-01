@@ -4,7 +4,7 @@ This introduction is intended for architects, specification writers, BIM coordin
 
 ## Summary
 
-ElementSpecs is an optional extension of OpenSpecs for element-based specification. It adds the building element to a specification ordered by work section: each article remains in its own chapter, and a separate list records which elements it describes. The specification can then be consulted by article and by element, and compared with the building model.
+ElementSpecs is an optional extension of OpenSpecs for element-based specification. It adds the building element to a specification ordered by work section: each article remains in its own chapter, and a separate file, the element file, records which elements it describes. The specification can then be consulted by article and by element, and compared with the building model.
 
 ## Work sections and elements
 
@@ -20,7 +20,7 @@ ElementSpecs combines both orders without duplicating text. The work sections ho
 ## Principles
 
 - **Each article occurs once.** An element refers to one or more articles, and an article may describe several elements.
-- **Differences become sub-posts.** Doors that differ only in dimensions or fire resistance are sub-posts of a single article.
+- **Differences become sub-posts.** Doors that differ only in dimensions or fire resistance can be listed as sub-posts of a single article.
 - **The codes remain separate.** The element keeps its own code, for example an SfB code, and the article its own number.
 - **The project decides.** The program reports findings. It does not modify the model or the specification.
 
@@ -37,7 +37,7 @@ A school has two types of new external wall. Both consist of facing brick, insul
 | Concrete block, 140 mm | 1.1.2 Load-bearing blockwork | 1.1.2 Load-bearing blockwork |
 | Plaster, 15 mm | **no article** | **no article** |
 
-**View by article.** The same information is shown from the other side, for instance as a basis for the bill of quantities:
+**View by article.** The same information is shown from the other side, with the number of elements that each article covers:
 
 | Article | Elements |
 |---|---|
@@ -50,35 +50,35 @@ A school has two types of new external wall. Both consist of facing brick, insul
 - The plaster is modelled but not specified.
 - Two walls are modelled with mineral wool, whereas the article prescribes wood fibre only.
 
-## Content of the list
+## Content of the element file
 
-The list is a text file in the project folder, `_elements.yaml`. It contains:
+The element file is a text file in the project folder, `_elements.yaml`. It contains:
 
 | Part | Content | Example |
 |---|---|---|
 | Properties | the characteristics that distinguish elements, where the model holds them, and the spellings in use | the fire resistance of a door; `EI30` in the model stands for EI₁ 30 |
 | Limits | the parts of the model that fall outside the specification | existing walls that are retained; working layers |
-| Links | the article or articles for each type of element, or for one of its layers | the insulation layer of external walls: *Cavity wall insulation* |
+| Links | the article or articles for each type of element, or for one of its layers; where required, the properties that divide the article into sub-posts, and the options of the article to be compared with the model | the insulation layer of external walls: *Cavity wall insulation*, divided and compared by type of insulation |
 | Articles without an element | the articles that no model shows | site installation |
 
 An article may also supplement another. Access control, for example, is added to a door that has an article of its own. A door with access control only is reported as having no article.
 
 ## Use in a project
 
-1. The office maintains a list with its usual properties, limits and links alongside its standard specification. A project starts from a copy, which is made by hand for the time being.
-2. The BIM coordinator adapts the list to the structure of the project model.
+1. The office maintains an element file with its usual properties, limits and links alongside its standard specification. A project starts from a copy, which is made by hand for the time being.
+2. The BIM coordinator adapts the file to the structure of the project model.
 3. The specification writer selects the articles and completes their options, as in any OpenSpecs project.
-4. Both review the findings and correct the model, the specification or the list.
+4. Both review the findings and correct the model, the specification or the element file.
 
 ## Limitations
 
 - ElementSpecs does not replace the work sections, and it does not affect pricing or the division into lots.
-- It compares the model with the specification, but does not assess whether either meets the applicable requirements. An error that occurs in both is not detected.
+- It compares the model with the specification, on the points that the element file names, but does not assess whether either meets the applicable requirements. An error that occurs in both is not detected.
 - A value that cannot be read from the model is reported as such. It is not treated as the absence of a requirement.
 - Elements are counted. Areas, lengths and volumes are not yet calculated.
 
 ## Status
 
-ElementSpecs is a draft, version 0.1. Both views and the comparison are available on the command line, for a list of model elements in the format described in [ElementSpecs](elementspecs.md). A program that extracts this list from an Archicad, Revit or IFC model does not exist yet, and the rules have not been tested on a building project.
+ElementSpecs is a draft, version 0.1. Both views and the comparison are available on the command line, for model elements exported to a data file, as described in [ElementSpecs](elementspecs.md). A program that makes this export from an Archicad, Revit or IFC model does not exist yet, and the rules have not been tested on a building project.
 
 An example project is available in [`examples`](../examples/README.md).

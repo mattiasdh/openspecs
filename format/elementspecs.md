@@ -375,8 +375,8 @@ wall 21_Me_01: 8 elements
   3  Plaster, 15 mm       no article
 ```
 
-- A **type of element** is a kind with an Element ID; the zones are one type. What a limit takes out is in no type. The types are ordered by Element ID, by character code, so that the elements of one class stand together; then come the elements without an Element ID, and then the zones.
-- Elements of one type are shown together when the same articles describe them and, where layers are shown, these are the same in material and thickness, in the same order. Where that is not so, the type is shown in parts, in the order of the list. Sub-posts make no difference: a part names all those in which its elements stand.
+- A **type of element** is a kind with an Element ID; the zones are one type. What a limit takes out is in no type. The types are ordered by Element ID, by character code, so that the elements of one class stand together; then come the elements without an Element ID, and then the zones. Kinds with the same Element ID, or without one, follow the order of section 3.1.
+- Elements of one type are shown together when they have the same articles, supplements apart from others, and the same is said of them (without article, not decided); where layers are shown, these also agree in material and thickness, in the same order, each with the same articles and the same said of it. Where that is not so, the type is shown in parts, in the order of the list. Sub-posts make no difference: a part names all those in which its elements stand, and whether some are not divided.
 - The articles of the element as a whole come first, in the order of the outline. Its layers are shown where a link takes at least one of them, in the order of the list of elements, each with its own articles.
 - An article that only supplements lead to is marked as one.
 - An element, or a layer, is **without article** as in rules 9 and 10 of chapter 8. It is **not decided** where no article describes it and an undecided link, or for an element an undecided limit, leaves that open. Of a layer nothing is said where the element as a whole has an article, or none that is no supplement.

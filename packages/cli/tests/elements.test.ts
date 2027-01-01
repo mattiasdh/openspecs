@@ -91,6 +91,14 @@ zone: 2 elements
     expect(stdout).toContain('\n       2  no material, 15 mm        no article\nwall 21_Me-03: 1 element\n       no article\n       + 2.1.1  example:1  ');
   });
 
+  it('names what is not divided beside a sub-post', () => {
+    withList();
+    edit('ex/_elements.yaml', 'links:\n', 'links:\n- key: first\n  group: g\n  article: example:1\n  elements:\n    kind: zone\n    id: 0.01\n  split:\n  - id\n');
+    edit('ex/_elements.yaml', '- key: paint\n', '- key: paint\n  group: g\n');
+    const { stdout } = run('elements', 'ex', 'elements.json', '--by-element');
+    expect(stdout).toContain('zone: 2 elements\n       2.1.1  example:1  Peinture des parois intérieures [A, not divided]\n');
+  });
+
   it('refuses --by-element without a list', () => {
     example();
     expect(run('elements', 'ex', '--by-element')).toEqual({ status: 2, stdout: '', stderr: 'error: --by-element needs a list of model elements\n' });

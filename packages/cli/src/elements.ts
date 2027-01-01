@@ -186,8 +186,8 @@ function postLines(articles: readonly Read[], { posts }: Comparison, heading: He
 
 /** An article as one of an element: `+` where it comes on top, and behind it the sub-posts. */
 function describedLine({ article, supplement, posts }: Described, heading: Heading): string {
-  const only = posts.length === 1 ? posts[0]! : null;
-  const where = only ? [only.letter, only.label].filter(Boolean).join(' ') : posts.map((p) => p.letter).join(', ');
+  const one = posts.length === 1;
+  const where = one && !posts[0]!.letter ? '' : posts.map(({ letter, label }) => (letter ? `${letter}${one ? ` ${label}` : ''}` : 'not divided')).join(', ');
   return `${supplement ? '+ ' : ''}${heading(article)}${where ? ` [${where}]` : ''}`;
 }
 

@@ -53,6 +53,19 @@ describe('elementTypes', () => {
     expect(type!.makeUps[0]!.layers!.map((l) => l.articles.map((a) => a.posts.map((p) => p.label)))).toEqual([[['100 mm']], [['50 mm']]]);
   });
 
+  it('names what is not divided beside a sub-post', () => {
+    const two = link('k', 'x', '  group: g\n  split:\n  - width\n').replace('kind: wall', 'kind: door\n    layer: a') + link('l', 'x', '  group: g\n').replace('kind: wall', 'kind: door');
+    const door = (guid: string, layer: string) => ({ guid, kind: 'door', values: { id: 'd', layer, width: 930 } });
+    const [type] = view(two, [door('1', 'b'), door('2', 'a')]);
+    expect(type!.makeUps.map((m) => m.articles[0]!.posts.map((p) => p.letter))).toEqual([['A', null]]);
+  });
+
+  it('rounds a thickness as the sub-posts do', () => {
+    const parts = (thickness: number) => [{ material: 'brick', thickness }];
+    const [type] = view(link('k', 'x', PART), [wall('1', parts(100.00000001)), wall('2', parts(100))]);
+    expect(type!.makeUps.map((m) => m.layers![0]!.thickness)).toEqual([100]);
+  });
+
   it('takes two spellings of a material for one', () => {
     const [type] = view(link('k', 'x', PART), [wall('1', [{ material: 'Brick' }]), wall('2', [{ material: 'brick' }])]);
     expect(type!.makeUps.map((m) => m.elements.length)).toEqual([2]);
