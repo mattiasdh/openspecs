@@ -1,6 +1,6 @@
 # ElementSpecs
 
-An optional extension of [OpenSpecs](openspecs-1.0.md): which article of a specification describes which elements of a building model.
+An optional extension of [OpenSpecs](openspecs-1.0.md): which article of a specification describes which elements of a building model. The [introduction](elementspecs-introduction.md) explains it without technical detail.
 
 By Mattias D'Hooghe. Version 0.1, a draft within the beta of OpenSpecs, 1 January 2027. Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); the grammar and the examples also under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/), as in section 16 of the format.
 
