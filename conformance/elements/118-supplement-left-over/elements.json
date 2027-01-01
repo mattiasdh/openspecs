@@ -1,0 +1,8 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {"guid": "D1", "kind": "door", "values": {"door_material": "metal", "access": "badge"}},
+    {"guid": "D2", "kind": "door", "values": {"door_material": "wood", "access": "badge"}},
+    {"guid": "D3", "kind": "door", "values": {"door_material": "metal"}}
+  ]
+}

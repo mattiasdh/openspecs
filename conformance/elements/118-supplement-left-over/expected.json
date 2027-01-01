@@ -1,0 +1,8 @@
+{
+  "reached": {
+    "door-wood": ["D2"],
+    "door-access": ["D1", "D2"]
+  },
+  "undecided": ["D3 access"],
+  "alone": ["D1", "D3"]
+}

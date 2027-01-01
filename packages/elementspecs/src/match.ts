@@ -22,9 +22,9 @@ export interface Match {
   noValue: readonly { element: ModelElement; property: string }[];
   /** A value that the list lacks, where a condition of a link could use it: no other condition is no. Each pair once. */
   unknown: readonly { element: ModelElement; property: string }[];
-  /** Not excluded, no link, and nothing undecided. */
+  /** Not excluded, no link but supplements, and nothing undecided for another link or a limit. */
   alone: readonly ModelElement[];
-  /** The layers that no link takes, of elements that are linked by layer only. */
+  /** The layers that no link takes, of elements that are linked by layer only. Supplements do not count. */
   partsAlone: readonly { element: ModelElement; parts: readonly number[] }[];
 }
 
@@ -152,7 +152,7 @@ interface Found {
   missing: Map<string, Rule>;
   /** The properties with a value that the list lacks and that a rule could use. */
   unknown: Set<string>;
-  /** The layers that an undecided rule may take; 'all' where it may take the whole element. */
+  /** The layers that an undecided rule may take; 'all' where it may take the whole element. Not those of supplements. */
   open: Set<number> | 'all';
 }
 
@@ -166,6 +166,11 @@ function judgeGroup(group: readonly Rule[], e: ModelElement, held: Holds, found:
   let stopped = false;
   const unread = (rule: Rule, properties: readonly string[]): void => {
     for (const property of properties) found.undecided.push({ rule, property });
+  };
+  const mayTake = (rule: Rule, layers: readonly number[] | 'all'): void => {
+    if (rule.link.supplement) return;
+    if (layers === 'all') found.open = 'all';
+    else if (found.open !== 'all') for (const i of layers) found.open.add(i);
   };
   for (const r of group) {
     // what has no build-up has no layer to link, whatever the list holds
@@ -190,14 +195,14 @@ function judgeGroup(group: readonly Rule[], e: ModelElement, held: Holds, found:
       } else {
         // where earlier rules only may have taken layers, what comes after this one is a guess
         unread(r, verdict.unread);
-        found.open = 'all';
+        mayTake(r, 'all');
       }
       stopped = true;
       continue;
     }
     if (e.parts === null) {
       unread(r, [...verdict.unread, 'material']);
-      found.open = 'all';
+      mayTake(r, 'all');
       stopped = true;
       continue;
     }
@@ -209,17 +214,20 @@ function judgeGroup(group: readonly Rule[], e: ModelElement, held: Holds, found:
       reached = true;
     } else {
       unread(r, verdict.unread);
-      const open = found.open;
-      if (open !== 'all') for (const i of free) open.add(i);
+      mayTake(r, free);
     }
   }
   if (reached) return;
   for (const [property, r] of missing) if ((found.missing.get(property)?.at ?? Infinity) > r.at) found.missing.set(property, r);
 }
 
+/** Whether a link reaches the element that describes it. */
+const described = (found: Found): boolean => found.reached.some((r) => !r.rule.link.supplement);
+
 /** The layers that no rule takes; none where a rule takes, or may take, the element as a whole. */
 function layersAlone(e: ModelElement, found: Found): number[] {
-  const { reached, open } = found;
+  const { open } = found;
+  const reached = found.reached.filter((r) => !r.rule.link.supplement);
   if (!reached.length || open === 'all' || reached.some((r) => r.parts === null)) return [];
   const covered = new Set([...open, ...reached.flatMap((r) => r.parts ?? [])]);
   return (e.parts ?? []).flatMap((_, i) => (covered.has(i) ? [] : [i]));
@@ -275,7 +283,7 @@ export function matchElements(file: Elements, elements: readonly ModelElement[],
     for (const { rule: r, property } of found.undecided) byLink[r.at]!.push({ element, property, link: r.link, limit: null });
     for (const [property, r] of found.missing) noValue[r.at]!.push({ element, property });
     for (const property of found.unknown) unknown.push({ element, property });
-    if (!found.reached.length && !found.undecided.length && !unsure.length) alone.push(element);
+    if (!described(found) && found.undecided.every((u) => u.rule.link.supplement) && !unsure.length) alone.push(element);
     const parts = layersAlone(element, found);
     if (parts.length) partsAlone.push({ element, parts });
   }

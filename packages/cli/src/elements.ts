@@ -8,8 +8,8 @@
 // `openspecs elements`: `_elements.yaml` against the project, and against the elements of a model.
 import { join } from 'node:path';
 import {
-  articleDoc, checkElements, compareModel, ElementListError, ElementsError, parseElements, readElementList, valueOf,
-  type Comparison, type ElementRef, type Elements, type ModelElement, type ProjectArticle, type Report,
+  articleDoc, checkElements, compareModel, ElementListError, ElementsError, elementTypes, parseElements, readElementList, valueOf,
+  type Comparison, type Described, type ElementRef, type Elements, type Layer, type MakeUp, type ModelElement, type ProjectArticle, type Report,
 } from 'elementspecs';
 import { textOf } from 'openspecs-core/meta';
 import { ArticleError } from 'openspecs-core/model/blocks';
@@ -184,17 +184,52 @@ function postLines(articles: readonly Read[], { posts }: Comparison, heading: He
   });
 }
 
-function comparisonText(file: Elements, articles: readonly Read[], elements: readonly ModelElement[], found: Comparison, language: string): string {
+/** An article as one of an element: `+` where it comes on top, and behind it the sub-posts. */
+function describedLine({ article, supplement, posts }: Described, heading: Heading): string {
+  const one = posts.length === 1;
+  const where = one && !posts[0]!.letter ? '' : posts.map(({ letter, label }) => (letter ? `${letter}${one ? ` ${label}` : ''}` : 'not divided')).join(', ');
+  return `${supplement ? '+ ' : ''}${heading(article)}${where ? ` [${where}]` : ''}`;
+}
+
+const STATES = { described: [], open: ['no article'], undecided: ['not decided'] } as const;
+
+function makeUpLines({ articles, layers, state }: MakeUp, heading: Heading): string[] {
+  const titles = (layers ?? []).map(({ material, thickness }: Layer, i) =>
+    `${i + 1}  ${material ?? 'no material'}${thickness === null ? '' : `, ${thickness} mm`}`);
+  const width = Math.max(0, ...titles.map((t) => t.length)) + 2;
+  return [
+    ...STATES[state],
+    ...articles.map((d) => describedLine(d, heading)),
+    ...(layers ?? []).flatMap((layer, i) => {
+      const says = [...STATES[layer.state ?? 'described'], ...layer.articles.map((d) => describedLine(d, heading))];
+      return (says.length ? says : ['']).map((line, n) => `${(n ? '' : titles[i]!).padEnd(width)}${line}`.trimEnd());
+    }),
+  ];
+}
+
+/** Each type of element with the articles that describe it, apart where elements of one type are described in different ways. */
+function typeLines(file: Elements, elements: readonly ModelElement[], found: Comparison, heading: Heading): string[] {
+  return elementTypes(file, elements, found).flatMap(({ kind, id, makeUps }) => makeUps.map((m) => {
+    const title = `${[kind, id].filter((t) => t !== undefined).join(' ')}: ${plural(m.elements.length, 'element')}`;
+    return [title, ...makeUpLines(m, heading).map((line) => `       ${line}`)];
+  })).flat();
+}
+
+function comparisonText(
+  file: Elements, articles: readonly Read[], elements: readonly ModelElement[], found: Comparison, language: string, byElement: boolean,
+): string {
   const lettered = [...found.posts.values()].some((list) => list.some((p) => p.letter));
   const head = [headLine(file, elements.length, found, language), ...(lettered ? ['The letters are provisional.'] : [])];
   const name = namer(file, elements);
   const heading = headings(articles);
   const reports = found.reports.map((r) => wordReport(r, name, heading));
-  const blocks = [head, postLines(articles, found, heading), reports, [plural(found.reports.length, 'report')]];
+  const body = byElement ? typeLines(file, elements, found, heading) : postLines(articles, found, heading);
+  const blocks = [head, body, reports, [plural(found.reports.length, 'report')]];
   return blocks.filter((b) => b.length).map((b) => b.map(safe).join('\n')).join('\n\n');
 }
 
-function check(root: string, list: string | undefined): ExitCode {
+function check(root: string, list: string | undefined, byElement: boolean): ExitCode {
+  if (byElement && list === undefined) throw new Refused('--by-element needs a list of model elements');
   const project = loadProject(root);
   const file = readElements(root);
   const elements = list === undefined ? null : readList(list, file);
@@ -207,22 +242,25 @@ function check(root: string, list: string | undefined): ExitCode {
     console.log('');
   }
   const found = compareModel(file, articles, elements, { codes: schemeCodes([root]) });
-  console.log(comparisonText(file, articles, elements, found, project.outline.languages[0] ?? 'fr'));
+  console.log(comparisonText(file, articles, elements, found, project.outline.languages[0] ?? 'fr', byElement));
   return code;
 }
 
 export const elements: Command = {
-  usage: '<project> [<elements.json>]',
+  usage: '<project> [<elements.json> [--by-element]]',
   about: 'check _elements.yaml, and compare a list of model elements with the project',
   help: `Without a list, only _elements.yaml is checked against the project. With one, the program prints
 what is left out, the sub-posts of each article that elements reach, and what model and
 specification do not agree on. Articles are read in their main language. Nothing is written.
 
+  --by-element   print each type of element with the articles that describe it, layer by layer,
+                 instead of each article with its sub-posts. "+" is an article that comes on top.
+
 A report is no error in a text and does not change the exit code: 1 is for E-ELEM-ARTICLE,
 E-ELEM-CHECK and an article that cannot be read. A key that is not read (W-ELEM-KEY) is a warning.`,
-  options: {},
+  options: { 'by-element': { type: 'boolean' } },
   takes: [1, 2],
-  run([root, list]) {
-    return check(root!, list);
+  run([root, list], values) {
+    return check(root!, list, values['by-element'] === true);
   },
 };

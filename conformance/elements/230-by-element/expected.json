@@ -1,0 +1,291 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "element-without-article",
+      "elementKind": "zone",
+      "elements": [
+        {
+          "guid": "Z1"
+        }
+      ]
+    },
+    {
+      "kind": "element-without-article",
+      "elementKind": "door",
+      "id": "32_C",
+      "elements": [
+        {
+          "guid": "D4"
+        }
+      ]
+    },
+    {
+      "kind": "layer-without-article",
+      "material": "Enduit",
+      "elements": [
+        {
+          "guid": "W1"
+        },
+        {
+          "guid": "W2"
+        },
+        {
+          "guid": "W3"
+        },
+        {
+          "guid": "W4"
+        }
+      ]
+    },
+    {
+      "kind": "not-readable",
+      "property": "leaf",
+      "link": "door",
+      "elements": [
+        {
+          "guid": "D5"
+        }
+      ]
+    },
+    {
+      "kind": "not-readable",
+      "property": "access",
+      "link": "insulation",
+      "elements": [
+        {
+          "guid": "W4"
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "kind": "wall",
+      "id": "21_A",
+      "elements": [
+        "W1",
+        "W2"
+      ],
+      "state": "described",
+      "articles": [],
+      "layers": [
+        [
+          "Brique",
+          100,
+          "described",
+          [
+            [
+              "demo:brick",
+              false,
+              [
+                null
+              ]
+            ]
+          ]
+        ],
+        [
+          "Isolant",
+          160,
+          "described",
+          [
+            [
+              "demo:insulation",
+              false,
+              [
+                null
+              ]
+            ]
+          ]
+        ],
+        [
+          "Enduit",
+          15,
+          "open",
+          []
+        ]
+      ]
+    },
+    {
+      "kind": "wall",
+      "id": "21_A",
+      "elements": [
+        "W3"
+      ],
+      "state": "described",
+      "articles": [],
+      "layers": [
+        [
+          "Brique",
+          100,
+          "described",
+          [
+            [
+              "demo:brick",
+              false,
+              [
+                null
+              ]
+            ]
+          ]
+        ],
+        [
+          "Isolant",
+          120,
+          "described",
+          [
+            [
+              "demo:insulation",
+              false,
+              [
+                null
+              ]
+            ]
+          ]
+        ],
+        [
+          "Enduit",
+          15,
+          "open",
+          []
+        ]
+      ]
+    },
+    {
+      "kind": "wall",
+      "id": "21_A",
+      "elements": [
+        "W4"
+      ],
+      "state": "described",
+      "articles": [],
+      "layers": [
+        [
+          "Brique",
+          100,
+          "described",
+          [
+            [
+              "demo:brick",
+              false,
+              [
+                null
+              ]
+            ]
+          ]
+        ],
+        [
+          "Isolant",
+          160,
+          "undecided",
+          []
+        ],
+        [
+          "Enduit",
+          15,
+          "open",
+          []
+        ]
+      ]
+    },
+    {
+      "kind": "door",
+      "id": "32_B",
+      "elements": [
+        "D1",
+        "D2"
+      ],
+      "state": "described",
+      "articles": [
+        [
+          "demo:door",
+          false,
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ],
+      "layers": null
+    },
+    {
+      "kind": "door",
+      "id": "32_B",
+      "elements": [
+        "D3"
+      ],
+      "state": "described",
+      "articles": [
+        [
+          "demo:door",
+          false,
+          [
+            "A"
+          ]
+        ],
+        [
+          "demo:access",
+          true,
+          [
+            null
+          ]
+        ]
+      ],
+      "layers": null
+    },
+    {
+      "kind": "door",
+      "id": "32_C",
+      "elements": [
+        "D4"
+      ],
+      "state": "open",
+      "articles": [
+        [
+          "demo:access",
+          true,
+          [
+            null
+          ]
+        ]
+      ],
+      "layers": null
+    },
+    {
+      "kind": "door",
+      "id": "32_D",
+      "elements": [
+        "D5"
+      ],
+      "state": "undecided",
+      "articles": [],
+      "layers": null
+    },
+    {
+      "kind": "door",
+      "elements": [
+        "D6"
+      ],
+      "state": "described",
+      "articles": [
+        [
+          "demo:door",
+          false,
+          [
+            "A"
+          ]
+        ]
+      ],
+      "layers": null
+    },
+    {
+      "kind": "zone",
+      "elements": [
+        "Z1"
+      ],
+      "state": "open",
+      "articles": [],
+      "layers": null
+    }
+  ]
+}

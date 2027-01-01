@@ -291,7 +291,7 @@ The rules of [ElementSpecs](../format/elementspecs.md). Each case is a folder `<
   - Then, each only where it is not empty: `excluded`, the guids that each limit leaves out, one list per limit;
     `undecided`, `"<guid> <property>"` for a rule or limit that cannot be decided; `noValue`,
     `"<guid> <property>"`; `alone`, the guids without article; `partsAlone`, the layers without article, as in
-    `reached`.
+    `reached`. A link that is a supplement counts for neither (`118`, `119`).
 - `2xx`, checks and reports. Beside the file stand `elements.json` and a small project: `_project.yaml` and the
   articles in `lot-01/`. `expected.json`:
   - `issues`: `W-ELEM-KEY` (`227`), with its `link` where it stands in one, then `E-ELEM-ARTICLE` and `E-ELEM-CHECK`,
@@ -299,6 +299,10 @@ The rules of [ElementSpecs](../format/elementspecs.md). Each case is a folder `<
   - `reports`: every report in order, with the fields of section 10 that it has.
   - `posts`, only in some cases: by article id, its sub-posts as `[letter, label, number of elements]`, with
     `no value` and `not readable` as words of a label.
+  - `types`, only in `230`: the view by element, one entry for each way in which the elements of a type are described:
+    `kind`, `id`, the guids in `elements`, `state`, `articles` as `[article, supplement, letters of its sub-posts]`, `null` for what is not divided, and
+    `layers`, `null` or `[material, thickness, state, articles]`. A state is `described`, `open` or `undecided`, or
+    `null` for a layer of which nothing is said.
 
 ## `notation/`: sub- and superscripts, callouts
 

@@ -44,6 +44,8 @@ export interface Link {
   /** Property to the id of a choice, fill or property in the article. */
   check: ReadonlyMap<string, string>;
   quantity: string | null;
+  /** The article comes on top of the one that describes the element, and does not describe it. */
+  supplement: boolean;
 }
 
 /** A key that the format does not name: where it stands, '' at the top, and the key of its link. */
@@ -72,7 +74,7 @@ const TOP_KEYS: readonly string[] = ['spec_format', 'models', 'properties', 'lim
 const ENTRY_KEYS: readonly (readonly [string, readonly string[]])[] = [
   ['models', ['key', 'title']],
   ['limits', ['exclude', 'reason']],
-  ['links', ['key', 'group', 'article', 'elements', 'part', 'split', 'check', 'quantity']],
+  ['links', ['key', 'group', 'article', 'elements', 'part', 'split', 'check', 'quantity', 'supplement']],
   ['without_model', ['article', 'code']],
 ];
 
@@ -216,6 +218,9 @@ function readLink(r: YamlReader, file: Declared, n: unknown, where: string): Lin
   }));
   const quantity = textAt(r, items.get('quantity'), `${where}.quantity`);
   if (quantity !== null && !(QUANTITIES as readonly string[]).includes(quantity)) r.fail(`${where}.quantity`, `must be one of ${QUANTITIES.join(', ')}`);
+  // `supplement:` with nothing after it is refused: taken as `false`, it would keep an element from being left over
+  const supplement = items.has('supplement') ? r.text(items.get('supplement'), `${where}.supplement`) : 'false';
+  if (supplement !== 'true' && supplement !== 'false') r.fail(`${where}.supplement`, `must be true or false (found ${supplement})`);
   return {
     key,
     group: textAt(r, items.get('group'), `${where}.group`) || null,
@@ -226,15 +231,23 @@ function readLink(r: YamlReader, file: Declared, n: unknown, where: string): Lin
     split,
     check,
     quantity,
+    supplement: supplement === 'true',
   };
 }
 
 function readLinks(r: YamlReader, file: Declared, n: unknown): Link[] {
   const seen = new Set<string>();
+  /** Whether the first link of each group is a supplement. */
+  const groups = new Map<string, boolean>();
   return r.list(n, 'links').map((l, i) => {
     const link = readLink(r, file, l, `links[${i}]`);
     if (seen.has(link.key)) r.fail(`links[${i}].key`, `stands twice: ${link.key}`);
     seen.add(link.key);
+    if (link.group !== null) {
+      // a supplement that takes an element in a group would keep its main article away in silence
+      if ((groups.get(link.group) ?? link.supplement) !== link.supplement) r.fail(`links[${i}].group`, 'holds supplements and other links');
+      groups.set(link.group, link.supplement);
+    }
     return link;
   });
 }

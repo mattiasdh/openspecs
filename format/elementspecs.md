@@ -1,6 +1,6 @@
 # ElementSpecs
 
-An optional extension of [OpenSpecs](openspecs-1.0.md): which article of a specification describes which elements of a building model.
+An optional extension of [OpenSpecs](openspecs-1.0.md): it adds the building element to a specification ordered by work section. Each article stays once, in its chapter, and a separate file says which elements of a building model it describes. The [introduction](elementspecs-introduction.md) explains it without technical detail.
 
 By Mattias D'Hooghe. Version 0.1, a draft within the beta of OpenSpecs, 1 January 2027. Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); the grammar and the examples also under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/), as in section 16 of the format.
 
@@ -72,6 +72,7 @@ links:
     door_fire: c1
 - key: door-access
   article: demo:access
+  supplement: true
   elements:
     kind: door
     access: '*'
@@ -87,7 +88,7 @@ without_model:
 - article: demo:site-installation
 ```
 
-Of the doors with an Element ID `32_Pi*`, each goes to `demo:55-10`, divided by fire rating and width, and what that article selects in `c1` is compared with the ratings. A door with access control also goes to `demo:access`. Of a contour wall only the layers of tile are linked, to `demo:tiles`.
+Of the doors with an Element ID `32_Pi*`, each goes to `demo:55-10`, divided by fire rating and width, and what that article selects in `c1` is compared with the ratings. A door with access control also goes to `demo:access`, which comes on top of the door article. Of a contour wall only the layers of tile are linked, to `demo:tiles`.
 
 | Key | Type | Meaning |
 |---|---|---|
@@ -96,7 +97,7 @@ Of the doors with an Element ID `32_Pi*`, each goes to `demo:55-10`, divided by 
 | `properties` | mapping | the properties that the file declares (chapter 3) |
 | `limits` | list | what is left out (chapter 5) |
 | `defaults` | conditions | conditions of every link that does not name the property itself (chapter 5) |
-| `links` | list | which article describes which elements (chapter 6) |
+| `links` | list | which articles belong to which elements (chapter 6) |
 | `without_model` | list | articles that need no element (chapter 7) |
 
 - A key that this text does not name is passed over, so that a later version or another program may add one. At the top level, and in a model, a limit, a link and an entry of `without_model`, it is passed over with a warning (`W-ELEM-KEY`), since a misspelt `part` or `limits` changes the result. A property may hold any other key, for a program (chapter 3.2).
@@ -248,6 +249,7 @@ With `renovation: new` in `defaults`, a link covers new work only, and a demolit
 | `elements` | conditions; required | the elements |
 | `part` | conditions on `material` | only the layers of the build-up that match are linked |
 | `group` | text | of the links with the same group, only the first that matches counts |
+| `supplement` | `true` or `false` (also when left out; an empty value is refused) | the article comes on top of the article that describes the element, and does not describe it (chapter 8, rules 9 and 10) |
 | `split` | list of properties | what divides the article into sub-posts (chapter 9) |
 | `check` | mapping of property to id | what is compared with a choice, fill or property of the article (chapter 10). Only with one article |
 | `quantity` | `count`, `length`, `area`, `volume`, `perimeter`, `wall_area` or `tile_area` | what is to be counted or measured when it does not follow from the unit. It is checked and not used yet |
@@ -256,7 +258,7 @@ A link is also called a rule, as in the report `rule-without-elements`; this tex
 
 ### 6.1 Groups
 
-Links in one group exclude each other, as for wood and metal doors that have different articles. A link without group always adds its article, as access control does.
+Links in one group exclude each other, as for wood and metal doors that have different articles. A link without group always adds its article, as access control does. Access control is also a **supplement**: its link says `supplement: true`, so that a door with access control and no door article is still reported. The links of one group are all supplements or none (`E-ELEM`), since a supplement that takes an element would keep the main article of its group away without a word.
 
 ```yaml
 links:
@@ -326,8 +328,8 @@ The rules, for one element:
 6. **Layers.** A link with `part` takes those of its matching layers that no earlier link of the group took or holds: these are its free layers. A link with `part` of which no free layer matches is passed over, also when undecided.
 7. **Undecided.** An undecided link without `part` ends the group for the element. An undecided link with `part` holds its free matching layers: later links take only the others. On an element whose layers are not readable, a link with `part` whose conditions are not no is undecided on `material`, and ends the group. A link without `part` that comes after layers which only undecided links hold links nothing and ends the group; it is reported only if it is itself undecided.
 8. **No value.** A link asks for a value when its condition holds a text other than `''` and `'*'`, on a property other than `build_up`. When that property is empty, no other condition is no or undecided, and no link of the group reaches the element, the element is reported as `no-value`, once for each such property. Through `part`, a value is asked only where a free layer matches, or the layers are not readable.
-9. **Left over.** An element that no limit takes out, that no link reaches and that has nothing undecided is without article. It is without article only when no link at all reaches it: an element that only the link of a supplement reaches, such as a metal door with access control but no door article, is not reported.
-10. **Layers left over.** For an element reached only by links with `part`, each layer that no link takes or may take is reported.
+9. **Left over.** An element is without article when no limit takes it out, no link that is no supplement reaches it, and nothing is undecided for such a link or for a limit. An undecided supplement does not count. So a metal door with access control but no door article is reported, although the link for access control reaches it.
+10. **Layers left over.** For an element that links which are no supplement reach only by `part`, each layer that no such link takes or may take is reported. For an element that only supplements reach no layer is listed: rule 9 says whether it is without article.
 
 Nothing definite is said after an undecided link of a group. That link and the later ones of its group are not reported as `rule-without-elements`, their articles not as `article-without-element`, and in the comparison of those links each element in doubt counts as one whose value cannot be read.
 
@@ -362,6 +364,25 @@ The letters are provisional: they follow the values of the list of elements. A l
 
 An article answers with every value that occurs: both `EI₁ 30` and `EI₁ 60` selected in one choice. The format allows several options in `sel`.
 
+### 9.1 The view by element
+
+The sub-posts show a specification from its articles. The same match read from the elements gives the specification **by element**: for each type of element, the articles that describe it.
+
+```text
+wall 21_Me_01: 8 elements
+  1  Brick, 100 mm        demo:facing
+  2  Insulation, 160 mm   demo:insulation   A  wood fibre
+  3  Plaster, 15 mm       no article
+```
+
+- A **type of element** is a kind with an Element ID; the zones are one type. What a limit takes out is in no type. The types are ordered by Element ID, by character code, so that the elements of one class stand together; then come the elements without an Element ID, and then the zones. Kinds with the same Element ID, or without one, follow the order of section 3.1.
+- Elements of one type are shown together when they have the same articles, supplements apart from others, and the same is said of them (without article, not decided); where layers are shown, these also agree in material and thickness, in the same order, each with the same articles and the same said of it. Where that is not so, the type is shown in parts, in the order of the list. Sub-posts make no difference: a part names all those in which its elements stand, and whether some are not divided.
+- The articles of the element as a whole come first, in the order of the outline. Its layers are shown where a link takes at least one of them, in the order of the list of elements, each with its own articles.
+- An article that only supplements lead to is marked as one.
+- An element, or a layer, is **without article** as in rules 9 and 10 of chapter 8. It is **not decided** where no article describes it and an undecided link, or for an element an undecided limit, leaves that open. Of a layer nothing is said where the element as a whole has an article, or none that is no supplement.
+
+The view adds no finding of its own: the reports of chapter 10 are the same in both.
+
 ## 10. Comparing and reports
 
 ### 10.1 What is compared
@@ -393,8 +414,8 @@ A report is data: a program words it. It is no error in a text.
 
 | Kind | When | Gathered by | Fields |
 |---|---|---|---|
-| `element-without-article` | no link reaches the element (chapter 8, rule 9) | kind and Element ID; zones by kind | `elementKind`, `id`, `elements` |
-| `layer-without-article` | a layer of an element linked by layer only that no link takes | material | `material`, `elements` |
+| `element-without-article` | no link reaches the element, supplements aside (chapter 8, rule 9) | kind and Element ID; zones by kind | `elementKind`, `id`, `elements` |
+| `layer-without-article` | a layer of an element linked by layer only that no link takes, supplements aside (chapter 8, rule 10) | material | `material`, `elements` |
 | `article-without-element` | no element reaches the article, and it needs one (chapter 7) | article | `article` |
 | `unknown-value` | a value that the list of a property lacks, where a link could use it: in a condition when no other condition is no, and in `split` or `check` on an element that the link reaches | property and value | `property`, `value`, `elements` |
 | `no-value` | a link asks for a value that is empty (chapter 8, rule 8) | property, kind and Element ID | `property`, `elementKind`, `id`, `elements` |
@@ -506,7 +527,7 @@ The format of the list does not carry quantities: a later version adds them.
 
 | Code | Level | Given for | What follows |
 |---|---|---|---|
-| `E-ELEM` | error | the file is not well formed: a wrong kind of value, a key given twice, an unknown property, a spelling under two values, a condition that could never match | the file is not read |
+| `E-ELEM` | error | the file is not well formed: a wrong kind of value, a key given twice, an unknown property, a spelling under two values, a condition that could never match, a group with supplements and other links | the file is not read |
 | `E-ELEM-FORMAT` | error | no `spec_format`, or another major version | the file is not read |
 | `W-ELEM-KEY` | warning | a key that the format does not name, at the top level or in a model, a limit, a link or an entry of `without_model` | the key is passed over; the file is read |
 | `E-ELEM-ARTICLE` | error | a link names an article that is not in the project, once for each link and article | the rest is read and compared |

@@ -1,0 +1,21 @@
+spec_format: '1.0'
+properties:
+  door_material:
+    values:
+      wood:
+      - Bois
+      metal:
+      - Métal
+  access:
+links:
+- key: door-wood
+  article: demo:door-wood
+  elements:
+    kind: door
+    door_material: wood
+- key: door-access
+  article: demo:access
+  supplement: true
+  elements:
+    kind: door
+    access: '*'

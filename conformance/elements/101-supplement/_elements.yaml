@@ -20,6 +20,7 @@ links:
     door_material: wood
 - key: door-access
   article: demo:door-access
+  supplement: true
   elements:
     id: 32_Pi*
     access: '*'

@@ -114,8 +114,10 @@ function declared(p: Property | undefined, given: string | number | boolean): Pr
 }
 
 /** A size in mm, as it is compared: rounded to 0.1. */
+export const rounded = (mm: number): number => Math.round(mm * 10) / 10;
+
 export function sizeValue(given: number): PropertyValue {
-  const mm = Math.round(given * 10) / 10;
+  const mm = rounded(given);
   return value(String(mm), mm);
 }
 

@@ -1,0 +1,13 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "element-without-article",
+      "elementKind": "door",
+      "id": "32_Pi_01",
+      "elements": [
+        {"guid": "D1"}
+      ]
+    }
+  ]
+}
