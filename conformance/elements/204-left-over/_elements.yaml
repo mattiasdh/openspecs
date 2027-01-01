@@ -1,0 +1,11 @@
+spec_format: '1.0'
+links:
+- key: door
+  article: demo:55-10
+  elements:
+    id: 32_Pi*
+- key: door-removal
+  article: demo:06-10
+  elements:
+    id: 03*
+    renovation: demolish

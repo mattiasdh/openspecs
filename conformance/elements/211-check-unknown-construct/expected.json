@@ -1,0 +1,27 @@
+{
+  "issues": [
+    {
+      "code": "E-ELEM-CHECK",
+      "link": "door",
+      "article": "demo:55-10"
+    }
+  ],
+  "reports": [
+    {
+      "kind": "values-differ",
+      "article": "demo:55-10",
+      "construct": "f1",
+      "property": "width",
+      "inArticle": [
+        "930 mm"
+      ],
+      "inModel": [
+        "1030 mm"
+      ],
+      "elements": [
+        "D1",
+        "D2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "values-differ",
+      "article": "demo:55-10",
+      "construct": "c37",
+      "property": "door_fire",
+      "inArticle": [
+        "EI₁ 90"
+      ],
+      "inModel": [
+        "EI₁ 60"
+      ],
+      "elements": [
+        "D1",
+        "D2"
+      ]
+    }
+  ]
+}

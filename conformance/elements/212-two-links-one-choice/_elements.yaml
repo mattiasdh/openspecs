@@ -1,0 +1,34 @@
+spec_format: '1.0'
+properties:
+  door_fire:
+    values:
+      EI₁ 30:
+      - EI30
+      - EI1 30
+      - EI₁ 30 min
+      EI₁ 60:
+      - EI60
+      - EI1 60
+      - EI₁ 60 min
+      EI₁ 90:
+      - EI90
+      - EI₁ 90 min
+  door_material:
+    values:
+      wood:
+      metal:
+links:
+- key: door-wood
+  article: demo:55-10
+  elements:
+    id: 32_Pi*
+    door_material: wood
+  check:
+    door_fire: c37
+- key: door-metal
+  article: demo:55-10
+  elements:
+    id: 32_Pi*
+    door_material: metal
+  check:
+    door_fire: c37

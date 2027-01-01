@@ -1,0 +1,12 @@
+spec_format: '1.0'
+links:
+- key: gone
+  article: demo:99-10
+  elements:
+    id: 33*
+- key: half
+  article:
+  - demo:55-10
+  - demo:99-20
+  elements:
+    id: 32_Pi*

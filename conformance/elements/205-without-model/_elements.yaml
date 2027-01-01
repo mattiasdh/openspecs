@@ -1,0 +1,4 @@
+spec_format: '1.0'
+without_model:
+- article: demo:00-10
+- code: '00.2*'

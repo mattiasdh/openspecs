@@ -1,0 +1,21 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "several-values",
+      "link": "door",
+      "article": "demo:55-10",
+      "construct": "p1",
+      "property": "width",
+      "inModel": [
+        "930 mm",
+        "1030 mm"
+      ],
+      "elements": [
+        "D1",
+        "D2",
+        "D3"
+      ]
+    }
+  ]
+}

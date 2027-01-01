@@ -1,0 +1,13 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "unknown-value",
+      "property": "door_fire",
+      "value": "EI₂ 30",
+      "elements": [
+        "D2"
+      ]
+    }
+  ]
+}

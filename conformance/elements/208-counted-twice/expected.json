@@ -1,0 +1,15 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "counted-twice",
+      "article": "demo:43-10",
+      "model": "nq",
+      "storey": "00",
+      "elements": [
+        "Z1",
+        "W1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "element-without-article",
+      "id": "99_X",
+      "elements": [
+        "D2",
+        "D4"
+      ]
+    },
+    {
+      "kind": "element-without-article",
+      "id": "98_Y",
+      "elements": [
+        "D3"
+      ]
+    },
+    {
+      "kind": "element-without-article",
+      "elements": [
+        "D5"
+      ]
+    },
+    {
+      "kind": "article-without-element",
+      "article": "demo:06-10"
+    },
+    {
+      "kind": "no-value",
+      "property": "id",
+      "elements": [
+        "D5"
+      ]
+    },
+    {
+      "kind": "rule-without-elements",
+      "link": "door-removal"
+    }
+  ]
+}

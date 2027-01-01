@@ -1,0 +1,41 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "D1",
+      "kind": "door",
+      "values": {
+        "id": "32_Pi_01"
+      }
+    },
+    {
+      "guid": "D2",
+      "kind": "door",
+      "values": {
+        "id": "99_X"
+      }
+    },
+    {
+      "guid": "D3",
+      "kind": "door",
+      "values": {
+        "id": "98_Y"
+      }
+    },
+    {
+      "guid": "D4",
+      "kind": "door",
+      "values": {
+        "id": "99_X"
+      }
+    },
+    {
+      "guid": "D5",
+      "kind": "door",
+      "values": {
+        "id": null,
+        "renovation": "new"
+      }
+    }
+  ]
+}

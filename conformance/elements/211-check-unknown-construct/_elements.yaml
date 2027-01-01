@@ -1,0 +1,23 @@
+spec_format: '1.0'
+properties:
+  door_fire:
+    values:
+      EI₁ 30:
+      - EI30
+      - EI1 30
+      - EI₁ 30 min
+      EI₁ 60:
+      - EI60
+      - EI1 60
+      - EI₁ 60 min
+      EI₁ 90:
+      - EI90
+      - EI₁ 90 min
+links:
+- key: door
+  article: demo:55-10
+  elements:
+    id: 32_Pi*
+  check:
+    door_fire: c9
+    width: f1

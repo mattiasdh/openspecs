@@ -1,0 +1,20 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "decision-open",
+      "article": "demo:55-10",
+      "construct": "c37",
+      "property": "door_fire",
+      "inModel": [
+        "EI₁ 30",
+        "EI₁ 60"
+      ],
+      "elements": [
+        "D1",
+        "D2",
+        "D3"
+      ]
+    }
+  ]
+}

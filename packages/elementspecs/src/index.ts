@@ -14,3 +14,5 @@ export { answerOf, articleDoc, compareAnswer, type Answer, type Verdict } from '
 export { matchElements, type Match, type Reach } from './match.ts';
 export { BUILT_IN, fold, KINDS, matchesText, numberIn, spelled, valueOf, type Kind, type PropertyValue } from './values.ts';
 export { letterAt, subPosts, WORDS, type PostWords, type SubPost } from './posts.ts';
+export { checkElements, type ElementIssue, type ProjectArticle } from './checks.ts';
+export { compareModel, type Comparison, type Report, type ReportKind } from './report.ts';
