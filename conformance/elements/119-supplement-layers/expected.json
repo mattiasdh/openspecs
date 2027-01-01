@@ -1,0 +1,9 @@
+{
+  "reached": {
+    "tiles": ["W1#0"],
+    "waterproofing": ["W1#1", "W2#1"],
+    "acoustics": ["W1", "W2"]
+  },
+  "alone": ["W2"],
+  "partsAlone": ["W1#1"]
+}

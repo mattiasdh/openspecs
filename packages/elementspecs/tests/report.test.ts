@@ -40,7 +40,7 @@ const posts = (c: Comparison, ids: readonly string[]) =>
   Object.fromEntries(ids.map((id) => [id, c.posts.get(id)!.map((p) => [p.letter, p.label, count(p.reached.map((r) => r.element))])]));
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(28));
+  it('are there', () => expect(CASES.length).toBe(29));
   it.each(CASES)('%s', (name) => {
     const file = parseElements(read(name, '_elements.yaml'));
     const articles = articlesOf(name);

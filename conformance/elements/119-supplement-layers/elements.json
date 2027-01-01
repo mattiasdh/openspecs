@@ -1,0 +1,7 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {"guid": "W1", "kind": "wall", "values": {"id": "42_01"}, "parts": [{"material": "Tile", "thickness": 10}, {"material": "Glue", "thickness": 3}]},
+    {"guid": "W2", "kind": "wall", "values": {"id": "23_01"}, "parts": [{"material": "Tile", "thickness": 10}, {"material": "Glue", "thickness": 3}]}
+  ]
+}

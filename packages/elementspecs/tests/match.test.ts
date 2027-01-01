@@ -33,7 +33,7 @@ function shape(m: Match): Record<string, unknown> {
 }
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(17));
+  it('are there', () => expect(CASES.length).toBe(19));
   it.each(CASES)('%s', (name) => {
     const file = parseElements(read(name, '_elements.yaml'));
     const { articles, ...expected } = JSON.parse(read(name, 'expected.json')) as { articles?: string[] };
@@ -166,6 +166,19 @@ describe('what is undecided', () => {
   it('names the material of layers that are not readable along with what else is not', () => {
     const rules = `links:\n${part('a', 'access: badge', 'Tile*')}`;
     expect(shape(match(rules, { guid: 'w', kind: 'wall', values: {} }))).toEqual({ reached: {}, undecided: ['w access', 'w material'] });
+  });
+});
+
+describe('a supplement', () => {
+  const MAYBE = '  supplement: true\n';
+  it('that is undecided keeps no layer from being left over', () => {
+    const rules = `links:\n${part('a', 'kind: wall', 'Tile*')}${link('b', 'access: badge', MAYBE)}${part('c', 'finish: paint', "'*'", 'h')}  supplement: true\n`;
+    const m = match(rules, wall('w', {}, 'Tile', 'Glue'));
+    expect(shape(m)).toEqual({ reached: { a: ['w#0'] }, undecided: ['w access', 'w finish'], partsAlone: ['w#1'] });
+  });
+  it('on layers that are not readable does not keep an element out of `alone`', () => {
+    const rules = `links:\n${part('a', 'kind: wall', 'Tile*')}  supplement: true\n`;
+    expect(shape(match(rules, { guid: 'w', kind: 'wall', values: {} }))).toEqual({ reached: {}, undecided: ['w material'], alone: ['w'] });
   });
 });
 

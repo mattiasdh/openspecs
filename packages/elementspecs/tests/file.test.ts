@@ -32,7 +32,7 @@ const ONE_LINK = `${HEAD}links:\n- key: door\n  article: demo:55-10\n  elements:
 const withExclude = (value: string): string => `${HEAD}properties:\n  access:\nlimits:\n- exclude:\n    access: ${value}\n`;
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(28));
+  it('are there', () => expect(CASES.length).toBe(30));
   it.each(CASES)('%s', (name) => expect(outcome(read(name, '_elements.yaml'))).toEqual(JSON.parse(read(name, 'expected.json'))));
 });
 
@@ -60,6 +60,11 @@ describe('what is read', () => {
     expect([...f.limits[0]!.exclude]).toEqual([['storey', ['01']], ['id', ['03*']], ['layer', ['no', '1.10']]]);
   });
   it('reads a file of Windows', () => expect(parseElements("\uFEFFspec_format: '1.0'\r\nlinks:\r\n").links).toEqual([]));
+  it('takes a link for no supplement unless it says so', () => {
+    const supplement = (line: string): boolean => parseElements(ONE_LINK + line).links[0]!.supplement;
+    expect([supplement(''), supplement('  supplement: false\n'), supplement('  supplement: true\n')]).toEqual([false, false, true]);
+    expect(parseElements(`${ONE_LINK}  supplement: true\n`).unread).toEqual([]);
+  });
   it('gives one article as a list', () => expect(parseElements(ONE_LINK).links[0]!.articles).toEqual(['demo:55-10']));
   it('tells "no value" from "left out"', () => {
     expect(parseElements(withExclude("''")).limits[0]!.exclude.get('access')).toEqual(['']);
@@ -145,6 +150,7 @@ describe('what is refused', () => {
     ['links[0].article[0]', 'links:\n- key: a\n  article:\n  -\n'],
     ['links[0].split[0]', 'links:\n- key: a\n  article: demo:1\n  elements:\n    kind: wall\n  split:\n  - material\n'],
     ['links[0].check.colour', 'links:\n- key: a\n  article: demo:1\n  elements:\n    kind: wall\n  check:\n    colour: c1\n'],
+    ['links[0].supplement', 'links:\n- key: a\n  article: demo:1\n  elements:\n    kind: wall\n  supplement:\n'],
     ['models[0].key', 'models:\n- title: Annex\n'],
     ['properties.a.ifc', 'properties:\n  a:\n    ifc:\n    - Demo.A\n'],
     ['without_model[0]', 'without_model:\n- note: nothing\n'],

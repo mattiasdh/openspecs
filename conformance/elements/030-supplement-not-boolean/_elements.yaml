@@ -1,0 +1,7 @@
+spec_format: '1.0'
+links:
+- key: door-access
+  article: demo:access
+  supplement: yes
+  elements:
+    kind: door

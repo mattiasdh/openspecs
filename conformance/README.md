@@ -291,7 +291,7 @@ The rules of [ElementSpecs](../format/elementspecs.md). Each case is a folder `<
   - Then, each only where it is not empty: `excluded`, the guids that each limit leaves out, one list per limit;
     `undecided`, `"<guid> <property>"` for a rule or limit that cannot be decided; `noValue`,
     `"<guid> <property>"`; `alone`, the guids without article; `partsAlone`, the layers without article, as in
-    `reached`.
+    `reached`. A link that is a supplement counts for neither (`118`, `119`).
 - `2xx`, checks and reports. Beside the file stand `elements.json` and a small project: `_project.yaml` and the
   articles in `lot-01/`. `expected.json`:
   - `issues`: `W-ELEM-KEY` (`227`), with its `link` where it stands in one, then `E-ELEM-ARTICLE` and `E-ELEM-CHECK`,

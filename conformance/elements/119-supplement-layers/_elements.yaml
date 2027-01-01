@@ -1,0 +1,21 @@
+spec_format: '1.0'
+links:
+- key: tiles
+  article: demo:tiles
+  elements:
+    kind: wall
+    id: 42_*
+  part:
+    material: Tile*
+- key: waterproofing
+  article: demo:waterproofing
+  supplement: true
+  elements:
+    kind: wall
+  part:
+    material: Glue*
+- key: acoustics
+  article: demo:acoustics
+  supplement: true
+  elements:
+    kind: wall
