@@ -34,6 +34,13 @@ interface Combination {
   reached: Reach[];
 }
 
+const unitOf = (file: Elements, property: string): string | null =>
+  SIZES.includes(property) ? 'mm' : (file.properties.get(property)?.unit ?? null);
+
+/** The number that a value stands for. Without a unit, digits may be a code: '01' is not '1'. */
+const quantity = (file: Elements, property: string, v: PropertyValue): number | null =>
+  v.state === 'value' && unitOf(file, property) ? v.number : null;
+
 /** The reaches by what they hold for the properties of their link's `split`, which are taken in the order of `properties`. */
 function combine(file: Elements, reached: readonly Reach[], properties: readonly string[]): Combination[] {
   const out = new Map<string, Combination>();
@@ -42,8 +49,8 @@ function combine(file: Elements, reached: readonly Reach[], properties: readonly
       const v = valueOf(file, reach.element, p);
       return [p, v.state === 'none' ? ({ state: 'empty' } as const) : v];
     }));
-    // what the rules cannot tell apart is one value: a number however written, a text however spaced
-    const key = JSON.stringify([...values].map(([p, v]) => [p, v.state, v.state === 'value' ? (v.number ?? fold(v.text)) : null]));
+    // one value: a quantity however it is written, and any other text however it is spaced
+    const key = JSON.stringify([...values].map(([p, v]) => [p, v.state, v.state === 'value' ? (quantity(file, p, v) ?? fold(v.text)) : null]));
     const found = out.get(key);
     if (!found) {
       out.set(key, { values, reached: [reach] });
@@ -60,20 +67,23 @@ function combine(file: Elements, reached: readonly Reach[], properties: readonly
 }
 
 /** Where a value stands among those of its property: by list, other text, number, empty, unreadable; last where there is none. */
-function place(file: Elements, property: string, v: PropertyValue | undefined): [number, number | string] {
-  if (!v) return [5, 0];
-  if (v.state !== 'value') return [v.state === 'unreadable' ? 4 : 3, 0];
-  if (v.number !== null) return [2, v.number];
+function place(file: Elements, property: string, v: PropertyValue | undefined): [number, number, string] {
+  if (!v) return [5, 0, ''];
+  if (v.state !== 'value') return [v.state === 'unreadable' ? 4 : 3, 0, ''];
+  const text = v.text.normalize('NFC');
+  // with or without a unit, '2' comes before '10'
+  if (v.number !== null) return [2, v.number, text];
   const listed = [...(file.properties.get(property)?.values?.keys() ?? [])].indexOf(v.text);
-  return listed < 0 ? [1, v.text.normalize('NFC')] : [0, listed];
+  return listed < 0 ? [1, 0, text] : [0, listed, ''];
 }
 
 const order = (file: Elements, properties: readonly string[]) => (a: Combination, b: Combination): number => {
   for (const property of properties) {
-    const [group, x] = place(file, property, a.values.get(property));
-    const [other, y] = place(file, property, b.values.get(property));
+    const [group, x, s] = place(file, property, a.values.get(property));
+    const [other, y, t] = place(file, property, b.values.get(property));
     if (group !== other) return group - other;
     if (x !== y) return x < y ? -1 : 1;
+    if (s !== t) return s < t ? -1 : 1;
   }
   return 0;
 };
@@ -82,9 +92,8 @@ function word(file: Elements, property: string, v: PropertyValue, words: PostWor
   const p = file.properties.get(property);
   if (v.state === 'unreadable') return words.unreadable;
   if (v.state !== 'value') return p?.empty[0] || words.empty;
-  if (v.number === null) return v.text.normalize('NFC');
-  const unit = SIZES.includes(property) ? 'mm' : p?.unit;
-  return unit ? `${v.number} ${unit}` : String(v.number);
+  const number = quantity(file, property, v);
+  return number === null ? v.text.normalize('NFC') : `${number} ${unitOf(file, property)}`;
 }
 
 /** The sub-posts of an article, from all the links that name it. None where no element is reached. */

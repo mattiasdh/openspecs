@@ -126,12 +126,18 @@ describe('subPosts', () => {
     for (const list of [given, [...given].reverse()]) expect(rows(divide(link('a', ['finish']), list))).toEqual([['A', 'Chêne  Clair', 2]]);
   });
 
-  it('orders numbers ascending, each with its unit, and one number as one sub-post', () => {
+  it('orders numbers ascending, each with its unit, and one number with a unit as one sub-post', () => {
     const acoustic = (a: unknown) => door('a', { acoustic: a });
     expect(rows(divide(link('a', ['acoustic']), [acoustic('100 dB'), acoustic(35), acoustic('35 dB'), acoustic('about 30'), acoustic(null)]))).toEqual([
       ['A', 'about 30', 1], ['B', '35 dB', 2], ['C', '100 dB', 1], ['D', 'no value', 1],
     ]);
+  });
+
+  it('takes a number without a unit as its text, so that codes stay apart, and orders it as a number', () => {
     const ratio = (r: unknown) => door('a', { ratio: r });
-    expect(rows(divide(link('a', ['ratio']), [ratio('0,24'), ratio(0.24), ratio(0.1)]))).toEqual([['A', '0.1', 1], ['B', '0.24', 2]]);
+    const given = [ratio('10'), ratio('1.10'), ratio('01'), ratio('2'), ratio('1.1'), ratio(1), ratio('0,24'), ratio(0.24)];
+    for (const list of [given, [...given].reverse()]) {
+      expect(labels(divide(link('a', ['ratio']), list))).toEqual(['0,24', '0.24', '01', '1', '1.1', '1.10', '2', '10']);
+    }
   });
 });
