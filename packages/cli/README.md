@@ -135,6 +135,9 @@ the sub-posts are provisional. Such a line is no error in a text and does not ch
 `E-ELEM-CHECK` and an article that cannot be read give 1. Without `_elements.yaml`, with a file or a list that is not
 read, the command is refused. The other commands do not look at the file.
 
+A report names elements by their Element ID (a zone by its number), else by their guid, with the model where the file
+has several. Control characters from a file never reach the terminal: a line break is printed as a blank, others as U+FFFD.
+
 ## Locks
 
 People who share a folder can hold an article while they work on it: `openspecs lock` writes

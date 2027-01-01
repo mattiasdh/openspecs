@@ -10,7 +10,7 @@ import { cpSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { wordReport } from '../src/elements.ts';
-import { all, at, edit, example, file, run } from './program.ts';
+import { all, at, edit, example, file, read, run } from './program.ts';
 
 const LIST = join(import.meta.dirname, '..', '..', '..', 'examples', 'project-elements.json');
 const MAIN = 'ex/lot-01/demo-26-41.fr.md';
@@ -24,7 +24,7 @@ The letters are provisional.
 2.1.1  example:1  Peinture des parois intérieures
        2 elements
 
-element-without-article   21_Me-03: 1 element
+element-without-article   wall 21_Me-03: 1 element
 values-differ             demo:26-41 c1, insulation: only in the model « de panneaux en laine minérale » (27_To-03)
 
 2 reports
@@ -127,6 +127,44 @@ describe('elements', () => {
     expect(r.stdout).not.toContain('E-ELEM-ARTICLE');
   });
 
+  it('counts what is not divided beside lettered sub-posts', () => {
+    withList();
+    edit('ex/_elements.yaml', 'links:\n', 'links:\n- key: zones-too\n  article: demo:26-41\n  elements:\n    kind: zone\n');
+    expect(compare().stdout).toContain('B  de panneaux en laine minérale: 1 element\n       not divided: 2 elements\n2.1.1');
+  });
+
+  it('gives every name its model where the file has several', () => {
+    withList();
+    edit('ex/_elements.yaml', 'properties:\n', 'models:\n- key: north\n  title: North\n- key: south\n  title: South\nproperties:\n');
+    const list = JSON.parse(read('elements.json')) as { elements: { guid: string; model?: string; values: Record<string, string> }[] };
+    const wall = list.elements.find((e) => e.guid === 'example:roof-2')!;
+    list.elements = [...list.elements.map((e) => ({ ...e, model: 'north' })), { ...wall, model: 'south' }];
+    file('elements.json', JSON.stringify(list));
+    expect(compare().stdout).toContain('only in the model « de panneaux en laine minérale » (27_To-03 [north], 27_To-03 [south])\n');
+  });
+
+  it('lets nothing from a file drive the terminal', () => {
+    withList();
+    edit(MAIN, /title: .*/, 'title: "Iso\\e[2J\\u202Elation\\tentre\u00a0éléments"');
+    edit('elements.json', '"id": "21_Me-03"', '"id": "21\\u001b[31m\\r\\n_\\u2028Me\\u009b"');
+    const r = compare();
+    expect(r.stdout).toContain('demo:26-41  Iso\ufffd[2J\ufffdlation entre\u00a0éléments\n');
+    expect(r.stdout).toContain('wall 21\ufffd[31m  _ Me\ufffd: 1 element\n');
+    edit('ex/_elements.yaml', 'article: example:1', 'article: "example:\\e9"');
+    expect(run('elements', 'ex').stdout).toContain("link 'paint': example:\ufffd9 is not in the project\n");
+  });
+
+  it('lets nothing drive the terminal from a refusal', () => {
+    withList();
+    const twice = '{"guid": "a\\u001b", "kind": "wall"}';
+    file('elements.json', `{"spec_format": "1.0", "elements": [${twice}, ${twice}]}`);
+    expect(compare().stderr).toBe('error: elements.json: element list: elements[1].guid stands twice in one model: a\ufffd\n');
+    file('elements.json', '{"a": \u001b}');
+    const { stderr } = compare();
+    expect(stderr).toMatch(/^error: elements\.json: element list: not valid JSON .*\ufffd/);
+    expect(stderr).not.toContain('\u001b');
+  });
+
   it('leaves the other commands as they are', () => {
     example();
     const outputs = () => [run('quantities', 'ex'), run('outline', 'ex')];
@@ -139,16 +177,18 @@ describe('elements', () => {
 describe('wordReport', () => {
   const ids: Record<string, string> = { a: 'W1', b: 'W2', c: 'W3', d: 'W4', e: 'W5', f: 'W6', g: 'W7', h: 'W1' };
   const name = ({ guid }: { guid: string }): string => ids[guid] ?? guid;
+  const heading = (id: string): string => `2.1.1  ${id}  Peinture`;
+  const word = (report: Report): string => wordReport(report, name, heading);
   const of = (...guids: string[]) => guids.map((guid) => ({ guid }));
   const article = { article: 'demo:1', construct: 'c1', property: 'door_fire' };
 
   const CASES: Record<ReportKind, [Omit<Report, 'kind'>, string]> = {
-    'element-without-article': [{ elementKind: 'wall', id: '21_Me_03', elements: of('a') }, '21_Me_03: 1 element'],
-    'layer-without-article': [{ material: 'Plâtre', elements: of('a', 'b') }, 'Plâtre: 2 elements'],
-    'article-without-element': [{ article: 'demo:1' }, 'demo:1'],
+    'element-without-article': [{ elementKind: 'wall', id: '21_Me_03', elements: of('a') }, 'wall 21_Me_03: 1 element'],
+    'layer-without-article': [{ material: 'Plâtre', elements: of('a', 'b') }, 'Plâtre: 2 elements (W1, W2)'],
+    'article-without-element': [{ article: 'demo:1' }, '2.1.1  demo:1  Peinture'],
     'unknown-value': [{ property: 'door_fire', value: 'EI 42', elements: of('a', 'x') }, 'door_fire « EI 42 »: W1, x'],
-    'no-value': [{ property: 'door_fire', elementKind: 'door', id: '32_Pi', elements: of('a', 'b') }, 'door_fire, 32_Pi: 2 elements'],
-    'not-readable': [{ link: 'doors', property: 'access', elements: of('a', 'h', 'b') }, 'link doors, access: W1, W2'],
+    'no-value': [{ property: 'door_fire', elementKind: 'door', id: '32_Pi', elements: of('a', 'b') }, 'door_fire, door 32_Pi: 2 elements'],
+    'not-readable': [{ link: 'doors', property: 'access', elements: of('a', 'h', 'b') }, 'link doors, access: W1 ×2, W2'],
     'rule-without-elements': [{ link: 'doors' }, 'link doors'],
     'values-differ': [{ ...article, inArticle: ['EI₁ 30'], inModel: ['EI₁ 60', ''], elements: of('a') },
       'demo:1 c1, door_fire: only in the article « EI₁ 30 »; only in the model « EI₁ 60 », no value (W1)'],
@@ -160,18 +200,30 @@ describe('wordReport', () => {
   };
 
   it.each(Object.entries(CASES))('%s', (kind, [report, text]) => {
-    expect(wordReport({ kind: kind as ReportKind, ...report }, name)).toBe(`${kind.padEnd(26)}${text}`);
+    expect(word({ kind: kind as ReportKind, ...report })).toBe(`${kind.padEnd(26)}${text}`);
   });
 
   it('shows five, then how many more', () => {
     const report: Report = { kind: 'not-readable', limit: 1, property: 'layer', elements: of('a', 'b', 'c', 'd', 'e', 'f', 'g') };
-    expect(wordReport(report, name)).toBe(`${'not-readable'.padEnd(26)}limits[1], layer: W1, W2, W3, W4, W5 and 2 more`);
+    expect(word(report)).toBe(`${'not-readable'.padEnd(26)}limits[1], layer: W1, W2, W3, W4, W5 and 2 more elements`);
     const values: Report = { kind: 'several-values', link: 'l', inModel: ['1', '2', '3', '4', '5', '6'], elements: of('a') };
-    expect(wordReport(values, name)).toContain('« 5 » and 1 more (W1)');
+    expect(word(values)).toContain('« 5 » and 1 more (W1)');
   });
 
-  it('says of an element without an id what it is', () => {
-    expect(wordReport({ kind: 'element-without-article', elementKind: 'zone', elements: of('a') }, name)).toBe(`${'element-without-article'.padEnd(26)}zone: 1 element`);
-    expect(wordReport({ kind: 'layer-without-article', elements: of('a') }, name)).toContain('no material: 1 element');
+  it('counts the elements behind the names that are not shown', () => {
+    const report: Report = { kind: 'not-readable', link: 'l', property: 'p', elements: of('a', 'h', 'b', 'c', 'd', 'e', 'f', 'x') };
+    expect(word(report)).toContain('W1 ×2, W2, W3, W4, W5 and 2 more elements');
+    expect(word({ ...report, elements: of('a', 'b', 'c', 'd', 'e', 'f') })).toContain('W5 and 1 more element');
+  });
+
+  it('names the elements where no Element ID says which they are', () => {
+    expect(word({ kind: 'element-without-article', elementKind: 'zone', elements: of('a', 'b') })).toBe(`${'element-without-article'.padEnd(26)}zone: 2 elements (W1, W2)`);
+    expect(word({ kind: 'no-value', property: 'p', elementKind: 'wall', elements: of('x') })).toContain('p, wall: 1 element (x)');
+    expect(word({ kind: 'layer-without-article', elements: of('a') })).toContain('no material: 1 element (W1)');
+  });
+
+  it('names nothing behind what only the article says', () => {
+    const report: Report = { kind: 'values-differ', article: 'demo:1', construct: 'c1', property: 'p', inArticle: ['x'], inModel: [], elements: of('a') };
+    expect(word(report)).toBe(`${'values-differ'.padEnd(26)}demo:1 c1, p: only in the article « x »`);
   });
 });

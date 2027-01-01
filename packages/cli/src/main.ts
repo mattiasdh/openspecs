@@ -10,7 +10,7 @@
 import { parseArgs } from 'node:util';
 import { CellTooLong, OpenMarkError } from 'openspecs-export';
 import { version } from '../package.json';
-import type { Command, Values } from './command.ts';
+import { safe, type Command, type Values } from './command.ts';
 import { compare } from './compare.ts';
 import { copy } from './copy.ts';
 import { docx } from './docx.ts';
@@ -76,6 +76,6 @@ try {
   process.exitCode = await main(process.argv.slice(2));
 } catch (e) {
   if (process.env.OPENSPECS_DEBUG) console.error(e);
-  console.error(`error: ${reason(e)}`);
+  console.error(`error: ${safe(reason(e))}`);
   process.exitCode = 2;
 }
