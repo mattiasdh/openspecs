@@ -3,7 +3,7 @@
 // Which measurement of an article is in use (core/measure.ts); how they read and print:
 // print-conformance.test.ts.
 import { describe, expect, it } from 'vitest';
-import { measureUse } from '../src/measure.ts';
+import { measureUse, printedBlocks } from '../src/measure.ts';
 import { parseDoc } from '../src/model/doc.ts';
 
 describe('the one in use', () => {
@@ -33,5 +33,15 @@ describe('the one in use', () => {
     expect(seen(parts(' default', ''))).toEqual(['m1', true]);
     expect(seen(parts('', ''))).toEqual([null, true]);
     expect(seen(':::optional#x1 drop\n\n- {measure#m1 sel: A}\n\n:::\n\n- {measure#m2: B}\n')).toEqual(['m2', true]);
+  });
+});
+
+describe('the blocks that a project prints', () => {
+  const text = (md: string) => printedBlocks(parseDoc(md)).map((b) => b.raw);
+  it('leaves out the variants that are not taken and the optional parts that are dropped', () => {
+    const variant = (n: number, flag: string) => `:::variant#v${n}${flag}\n\nV${n}.\n\n:::\n\n`;
+    const optional = (n: number, flag: string) => `:::optional#x${n}${flag}\n\nX${n}.\n\n:::\n\n`;
+    const md = `A.\n\n${variant(1, ' default')}${variant(2, ' sel')}${optional(1, ' keep')}${optional(2, ' drop')}${optional(3, '')}`;
+    expect(text(md)).toEqual(['A.', 'V2.', 'X1.', 'X3.']);
   });
 });
