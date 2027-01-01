@@ -19,7 +19,7 @@ describe('the program', () => {
       const help = run(c, '--help');
       expect([help.status, help.stdout.split('\n')[0]]).toEqual([0, expect.stringMatching(`^usage: openspecs ${c} <`)]);
     }
-    expect(run('--version').stdout).toBe('0.1.0\n');
+    expect(run('--version').stdout).toBe('0.2.0\n');
     for (const args of [[], ['nope'], ['toString'], ['outline'], ['outline', 'a', 'b'], ['outline', '--nope', 'a']]) {
       expect(run(...args)).toEqual({ status: 2, stdout: '', stderr: expect.stringMatching(/^error: [^\n]*\n$/) });
     }

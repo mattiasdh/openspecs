@@ -1,0 +1,112 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "example:wall-1",
+      "kind": "wall",
+      "values": {
+        "id": "21_Me-01",
+        "layer": "Murs extérieurs",
+        "renovation": "new",
+        "insulation": "fibres de bois"
+      },
+      "parts": [
+        {
+          "material": "Isolation fibres de bois",
+          "thickness": 160
+        }
+      ]
+    },
+    {
+      "guid": "example:roof-1",
+      "kind": "roof",
+      "values": {
+        "id": "27_To-03",
+        "layer": "Toitures",
+        "renovation": "new",
+        "insulation": "fibres de bois"
+      },
+      "parts": [
+        {
+          "material": "Isolation fibres de bois",
+          "thickness": 160
+        }
+      ]
+    },
+    {
+      "guid": "example:roof-2",
+      "kind": "roof",
+      "values": {
+        "id": "27_To-03",
+        "layer": "Toitures",
+        "renovation": "new",
+        "insulation": "laine minérale"
+      },
+      "parts": [
+        {
+          "material": "Isolation laine minérale",
+          "thickness": 160
+        }
+      ]
+    },
+    {
+      "guid": "example:wall-2",
+      "kind": "wall",
+      "values": {
+        "id": "21_Me-01",
+        "layer": "TR_Esquisse",
+        "renovation": "new",
+        "insulation": "fibres de bois"
+      },
+      "parts": [
+        {
+          "material": "Isolation fibres de bois",
+          "thickness": 160
+        }
+      ]
+    },
+    {
+      "guid": "example:wall-3",
+      "kind": "wall",
+      "values": {
+        "id": "21_Me-01",
+        "layer": "Murs extérieurs",
+        "renovation": "existing",
+        "insulation": "laine minérale"
+      },
+      "parts": [
+        {
+          "material": "Isolation laine minérale",
+          "thickness": 160
+        }
+      ]
+    },
+    {
+      "guid": "example:wall-4",
+      "kind": "wall",
+      "values": {
+        "id": "21_Me-03",
+        "layer": "Murs extérieurs",
+        "renovation": "new"
+      }
+    },
+    {
+      "guid": "example:zone-1",
+      "kind": "zone",
+      "values": {
+        "id": "0.01",
+        "layer": "Zones",
+        "wall_finish": "peinture"
+      }
+    },
+    {
+      "guid": "example:zone-2",
+      "kind": "zone",
+      "values": {
+        "id": "0.02",
+        "layer": "Zones",
+        "wall_finish": "peinture"
+      }
+    }
+  ]
+}

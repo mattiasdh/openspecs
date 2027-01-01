@@ -3,10 +3,11 @@
 | Folder | Content |
 |---|---|
 | [`library/`](library/) | a model article in French (original) and Dutch (translation), with its scheme |
-| [`project/`](project/) | a project in French of two lots: the article completed for it (wood fibre chosen, thickness entered, optional paragraph retained, and the codes of two element types of the BIM model added), an article of the project's own, the outline `_project.yaml` and a quantity file in `quantities/` |
+| [`project/`](project/) | a project in French of two lots: the article completed for it (wood fibre chosen, thickness entered, optional paragraph retained, and the codes of two element types of the BIM model added), an article of the project's own, the outline `_project.yaml`, a quantity file in `quantities/`, and in `_elements.yaml` two rules that say which model elements its articles describe |
+| [`project-elements.json`](project-elements.json) | eight invented model elements to try those rules on |
 
 The clauses were written for this repository and serve to illustrate the notation. They are not a specification for use.
 
 Each folder has its own `_scheme.yaml`, so check them separately, from `packages/import`: `uv run openspecs-import check ../../examples/library --profile be`.
 
-The program `openspecs` (`packages/cli`, built with `npm run build`) can be tried on the project, from `packages/cli`: `node dist/openspecs.mjs outline ../../examples/project`, and likewise `quantities`, `marks`, `docx ... -o specification.docx` and `eprocurement ... -o quantities.xlsx`. `renumber`, `ids`, `resolve` and `lock` may write in the folder: try them on a copy. `copy` takes an article of `library/` into a project, and `compare` sets two versions of it beside the article of the project.
+The program `openspecs` (`packages/cli`, built with `npm run build`) can be tried on the project, from `packages/cli`: `node dist/openspecs.mjs outline ../../examples/project`, and likewise `quantities`, `marks`, `docx ... -o specification.docx` and `eprocurement ... -o quantities.xlsx`, and `elements ../../examples/project ../../examples/project-elements.json`. `renumber`, `ids`, `resolve` and `lock` may write in the folder: try them on a copy. `copy` takes an article of `library/` into a project, and `compare` sets two versions of it beside the article of the project.

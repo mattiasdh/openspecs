@@ -2,8 +2,8 @@
 
 The command line of [OpenSpecs](https://github.com/mattiasdh/openspecs), the Open Construction
 Specifications format. It works on articles and on whole projects: Word and Excel, copying from a
-library, numbering, quantities, comparison with a new edition, review marks and locks. By Mattias
-D'Hooghe, under the Mozilla Public License 2.0 (`LICENSE`).
+library, numbering, quantities, the rules that tie articles to a model, comparison with a new edition,
+review marks and locks. By Mattias D'Hooghe, under the Mozilla Public License 2.0 (`LICENSE`).
 
 The program is one file, `dist/openspecs.mjs`. It holds the libraries of this repository and the neutral
 Word template, and runs with Node 22.12 or later, without `node_modules`.
@@ -20,6 +20,7 @@ The package is not published to a registry, so the program is built from a clone
 cd packages/core && npm ci && npm run build
 cd ../project && npm ci && npm run build
 cd ../export && npm ci && npm run build
+cd ../elementspecs && npm ci && npm run build
 cd ../cli && npm ci && npm run build
 node dist/openspecs.mjs --help
 ```
@@ -34,6 +35,7 @@ Below, `openspecs` stands for `node <path>/openspecs.mjs`.
 | `copy <library article> <project> --lot <key> [--code] [--commit]` | an article of a library, in all its languages, into a lot |
 | `renumber <project>` | the number of each article into its files |
 | `quantities <project>` | the check of the measurements and the quantity files; an article that cannot be read is an error |
+| `elements <project> [<elements.json>]` | `_elements.yaml` checked against the project; with a list of model elements, what model and specification do not agree on |
 | `compare <old base> <new base> <project article> [-o report.md]` | an article against two editions of its base; `-o` writes a new file only. The order of paragraphs is not compared |
 | `marks <article or folder>` | the review marks |
 | `resolve <article or folder> --accept \| --reject [--author]` | accepting or rejecting them |
@@ -49,7 +51,7 @@ format).
 |---|---|
 | 0 | done |
 | 1 | done, but there are errors in the text: an issue of level `error`, an article that cannot be read, or a broken review mark (`marks`) |
-| 2 | refused, and nothing is written: a wrong option, a project file that cannot be read, open review marks, the lock of somebody else |
+| 2 | refused, and nothing is written: a wrong option, a project file or a list of elements that cannot be read, open review marks, the lock of somebody else |
 
 Results are on stdout. A refusal is one line on stderr that starts with `error: `. An issue is a line
 `<level> <code> <file>:<line> <message>`, with `-` for a line that is not known, and after the issues stands
@@ -123,6 +125,16 @@ says what they hold. Of each source the latest file counts, whole. A CSV file wi
 without that line would look complete. Two files that hold lines of one `source`, or a file and a copy of it by its
 name, would count twice: that is the error `E-QTY-SOURCE`, and no Excel file is written.
 
+## Model elements
+
+`openspecs elements` reads `_elements.yaml` of a project, the rules of ElementSpecs that say which article describes
+which model elements, and, when it is given one, a JSON list of the elements of a model
+([`examples/`](../../examples/) has both). It prints what the limits of the file leave out, the sub-posts of each
+article that elements reach, and a line for each thing on which model and specification do not agree. The letters of
+the sub-posts are provisional. Such a line is no error in a text and does not change the exit code; `E-ELEM-ARTICLE`,
+`E-ELEM-CHECK` and an article that cannot be read give 1. Without `_elements.yaml`, with a file or a list that is not
+read, the command is refused. The other commands do not look at the file.
+
 ## Locks
 
 People who share a folder can hold an article while they work on it: `openspecs lock` writes
@@ -142,6 +154,6 @@ A lock is a sign to others, not a barrier: a program has to ask for it.
 
 ## Working on it
 
-Build the three libraries as above. Then, in this folder, run `npm ci` and `npm run check`: types, build,
+Build the four libraries as above. Then, in this folder, run `npm ci` and `npm run check`: types, build,
 tests on the built file in a folder without `node_modules`, and the packed package installed and
 started. `OPENSPECS_DEBUG=1` prints where an error came from.

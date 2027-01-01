@@ -14,6 +14,7 @@ import type { Command, Values } from './command.ts';
 import { compare } from './compare.ts';
 import { copy } from './copy.ts';
 import { docx } from './docx.ts';
+import { elements } from './elements.ts';
 import { eprocurement } from './eprocurement.ts';
 import { Refused } from './files.ts';
 import { ids } from './ids.ts';
@@ -23,7 +24,7 @@ import { outline } from './outline.ts';
 import { quantities } from './quantities.ts';
 import { renumber } from './renumber.ts';
 
-const COMMANDS: Record<string, Command> = { docx, eprocurement, outline, copy, renumber, quantities, compare, marks, resolve, ids, lock, unlock };
+const COMMANDS: Record<string, Command> = { docx, eprocurement, outline, copy, renumber, quantities, elements, compare, marks, resolve, ids, lock, unlock };
 
 const USAGE = `usage: openspecs <command> …
 

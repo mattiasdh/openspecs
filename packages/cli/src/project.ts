@@ -65,8 +65,11 @@ export function loadQuantities(root: string): { lines: QtyLine[]; issues: Issue[
   }
 }
 
+/** An issue of a project, or of another library that reads one. */
+type Printed = Pick<Issue, 'level' | 'message' | 'file'> & { code: string; line?: number };
+
 /** A line for each issue, then their number; 1 when one is an error. */
-export function printIssues(root: string, issues: readonly (Issue & { line?: number })[]): ExitCode {
+export function printIssues(root: string, issues: readonly Printed[]): ExitCode {
   for (const { level, code, file, line, message } of issues) console.log(`${level} ${code} ${file ? join(root, file) : root}:${line ?? '-'} ${message}`);
   const errors = issues.filter((i) => i.level === 'error').length;
   console.log(`${errors} errors, ${issues.length - errors} warnings`);
