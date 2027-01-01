@@ -97,7 +97,7 @@ Of the doors with an Element ID `32_Pi*`, each goes to `demo:55-10`, divided by 
 | `properties` | mapping | the properties that the file declares (chapter 3) |
 | `limits` | list | what is left out (chapter 5) |
 | `defaults` | conditions | conditions of every link that does not name the property itself (chapter 5) |
-| `links` | list | which article describes which elements (chapter 6) |
+| `links` | list | which articles belong to which elements (chapter 6) |
 | `without_model` | list | articles that need no element (chapter 7) |
 
 - A key that this text does not name is passed over, so that a later version or another program may add one. At the top level, and in a model, a limit, a link and an entry of `without_model`, it is passed over with a warning (`W-ELEM-KEY`), since a misspelt `part` or `limits` changes the result. A property may hold any other key, for a program (chapter 3.2).
@@ -249,7 +249,7 @@ With `renovation: new` in `defaults`, a link covers new work only, and a demolit
 | `elements` | conditions; required | the elements |
 | `part` | conditions on `material` | only the layers of the build-up that match are linked |
 | `group` | text | of the links with the same group, only the first that matches counts |
-| `supplement` | `true` or `false` (also when left out) | the article comes on top of the article that describes the element, and does not describe it (chapter 8, rules 9 and 10) |
+| `supplement` | `true` or `false` (also when left out; an empty value is refused) | the article comes on top of the article that describes the element, and does not describe it (chapter 8, rules 9 and 10) |
 | `split` | list of properties | what divides the article into sub-posts (chapter 9) |
 | `check` | mapping of property to id | what is compared with a choice, fill or property of the article (chapter 10). Only with one article |
 | `quantity` | `count`, `length`, `area`, `volume`, `perimeter`, `wall_area` or `tile_area` | what is to be counted or measured when it does not follow from the unit. It is checked and not used yet |
@@ -329,7 +329,7 @@ The rules, for one element:
 7. **Undecided.** An undecided link without `part` ends the group for the element. An undecided link with `part` holds its free matching layers: later links take only the others. On an element whose layers are not readable, a link with `part` whose conditions are not no is undecided on `material`, and ends the group. A link without `part` that comes after layers which only undecided links hold links nothing and ends the group; it is reported only if it is itself undecided.
 8. **No value.** A link asks for a value when its condition holds a text other than `''` and `'*'`, on a property other than `build_up`. When that property is empty, no other condition is no or undecided, and no link of the group reaches the element, the element is reported as `no-value`, once for each such property. Through `part`, a value is asked only where a free layer matches, or the layers are not readable.
 9. **Left over.** An element is without article when no limit takes it out, no link that is no supplement reaches it, and nothing is undecided for such a link or for a limit. An undecided supplement does not count. So a metal door with access control but no door article is reported, although the link for access control reaches it.
-10. **Layers left over.** For an element that links which are no supplement reach only by `part`, each layer that none of them takes or may take is reported. An element that only supplements reach is without article (rule 9), and its layers are not listed.
+10. **Layers left over.** For an element that links which are no supplement reach only by `part`, each layer that no such link takes or may take is reported. For an element that only supplements reach no layer is listed: rule 9 says whether it is without article.
 
 Nothing definite is said after an undecided link of a group. That link and the later ones of its group are not reported as `rule-without-elements`, their articles not as `article-without-element`, and in the comparison of those links each element in doubt counts as one whose value cannot be read.
 
