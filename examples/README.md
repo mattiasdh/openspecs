@@ -3,7 +3,7 @@
 | Folder | Content |
 |---|---|
 | [`library/`](library/) | a model article in French (original) and Dutch (translation), with its scheme |
-| [`project/`](project/) | a project in French of two lots: the article completed for it (wood fibre chosen, thickness entered, optional paragraph retained, and the codes of two element types of the BIM model added), an article of the project's own, the outline `_project.yaml`, a quantity file in `quantities/`, and in `_elements.yaml` two rules that say which model elements its articles describe |
+| [`project/`](project/) | a project in French of two lots: the article completed for it (wood fibre chosen, thickness entered, optional paragraph retained), an article of the project's own, the outline `_project.yaml`, a quantity file in `quantities/`, and in `_elements.yaml` two rules that say which model elements its articles describe. That is no matter for the front matter of an article: see the optional extension [ElementSpecs](../format/elementspecs.md) |
 | [`project-elements.json`](project-elements.json) | eight invented model elements to try those rules on |
 
 The clauses were written for this repository and serve to illustrate the notation. They are not a specification for use.

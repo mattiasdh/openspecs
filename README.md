@@ -16,7 +16,7 @@ OpenSpecs provides a common, open format for the whole life of a specification, 
 
 - **Traceable:** the model text, the decisions taken by the project and the data derived from them stay together in one file, which can be compared under version control.
 - **Multilingual:** the language versions of an article share one identifier and the same decisions.
-- **Ready for BIM:** articles carry the classification and type codes used in the building model, so that elements, quantities and clauses can be linked.
+- **Ready for BIM:** articles carry the classification codes used in the building model, and the optional extension [ElementSpecs](format/elementspecs.md) says which article describes which model elements.
 - **Machine-readable:** choices, performance requirements, test standards and measurement rules are data that other software can read and check.
 - **Exchangeable:** offices, clients and publishers can exchange complete libraries and projects, independently of a software vendor.
 - **Durable:** the files are plain text and remain readable without dedicated software.
@@ -25,7 +25,7 @@ OpenSpecs provides a common, open format for the whole life of a specification, 
 
 - **Markdown-based.** The format extends [GitHub Flavored Markdown](https://github.github.com/gfm/) and [Obsidian Flavored Markdown](https://obsidian.md/help/obsidian-flavored-markdown). Any text editor can open and edit it.
 - **Rooted in Belgian practice, applicable elsewhere.** The format was developed on the Flemish [Bouwtechnisch Bestek Woningbouw](https://www.vlaanderen.be/sociaal-woonbeleid/sociale-woningen/realiseren-of-renoveren-van-sociale-woonprojecten/woningbouw/ontwerp-en-bestek/bouwtechnisch-bestek-woningbouw/bouwtechnisch-bestek-2025-teksten) (BBW 2025) and the Walloon [Cahier des Charges Type Bâtiments](https://batiments.wallonie.be) (CCTB 01.13, with edition 01.14 expected in early 2027). Rubrics, units, contract types and classification systems are defined in a profile, separate from the format, so that other countries and offices can supply their own.
-- **Many-to-many links with building elements.** An article can carry several element codes, and a code can apply to several articles. The Belgian profile supports [SfB](https://ketenstandaard.nl/sfb-facts/geschiedenis-en-beheer-van-de-sfb-standaard/), the joint classification for the Netherlands and Belgium that Ketenstandaard, Buildwise and digiGO are developing as the successor to NL-SfB, with attention to digitalisation, the energy transition, circularity, maintenance and cross-border cooperation. OpenSpecs is prepared for SfB 1.0, whose release is upcoming. A library or project can declare further systems in its `_scheme.yaml`, for example to refer, by code, to cost data in EcoQuaestor, to the environmental assessment of an element in [TOTEM](https://www.totem-building.be), or to the element types of a BIM model. Separate descriptions of building elements are a possible later extension.
+- **Many-to-many links with building elements.** An article can carry several element codes, and a code can apply to several articles. The Belgian profile supports [SfB](https://ketenstandaard.nl/sfb-facts/geschiedenis-en-beheer-van-de-sfb-standaard/), the joint classification for the Netherlands and Belgium that Ketenstandaard, Buildwise and digiGO are developing as the successor to NL-SfB, with attention to digitalisation, the energy transition, circularity, maintenance and cross-border cooperation. OpenSpecs is prepared for SfB 1.0, whose release is upcoming. A library or project can declare further systems in its `_scheme.yaml`, for example to refer, by code, to cost data in EcoQuaestor or to the environmental assessment of an element in [TOTEM](https://www.totem-building.be). Which model elements an article describes is said apart, in `_elements.yaml` of [ElementSpecs](format/elementspecs.md).
 - **Prepared for SPEC.** Buildwise is developing [SPEC](https://www.buildwise.be/nl/onderzoek-innovatie/onderzoeksprojecten/spec-specificatiesysteem-van-de-toekomst/), a new specification system for Belgium. Its data format has not been published at the time of this release. Compatibility is an objective of OpenSpecs and will be assessed once it is.
 - **One package.** A complete library is distributed as a single `.spec` file: a compressed package with a manifest and checksums, defined as part of the format.
 
@@ -45,7 +45,7 @@ The insulation consists of {choice#c1 sel=o2: o1=mineral wool | o2=wood fibre}, 
 
 Exported, the clause reads: *The insulation consists of wood fibre, with a thickness of 160 mm.*
 
-The notation also covers variants and optional paragraphs, properties with their test standard, normative references, measurements and review marks. The [`examples`](examples/) folder contains a complete article in French and Dutch, and a small project that uses it, with its outline and quantities.
+The notation also covers variants and optional paragraphs, properties with their test standard, normative references, measurements and review marks. The YAML files are written in block style. The [`examples`](examples/) folder contains a complete article in French and Dutch, and a small project that uses it, with its outline and quantities.
 
 ## Contents
 
@@ -54,13 +54,15 @@ This repository contains the format description, test cases, reference libraries
 | Component | Location | Technology |
 |---|---|---|
 | Format description 1.0 (beta) | [`format/`](format/openspecs-1.0.md) | |
+| ElementSpecs 0.1 (draft), an optional extension: which article describes which model elements | [`format/`](format/elementspecs.md) | |
 | Conformance test cases | [`conformance/`](conformance/) | JSON, Markdown |
 | Examples | [`examples/`](examples/) | |
 | Core library: reads and writes articles | [`packages/core/`](packages/core/) | TypeScript |
 | Project library: reads, writes and changes the outline of a project | [`packages/project/`](packages/project/) | TypeScript |
+| ElementSpecs library: reads `_elements.yaml` and compares a list of model elements with a project; built after the project library | [`packages/elementspecs/`](packages/elementspecs/) | TypeScript |
 | Import library: BBW (Word) and CCTB (DOCA); also validates articles and creates `.spec` packages | [`packages/import/`](packages/import/) | Python |
 | Export library: Word documents based on an office template, and the bill of quantities of a project as Excel | [`packages/export/`](packages/export/) | TypeScript |
-| Command line, one file for Node: articles and projects to Word and Excel, copying, numbering, quantities, comparison, review marks, locks | [`packages/cli/`](packages/cli/) | TypeScript |
+| Command line, one file for Node: articles and projects to Word and Excel, copying, numbering, quantities, comparison, review marks, locks, model elements | [`packages/cli/`](packages/cli/) | TypeScript |
 | PDF conversion of the exported documents | [`packages/pdf/`](packages/pdf/) | Rust |
 | Obsidian plugin and test vault | [`openspecs-obsidian`](https://github.com/mattiasdh/openspecs-obsidian) | TypeScript |
 
@@ -86,7 +88,7 @@ Cloning this repository requires Git 2.30 or later, because it uses SHA-256 obje
 uv run openspecs-import bbw <zip> <xlsx> <folder> --edition 2025.0
 ```
 
-**Exporting to Word.** After building the libraries (`npm ci && npm run build` in `packages/core`, then in `packages/project` and in `packages/export`), in `packages/cli`:
+**Exporting to Word.** After building the libraries (`npm ci && npm run build` in `packages/core`, then in `packages/project`, in `packages/elementspecs` and in `packages/export`), in `packages/cli`:
 
 ```
 npm ci && npm run build
@@ -95,7 +97,7 @@ node dist/openspecs.mjs docx ../../examples/project -o specification.docx --lang
 
 `dist/openspecs.mjs` is the whole program: it runs from any folder, with Node 22.12 or later. `--help` lists its other commands.
 
-**Developing software.** The [format description](format/openspecs-1.0.md) is normative. The conformance test cases show, for each text, what a program must read, print and report. TypeScript projects can use the core library directly.
+**Developing software.** The [format description](format/openspecs-1.0.md) is normative, and so is [ElementSpecs](format/elementspecs.md) for a program that reads `_elements.yaml`. The conformance test cases show, for each text, what a program must read, print and report. TypeScript projects can use the core library directly.
 
 Changes are recorded in the [changelog](CHANGELOG.md).
 
