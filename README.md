@@ -16,7 +16,7 @@ OpenSpecs provides a common, open format for the whole life of a specification, 
 
 - **Traceable:** the model text, the decisions taken by the project and the data derived from them stay together in one file, which can be compared under version control.
 - **Multilingual:** the language versions of an article share one identifier and the same decisions.
-- **Ready for BIM:** articles carry the classification codes used in the building model, and the optional extension ElementSpecs says which article describes which model elements ([introduction](format/elementspecs-introduction.md), without technical detail).
+- **Ready for BIM:** articles carry the classification codes used in the building model, and the optional extension ElementSpecs adds an element-based reading to a specification ordered by work section, and links it to the model ([introduction](format/elementspecs-introduction.md), without technical detail).
 - **Machine-readable:** choices, performance requirements, test standards and measurement rules are data that other software can read and check.
 - **Exchangeable:** offices, clients and publishers can exchange complete libraries and projects, independently of a software vendor.
 - **Durable:** the files are plain text and remain readable without dedicated software.
@@ -54,7 +54,7 @@ This repository contains the format description, test cases, reference libraries
 | Component | Location | Technology |
 |---|---|---|
 | Format description 1.0 (beta) | [`format/`](format/openspecs-1.0.md) | |
-| ElementSpecs 0.1 (draft), an optional extension: which article describes which model elements | [introduction](format/elementspecs-introduction.md), [`format/`](format/elementspecs.md) | |
+| ElementSpecs 0.1 (draft), an optional extension: specifications by element on top of those by work section, linked to the building model | [introduction](format/elementspecs-introduction.md), [`format/`](format/elementspecs.md) | |
 | Conformance test cases | [`conformance/`](conformance/) | JSON, Markdown |
 | Examples | [`examples/`](examples/) | |
 | Core library: reads and writes articles | [`packages/core/`](packages/core/) | TypeScript |
