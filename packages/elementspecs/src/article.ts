@@ -100,24 +100,26 @@ const withUnit = (number: number, unit: string | null): string => (unit ? `${num
 
 const LENGTHS = new Map([['mm', 1], ['cm', 10], ['m', 1000]]);
 
-/** A number, and the unit that may stand behind it: `93 cm`, `35dB`. */
-const QUANTITY = /^(-?\d+(?:[.,]\d+)?)\s*([\p{L}%°€]\S*)?$/u;
+/** A number, and what may be its unit behind it: `93 cm`, `35dB`. */
+const QUANTITY = /^(-?\d+(?:[.,]\d+)?)(\s*)([\p{L}%°€]\S*)?$/u;
 /** A text that may be a number, as '1.000' is one or a thousand. */
 const MAY_BE_NUMBER = /^-?\d+(?:[.,]\d+)*$/;
 
 /**
- * A text of the article, in the spelling of the list of the property. `unit`: that of the construct, where the
- * text has none of its own. `bare`: a number without any unit is one too.
+ * A text of the article, in the spelling of the list of the property. `unit`: what a number without one of its own is
+ * in; `model`: that of the property. `bare`: a number without any unit is one too.
  */
-function articleTerm(p: Property | null, unit: string | null, raw: string, bare = false): Term {
+function articleTerm(p: Property | null, raw: string, unit: string | null, model: string | null, bare = false): Term {
   const plain = plainValue(raw).normalize('NFC').trim();
   const text = plainValue(spelled(p ?? undefined, plain).text).normalize('NFC');
   // codes are texts: the values of a list, and what has a superscript, which the plain text loses
   const code = p?.values || /<sup[ \t]*>/i.test(raw) || meansEmpty(p ?? undefined, plain);
-  const [, digits, own] = (!code && QUANTITY.exec(plain)) || [];
+  const [, digits, blank, own] = (!code && QUANTITY.exec(plain)) || [];
+  // against the digits, only a length or the unit that is asked for is a unit: '930x2115' and '3M' are texts
+  const isUnit = own === undefined || !!blank || LENGTHS.has(own) || own === unit || own === model;
   const beside = own ?? unit;
   // a number of the article is written with a decimal point (format 1.0, section 6.6): '1.125' is no thousand there
-  const number = digits !== undefined && (beside !== null || bare) ? Number(digits.replace(',', '.')) : null;
+  const number = digits !== undefined && isUnit && (beside !== null || bare) ? Number(digits.replace(',', '.')) : null;
   return { text, number, unit: beside, shown: number === null ? text : withUnit(number, beside) };
 }
 
@@ -125,7 +127,7 @@ function articleTerm(p: Property | null, unit: string | null, raw: string, bare 
 function modelTerms(a: Answer, p: Property | null, unit: string | null, values: readonly PropertyValue[]): Term[] {
   const none = a.kind === 'options' || a.kind === 'open' ? a.offered.find((label) => meansEmpty(p ?? undefined, plainValue(label))) : undefined;
   return values.flatMap((v) => {
-    if (v.state === 'empty') return none === undefined ? [] : [{ ...articleTerm(p, null, none), empty: true }];
+    if (v.state === 'empty') return none === undefined ? [] : [{ ...articleTerm(p, none, null, unit), empty: true }];
     // a value that the list lacks has its own report
     if (v.state !== 'value' || !v.known) return [];
     const text = plainValue(v.text).normalize('NFC');
@@ -172,22 +174,31 @@ function factors(article: string | null, model: string | null): [number, number]
 const notNumber = (article: string, model: Term): string => `the article says '${article}' and the model '${model.text}': one is a number, the other is not`;
 const otherUnit = (article: Term, model: Term): string => `the article is in ${article.unit ?? 'no unit'} and the model in ${model.unit ?? 'no unit'}`;
 
+/** Equal texts agree before anything is read as a number; a number of the model that has a unit is more than its digits. */
+const equal = (article: Term, found: Term): boolean => sameText(article, found) && (found.number === null || found.unit === null);
+
 /** Whether a selected label and a value of the model are one; a text where that cannot be told, with why. */
 function matches(label: Term, found: Term): boolean | string {
   // every label for "no value" stands for an element without one
   if (found.empty) return label.empty ?? false;
+  if (equal(label, found)) return true;
   if (label.number === null) return sameText(label, found);
   if (found.number === null) {
-    if (sameText(label, found)) return true;
-    return MAY_BE_NUMBER.test(found.text) ? notNumber(label.shown, found) : false;
+    if (MAY_BE_NUMBER.test(found.text)) return notNumber(label.shown, found);
+    // '93 cm' of a property without unit may well be the '930 mm' of the article
+    if (found.unit !== null || label.unit === null || !/^-?\d/.test(found.text)) return false;
+    return `the article says '${label.shown}' and the model '${found.text}', which is not read as a number without a unit of the property`;
   }
   const scale = factors(label.unit, found.unit);
   return scale ? near(label.number * scale[0], found.number * scale[1]) : otherUnit(label, found);
 }
 
-function compareOptions(a: Extract<Answer, { kind: 'options' }>, p: Property | null, model: readonly Term[], unreadable: boolean): Verdict {
+type Options = Extract<Answer, { kind: 'options' }>;
+
+function compareOptions(a: Options, p: Property | null, unit: string | null, model: readonly Term[], unreadable: boolean): Verdict {
   const selected = a.selected.map((raw) => {
-    const term = articleTerm(p, a.unit, raw);
+    // a bare label is a number in the unit of the property
+    const term = articleTerm(p, raw, a.unit ?? unit, unit);
     return { ...term, empty: meansEmpty(p ?? undefined, term.text) };
   });
   const lacked = model.filter((t) => !selected.some((s) => matches(s, t) === true));
@@ -202,25 +213,27 @@ const SIGNS = { '<=': '≤ ', '>=': '≥ ', '=': '' };
 
 function compareValue(a: Extract<Answer, { kind: 'value' }>, p: Property | null, unit: string | null, model: readonly Term[], unreadable: boolean): Verdict {
   const limit = a.op !== '=';
-  const wanted = articleTerm(p, a.unit, a.text, unit !== null || limit);
+  const wanted = articleTerm(p, a.text, a.unit, unit, unit !== null || limit);
   const shown = SIGNS[a.op] + wanted.shown;
+  const rest = model.filter((t) => !equal(wanted, t));
+  if (!rest.length) return { agrees: true };
   // without a unit on either side, what is no limit is a code
   const counted = !p?.values && (limit || unit !== null || wanted.unit !== null);
-  const other = counted ? model.find((t) => (t.number === null) !== (wanted.number === null)) : undefined;
+  const other = counted ? rest.find((t) => (t.number === null) !== (wanted.number === null)) : undefined;
   if (other) return { notComparable: notNumber(a.text, other) };
   const number = counted ? wanted.number : null;
   const scale = number === null ? null : factors(wanted.unit, unit);
-  if (number !== null && !scale) return { notComparable: otherUnit(wanted, model[0]!) };
+  if (number !== null && !scale) return { notComparable: otherUnit(wanted, rest[0]!) };
   const holds = (t: Term): boolean => {
     if (!scale) return sameText(wanted, t);
     const [limited, found] = [number! * scale[0], t.number! * scale[1]];
     return near(limited, found) || (a.op === '<=' && found < limited) || (a.op === '>=' && found > limited);
   };
-  const wrong = inOrder(p, model.filter((t) => !holds(t)));
+  const wrong = inOrder(p, rest.filter((t) => !holds(t)));
   if (!wrong.length) return { agrees: true };
   if (limit) return number === null ? { notComparable: `the article says '${shown}', and '${wrong[0]}' is not a number` } : verdict([shown], wrong);
   // the value of the article may stand on an element that could not be read
-  return verdict(unreadable || model.some(holds) ? [] : [shown], wrong);
+  return verdict(unreadable || model.some((t) => equal(wanted, t) || holds(t)) ? [] : [shown], wrong);
 }
 
 /** `unit` is that of the values of the model: the one of the property, or mm for a built-in size. */
@@ -230,5 +243,5 @@ export function compareAnswer(a: Answer, p: Property | null, unit: string | null
   if (a.kind === 'open') return { open: inOrder(p, model) };
   if (!model.length) return { notComparable: 'the model gives no value to compare' };
   const unreadable = values.some((v) => v.state === 'unreadable');
-  return a.kind === 'value' ? compareValue(a, p, unit, model, unreadable) : compareOptions(a, p, model, unreadable);
+  return a.kind === 'value' ? compareValue(a, p, unit, model, unreadable) : compareOptions(a, p, unit, model, unreadable);
 }

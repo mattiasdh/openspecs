@@ -278,3 +278,40 @@ describe('answerOf, what cannot be read as one answer', () => {
     expect(answerOf(articleDoc('{fill#f1: x'), 'f1')).toBeNull();
   });
 });
+
+describe('labels that hold a number, or look as if they do', () => {
+  const choice1 = (label: string, unit = '') => answer(`{prop#p1 sel=o1: X${unit} | o1=${label}}`, 'p1');
+  it('reads a bare label in the unit of the property', () => {
+    expect(compare(choice1('40'), 'acoustic', '40 dB', 40)).toEqual(AGREES);
+    expect(compare(choice1('50.0'), 'length', 50)).toEqual(AGREES);
+    expect(compare(choice1('0.50'), 'u', 0.5)).toEqual(AGREES);
+    expect(compare(choice1('1,5'), 'u', 1.5)).toEqual(AGREES);
+    expect(compare(choice1('40'), 'acoustic', 45)).toEqual(differs(['40 dB'], ['45 dB']));
+    // without a unit on either side it stays a text
+    expect(compare(choice1('50.0'), 'wood', 50)).toEqual(differs(['50.0'], ['50']));
+  });
+  it('agrees on equal texts before it reads a number', () => {
+    expect(compare(choice1('93 cm'), 'length', '93 cm')).toEqual(AGREES);
+    expect(compare(answer('{fill#f1=93 cm: x}', 'f1'), 'length', '93 cm')).toEqual(AGREES);
+    expect(compare(answer('{prop#p1: x | op== | value=93 cm}', 'p1'), 'length', '93 cm', 930)).toEqual(AGREES);
+    expect(compare(choice1('2 vantaux'), 'wood', '2 vantaux')).toEqual(AGREES);
+    expect(compare(answer('{fill#f1=2 vantaux: x}', 'f1'), 'length', '2 vantaux')).toEqual(AGREES);
+    expect(compare(choice1('40', ' | unit=dB'), 'wood', '40')).toEqual(AGREES);
+    // a number of the model is in its unit, whatever its digits
+    expect(compare(choice1('93', ' | unit=cm'), 'width', 93)).toEqual(differs(['93 cm'], ['93 mm']));
+    expect(compare(answer('{fill#f1=93: x | unit=cm}', 'f1'), 'width', 93)).toEqual(differs(['93 cm'], ['93 mm']));
+  });
+  it('takes what stands against a number as a unit only where it is one', () => {
+    expect(compare(choice1('930x2115'), 'width', 930)).toEqual(differs(['930x2115'], ['930 mm']));
+    expect(compare(choice1('3M'), 'width', 3)).toEqual(differs(['3M'], ['3 mm']));
+    expect(compare(choice1('93cm'), 'width', 930)).toEqual(AGREES);
+    expect(compare(choice1('40dB'), 'acoustic', 40)).toEqual(AGREES);
+    expect(compare(choice1('40dB', ' | unit=dB'), 'wood', '40')).toMatchObject({ notComparable: 'the article is in dB and the model in no unit' });
+  });
+  it('tells no difference from a text with a number, of a property without unit', () => {
+    expect(compare(choice1('930 mm'), 'wood', '93 cm')).toEqual({
+      notComparable: "the article says '930 mm' and the model '93 cm', which is not read as a number without a unit of the property",
+    });
+    expect(compare(choice1('930 mm'), 'wood', 'chêne')).toEqual(differs(['930 mm'], ['chêne']));
+  });
+});
