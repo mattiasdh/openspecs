@@ -6,9 +6,9 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 // Which rules reach which elements, and what is left over (design of ElementSpecs, sections 4.2 to 4.4).
-import type { Conditions, Elements, Link } from './file.ts';
+import type { Conditions, Elements, Link, Property } from './file.ts';
 import type { ModelElement } from './list.ts';
-import { fold, spelled, textTest, valueOf } from './values.ts';
+import { fold, hasBuildUp, meansEmpty, spelled, textTest, valueOf } from './values.ts';
 
 /** `parts`: the layers that are linked, by index; null: the element as a whole. */
 export interface Reach { link: Link; element: ModelElement; parts: readonly number[] | null }
@@ -50,19 +50,29 @@ interface Rule {
 interface Verdict {
   holds: 'yes' | 'no' | 'undecided';
   unread: readonly string[];
-  /** The one property that is empty where a value is asked, and all the other conditions match. */
-  missing: string | null;
+  /** The properties that are empty where a value is asked; none where another condition is no, or unread. */
+  missing: readonly string[];
 }
 
-function condition(file: Elements, property: string, wanted: readonly string[], byDefault = false): Condition {
+/** The test of a text of a condition on a folded value; a text without `*` may use any spelling of a value. */
+function valueTest(p: Property | undefined, wanted: string): (folded: string) => boolean {
+  if (!wanted.includes('*')) return textTest(spelled(p, wanted).text);
+  const test = textTest(wanted);
+  // a pattern may fit a spelling and not the value: 'EI30*' and 'EI₁ 30'
+  const spelledSo = new Set([...(p?.values ?? [])].filter(([v, others]) => [v, ...others].some((s) => test(fold(s)))).map(([v]) => fold(v)));
+  return (text) => spelledSo.has(text) || test(text);
+}
+
+function condition(file: Elements, property: string, texts: readonly string[], byDefault = false): Condition {
   const p = file.properties.get(property);
+  const wanted = texts.map((t) => (meansEmpty(p, t) ? '' : t));
   const none = wanted.includes('');
-  // a text without `*` may use any spelling of a value
-  const tests = wanted.filter((t) => t !== '').map((t) => textTest(t.includes('*') ? t : spelled(p, t).text));
+  const tests = wanted.filter((t) => t !== '').map((t) => valueTest(p, t));
   return {
     property,
     byDefault,
-    asks: !none && wanted.some((t) => t !== '*'),
+    // an empty `build_up` says that the wall is basic: nothing is left to fill in
+    asks: property !== 'build_up' && !none && wanted.some((t) => t !== '*'),
     test: (held) => (held.state === 'value' ? tests.some((test) => test(held.text)) : none),
   };
 }
@@ -79,22 +89,22 @@ function rule(file: Elements, link: Link, at: number): Rule {
   };
 }
 
-const NO: Verdict = { holds: 'no', unread: [], missing: null };
+const NO: Verdict = { holds: 'no', unread: [], missing: [] };
 
 /** No as soon as one condition is; else undecided as soon as one is; else yes. */
 function judge(list: readonly Condition[], held: Holder): Verdict {
   const unread: string[] = [];
-  let missing: string | null = null;
+  const missing: string[] = [];
   for (const c of list) {
     const h = held(c.property);
     if (c.byDefault && h.state === 'none') continue;
     if (h.state === 'unreadable') unread.push(c.property);
     else if (!c.test(h)) {
-      if (missing !== null || !c.asks || h.state !== 'empty') return NO;
-      missing = c.property;
+      if (!c.asks || h.state !== 'empty') return NO;
+      missing.push(c.property);
     }
   }
-  if (missing !== null) return unread.length ? NO : { holds: 'no', unread, missing };
+  if (missing.length) return unread.length ? NO : { holds: 'no', unread, missing };
   return { holds: unread.length ? 'undecided' : 'yes', unread, missing };
 }
 
@@ -141,15 +151,22 @@ function judgeGroup(group: readonly Rule[], e: ModelElement, held: Holder, found
     for (const property of properties) found.undecided.push({ rule, property });
   };
   for (const r of group) {
+    // what has no build-up has no layer to link, whatever the list holds
+    if (r.part && !hasBuildUp(e.kind)) continue;
     const verdict = judge(r.conditions, held);
-    if (verdict.missing !== null) missing.push([verdict.missing, r]);
-    // without `part`, once a layer is taken: the element as a whole is no longer free
-    if (verdict.holds === 'no' || (!r.part && taken.size)) continue;
+    // through `part`, a value is asked only where a layer may be linked
+    if (verdict.missing.length && (!r.part || e.parts === null || layersFor(r.part, e.parts).some((i) => !taken.has(i)))) {
+      for (const property of verdict.missing) missing.push([property, r]);
+    }
+    if (verdict.holds === 'no') continue;
     if (!r.part) {
-      if (verdict.holds === 'yes') {
+      // a layer is taken for sure: the element as a whole is no longer free
+      if (reached) continue;
+      if (verdict.holds === 'yes' && !taken.size) {
         found.reached.push({ rule: r, parts: null });
         reached = true;
       } else {
+        // where earlier rules only may have taken layers, what comes after this one is a guess
         unread(r, verdict.unread);
         found.open = 'all';
       }
@@ -215,23 +232,24 @@ export function matchElements(file: Elements, elements: readonly ModelElement[],
 
   for (const element of elements) {
     const held = holder(file, element);
-    let limitUnread = false;
+    const unsure: { property: string; limit: number }[] = [];
     const out = limits.findIndex((limit, i) => {
       const verdict = judge(limit, held);
-      for (const property of verdict.unread) byLimit[i]!.push({ element, property, link: null, limit: i });
-      limitUnread ||= verdict.unread.length > 0;
+      for (const property of verdict.unread) unsure.push({ property, limit: i });
       return verdict.holds === 'yes';
     });
+    // what another limit takes out needs no answer
     if (out >= 0) {
       excluded[out]!.push(element);
       continue;
     }
+    for (const { property, limit } of unsure) byLimit[limit]!.push({ element, property, link: null, limit });
     const found: Found = { reached: [], undecided: [], missing: new Map(), open: new Set() };
     for (const group of groups) judgeGroup(group, element, held, found);
     for (const { rule: r, parts } of found.reached) reached[r.at]!.push({ link: r.link, element, parts });
     for (const { rule: r, property } of found.undecided) byLink[r.at]!.push({ element, property, link: r.link, limit: null });
     for (const [property, r] of found.missing) noValue[r.at]!.push({ element, property });
-    if (!found.reached.length && !found.undecided.length && !limitUnread) alone.push(element);
+    if (!found.reached.length && !found.undecided.length && !unsure.length) alone.push(element);
     const parts = layersAlone(element, found);
     if (parts.length) partsAlone.push({ element, parts });
   }

@@ -123,6 +123,9 @@ describe('valueOf', () => {
     expect(valueOf(F, door({ acoustic: 930.0000001 }), 'acoustic')).toEqual({ state: 'value', text: '930', number: 930, known: true });
     expect(valueOf(F, door({ acoustic: 0.1 + 0.2 }), 'acoustic')).toMatchObject({ text: '0.3', number: 0.3 });
   });
+  it('leaves a whole number as it is, however long', () => {
+    expect(valueOf(F, door({ access: 5412345678908 }), 'access')).toEqual({ state: 'value', text: '5412345678908', number: 5412345678908, known: true });
+  });
   it('takes the number of a declared property from a number or a text', () => {
     expect(valueOf(F, door({ acoustic: 35 }), 'acoustic')).toMatchObject({ text: '35', number: 35 });
     expect(valueOf(F, door({ acoustic: '35 dB' }), 'acoustic')).toMatchObject({ text: '35 dB', number: 35 });

@@ -33,7 +33,7 @@ function shape(m: Match): Record<string, unknown> {
 }
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(14));
+  it('are there', () => expect(CASES.length).toBe(15));
   it.each(CASES)('%s', (name) => {
     const file = parseElements(read(name, '_elements.yaml'));
     const { articles, ...expected } = JSON.parse(read(name, 'expected.json')) as { articles?: string[] };
@@ -52,6 +52,14 @@ properties:
       - EI60
   access:
   finish:
+    empty:
+    - sans finition
+  rating:
+    values:
+      EI₁ 30:
+      - EI30
+    empty:
+    - none
 `;
 
 /** The match of a file, given as what follows the properties, and a list of elements. */
@@ -79,10 +87,33 @@ describe('a condition', () => {
     const rules = `links:\n${link('a', "access:\n    - badge\n    - ''")}${link('b', "access: '*'")}`;
     expect(shape(match(rules, door('d', { access: null })))).toEqual({ reached: { a: ['d'] } });
   });
-  it('reports no empty value where another condition fails too', () => {
-    expect(shape(match(`links:\n${link('a', 'access: badge\n    finish: paint')}`, door('d', { access: null, finish: null })))).toEqual({
-      reached: {}, alone: ['d'],
+  it('reports each property that is empty where no other condition fails', () => {
+    const rules = `links:\n${link('a', 'access: badge\n    finish: paint')}`;
+    expect(shape(match(rules, door('d', { access: null, finish: null }), door('e', { access: null, finish: 'wood' }), door('f', { access: null })))).toEqual({
+      reached: {}, noValue: ['d access', 'd finish'], alone: ['d', 'e', 'f'],
     });
+  });
+  it('reports no empty `build_up`: a basic wall has none', () => {
+    const rules = `links:\n${link('a', 'kind: wall\n    build_up: Contour*\n    finish: paint')}`;
+    expect(shape(match(rules, wall('w', { build_up: '', finish: null })))).toEqual({ reached: {}, alone: ['w'] });
+  });
+  it('asks a value through `part` only where a layer may be linked', () => {
+    const rules = `links:\n${part('a', 'kind: wall\n    finish: paint', 'Tile*')}`;
+    const m = match(rules, wall('brick', { finish: null }, 'Brick'), wall('tiled', { finish: null }, 'Tile'), { guid: 'unread', kind: 'wall', values: { finish: null } });
+    expect(shape(m)).toEqual({ reached: {}, noValue: ['tiled finish', 'unread finish'], alone: ['brick', 'tiled', 'unread'] });
+  });
+  it('asks no value for layers that an earlier rule of the group may take', () => {
+    const rules = `links:\n${part('a', 'access: badge', 'Tile*')}${part('b', 'finish: paint', 'Tile*')}`;
+    expect(shape(match(rules, wall('w', { finish: null }, 'Tile')))).toEqual({ reached: {}, undecided: ['w access'] });
+  });
+  it('matches a text with a star against the spellings of a value too', () => {
+    const rules = `links:\n${link('a', 'fire: EI30*')}`;
+    expect(shape(match(rules, door('d', { fire: 'EI₁ 30' }), door('e', { fire: 'EI60' })))).toEqual({ reached: { a: ['d'] }, alone: ['e'] });
+  });
+  it('takes a text that means no value as none', () => {
+    const rules = `links:\n${link('a', 'finish: Sans Finition')}${link('b', 'rating: none')}`;
+    const m = match(rules, door('d', { finish: null, rating: 'none' }), door('e', { finish: 'sans finition', rating: 'EI30' }), door('f', { finish: 'paint', rating: 'EI30' }));
+    expect(shape(m)).toEqual({ reached: { a: ['d', 'e'], b: ['d'] }, alone: ['f'] });
   });
   it('reports no empty value of a property where a rule of the same group matches', () => {
     const rules = `links:\n${link('a', 'access: badge', '  group: g\n')}${link('b', 'kind: door', '  group: g\n')}`;
@@ -109,6 +140,11 @@ describe('a limit', () => {
 });
 
 describe('what is undecided', () => {
+  it('is not said of a limit where another limit takes the element out', () => {
+    const rules = `limits:\n- exclude:\n    access: badge\n- exclude:\n    kind: door\n`;
+    const m = match(rules, door('d', {}));
+    expect(shape(m)).toEqual({ reached: {}, excluded: [[], ['d']] });
+  });
   it('is listed once per property and rule, with the rule', () => {
     const rules = `links:\n${link('a', 'access: badge\n    finish: paint')}${link('b', 'access: badge')}`;
     const m = match(rules, door('d', {}));
@@ -134,6 +170,20 @@ describe('what is undecided', () => {
 });
 
 describe('layers', () => {
+  const ONLY_MAYBE = `${part('a', 'access: badge', 'Tile*')}`;
+  it('ends the group at a rule without `part` where earlier rules only may have taken a layer', () => {
+    const rules = `links:\n${ONLY_MAYBE}${link('sys', 'kind: wall', '  group: g\n')}${part('c', 'kind: wall', "'*'")}`;
+    expect(shape(match(rules, wall('w', {}, 'Tile', 'Glue')))).toEqual({ reached: {}, undecided: ['w access'] });
+  });
+  it('lists what that rule cannot read itself', () => {
+    const rules = `links:\n${ONLY_MAYBE}${link('sys', 'finish: paint', '  group: g\n')}${part('c', 'kind: wall', "'*'")}`;
+    expect(shape(match(rules, wall('w', {}, 'Tile', 'Glue')))).toEqual({ reached: {}, undecided: ['w access', 'w finish'] });
+  });
+  it('are not looked for on a kind without build-up', () => {
+    const rules = `links:\n${part('a', 'access: badge', 'Tile*')}${part('b', 'finish: paint', "'*'")}${link('c', 'kind: door', '  group: g\n')}`;
+    const m = match(rules, { guid: 'd', kind: 'door', values: {} }, { guid: 'e', kind: 'door', values: { finish: null }, parts: [{ material: 'Tile' }] });
+    expect(shape(m)).toEqual({ reached: { c: ['d', 'e'] } });
+  });
   it('passes over a rule without `part` once a layer is taken, and goes on with the group', () => {
     const rules = `links:\n${part('a', 'kind: wall', 'Tile*')}${link('b', 'kind: wall', '  group: g\n')}${part('c', 'kind: wall', 'Glue*')}`;
     expect(shape(match(rules, wall('w', {}, 'Tile', 'Glue')))).toEqual({ reached: { a: ['w#0'], c: ['w#1'] } });

@@ -42,6 +42,12 @@ export const SIZES: readonly string[] = ['width', 'height', 'thickness'];
 /** A text as spellings are compared: without regard to capitals and blanks; accents count, however they are typed. */
 export const fold = (s: string): string => s.normalize('NFC').toLowerCase().replace(/\s+/gu, '');
 
+/** Whether a wall, slab and the like: what has a composite, and so layers. */
+export const hasBuildUp = (kind: Kind): boolean => BUILT_UP.includes(kind);
+
+/** Whether the text is one that the property has for "no value". */
+export const meansEmpty = (p: Property | undefined, text: string): boolean => p?.empty.some((e) => fold(e) === fold(text)) ?? false;
+
 /** The value of the property that `text` spells. `known` is false where the property has a list of values and `text` is none of them. */
 export function spelled(p: Property | undefined, text: string): { text: string; known: boolean } {
   if (!p?.values) return { text, known: true };
@@ -94,10 +100,10 @@ const applies = (e: ModelElement, property: string): boolean => !e.notApplicable
 
 /** The value of a property that `file` declares: in the spelling of its list, with the number where it is one. */
 function declared(p: Property | undefined, given: string | number | boolean): PropertyValue {
-  // without the noise of a float: 930.0000001 and 930 are one value
-  const raw = typeof given === 'number' ? Number(given.toPrecision(9)) : given;
+  // without the noise of a float: 930.0000001 and 930 are one value; a whole number, as a code is, has none
+  const raw = typeof given === 'number' && !Number.isInteger(given) ? Number(given.toPrecision(9)) : given;
   const text = String(raw);
-  if (p?.empty.some((e) => fold(e) === fold(text))) return { state: 'empty' };
+  if (meansEmpty(p, text)) return { state: 'empty' };
   const s = spelled(p, text);
   if (p?.values) return value(s.text, null, s.known);
   const number = typeof raw === 'number' ? raw : typeof raw === 'string' ? numberIn(raw, p?.unit ?? null) : null;

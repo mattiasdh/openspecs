@@ -10,7 +10,7 @@ import { unknownMajor } from 'openspecs-core/meta';
 import { setOwn } from 'openspecs-project/keys';
 import { YamlReader } from 'openspecs-project/yaml';
 import { ElementsError } from './errors.ts';
-import { BUILT_IN, fold, KINDS, RENOVATION, spelled } from './values.ts';
+import { BUILT_IN, fold, KINDS, meansEmpty, RENOVATION, spelled } from './values.ts';
 
 /** Property to texts, any of which will do; '' stands for "has no value". */
 export type Conditions = ReadonlyMap<string, readonly string[]>;
@@ -149,7 +149,8 @@ function couldMatch(r: YamlReader, file: Declared, property: string, text: strin
   if (property === 'renovation' && !RENOVATION.includes(fold(text))) never("new, existing, demolish or ''");
   if (property === 'kind' && !(KINDS as readonly string[]).includes(fold(text))) never(`a kind (${KINDS.join(', ')})`);
   if (property === 'model' && !file.models.some((m) => fold(m.key) === fold(text))) never("a key of 'models'");
-  if (text !== '' && !spelled(file.properties.get(property), text).known) never(`a value of ${property}`);
+  const p = file.properties.get(property);
+  if (text !== '' && !meansEmpty(p, text) && !spelled(p, text).known) never(`a value of ${property}`);
 }
 
 /** The conditions of `exclude`, `defaults`, `elements` and `part`. */
