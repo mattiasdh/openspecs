@@ -1,0 +1,5 @@
+spec_format: '1.0'
+links:
+- key: door
+  elements:
+    kind: door

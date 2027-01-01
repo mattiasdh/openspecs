@@ -1,0 +1,6 @@
+spec_format: '1.0'
+models:
+- key: a
+  title: Main building
+- key: a
+  title: Annex

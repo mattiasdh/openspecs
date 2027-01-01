@@ -1,0 +1,5 @@
+spec_format: '1.0'
+properties:
+  door_fire:
+    ifc: Demo.FireRating
+    data_type: Label

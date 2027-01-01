@@ -11,7 +11,7 @@
 import { isMap, isScalar, isSeq, parseDocument, visit, type Document, type Node, type Pair, type Scalar } from 'yaml';
 import { dumpYaml, type YamlValue } from 'openspecs-core/yaml/pyyaml';
 import { PROJECT_SCHEMA } from 'openspecs-core/yaml/schema';
-import { OutlineError, type OutlineDetail } from './errors.ts';
+import { type OutlineDetail } from './errors.ts';
 import { setOwn } from './keys.ts';
 
 /** A number that would be written another way (`1.10`, `007`) becomes the text it is; with `also`, a boolean (`no`) too. */
@@ -19,24 +19,27 @@ export function keepSpelling(n: Scalar, also?: 'boolean'): void {
   if ((typeof n.value === 'number' || typeof n.value === also) && n.source !== undefined && dumpYaml([n.value as number | boolean], 'project') !== `- ${n.source}\n`) n.value = n.source;
 }
 
+/** How the caller refuses its file: by throwing its own error, with the place. */
+export type Refuse = (where: string, what: string, detail?: OutlineDetail) => never;
+
 export class YamlReader {
   private readonly doc: Document;
 
-  constructor(text: string) {
+  constructor(text: string, private readonly refuse: Refuse) {
     this.doc = parseDocument(text, PROJECT_SCHEMA);
     const error = this.doc.errors[0];
     if (error) {
       const line = error.linePos?.[0].line;
-      throw new OutlineError('E-PROJECT', line ? `line ${line}` : '', `is not valid YAML: ${error.message.split('\n')[0]!.replace(/ at line \d+, column \d+:?$/, '')}`);
+      this.fail(line ? `line ${line}` : '', `is not valid YAML: ${error.message.split('\n')[0]!.replace(/ at line \d+, column \d+:?$/, '')}`);
     }
-    // An outline holds no anchors, aliases or merge keys: refused before anything is expanded.
-    const refuse = (n: Node, what: string): never => this.fail(`line ${text.slice(0, n.range?.[0]).split('\n').length}`, `holds ${what}`);
+    // No file holds anchors, aliases or merge keys: refused before anything is expanded.
+    const holds = (n: Node, what: string): never => this.fail(`line ${text.slice(0, n.range?.[0]).split('\n').length}`, `holds ${what}`);
     visit(this.doc, {
-      Alias: (_key, n) => refuse(n, `an alias (*${n.source})`),
-      Collection: (_key, n) => (n.anchor ? refuse(n, `an anchor (&${n.anchor})`) : undefined),
-      Pair: (_key, { key }) => (isScalar(key) && key.type === 'PLAIN' && key.source === '<<' ? refuse(key, 'a merge key (<<)') : undefined),
+      Alias: (_key, n) => holds(n, `an alias (*${n.source})`),
+      Collection: (_key, n) => (n.anchor ? holds(n, `an anchor (&${n.anchor})`) : undefined),
+      Pair: (_key, { key }) => (isScalar(key) && key.type === 'PLAIN' && key.source === '<<' ? holds(key, 'a merge key (<<)') : undefined),
       Scalar: (_key, n) => {
-        if (n.anchor) refuse(n, `an anchor (&${n.anchor})`);
+        if (n.anchor) holds(n, `an anchor (&${n.anchor})`);
         keepSpelling(n);
       },
     });
@@ -47,7 +50,7 @@ export class YamlReader {
   }
 
   fail(where: string, what: string, detail?: OutlineDetail): never {
-    throw new OutlineError('E-PROJECT', where, what, detail);
+    return this.refuse(where, what, detail);
   }
 
   isNull(n: unknown): boolean {

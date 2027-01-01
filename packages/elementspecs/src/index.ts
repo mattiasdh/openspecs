@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: MPL-2.0
+// Copyright (c) 2027 Mattias D'Hooghe
+//
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+// ElementSpecs: which article of a project describes which elements of a model. Every module can be imported by
+// its path (`elementspecs/file`).
+export { ElementListError, ElementsError, type ElementsCode } from './errors.ts';
+export { parseElements, QUANTITIES, type Conditions, type Elements, type Limit, type Link, type Model, type Property } from './file.ts';
+export { BUILT_IN, fold, KINDS, spelled, type Kind } from './values.ts';
