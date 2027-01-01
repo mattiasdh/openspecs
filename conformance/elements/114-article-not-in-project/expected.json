@@ -1,0 +1,10 @@
+{
+  "articles": [
+    "demo:door-second"
+  ],
+  "reached": {
+    "door-second": [
+      "D1"
+    ]
+  }
+}

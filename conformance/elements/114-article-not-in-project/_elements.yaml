@@ -1,0 +1,12 @@
+spec_format: '1.0'
+links:
+- key: door-first
+  group: door
+  article: demo:absent
+  elements:
+    kind: door
+- key: door-second
+  group: door
+  article: demo:door-second
+  elements:
+    kind: door

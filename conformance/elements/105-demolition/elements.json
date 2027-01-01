@@ -1,0 +1,26 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "D1",
+      "kind": "door",
+      "values": {
+        "renovation": "new"
+      }
+    },
+    {
+      "guid": "D2",
+      "kind": "door",
+      "values": {
+        "renovation": "demolish"
+      }
+    },
+    {
+      "guid": "D3",
+      "kind": "door",
+      "values": {
+        "renovation": "existing"
+      }
+    }
+  ]
+}

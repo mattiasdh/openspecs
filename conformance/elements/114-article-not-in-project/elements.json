@@ -1,0 +1,10 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "D1",
+      "kind": "door",
+      "values": {}
+    }
+  ]
+}

@@ -14,6 +14,9 @@ export const KINDS = [
 ] as const;
 export type Kind = (typeof KINDS)[number];
 
+/** The texts of `renovation`; '' where it is not set. */
+export const RENOVATION: readonly string[] = ['new', 'existing', 'demolish', ''];
+
 /** The properties that every file has: filled by the program that reads the model. */
 export const BUILT_IN: readonly string[] = [
   'model', 'kind', 'id', 'layer', 'storey', 'host_layer', 'renovation', 'build_up', 'width', 'height', 'thickness', 'material',
@@ -47,22 +50,25 @@ export function spelled(p: Property | undefined, text: string): { text: string; 
   return { text, known: false };
 }
 
-/** Whether the text is the pattern, both folded; `*` stands for any characters, but `*` alone asks for a text. */
-export function matchesText(pattern: string, text: string): boolean {
-  const t = fold(text);
+/** The pattern as a test on a folded text; `*` stands for any characters, but `*` alone asks for a text. */
+export function textTest(pattern: string): (folded: string) => boolean {
   const [first = '', ...rest] = fold(pattern).split('*');
   const last = rest.pop();
-  if (last === undefined) return t === first;
-  if (!t || t.length < first.length + last.length || !t.startsWith(first) || !t.endsWith(last)) return false;
-  // no regex: a name may hold any character, and each piece is taken where it stands first
-  let at = first.length;
-  for (const piece of rest) {
-    const found = t.indexOf(piece, at);
-    if (found < 0) return false;
-    at = found + piece.length;
-  }
-  return at <= t.length - last.length;
+  if (last === undefined) return (t) => t === first;
+  return (t) => {
+    if (!t || t.length < first.length + last.length || !t.startsWith(first) || !t.endsWith(last)) return false;
+    // no regex: a name may hold any character, and each piece is taken where it stands first
+    let at = first.length;
+    for (const piece of rest) {
+      const found = t.indexOf(piece, at);
+      if (found < 0) return false;
+      at = found + piece.length;
+    }
+    return at <= t.length - last.length;
+  };
 }
+
+export const matchesText = (pattern: string, text: string): boolean => textTest(pattern)(fold(text));
 
 /** The number of a text as a model writes it: `0,24`, or `35 dB` where the unit is dB. Null where there is none to compare. */
 export function numberIn(text: string, unit: string | null): number | null {
@@ -87,7 +93,9 @@ const value = (text: string, number: number | null = null, known = true): Proper
 const applies = (e: ModelElement, property: string): boolean => !e.notApplicable.has(property) && (APPLIES.get(property)?.includes(e.kind) ?? true);
 
 /** The value of a property that `file` declares: in the spelling of its list, with the number where it is one. */
-function declared(p: Property | undefined, raw: string | number | boolean): PropertyValue {
+function declared(p: Property | undefined, given: string | number | boolean): PropertyValue {
+  // without the noise of a float: 930.0000001 and 930 are one value
+  const raw = typeof given === 'number' ? Number(given.toPrecision(9)) : given;
   const text = String(raw);
   if (p?.empty.some((e) => fold(e) === fold(text))) return { state: 'empty' };
   const s = spelled(p, text);

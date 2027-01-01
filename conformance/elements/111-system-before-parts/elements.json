@@ -1,0 +1,47 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "W1",
+      "kind": "wall",
+      "values": {
+        "id": "22_01"
+      },
+      "parts": [
+        {
+          "material": "Plaque de plâtre",
+          "thickness": 10
+        },
+        {
+          "material": "Laine minérale",
+          "thickness": 10
+        },
+        {
+          "material": "Plaque de plâtre",
+          "thickness": 10
+        }
+      ]
+    },
+    {
+      "guid": "W2",
+      "kind": "wall",
+      "values": {
+        "id": "23_01"
+      },
+      "parts": [
+        {
+          "material": "Plaque de plâtre",
+          "thickness": 10
+        },
+        {
+          "material": "Laine minérale",
+          "thickness": 10
+        },
+        {
+          "material": "Plaque de plâtre",
+          "thickness": 10
+        }
+      ]
+    }
+  ]
+}

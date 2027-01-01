@@ -1,0 +1,27 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "D1",
+      "kind": "door",
+      "values": {
+        "access": null
+      }
+    },
+    {
+      "guid": "W1",
+      "kind": "wall",
+      "values": {},
+      "not_applicable": [
+        "access"
+      ]
+    },
+    {
+      "guid": "D2",
+      "kind": "door",
+      "values": {
+        "access": "badge"
+      }
+    }
+  ]
+}

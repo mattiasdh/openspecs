@@ -119,6 +119,10 @@ describe('valueOf', () => {
     expect(valueOf(F, door({ width: 930.0000001 }), 'width')).toEqual({ state: 'value', text: '930', number: 930, known: true });
     expect(valueOf(F, wall({ thickness: 12.46 }), 'thickness')).toMatchObject({ text: '12.5', number: 12.5 });
   });
+  it('takes the noise of a float out of a declared number', () => {
+    expect(valueOf(F, door({ acoustic: 930.0000001 }), 'acoustic')).toEqual({ state: 'value', text: '930', number: 930, known: true });
+    expect(valueOf(F, door({ acoustic: 0.1 + 0.2 }), 'acoustic')).toMatchObject({ text: '0.3', number: 0.3 });
+  });
   it('takes the number of a declared property from a number or a text', () => {
     expect(valueOf(F, door({ acoustic: 35 }), 'acoustic')).toMatchObject({ text: '35', number: 35 });
     expect(valueOf(F, door({ acoustic: '35 dB' }), 'acoustic')).toMatchObject({ text: '35 dB', number: 35 });

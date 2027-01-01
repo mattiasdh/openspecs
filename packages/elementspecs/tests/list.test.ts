@@ -52,6 +52,11 @@ describe('what is read', () => {
     });
     expect(readElementList(`\uFEFF${text}`, F)[0]!.values).toEqual(new Map([['other_file', 'x']]));
   });
+  it('takes each renovation status, empty included', () => {
+    for (const renovation of ['new', 'existing', 'demolish', '', null]) {
+      expect(readElementList(list({ ...DOOR, values: { renovation } }), F)[0]!.values.get('renovation')).toBe(renovation);
+    }
+  });
   it('takes one guid in two models', () => {
     expect(readElementList(list(DOOR, { ...DOOR, model: 's' }), F)).toHaveLength(2);
   });
@@ -72,6 +77,8 @@ describe('what is refused', () => {
     [list({ ...DOOR, model: 'x' }), "model 'x'"],
     [list(DOOR, DOOR), '1A2B'],
     [values({ width: 'wide' }), 'elements[0].values.width'],
+    [values({ renovation: 'New' }), 'elements[0].values.renovation'],
+    [values({ renovation: false }), 'elements[0].values.renovation'],
     [list(WALL, { ...DOOR, values: { height: '2115' } }), 'elements[1].values.height'],
     [values({ layer: ['a'] }), 'elements[0].values.layer'],
     [values({ door_fire: {} }), 'elements[0].values.door_fire'],

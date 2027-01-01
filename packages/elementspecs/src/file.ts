@@ -10,7 +10,7 @@ import { unknownMajor } from 'openspecs-core/meta';
 import { setOwn } from 'openspecs-project/keys';
 import { YamlReader } from 'openspecs-project/yaml';
 import { ElementsError } from './errors.ts';
-import { BUILT_IN, fold, KINDS, spelled } from './values.ts';
+import { BUILT_IN, fold, KINDS, RENOVATION, spelled } from './values.ts';
 
 /** Property to texts, any of which will do; '' stands for "has no value". */
 export type Conditions = ReadonlyMap<string, readonly string[]>;
@@ -57,7 +57,6 @@ export interface Elements {
 
 export const QUANTITIES = ['count', 'length', 'area', 'volume', 'perimeter', 'wall_area', 'tile_area'] as const;
 
-const RENOVATION: readonly string[] = ['new', 'existing', 'demolish', ''];
 /** The keys of a property that are not the name of it in a program. */
 const PROPERTY_KEYS: readonly string[] = ['title', 'values', 'empty', 'unit', 'data_type'];
 

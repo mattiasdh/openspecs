@@ -9,7 +9,7 @@
 import { unknownMajor } from 'openspecs-core/meta';
 import { ElementListError } from './errors.ts';
 import type { Elements } from './file.ts';
-import { BUILT_IN, KINDS, SIZES, type Kind } from './values.ts';
+import { BUILT_IN, KINDS, RENOVATION, SIZES, type Kind } from './values.ts';
 
 export interface Part { material: string | null; thickness: number | null }
 
@@ -45,6 +45,8 @@ function readValues(file: Elements, v: unknown, where: string): ModelElement['va
   const out = new Map<string, string | number | boolean | null>();
   for (const [name, x] of Object.entries(object(v ?? {}, where))) {
     const at = `${where}.${name}`;
+    // any other status would match no rule, and nothing would say so
+    if (name === 'renovation' && x !== null && !RENOVATION.includes(x as string)) fail(at, "must be new, existing, demolish, '' or null");
     if (SIZES.includes(name)) out.set(name, numberOrNull(x, at));
     else if (x === null || typeof x === 'string' || typeof x === 'boolean' || Number.isFinite(x)) out.set(name, x as string | number | boolean | null);
     // a property that this file does not declare may hold anything

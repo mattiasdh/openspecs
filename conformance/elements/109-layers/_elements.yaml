@@ -1,0 +1,18 @@
+spec_format: '1.0'
+links:
+- key: wall-tiles
+  group: contour
+  article: demo:wall-tiles
+  elements:
+    kind: wall
+    build_up: Métré_Contour*
+  part:
+    material: Carrelage*
+- key: wall-plaster
+  group: contour
+  article: demo:wall-plaster
+  elements:
+    kind: wall
+    build_up: Métré_Contour*
+  part:
+    material: Enduit*

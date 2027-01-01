@@ -1,0 +1,26 @@
+spec_format: '1.0'
+properties:
+  door_material:
+    values:
+      wood:
+      - Bois
+      metal:
+      - Métal
+  door_fire:
+    values:
+      EI₁ 30:
+      - EI30
+      - EI1 30
+  access:
+links:
+- key: door-fire-metal
+  group: door
+  article: demo:door-fire-metal
+  elements:
+    door_fire: EI30
+    door_material: metal
+- key: door-plain
+  group: door
+  article: demo:door-plain
+  elements:
+    kind: door

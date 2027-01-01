@@ -1,0 +1,16 @@
+spec_format: '1.0'
+links:
+- key: tiles
+  group: finish
+  article: demo:tiles
+  elements:
+    kind: wall
+  part:
+    material: Carrelage*
+- key: any-layer
+  group: finish
+  article: demo:any-layer
+  elements:
+    kind: wall
+  part:
+    material: '*'

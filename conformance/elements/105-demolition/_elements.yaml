@@ -1,0 +1,13 @@
+spec_format: '1.0'
+defaults:
+  renovation: new
+links:
+- key: door
+  article: demo:door
+  elements:
+    kind: door
+- key: door-removal
+  article: demo:door-removal
+  elements:
+    kind: door
+    renovation: demolish

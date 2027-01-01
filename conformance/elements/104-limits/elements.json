@@ -1,0 +1,45 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "W1",
+      "model": "n",
+      "kind": "wall",
+      "values": {
+        "layer": "TR_Notes",
+        "storey": "00",
+        "renovation": "existing"
+      }
+    },
+    {
+      "guid": "W2",
+      "model": "n",
+      "kind": "wall",
+      "values": {
+        "layer": "AR_Walls",
+        "storey": "00",
+        "renovation": "existing"
+      }
+    },
+    {
+      "guid": "W3",
+      "model": "z",
+      "kind": "wall",
+      "values": {
+        "layer": "AR_Walls",
+        "storey": "B01",
+        "renovation": "new"
+      }
+    },
+    {
+      "guid": "W4",
+      "model": "n",
+      "kind": "wall",
+      "values": {
+        "layer": "AR_Walls",
+        "storey": "B01",
+        "renovation": "new"
+      }
+    }
+  ]
+}
