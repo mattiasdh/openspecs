@@ -8,7 +8,7 @@
 // ElementSpecs: which article of a project describes which elements of a model. Every module can be imported by
 // its path (`elementspecs/file`).
 export { ElementListError, ElementsError, type ElementsCode } from './errors.ts';
-export { parseElements, QUANTITIES, type Conditions, type Elements, type Limit, type Link, type Model, type Property } from './file.ts';
+export { parseElements, QUANTITIES, type Conditions, type Elements, type Limit, type Link, type Model, type Property, type UnreadKey } from './file.ts';
 export { readElementList, type ModelElement, type Part } from './list.ts';
 export { answerOf, articleDoc, compareAnswer, differentValues, type Answer, type Verdict } from './article.ts';
 export { matchElements, type Match, type Reach } from './match.ts';

@@ -13,9 +13,12 @@ export type ElementsCode = 'E-ELEM' | 'E-ELEM-FORMAT';
 /** An `_elements.yaml` that is not read. */
 export class ElementsError extends Error {
   override name = 'ElementsError';
-  /** `where`: the place in the file, as `links[2].split[0]`, or `line 3` for text that is no YAML; '' for the file as a whole. */
-  constructor(readonly code: ElementsCode, readonly where: string, what: string) {
-    super(`_elements.yaml: ${where ? `${where} ` : ''}${what}`);
+  /**
+   * `where`: the place in the file, as `links[2].split[0]`, or `line 3` for text that is no YAML; '' for the file as a
+   * whole. `line`: where that place stands, if it can be told. `shown`: the place as the message names it.
+   */
+  constructor(readonly code: ElementsCode, readonly where: string, what: string, readonly line: number | null = null, shown: string = where) {
+    super(`_elements.yaml: ${shown ? `${shown} ` : ''}${what}`);
   }
 }
 

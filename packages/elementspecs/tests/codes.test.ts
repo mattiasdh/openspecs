@@ -26,6 +26,6 @@ it('section 10 lists each report kind once', () => {
 });
 
 it('section 12 lists each code once', () => {
-  const codes = new Set(['errors', 'checks'].flatMap((name) => text(`src/${name}.ts`).match(/\bE-ELEM(?:-[A-Z]+)?\b/g) ?? []));
+  const codes = new Set(['errors', 'checks'].flatMap((name) => text(`src/${name}.ts`).match(/\b[EW]-ELEM(?:-[A-Z]+)?\b/g) ?? []));
   expect(firstColumn(12).sort()).toEqual([...codes].sort());
 });

@@ -14,7 +14,10 @@ import type { Elements } from './file.ts';
 /** An article in the main language of its project; `text` is null where it cannot be read. */
 export interface ProjectArticle { id: string; code: string; title: string; file: string; text: string | null }
 
-export interface ElementIssue { code: 'E-ELEM-ARTICLE' | 'E-ELEM-CHECK'; level: 'error'; file: '_elements.yaml'; message: string; link: string; article: string }
+/** `link` is left out for a key that stands in no link, `article` for a warning. */
+export interface ElementIssue {
+  code: 'E-ELEM-ARTICLE' | 'E-ELEM-CHECK' | 'W-ELEM-KEY'; level: 'error' | 'warning'; file: '_elements.yaml'; message: string; link?: string; article?: string;
+}
 
 /** The article as it is compared; null where it cannot be read. */
 function docOf({ text }: ProjectArticle): Doc | null {
@@ -48,6 +51,11 @@ export function checkElements(file: Elements, articles: readonly ProjectArticle[
   const add = (code: ElementIssue['code'], link: string, article: string, message: string): void => {
     out.push({ code, level: 'error', file: '_elements.yaml', message, link, article });
   };
+  for (const { where, key, link } of file.unread) {
+    const place = link === undefined ? where : `link '${link}'`;
+    const message = `${place ? `${place}: ` : ''}key '${key}' is not read`;
+    out.push({ code: 'W-ELEM-KEY', level: 'warning', file: '_elements.yaml', message, ...(link !== undefined && { link }) });
+  }
   for (const link of file.links) {
     for (const article of new Set(link.articles)) if (!ids.has(article)) add('E-ELEM-ARTICLE', link.key, article, `link '${link.key}': ${article} is not in the project`);
     // the file is not read with `check` on a link of several articles

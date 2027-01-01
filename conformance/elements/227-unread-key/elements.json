@@ -1,0 +1,22 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "W1",
+      "kind": "wall",
+      "values": {
+        "id": "42_01"
+      },
+      "parts": [
+        {
+          "material": "Tile 10 mm",
+          "thickness": 10
+        },
+        {
+          "material": "Brick",
+          "thickness": 90
+        }
+      ]
+    }
+  ]
+}

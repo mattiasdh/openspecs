@@ -99,10 +99,10 @@ Of the doors with an Element ID `32_Pi*`, each goes to `demo:55-10`, divided by 
 | `links` | list | which article describes which elements (chapter 6) |
 | `without_model` | list | articles that need no element (chapter 7) |
 
-- A key that this text does not name is passed over, so that a later version or another program may add one.
+- A key that this text does not name is passed over, so that a later version or another program may add one. At the top level, and in a model, a limit, a link and an entry of `without_model`, it is passed over with a warning (`W-ELEM-KEY`), since a misspelt `part` or `limits` changes the result. A property may hold any other key, for a program (chapter 3.2).
 - Programs write the file in block style, without `{…}` and `[…]`, as every YAML file of a project; a reader accepts both. An empty list or mapping is the exception, since block style has no form for it.
 - Every value is the text as written: `01` stays `01`, `1.10` stays `1.10`, `no` stays `no`. An empty value, `null` or `~` is none.
-- A key given twice, an anchor, an alias or a merge key makes the file unreadable, as does a value of the wrong kind (`E-ELEM`).
+- A key given twice, as `1` and `'1'` are, an anchor, an alias or a merge key makes the file unreadable, as does a value of the wrong kind (`E-ELEM`).
 
 ## 3. Properties
 
@@ -129,7 +129,7 @@ A built-in property that does not belong to the kind of an element **does not ap
 
 ### 3.2 Declared
 
-Every other property is declared under `properties`, by a name of your choice. A built-in name cannot be declared.
+Every other property is declared under `properties`, by a name of your choice. A built-in name cannot be declared. A key is its text as written, as a value is: `1.1` and `1.10` under `values` are two codes.
 
 | Key | Type | Meaning |
 |---|---|---|
@@ -202,6 +202,7 @@ elements:
 The file is refused (`E-ELEM`) when a condition could never match or would take everything:
 
 - a property that is neither built in nor declared, or `material` outside `part`, or another property inside it;
+- for `width`, `height` or `thickness`, a text without `*` that is no size as the model can have it, in mm without unit and with at most one decimal (`930 mm`, `930.0`); `''` is accepted;
 - for a property with `values`, for `kind`, `model` or `renovation`, a text without `*` that is none of the accepted ones (`model` and `renovation` also accept `''`);
 - an empty list, or `exclude`, `elements` or `part` without a condition.
 
@@ -497,7 +498,7 @@ The list is JSON, and is the border between the reader of a model and ElementSpe
 - `width`, `height` and `thickness` are numbers in mm or `null`. `renovation` is exactly `new`, `existing`, `demolish`, `""` or `null`.
 - `model` and `kind` are read from the element, not from `values`.
 - A name that the file does not declare may hold anything, and a key that this text does not name is passed over.
-- A list that breaks one of these rules is refused, with the place.
+- A list that breaks one of these rules is refused, with the place, and the `guid` and `model` of the element once the `guid` is read.
 
 The format of the list does not carry quantities: a later version adds them.
 
@@ -507,10 +508,11 @@ The format of the list does not carry quantities: a later version adds them.
 |---|---|---|---|
 | `E-ELEM` | error | the file is not well formed: a wrong kind of value, a key given twice, an unknown property, a spelling under two values, a condition that could never match | the file is not read |
 | `E-ELEM-FORMAT` | error | no `spec_format`, or another major version | the file is not read |
+| `W-ELEM-KEY` | warning | a key that the format does not name, at the top level or in a model, a limit, a link or an entry of `without_model` | the key is passed over; the file is read |
 | `E-ELEM-ARTICLE` | error | a link names an article that is not in the project, once for each link and article | the rest is read and compared |
 | `E-ELEM-CHECK` | error | `check` names an id that the article has no choice, fill or property with; a construct without its closing brace is none | that pair is not compared. A definition that is there and cannot be read gives `not-comparable` instead |
 
-The messages name the place in the file. None of these codes makes an article or a project less than *ready*. In a mother specification they are given as in a project.
+The messages name the place in the file, with the key of the link where it is in one, and a refusal its line where that can be told. None of these codes makes an article or a project less than *ready*. In a mother specification they are given as in a project.
 
 ## 13. What a mother specification holds
 

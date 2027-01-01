@@ -5,12 +5,13 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-// `_elements.yaml` as text to a model (design of ElementSpecs, section 4). Keys that the format does not name are passed over.
+// `_elements.yaml` as text to a model (design of ElementSpecs, section 4). Keys that the format does not name are passed over,
+// and collected.
 import { unknownMajor } from 'openspecs-core/meta';
 import { setOwn } from 'openspecs-project/keys';
 import { YamlReader } from 'openspecs-project/yaml';
-import { ElementsError } from './errors.ts';
-import { BUILT_IN, fold, KINDS, meansEmpty, RENOVATION, spelled } from './values.ts';
+import { ElementsError, type ElementsCode } from './errors.ts';
+import { BUILT_IN, fold, KINDS, meansEmpty, RENOVATION, SIZES, spelled } from './values.ts';
 
 /** Property to texts, any of which will do; '' stands for "has no value". */
 export type Conditions = ReadonlyMap<string, readonly string[]>;
@@ -45,6 +46,9 @@ export interface Link {
   quantity: string | null;
 }
 
+/** A key that the format does not name: where it stands, '' at the top, and the key of its link. */
+export interface UnreadKey { where: string; key: string; link?: string }
+
 export interface Elements {
   models: readonly Model[];
   properties: ReadonlyMap<string, Property>;
@@ -53,12 +57,24 @@ export interface Elements {
   defaults: Conditions;
   links: readonly Link[];
   withoutModel: readonly ({ article: string } | { code: string })[];
+  /** Passed over, which may change the result: `parts` for `part` links the whole element. */
+  unread: readonly UnreadKey[];
 }
 
 export const QUANTITIES = ['count', 'length', 'area', 'volume', 'perimeter', 'wall_area', 'tile_area'] as const;
 
 /** The keys of a property that are not the name of it in a program. */
 const PROPERTY_KEYS: readonly string[] = ['title', 'values', 'empty', 'unit', 'data_type'];
+
+const TOP_KEYS: readonly string[] = ['spec_format', 'models', 'properties', 'limits', 'defaults', 'links', 'without_model'];
+
+/** The keys that are read in the entries of each list. A property may hold any other, for a program. */
+const ENTRY_KEYS: readonly (readonly [string, readonly string[]])[] = [
+  ['models', ['key', 'title']],
+  ['limits', ['exclude', 'reason']],
+  ['links', ['key', 'group', 'article', 'elements', 'part', 'split', 'check', 'quantity']],
+  ['without_model', ['article', 'code']],
+];
 
 /** What a condition may name. */
 type Declared = Pick<Elements, 'models' | 'properties'>;
@@ -146,6 +162,8 @@ function knownProperty(r: YamlReader, file: Declared, name: string, where: strin
 function couldMatch(r: YamlReader, file: Declared, property: string, text: string, where: string): void {
   if (text.includes('*')) return;
   const never = (list: string): never => r.fail(where, `is '${text}', which is not ${list}`);
+  // a size is compared as the number in mm that it is, rounded to 0.1
+  if (text !== '' && SIZES.includes(property) && String(Math.round(Number(fold(text)) * 10) / 10) !== fold(text)) never('a size as the model has it: mm without unit, as 930');
   if (property === 'renovation' && !RENOVATION.includes(fold(text))) never("new, existing, demolish or ''");
   if (property === 'kind' && !(KINDS as readonly string[]).includes(fold(text))) never(`a kind (${KINDS.join(', ')})`);
   if (property === 'model' && text !== '' && !file.models.some((m) => fold(m.key) === fold(text))) never("a key of 'models'");
@@ -233,16 +251,41 @@ function readWithoutModel(r: YamlReader, n: unknown): Elements['withoutModel'] {
   });
 }
 
+/** The keys that are passed over, of a file that is read. */
+function unreadKeys(r: YamlReader, top: Map<string, unknown>): UnreadKey[] {
+  const of = (items: Map<string, unknown>, known: readonly string[], where: string, link?: string): UnreadKey[] =>
+    [...items.keys()].filter((key) => !known.includes(key)).map((key) => ({ where, key, ...(link !== undefined && { link }) }));
+  const entries = ENTRY_KEYS.flatMap(([name, known]) => r.list(top.get(name), name).flatMap((entry, i) => {
+    const items = r.map(entry, name);
+    return of(items, known, `${name}[${i}]`, name === 'links' ? r.text(items.get('key'), name) : undefined);
+  }));
+  return [...of(top, TOP_KEYS, ''), ...entries];
+}
+
+/** The error of a refused file, with the line and the key of the link behind the place, as far as they can be told. */
+function refusal(r: YamlReader | null, code: ElementsCode, where: string, what: string): ElementsError {
+  // without a reader, the text is no YAML, and the place is its line
+  const line = r ? r.find(where).line : Number(/^line (\d+)$/.exec(where)?.[1]) || null;
+  const link = /^links\[\d+\]/.exec(where)?.[0];
+  const found = r && link ? r.find(`${link}.key`) : null;
+  const key = found && !found.rest ? r!.data(found.node) : null;
+  const named = typeof key === 'string' || typeof key === 'number' ? String(key) : '';
+  return new ElementsError(code, where, what, line, named ? where.replace(link!, `${link} (${named})`) : where);
+}
+
 /** Throws ElementsError, with the code and the place, for a file that is not read. */
 export function parseElements(text: string): Elements {
-  const r = new YamlReader(text.replace(/^\uFEFF/, ''), (where, what) => {
-    throw new ElementsError('E-ELEM', where, what);
-  });
+  let reader: YamlReader | null = null;
+  const refuse = (code: ElementsCode, where: string, what: string): never => {
+    throw refusal(reader, code, where, what);
+  };
+  const r = new YamlReader(text.replace(/^\uFEFF/, ''), (where, what) => refuse('E-ELEM', where, what));
+  reader = r;
   const top = r.isNull(r.root) ? new Map<string, unknown>() : r.map(r.root, '');
   // before anything else: a file of another version may hold what this one would refuse
-  if (r.isNull(top.get('spec_format'))) throw new ElementsError('E-ELEM-FORMAT', '', "has no 'spec_format'");
+  if (r.isNull(top.get('spec_format'))) refuse('E-ELEM-FORMAT', '', "has no 'spec_format'");
   const specFormat = r.text(top.get('spec_format'), 'spec_format');
-  if (unknownMajor({ spec_format: specFormat })) throw new ElementsError('E-ELEM-FORMAT', 'spec_format', `'${specFormat}' is not read, only 1.x`);
+  if (unknownMajor({ spec_format: specFormat })) refuse('E-ELEM-FORMAT', 'spec_format', `'${specFormat}' is not read, only 1.x`);
   const file = { models: readModels(r, top.get('models')), properties: readProperties(r, top.get('properties')) };
   return {
     ...file,
@@ -250,5 +293,7 @@ export function parseElements(text: string): Elements {
     defaults: readConditions(r, file, top.get('defaults'), 'defaults'),
     links: readLinks(r, file, top.get('links')),
     withoutModel: readWithoutModel(r, top.get('without_model')),
+    // last: only a file that is read is looked through
+    unread: unreadKeys(r, top),
   };
 }

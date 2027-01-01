@@ -78,9 +78,17 @@ describe('elements', () => {
   it('refuses a file that is not read', () => {
     withList();
     edit('ex/_elements.yaml', '- key: insulation\n ', '- key: \'\'\n ');
-    expect(compare()).toEqual({ status: 2, stdout: '', stderr: 'error: E-ELEM ex/_elements.yaml: links[0].key must be given\n' });
+    expect(compare()).toEqual({ status: 2, stdout: '', stderr: 'error: E-ELEM ex/_elements.yaml:35: links[0].key must be given\n' });
     edit('ex/_elements.yaml', "spec_format: '1.0'", "spec_format: '2.0'");
-    expect(compare().stderr).toBe("error: E-ELEM-FORMAT ex/_elements.yaml: spec_format '2.0' is not read, only 1.x\n");
+    expect(compare().stderr).toBe("error: E-ELEM-FORMAT ex/_elements.yaml:1: spec_format '2.0' is not read, only 1.x\n");
+  });
+
+  it('warns of a key that is not read, and does not change the exit code', () => {
+    withList();
+    edit('ex/_elements.yaml', 'links:\n', 'extra: 1\nlinks:\n');
+    const warning = "warning W-ELEM-KEY ex/_elements.yaml:- key 'extra' is not read\n0 errors, 1 warnings\n";
+    expect(run('elements', 'ex')).toEqual({ status: 0, stderr: '', stdout: warning });
+    expect(compare()).toEqual({ status: 0, stderr: '', stdout: `${warning}\n${EXPECTED}` });
   });
 
   it('refuses a list that is not read', () => {
@@ -158,7 +166,7 @@ describe('elements', () => {
     withList();
     const twice = '{"guid": "a\\u001b", "kind": "wall"}';
     file('elements.json', `{"spec_format": "1.0", "elements": [${twice}, ${twice}]}`);
-    expect(compare().stderr).toBe('error: elements.json: element list: elements[1].guid stands twice in one model: a\ufffd\n');
+    expect(compare().stderr).toBe('error: elements.json: element list: elements[1].guid (guid a\ufffd) stands twice in one model\n');
     file('elements.json', '{"a": \u001b}');
     const { stderr } = compare();
     expect(stderr).toMatch(/^error: elements\.json: element list: not valid JSON .*\ufffd/);

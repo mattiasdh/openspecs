@@ -40,7 +40,7 @@ const posts = (c: Comparison, ids: readonly string[]) =>
   Object.fromEntries(ids.map((id) => [id, c.posts.get(id)!.map((p) => [p.letter, p.label, count(p.reached.map((r) => r.element))])]));
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(26));
+  it('are there', () => expect(CASES.length).toBe(27));
   it.each(CASES)('%s', (name) => {
     const file = parseElements(read(name, '_elements.yaml'));
     const articles = articlesOf(name);
@@ -100,6 +100,15 @@ describe('checkElements', () => {
         message: "link 'k', check.fire: demo:x has no choice, fill or property 'c9' that can be read",
       },
       { code: 'E-ELEM-ARTICLE', level: 'error', file: '_elements.yaml', link: 'l', article: 'demo:gone', message: "link 'l': demo:gone is not in the project" },
+    ]);
+  });
+
+  it('warns of a key that is not read', () => {
+    const { issues } = run(`links:\n${link('k', '  parts:\n    material: T*\n')}without_model:\n- code: x\n  why: y\n`, []);
+    const warning = { code: 'W-ELEM-KEY', level: 'warning', file: '_elements.yaml' };
+    expect(issues).toEqual([
+      { ...warning, link: 'k', message: "link 'k': key 'parts' is not read" },
+      { ...warning, message: "without_model[0]: key 'why' is not read" },
     ]);
   });
 

@@ -75,7 +75,7 @@ describe('what is refused', () => {
     [list({ ...DOOR, guid: '' }), 'elements[0].guid'],
     [list({ ...DOOR, kind: 'porte' }), 'elements[0].kind'],
     [list({ ...DOOR, model: 'x' }), "model 'x'"],
-    [list(DOOR, DOOR), '1A2B'],
+    [list(DOOR, DOOR), 'stands twice'],
     [values({ width: 'wide' }), 'elements[0].values.width'],
     [values({ renovation: 'New' }), 'elements[0].values.renovation'],
     [values({ renovation: false }), 'elements[0].values.renovation'],
@@ -92,5 +92,18 @@ describe('what is refused', () => {
   ])('%s', (text, words) => {
     expect(() => readElementList(text, F)).toThrow(ElementListError);
     expect(() => readElementList(text, F)).toThrow(words);
+  });
+
+  it.each<[Record<string, unknown>, string]>([
+    [{ values: { width: 'wide' } }, 'elements[1].values.width (guid 9Z, model s) must be a number'],
+    [{ model: undefined, kind: 'porte' }, 'elements[1].kind (guid 9Z) must be a kind'],
+    [{ model: 'x' }, "elements[1].model (guid 9Z, model x) is model 'x'"],
+    [{ parts: [{ material: 3 }] }, 'elements[1].parts[0].material (guid 9Z, model s) must be a text'],
+  ])('names the element: %j', (more, words) => {
+    expect(() => readElementList(list(WALL, { ...DOOR, guid: '9Z', model: 's', ...more }), F)).toThrow(words);
+  });
+  it('names one that stands twice', () => {
+    expect(() => readElementList(list({ ...DOOR, model: 's' }, { ...DOOR, model: 's' }), F))
+      .toThrow(`element list: elements[1].guid (guid ${DOOR.guid}, model s) stands twice in one model`);
   });
 });

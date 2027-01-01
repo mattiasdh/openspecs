@@ -1,0 +1,8 @@
+spec_format: '1.0'
+links:
+- key: tiles
+  article: demo:55-10
+  elements:
+    kind: wall
+  parts:
+    material: Tile*

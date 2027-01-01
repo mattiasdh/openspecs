@@ -61,7 +61,7 @@ function readElements(root: string): Elements {
     return parseElements(readText(path));
   } catch (e) {
     if (!(e instanceof ElementsError)) throw e;
-    throw new Refused(`${e.code} ${path}: ${e.message.replace(`${FILE}: `, '')}`);
+    throw new Refused(`${e.code} ${path}${e.line === null ? '' : `:${e.line}`}: ${e.message.replace(`${FILE}: `, '')}`);
   }
 }
 

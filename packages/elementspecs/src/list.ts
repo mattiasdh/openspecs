@@ -25,9 +25,17 @@ export interface ModelElement {
   parts: readonly Part[] | null;
 }
 
-function fail(where: string, what: string): never {
-  throw new ElementListError(`element list: ${where} ${what}`);
+/** What is wrong at a place, until it is known which element that is of. */
+class Fault {
+  constructor(readonly where: string, readonly what: string) {}
 }
+
+function fail(where: string, what: string): never {
+  throw new Fault(where, what);
+}
+
+/** The error of the list; `element` tells which one a person has to look for, once its guid is read. */
+const refusal = (e: unknown, element = ''): unknown => (e instanceof Fault ? new ElementListError(`element list: ${e.where}${element} ${e.what}`) : e);
 
 type Data = Record<string, unknown>;
 
@@ -67,6 +75,15 @@ function readElement(file: Elements, v: unknown, where: string): ModelElement {
   const e = object(v, where);
   const guid = string(e.guid, `${where}.guid`);
   if (!guid) fail(`${where}.guid`, 'must be given');
+  try {
+    return readNamed(file, e, guid, where);
+  } catch (f) {
+    const model = typeof e.model === 'string' && e.model ? `, model ${e.model}` : '';
+    throw refusal(f, ` (guid ${guid}${model})`);
+  }
+}
+
+function readNamed(file: Elements, e: Data, guid: string, where: string): ModelElement {
   const model = string(e.model ?? '', `${where}.model`);
   if (model && !file.models.some((m) => m.key === model)) fail(`${where}.model`, `is model '${model}', which is not a key of 'models' in _elements.yaml`);
   const kind = string(e.kind, `${where}.kind`);
@@ -93,13 +110,21 @@ function parse(json: string): unknown {
 
 /** Throws ElementListError, with the place, for a list that is not read. A guid may stand in two models, not twice in one. */
 export function readElementList(json: string, file: Elements): ModelElement[] {
+  try {
+    return readList(json, file);
+  } catch (e) {
+    throw refusal(e);
+  }
+}
+
+function readList(json: string, file: Elements): ModelElement[] {
   const top = object(parse(json), 'the list');
   if (typeof top.spec_format !== 'string' || unknownMajor(top)) fail('spec_format', 'must be given as a text 1.x');
   const seen = new Set<string>();
   return array(top.elements, 'elements').map((v, i) => {
     const e = readElement(file, v, `elements[${i}]`);
     const key = JSON.stringify([e.model, e.guid]);
-    if (seen.has(key)) fail(`elements[${i}].guid`, `stands twice in one model: ${e.guid}`);
+    if (seen.has(key)) fail(`elements[${i}].guid`, `(guid ${e.guid}${e.model ? `, model ${e.model}` : ''}) stands twice in one model`);
     seen.add(key);
     return e;
   });

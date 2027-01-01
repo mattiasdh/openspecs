@@ -15,10 +15,12 @@ const DIR = join(import.meta.dirname, '../../../conformance/elements');
 const CASES = readdirSync(DIR).filter((name) => name.startsWith('0')).sort();
 const read = (name: string, file: string): string => readFileSync(join(DIR, name, file), 'utf8');
 
-function outcome(text: string): { issues: string[]; where?: string } {
+/** What `expected.json` of a case holds. */
+function outcome(text: string): { issues: string[]; where?: string; unread?: string[] } {
   try {
-    parseElements(text);
-    return { issues: [] };
+    const { unread } = parseElements(text);
+    if (!unread.length) return { issues: [] };
+    return { issues: ['W-ELEM-KEY'], unread: unread.map(({ where, key }) => (where ? `${where}.${key}` : key)) };
   } catch (e) {
     if (!(e instanceof ElementsError)) throw e;
     return { issues: [e.code], where: e.where };
@@ -30,7 +32,7 @@ const ONE_LINK = `${HEAD}links:\n- key: door\n  article: demo:55-10\n  elements:
 const withExclude = (value: string): string => `${HEAD}properties:\n  access:\nlimits:\n- exclude:\n    access: ${value}\n`;
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(25));
+  it('are there', () => expect(CASES.length).toBe(27));
   it.each(CASES)('%s', (name) => expect(outcome(read(name, '_elements.yaml'))).toEqual(JSON.parse(read(name, 'expected.json'))));
 });
 
@@ -41,7 +43,7 @@ describe('what is read', () => {
   });
 
   it('leaves out nothing but gives empty lists', () => {
-    expect(parseElements(HEAD)).toEqual({ models: [], properties: new Map(), limits: [], defaults: new Map(), links: [], withoutModel: [] });
+    expect(parseElements(HEAD)).toEqual({ models: [], properties: new Map(), limits: [], defaults: new Map(), links: [], withoutModel: [], unread: [] });
   });
   it('gives a property with its programs and spellings', () => {
     const f = parseElements(read('002-full-example', '_elements.yaml'));
@@ -64,13 +66,67 @@ describe('what is read', () => {
     expect(() => parseElements(withExclude(''))).toThrow(/limits\[0\]\.exclude\.access/);
   });
   it('names the file and the place in a message', () => {
-    expect(() => parseElements(`${ONE_LINK}  split:\n  - colour\n`)).toThrow(/^_elements\.yaml: links\[0\]\.split\[0\] names /);
+    expect(() => parseElements(`${ONE_LINK}  split:\n  - colour\n`)).toThrow(/^_elements\.yaml: links\[0\] \(door\)\.split\[0\] names /);
+  });
+});
+
+describe('keys', () => {
+  it('collects those that are not read, but for those of a property', () => {
+    const body = `x: 1\nmodels:\n- key: a\n  file: a.ifc\nlimits:\n- exclude:\n    kind: zone\n  because: x\nproperties:\n  fire:\n    revit: Fire\n    note:\n      by: me\n`;
+    const link = 'links:\n- key: tiles\n  article: demo:1\n  elements:\n    kind: wall\n  parts:\n    material: Tile*\nwithout_model:\n- code: 01*\n  why: x\n';
+    expect(parseElements(HEAD + body + link).unread).toEqual([
+      { where: '', key: 'x' },
+      { where: 'models[0]', key: 'file' },
+      { where: 'limits[0]', key: 'because' },
+      { where: 'links[0]', key: 'parts', link: 'tiles' },
+      { where: 'without_model[0]', key: 'why' },
+    ]);
+  });
+  it('takes a code as the text it is', () => {
+    const codes = parseElements(`${HEAD}properties:\n  code:\n    values:\n      1.1:\n      1.10:\n      01:\n      '1':\n`).properties.get('code')!.values!;
+    expect([...codes.keys()]).toEqual(['1.1', '1.10', '01', '1']);
+  });
+  it.each([['1', "'1'"], ["'1.10'", '1.10'], ['no', "'no'"]])('refuses one text twice: %s and %s', (a, b) => {
+    const values = `      ${a}:\n      - a\n      ${b}:\n      - b\n`;
+    expect(outcome(`${HEAD}properties:\n  code:\n    values:\n${values}`)).toEqual({ issues: ['E-ELEM'], where: 'line 7' });
+  });
+});
+
+describe('the place of a refusal', () => {
+  const refused = (body: string): ElementsError => {
+    try {
+      parseElements(HEAD + body);
+    } catch (e) {
+      return e as ElementsError;
+    }
+    throw new Error('the file is read');
+  };
+  const links = (second: string): string => `links:\n- key: a\n  article: demo:1\n  elements:\n    kind: door\n- key: door-wood\n  article: demo:2\n${second}`;
+
+  it('names the link by its key, and the line', () => {
+    const e = refused(links('  elements:\n'));
+    expect([e.where, e.line, e.message]).toEqual(['links[1].elements', 9, '_elements.yaml: links[1] (door-wood).elements needs at least one condition']);
+  });
+  it.each([
+    ['a value deep in a list', links('  elements:\n    layer:\n    - AR\n    -\n'), 12],
+    ['a key that is not there: the line of what holds it', 'models:\n- key: a\n- title: b\n', 4],
+    ['a name with a dot', "properties:\n  a.b:\n    unit: m\n    data_type: x\n", 5],
+    ['a text that is no YAML', 'links:\n  - a\n - b\n', 4],
+  ])('%s', (_, body, line) => expect(refused(body).line).toBe(line));
+  it('has no line for the file as a whole', () => {
+    expect(() => parseElements('links:\n')).toThrow(expect.objectContaining({ line: null }));
   });
 });
 
 describe('conditions', () => {
   it.each(['new', 'existing', 'demolish', "''", "'*'"])('takes renovation %s', (v) => {
     expect(outcome(`${HEAD}defaults:\n  renovation: ${v}\n`)).toEqual({ issues: [] });
+  });
+  it.each(['930', '92.5', '-5', "''", "'*'", '9*'])('takes width %s', (v) => {
+    expect(outcome(`${HEAD}defaults:\n  width: ${v}\n`)).toEqual({ issues: [] });
+  });
+  it.each(['930 mm', 'wide', '92,5', '930.0', '92.55'])('refuses thickness %s, which no element can have', (v) => {
+    expect(outcome(`${HEAD}defaults:\n  thickness: ${v}\n`)).toEqual({ issues: ['E-ELEM'], where: 'defaults.thickness' });
   });
   it('takes a pattern where the list holds no such value', () => {
     expect(outcome(`${HEAD}properties:\n  fire:\n    values:\n      A:\ndefaults:\n  kind: curtain*\n  fire: B*\n`)).toEqual({ issues: [] });
