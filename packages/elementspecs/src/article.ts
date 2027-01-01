@@ -115,8 +115,9 @@ function articleTerm(p: Property | null, raw: string, unit: string | null, model
   // codes are texts: the values of a list, and what has a superscript, which the plain text loses
   const code = p?.values || /<sup[ \t]*>/i.test(raw) || meansEmpty(p ?? undefined, plain);
   const [, digits, blank, own] = (!code && QUANTITY.exec(plain)) || [];
-  // against the digits, only a length or the unit that is asked for is a unit: '930x2115' and '3M' are texts
-  const isUnit = own === undefined || !!blank || LENGTHS.has(own) || own === unit || own === model;
+  // against the digits, only a length or the unit that is asked for is a unit: '930x2115' and '3M' are texts. A length is written exactly
+  const asked = (u: string | null): boolean => own === u || (u !== null && !LENGTHS.has(fold(u)) && fold(own!) === fold(u));
+  const isUnit = own === undefined || !!blank || LENGTHS.has(own) || asked(unit) || asked(model);
   const beside = own ?? unit;
   // a number of the article is written with a decimal point (format 1.0, section 6.6): '1.125' is no thousand there
   const number = digits !== undefined && isUnit && (beside !== null || bare) ? Number(digits.replace(',', '.')) : null;
@@ -181,8 +182,9 @@ function factors(article: string | null, model: string | null): [number, number]
 const notNumber = (article: string, model: Term): string => `the article says '${article}' and the model '${model.text}': one is a number, the other is not`;
 const otherUnit = (article: Term, model: Term): string => `the article is in ${article.unit ?? 'no unit'} and the model in ${model.unit ?? 'no unit'}`;
 
-/** Equal texts agree before anything is read as a number; a number of the model that has a unit is more than its digits. */
-const equal = (article: Term, found: Term): boolean => sameText(article, found) && (found.number === null || found.unit === null);
+/** Equal texts agree before anything is read as a number; not a number that has a unit on one side: it is more than its digits. */
+const equal = (article: Term, found: Term): boolean =>
+  sameText(article, found) && (found.number === null || (found.unit === null && (article.number === null || article.unit === null)));
 
 /** Whether a selected label and a value of the model are one; a text where that cannot be told, with why. */
 function matches(label: Term, found: Term): boolean | string {

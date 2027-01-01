@@ -24,7 +24,7 @@ export interface Linked {
   /** The links that have an article in the project. */
   links: readonly Link[];
   byLink: ReadonlyMap<Link, readonly Reach[]>;
-  /** The elements that a link could not be decided for. */
+  /** The elements that a link, or an earlier one of its group, could not be decided for. */
   undecided: ReadonlyMap<Link, readonly ModelElement[]>;
 }
 
@@ -90,7 +90,7 @@ function comparison(ctx: Linked, doc: Doc, construct: string, property: string, 
   // without a value to hold against it, `not-readable` or `unknown-value` says what is wrong
   if (!applies.some(({ value }) => value.state === 'empty' || (value.state === 'value' && value.known))) return null;
   // what may stand on an element that a link could not be decided for is not said to be missing
-  const unsure = links.flatMap((l) => ctx.undecided.get(l) ?? []).map((): PropertyValue => ({ state: 'unreadable' }));
+  const unsure = [...new Set(links.flatMap((l) => ctx.undecided.get(l) ?? []))].map((): PropertyValue => ({ state: 'unreadable' }));
   const verdict = compareAnswer(answer, propertyOf(ctx.file, property), unitOf(ctx.file, property), [...applies.map((h) => h.value), ...unsure]);
   const elements = 'agrees' in verdict && !verdict.agrees && verdict.inModel.length
     ? holding(ctx.file, property, answer, applies, verdict.inModel)
@@ -122,11 +122,12 @@ export const valuesDiffer = ({ file, compared }: Comparing): Report[] => compare
 
 /** By rule: a `check` property that does not divide the article, and holds more than one value. */
 export function severalValues(ctx: Comparing): Report[] {
-  // within a limit, values may differ
+  // within a limit, values may differ; none at all is another matter
   const within = new Set(ctx.compared.filter((c) => c.limit && 'agrees' in c.verdict && c.verdict.agrees).map((c) => JSON.stringify([c.article, c.construct, c.property])));
   return ctx.articles.flatMap(({ id }) => checking(ctx, id).flatMap((link) => [...link.check].flatMap(([property, construct]): Report[] => {
-    if (link.split.includes(property) || within.has(JSON.stringify([id, construct, property]))) return [];
+    if (link.split.includes(property)) return [];
     const applies = held(ctx, [link], property).filter((h) => h.value.state !== 'none');
+    if (within.has(JSON.stringify([id, construct, property])) && !applies.some((h) => h.value.state === 'empty')) return [];
     const inModel = differentValues(propertyOf(ctx.file, property), unitOf(ctx.file, property), applies.map((h) => h.value));
     if (inModel.length < 2) return [];
     return [{ kind: 'several-values', link: link.key, ...about(ctx.file, { article: id, construct, property, elements: applies.map((h) => h.element) }), inModel }];

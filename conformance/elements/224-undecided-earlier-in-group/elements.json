@@ -1,0 +1,22 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "D1",
+      "kind": "door",
+      "values": {
+        "id": "32",
+        "door_fire": "EI30",
+        "acc": "b"
+      }
+    },
+    {
+      "guid": "D2",
+      "kind": "door",
+      "values": {
+        "id": "32",
+        "door_fire": "EI60"
+      }
+    }
+  ]
+}

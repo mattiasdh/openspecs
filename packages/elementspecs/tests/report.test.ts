@@ -40,7 +40,7 @@ const posts = (c: Comparison, ids: readonly string[]) =>
   Object.fromEntries(ids.map((id) => [id, c.posts.get(id)!.map((p) => [p.letter, p.label, count(p.reached.map((r) => r.element))])]));
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(23));
+  it('are there', () => expect(CASES.length).toBe(25));
   it.each(CASES)('%s', (name) => {
     const file = parseElements(read(name, '_elements.yaml'));
     const articles = articlesOf(name);
@@ -157,6 +157,14 @@ describe('compareModel', () => {
       { kind: 'not-readable', property: 'fire', link: 'k', elements: refs('1') },
       { kind: 'not-readable', property: 'fire', link: 'l', elements: refs('1') },
     ]);
+  });
+
+  it('says nothing is missing while an undecided part rule of the group may hold it', () => {
+    const rules = `links:\n${link('p', "  group: g\n  part:\n    material: tile\n", 'finish: x', 'y')}${link('k', `  group: g\n${CHECK}`)}`;
+    const wall = (guid: string, fire: string, values: Record<string, unknown>) => ({ guid, kind: 'wall', values: { id: 'a', fire, ...values }, parts: [{ material: 'tile' }] });
+    const choice = article('x', text('{choice#c1 sel=o1,o2: o1=EI₁ 30 | o2=EI₁ 60}'));
+    const { reports } = run(rules, [wall('1', 'EI30', { finish: 'z' }), wall('2', 'EI60', {})], [article('y'), choice]);
+    expect(reports.map((r) => r.kind)).toEqual(['not-readable']);
   });
 
   it('compares no article of which no value can be read and is known', () => {

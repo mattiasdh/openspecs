@@ -296,7 +296,6 @@ describe('labels that hold a number, or look as if they do', () => {
     expect(compare(answer('{prop#p1: x | op== | value=93 cm}', 'p1'), 'length', '93 cm', 930)).toEqual(AGREES);
     expect(compare(choice1('2 vantaux'), 'wood', '2 vantaux')).toEqual(AGREES);
     expect(compare(answer('{fill#f1=2 vantaux: x}', 'f1'), 'length', '2 vantaux')).toEqual(AGREES);
-    expect(compare(choice1('40', ' | unit=dB'), 'wood', '40')).toEqual(AGREES);
     // a number of the model is in its unit, whatever its digits
     expect(compare(choice1('93', ' | unit=cm'), 'width', 93)).toEqual(differs(['93 cm'], ['93 mm']));
     expect(compare(answer('{fill#f1=93: x | unit=cm}', 'f1'), 'width', 93)).toEqual(differs(['93 cm'], ['93 mm']));
@@ -321,5 +320,21 @@ describe('differentValues', () => {
     const fire = F.properties.get('fire')!;
     expect(differentValues(fire, null, values('fire', 'EI90', null, 'EI60', 'EI30', 'EI1 30', undefined))).toEqual(['EI₁ 30', 'EI₁ 60', 'EI90', '']);
     expect(differentValues(null, 'mm', values('width', 1030, 930, 930.0000001))).toEqual(['930 mm', '1030 mm']);
+  });
+});
+
+describe('a unit of a label or of a fill', () => {
+  const choice1 = (label: string, unit = '') => answer(`{prop#p1 sel=o1: X${unit} | o1=${label}}`, 'p1');
+  it('counts however its capitals are, where it is that of the property or of the construct', () => {
+    expect(compare(choice1('40db'), 'acoustic', 40)).toEqual(AGREES);
+    expect(compare(choice1('40DB', ' | unit=dB'), 'acoustic', '40 dB')).toEqual(AGREES);
+    expect(compare(choice1('3M'), 'width', 3000)).toEqual(differs(['3M'], ['3000 mm']));
+    expect(compare(choice1('3M', ' | unit=m'), 'length', 3000)).toMatchObject({ agrees: false });
+  });
+  it('compares no number in a unit with the same digits of a property without one', () => {
+    const why = { notComparable: 'the article is in cm and the model in no unit' };
+    expect(compare(choice1('93', ' | unit=cm'), 'wood', '93')).toEqual(why);
+    expect(compare(answer('{fill#f1=93: x | unit=cm}', 'f1'), 'wood', '93')).toEqual(why);
+    expect(compare(choice1('93 cm'), 'wood', '93 cm')).toEqual(AGREES);
   });
 });

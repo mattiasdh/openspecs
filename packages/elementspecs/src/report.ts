@@ -40,16 +40,25 @@ interface Context extends Comparing {
   codes: Codes | undefined;
   /** By article, what its links reach. */
   byArticle: ReadonlyMap<string, readonly Reach[]>;
-  /** The rules that are undecided for an element, and those behind them in their group: nothing definite is said of them. */
-  unsure: ReadonlySet<Link>;
 }
 
-function unsureLinks(file: Elements, undecided: ReadonlyMap<Link, unknown>): Set<Link> {
-  const groups = new Set<string>();
-  return new Set(file.links.filter((link) => {
-    if (link.group !== null && undecided.has(link)) groups.add(link.group);
-    return undecided.has(link) || (link.group !== null && groups.has(link.group));
-  }));
+/**
+ * By link, the elements that it, or an earlier link of its group, could not be decided for. Nothing definite is said
+ * of such a link.
+ */
+function unsureLinks(file: Elements, match: Match): Map<Link, ModelElement[]> {
+  const own = new Map<Link, ModelElement[]>();
+  for (const { link, element } of match.undecided) if (link) entry(own, link, () => []).push(element);
+  const groups = new Map<string, ModelElement[]>();
+  const out = new Map<Link, ModelElement[]>();
+  for (const link of file.links) {
+    const earlier = link.group === null ? [] : (groups.get(link.group) ?? []);
+    const all = [...earlier, ...(own.get(link) ?? [])];
+    if (!all.length) continue;
+    out.set(link, all);
+    if (link.group !== null) groups.set(link.group, all);
+  }
+  return out;
 }
 
 function context(file: Elements, articles: readonly ProjectArticle[], elements: readonly ModelElement[], codes: Codes | undefined): Context {
@@ -57,14 +66,12 @@ function context(file: Elements, articles: readonly ProjectArticle[], elements: 
   const match = matchElements(file, elements, (id) => ids.has(id));
   const byArticle = new Map<string, Reach[]>();
   const byLink = new Map<Link, Reach[]>();
-  const undecided = new Map<Link, ModelElement[]>();
   for (const reach of match.reached) {
     entry(byLink, reach.link, () => []).push(reach);
     for (const id of new Set(reach.link.articles)) entry(byArticle, id, () => []).push(reach);
   }
-  for (const { link, element } of match.undecided) if (link) entry(undecided, link, () => []).push(element);
-  const linked = { file, articles, doc: docReader(articles), links: file.links.filter((l) => l.articles.some((a) => ids.has(a))), byLink, undecided };
-  return { ...linked, compared: compare(linked), elements, match, codes, byArticle, unsure: unsureLinks(file, undecided) };
+  const linked = { file, articles, doc: docReader(articles), links: file.links.filter((l) => l.articles.some((a) => ids.has(a))), byLink, undecided: unsureLinks(file, match) };
+  return { ...linked, compared: compare(linked), elements, match, codes, byArticle };
 }
 
 /** Reports that gather elements: one for each key, in the order in which the keys come. `at` sorts them where that is not the order wanted. */
@@ -123,7 +130,7 @@ function needsNone({ file, doc, codes }: Context, { id, code }: ProjectArticle):
 }
 
 function articlesWithoutElement(ctx: Context): Report[] {
-  const unsure = new Set([...ctx.unsure].flatMap((l) => l.articles));
+  const unsure = new Set([...ctx.undecided.keys()].flatMap((l) => l.articles));
   return ctx.articles.filter((a) => !ctx.byArticle.has(a.id) && !unsure.has(a.id) && !needsNone(ctx, a)).map((a) => ({ kind: 'article-without-element', article: a.id }));
 }
 
@@ -179,8 +186,8 @@ function notReadable({ file, match, byLink }: Context): Report[] {
   return out.reports();
 }
 
-const rulesWithoutElements = ({ links, byLink, unsure }: Context): Report[] =>
-  links.filter((l) => !byLink.has(l) && !unsure.has(l)).map((l) => ({ kind: 'rule-without-elements', link: l.key }));
+const rulesWithoutElements = ({ links, byLink, undecided }: Context): Report[] =>
+  links.filter((l) => !byLink.has(l) && !undecided.has(l)).map((l) => ({ kind: 'rule-without-elements', link: l.key }));
 
 /** An article that gets a zone and another element on one storey of a model, or where neither has a storey that can be read. */
 function countedTwice({ file, articles, elements, byArticle }: Context): Report[] {
