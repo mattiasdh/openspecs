@@ -1,0 +1,26 @@
+spec_format: '1.0'
+
+properties:
+  access:
+    archicad: Doors/Access control
+
+links:
+- key: a
+  group: g
+  article: demo:a
+  elements:
+    kind: wall
+  part:
+    material: Tile*
+- key: system
+  group: g
+  article: demo:system
+  elements:
+    access: '*'
+- key: b
+  group: g
+  article: demo:b
+  elements:
+    kind: wall
+  part:
+    material: Glue*

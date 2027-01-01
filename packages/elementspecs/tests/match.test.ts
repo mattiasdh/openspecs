@@ -33,7 +33,7 @@ function shape(m: Match): Record<string, unknown> {
 }
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(15));
+  it('are there', () => expect(CASES.length).toBe(17));
   it.each(CASES)('%s', (name) => {
     const file = parseElements(read(name, '_elements.yaml'));
     const { articles, ...expected } = JSON.parse(read(name, 'expected.json')) as { articles?: string[] };

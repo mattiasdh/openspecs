@@ -148,7 +148,7 @@ function couldMatch(r: YamlReader, file: Declared, property: string, text: strin
   const never = (list: string): never => r.fail(where, `is '${text}', which is not ${list}`);
   if (property === 'renovation' && !RENOVATION.includes(fold(text))) never("new, existing, demolish or ''");
   if (property === 'kind' && !(KINDS as readonly string[]).includes(fold(text))) never(`a kind (${KINDS.join(', ')})`);
-  if (property === 'model' && !file.models.some((m) => fold(m.key) === fold(text))) never("a key of 'models'");
+  if (property === 'model' && text !== '' && !file.models.some((m) => fold(m.key) === fold(text))) never("a key of 'models'");
   const p = file.properties.get(property);
   if (text !== '' && !meansEmpty(p, text) && !spelled(p, text).known) never(`a value of ${property}`);
 }

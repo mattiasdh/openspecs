@@ -35,6 +35,11 @@ describe('the shared cases', () => {
 });
 
 describe('what is read', () => {
+  it("takes '' in a condition on 'model': an element without one", () => {
+    const text = `${HEAD}models:\n- key: a\nlimits:\n- exclude:\n    model: ''\n`;
+    expect(parseElements(text).limits[0]!.exclude.get('model')).toEqual(['']);
+  });
+
   it('leaves out nothing but gives empty lists', () => {
     expect(parseElements(HEAD)).toEqual({ models: [], properties: new Map(), limits: [], defaults: new Map(), links: [], withoutModel: [] });
   });

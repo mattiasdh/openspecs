@@ -87,6 +87,8 @@ without_model:
 - article: demo:site-installation
 ```
 
+Of the doors with an Element ID `32_Pi*`, each goes to `demo:55-10`, divided by fire rating and width, and what that article selects in `c1` is compared with the ratings. A door with access control also goes to `demo:access`. Of a contour wall only the layers of tile are linked, to `demo:tiles`.
+
 | Key | Type | Meaning |
 |---|---|---|
 | `spec_format` | text `1.x` | version, required |
@@ -115,7 +117,7 @@ These properties are always there. The program that reads the model fills them.
 | `id` | the Element ID: in IFC `IfcElement.Name`; for a zone its number | every kind |
 | `layer` | the layer in the model | every kind |
 | `storey` | the storey in the model | every kind |
-| `host_layer` | the layer of the wall that holds the element | `door`, `window`, `skylight` |
+| `host_layer` | the layer of the wall or roof that holds the element | `door`, `window`, `skylight` |
 | `renovation` | `new`, `existing` or `demolish`; empty when not set | every kind but `zone` |
 | `build_up` | the name of the composite or profile; empty for a basic element | `wall`, `slab`, `roof`, `column`, `beam` |
 | `thickness` | nominal, in mm | `wall`, `slab`, `roof`, `column`, `beam` |
@@ -138,7 +140,7 @@ Every other property is declared under `properties`, by a name of your choice. A
 | `values` | mapping of value to list of spellings | the accepted values. Without it every value is accepted |
 | `empty` | list of texts | texts that mean "no value"; the first one labels a sub-post without a value |
 | `unit` | text | the unit of a number that the model gives |
-| `data_type` | text, an IFC type such as `IFCLABEL` | for a program that writes an IDS (section 3.6) |
+| `data_type` | text: an IFC type in capital letters only, such as `IFCLABEL` | for a program that writes an IDS (section 3.6) |
 
 A property without the key of a program cannot be read by that program. Nothing is guessed from similar names.
 
@@ -152,12 +154,14 @@ With `values`, any other text is an unknown value. It is no spelling of any valu
 
 ### 3.4 Empty, unreadable, not applicable
 
+The first row that holds decides:
+
 | State of a property on an element | When |
 |---|---|
-| a value | the list holds a text, number or boolean |
-| empty | the list holds `null` or a blank text, or a declared property holds a text of its `empty` |
+| does not apply | a built-in property that does not belong to the kind, or a property in `not_applicable` (`kind` and `model` always apply) |
 | not readable | the list leaves the property out |
-| does not apply | a built-in property that does not belong to the kind, or a property in `not_applicable` |
+| empty | the list holds `null` or a blank text, or a declared property holds a text of its `empty`, also one that `values` names |
+| a value | the list holds a text, number or boolean |
 
 A property that the list leaves out **cannot be read, and never counts as empty**. An unread fire rating thus never passes for "no rating".
 
@@ -165,15 +169,17 @@ A property that the list leaves out **cannot be read, and never counts as empty*
 
 A size (`width`, `height`, `thickness`) is a JSON number in mm, or `null`; a text there is refused. It is rounded to 0.1 mm.
 
-A declared property may hold a number or a text. A number that is not whole is rounded to nine significant digits, which takes away the noise of a float. A text is read as a number where it is digits, with at most one decimal comma or point, with the unit of the property behind it or no unit: `0,24`, `0.24`, and `35 dB` where `unit` is `dB`. `1.000` and `12.000` are not read, since they may be a thousand. A property with `values` holds codes, not numbers.
+A declared property may hold a number, a text, `true` or `false`; the last two are compared as those texts. A number that is not whole is rounded to nine significant digits, which takes away the noise of a float. A property with `values` holds codes, not numbers.
+
+A text of the model is read as a number where it is: a minus, if any; digits; then, if any, one comma or point with digits. Blanks around it are left out, and the unit of the property may stand behind it, with or without a blank. So `0,24`, `-2` and `35 dB` (where `unit` is `dB`) are read, and `.5`, `+2` and `1 000` are not. One to three digits of which the first is not 0, a point and exactly three digits are not read (`1.125`, `12.000`), since they may be a thousand; `0.125` is read, and `1,000` is 1.
 
 ### 3.6 An IDS
 
-A program may write an IDS (Information Delivery Specification of buildingSMART) from `_elements.yaml`, so that a partner can check a model for the properties that the rules use. The IDS is derived from this file and is never the source: an IDS has no place for an article, a sub-post or a group in which the first match counts, has no facet for the layer of a drawing, the name of a storey, the layer of the host or the model, cannot express `exclude`, and states only that a material is present, not in which layer of the build-up. A program that exports one names what it left out. IDS 1.0 accepts a value only together with its IFC type, which `data_type` gives; a property of a standard set (`Pset_…`) needs none. The reference implementation writes no IDS yet.
+A program may write an IDS (Information Delivery Specification of buildingSMART) from `_elements.yaml`, so that a partner can check a model for the properties that the links use. The IDS is derived from this file and is never the source: an IDS has no place for an article, a sub-post or a group in which the first match counts, has no facet for the layer of a drawing, the name of a storey, the layer of the host or the model, cannot express `exclude`, and states only that a material is present, not in which layer of the build-up. A program that exports one names what it left out. IDS 1.0 accepts a value only together with its IFC type, which `data_type` gives; a property of a standard set (`Pset_…`) needs none. The reference implementation writes no IDS yet.
 
 ## 4. Conditions
 
-`exclude`, `defaults`, `elements` and `part` hold conditions of one form: property and text, or property and list of texts.
+`exclude`, `defaults`, `elements` and `part` hold conditions of one form: property and text, or property and list of texts. The examples in this chapter and in chapters 5 and 6 are fragments: the properties and models that they name have to be declared.
 
 ```yaml
 elements:
@@ -188,6 +194,7 @@ elements:
 - All properties must match. A list of texts means any of them.
 - `*` stands for any characters. `'*'` alone means "has a value"; `''` means "has no value".
 - A text from the `empty` of the property means "has no value" too.
+- A condition with nothing after it (`id:` or `id: ~`) is refused; write `''`.
 - Capitals and blanks are ignored, and any spelling of a value will do: `EI30` and `EI₁ 30` mean the same. A text with `*` matches a value when it matches the value or one of its spellings.
 - Conditions compare texts, also where they look like numbers. For a size, write the number as the model has it, without unit: `930`.
 - An element on which the property does not apply counts as "has no value": `''` matches, `'*'` does not. A default is passed over instead (chapter 5).
@@ -195,7 +202,7 @@ elements:
 The file is refused (`E-ELEM`) when a condition could never match or would take everything:
 
 - a property that is neither built in nor declared, or `material` outside `part`, or another property inside it;
-- for a property with `values`, for `kind`, `model` or `renovation`, a text without `*` that is none of the accepted ones;
+- for a property with `values`, for `kind`, `model` or `renovation`, a text without `*` that is none of the accepted ones (`model` and `renovation` also accept `''`);
 - an empty list, or `exclude`, `elements` or `part` without a condition.
 
 A condition is **yes**, **no** or **undecided**. It is undecided when the property cannot be read on the element. A set of conditions is no as soon as one of them is no; else undecided as soon as one is undecided; else yes. A value that the list of the property lacks matches only `'*'` or a pattern that fits it; it is no gap in reading, so it does not make a condition undecided.
@@ -235,20 +242,20 @@ With `renovation: new` in `defaults`, a link covers new work only, and a demolit
 
 | Key | Type | Meaning |
 |---|---|---|
-| `key` | text, required, each once | name of the rule |
+| `key` | text, required, each once | name of the link |
 | `article` | id, or list of ids; required | the article or articles |
 | `elements` | conditions; required | the elements |
 | `part` | conditions on `material` | only the layers of the build-up that match are linked |
-| `group` | text | of the rules with the same group, only the first that matches counts |
+| `group` | text | of the links with the same group, only the first that matches counts |
 | `split` | list of properties | what divides the article into sub-posts (chapter 9) |
 | `check` | mapping of property to id | what is compared with a choice, fill or property of the article (chapter 10). Only with one article |
 | `quantity` | `count`, `length`, `area`, `volume`, `perimeter`, `wall_area` or `tile_area` | what is to be counted or measured when it does not follow from the unit. It is checked and not used yet |
 
-A rule may name several articles, and an article may have several rules. An element may have several articles.
+A link is also called a rule, as in the report `rule-without-elements`; this text says link, and keeps "rule" with a number for the rules of chapter 8. A link may name several articles, and an article may have several links. An element may have several articles.
 
 ### 6.1 Groups
 
-Rules in one group exclude each other, as wood and metal doors that have different articles. A rule without group always adds its article, as access control does.
+Links in one group exclude each other, as for wood and metal doors that have different articles. A link without group always adds its article, as access control does.
 
 ```yaml
 links:
@@ -266,11 +273,11 @@ links:
     door_material: metal
 ```
 
-A rule whose articles are all absent from the project takes no part, so that one file can hold rules for several libraries. A rule with several articles takes part as soon as one of them is there. Both are reported with `E-ELEM-ARTICLE`.
+A link whose articles are all absent from the project takes no part, so that one file can hold links for several libraries; it is not reported as `rule-without-elements`. A link with several articles takes part as soon as one of them is there. Each absent article is reported with `E-ELEM-ARTICLE`.
 
 ### 6.2 Layers
 
-A rule with `part` links layers of a build-up, by their building material. It reaches only walls, slabs, roofs, columns and beams, whatever a list says of the layers of another element.
+A link with `part` links layers of a build-up, by their building material. It reaches only walls, slabs, roofs, columns and beams, whatever a list says of the layers of another element.
 
 ```yaml
 links:
@@ -290,9 +297,9 @@ links:
     material: Plaster*
 ```
 
-A system sold as one article, such as a partition, has one rule without `part`. Within a group with parts, the first match counts for each layer. An empty `build_up` is a state, not a gap: a basic wall has no composite, and no report asks for one.
+A system sold as one article, such as a partition, has one link without `part`. Within a group with parts, the first match counts for each layer. An empty `build_up` is a state, not a gap: a basic wall has no composite, and no report asks for one.
 
-Finishes come from zones, from contour elements drawn along a wall, or from both, as the project chooses. A zone rule says `kind: zone` and names a declared property such as the floor finish. A rule for contour elements names their `build_up` and takes layers with `part`. A rule for walls should then name `id` or another property, so that contour elements are not counted as walls too.
+Finishes come from zones, from contour elements drawn along a wall, or from both, as the project chooses. A link for zones says `kind: zone` and names a declared property such as the floor finish. A link for contour elements names their `build_up` and takes layers with `part`. A link for walls should then name `id` or another property, so that contour elements are not counted as walls too.
 
 ## 7. Articles without an element
 
@@ -310,18 +317,18 @@ The report `article-without-element` leaves out these articles, those without a 
 
 The rules, for one element:
 
-1. **Rules that take part.** Only the links of which at least one article is in the project.
+1. **Links that take part.** Only the links of which at least one article is in the project.
 2. **Limits.** The first limit that matches, in the order of the file, takes the element out. An undecided limit does not, and is reported.
 3. **Conditions.** The `elements` of a link, with the defaults added, are yes, no or undecided (chapter 4).
 4. **Groups.** A link without `group` stands alone. The links of one group are taken in the order of the file.
-5. **Whole element.** A link without `part` that matches takes the whole element, if no earlier link of the group took a layer, and ends the group for it.
-6. **Layers.** A link with `part` takes those of its matching layers that no earlier link of the group took.
-7. **Undecided.** A link that cannot be decided ends the group for the element: where it would take the whole element, nothing later in the group links it; where it takes layers, those layers are held, and later links take only the others. A link with `part` on an element whose layers are not readable is undecided on `material`. A link without `part` that comes after layers which undecided links only may have taken links nothing, and ends the group.
+5. **Whole element.** A link without `part` that matches takes the whole element and ends the group for it. Once a link of the group has taken a layer, a link without `part` is passed over, decided or not: nothing is reported for it, and the group goes on.
+6. **Layers.** A link with `part` takes those of its matching layers that no earlier link of the group took or holds: these are its free layers. A link with `part` of which no free layer matches is passed over, also when undecided.
+7. **Undecided.** An undecided link without `part` ends the group for the element. An undecided link with `part` holds its free matching layers: later links take only the others. On an element whose layers are not readable, a link with `part` whose conditions are not no is undecided on `material`, and ends the group. A link without `part` that comes after layers which only undecided links hold links nothing and ends the group; it is reported only if it is itself undecided.
 8. **No value.** A link asks for a value when its condition holds a text other than `''` and `'*'`, on a property other than `build_up`. When that property is empty, no other condition is no or undecided, and no link of the group reaches the element, the element is reported as `no-value`, once for each such property. Through `part`, a value is asked only where a free layer matches, or the layers are not readable.
 9. **Left over.** An element that no limit takes out, that no link reaches and that has nothing undecided is without article. It is without article only when no link at all reaches it: an element that only the link of a supplement reaches, such as a metal door with access control but no door article, is not reported.
 10. **Layers left over.** For an element reached only by links with `part`, each layer that no link takes or may take is reported.
 
-Nothing definite is said after an undecided rule of a group. That rule and the later ones of its group are not reported as `rule-without-elements`, their articles not as `article-without-element`, and in the comparison of those rules each element in doubt counts as one whose value cannot be read.
+Nothing definite is said after an undecided link of a group. That link and the later ones of its group are not reported as `rule-without-elements`, their articles not as `article-without-element`, and in the comparison of those links each element in doubt counts as one whose value cannot be read.
 
 ## 9. Sub-posts
 
@@ -341,10 +348,10 @@ D   sans exigence · not readable  1 element
 ```
 
 - The properties are those of all links that name the article, in the order of the first link and then of the next ones. Each element is divided by those in the `split` of the link that reaches it.
-- One sub-post holds the elements with the same values. With a unit (a size, or a declared `unit`) values are compared as numbers; without, as texts, so that the codes `01` and `1` stay apart. An empty value and one that does not apply are the same; an unreadable one is its own.
+- One sub-post holds the elements with the same values. With a unit (a size, or a declared `unit`) values are compared as numbers; without, as texts, so that the codes `01` and `1` stay apart. Of several spellings of one value of a property without `values`, the lowest by character code is shown. An empty value and one that does not apply are the same; an unreadable one is its own.
 - With `part`, `thickness` is that of the layer. An element whose linked layers differ in thickness stands in more than one sub-post.
 - The label joins the values with `·`. A number has its unit. An empty value reads as the first text of `empty`, else as "no value".
-- Sub-posts are ordered by the properties in turn: the values in the order of the list of the property, then other texts, then numbers, then empty, then unreadable. They are lettered `A`, `B`, ..., `Z`, `AA`.
+- Sub-posts are ordered by the properties in turn: the values of the list of the property in its order; then other texts by character code, among them a text that is not read as a number; then numbers, ascending; then empty; then unreadable. On a property, a combination whose link does not split on it comes after all others. The sub-posts are lettered `A`, `B`, ..., `Z`, `AA`.
 - Elements that are reached by links without `split` only are not divided, and have no letter.
 - A count is of elements: one that two links reach counts once.
 
@@ -363,51 +370,47 @@ For each pair of `check`, the article in the main language of the project is rea
 | In the article | What counts |
 |---|---|
 | a choice, or a property with options | the options in `sel`. A default that nobody selected is no answer |
-| a fill or a property with a value | its value, with the operator `op`: `=` (also when absent), `<=` or `>=` |
+| a fill or a property with a value | its value, with the operator `op`: `=` (also when absent), `<=` or `>=`, where `≤` and `≥` are read as these |
 | nothing selected or filled in, or a part that is not printed | the decision is open |
 
 The values are those of every element that the links checking this id reach, taken together.
 
 - **Options** agree when the selected options are exactly the values of the model, each through its spellings. An option that no element has and a value that no option names are both reported, by name.
 - **A value** agrees when every value of the model satisfies `op`.
-- **Numbers** are compared as numbers when a unit is known (that of the property, of the construct or of a label) or when the operator is `<=` or `>=`. `mm`, `cm` and `m` are converted; any other unit must be the same. A number with its own unit in a label, such as `93 cm`, is read with that unit. A number in the article is written with a decimal point. A unit written against the digits counts only for `mm`, `cm` and `m`, or the unit that is asked for, so that `3M` is a text.
-- **Codes** are compared as texts: the values of a list, a text with a superscript, a text of `empty`, and a number without any unit when the operator is `=`.
+- **Units.** The values of the model are in the `unit` of the property, a size in mm. `mm`, `cm` and `m` are converted; any other unit must be the same. A number in a label may have its own unit (`93 cm`). A unit written against the digits counts only for `mm`, `cm` and `m`, or the unit that is asked for, so that `3M` is a text. A number in the article is written with a decimal point.
+- **Numbers in options.** The unit of a label is its own, else that of the construct, else that of the property. A label without any unit is compared as a text: `930` and `930.0` differ. A label with a unit is a number. Against a value that is a number it is compared as one, and is not comparable when the property has no unit. Against a text it is a difference (`930 mm` against `wide`); it is not comparable when the text may be a number (`1.000`), or begins with a digit and the property has no unit (`93cm`).
+- **Numbers in a value.** The unit of a value is its own, else that of the construct; it does **not** take the unit of the property. Values are compared as numbers when either side has a unit or the operator is `<=` or `>=`, and otherwise as texts. As numbers, a text on one side only is not comparable, and so is a unit on one side only: `{fill#f1=930: width}` against `width`.
+- **Codes** are compared as texts: the values of a list, a text with a superscript and a text of `empty`.
 - **Empty values** count where the article offers an option that is one of the texts of `empty`; elsewhere an element without value is left out.
-- **Unknown values** are left out: they have their own report. Where a value of the model cannot be read, or an element is undecided, the article is not said to have a value that the model lacks.
-- The comparison is **not made** where every value is unreadable or unknown, which `not-readable` or `unknown-value` says. A pair is not comparable where the property does not apply, no value is left to compare, one side is a number and the other not, the units differ, the operator is none of the three, or the id stands twice in the article with different answers.
+- **Unknown values** are left out: they have their own report. Where a value of the model cannot be read, or an element is undecided, an option or a value with `=` is not said to be lacking in the model.
+- The comparison is **not made** where every value is unreadable or unknown, which `not-readable` or `unknown-value` says. A pair is also not comparable where the property does not apply, no value is left to compare, texts that differ stand under `<=` or `>=`, the operator is unknown, or the id stands twice in the article with different answers.
 
 ### 10.2 The reports
 
 A report is data: a program words it. It is no error in a text.
 
-| Kind | When | Gathered by |
-|---|---|---|
-| `element-without-article` | no link reaches the element (chapter 8, rule 9) | kind and Element ID; zones by kind |
-| `layer-without-article` | a layer of an element linked by layer only that no link takes | material |
-| `article-without-element` | no element reaches the article, and it needs one (chapter 7) | article |
-| `unknown-value` | a value that the list of a property lacks, where a link could use it: in a condition when no other condition is no, and in `split` or `check` on an element that the link reaches | property and value |
-| `no-value` | a rule asks for a value that is empty (chapter 8, rule 8) | property, kind and Element ID |
-| `not-readable` | a rule or limit is undecided, or `split` or `check` cannot be read on an element | property and rule |
-| `rule-without-elements` | no element reaches the rule and nothing is undecided for it | rule |
-| `values-differ` | article and model hold different values for a `check` | article, id and property |
-| `several-values` | a `check` property that is not in `split` holds more than one value within one rule, no value counting as one. Not where the values all satisfy a limit | rule and property |
-| `counted-twice` | one article gets a zone and an element that is no zone on the same storey of one model, or where neither has a storey that can be read | article, model and storey |
-| `decision-open` | the article has no answer yet; the values of the model are a proposal | article, id and property |
-| `not-comparable` | the two sides cannot be compared, with the reason | article, id and property |
+| Kind | When | Gathered by | Fields |
+|---|---|---|---|
+| `element-without-article` | no link reaches the element (chapter 8, rule 9) | kind and Element ID; zones by kind | `elementKind`, `id`, `elements` |
+| `layer-without-article` | a layer of an element linked by layer only that no link takes | material | `material`, `elements` |
+| `article-without-element` | no element reaches the article, and it needs one (chapter 7) | article | `article` |
+| `unknown-value` | a value that the list of a property lacks, where a link could use it: in a condition when no other condition is no, and in `split` or `check` on an element that the link reaches | property and value | `property`, `value`, `elements` |
+| `no-value` | a link asks for a value that is empty (chapter 8, rule 8) | property, kind and Element ID | `property`, `elementKind`, `id`, `elements` |
+| `not-readable` | a link or limit is undecided, or `split` or `check` cannot be read on an element | property and link or limit | `property`, `link` or `limit`, `elements` |
+| `rule-without-elements` | no element reaches a link that takes part, and nothing is undecided for it | link | `link` |
+| `values-differ` | article and model hold different values for a `check` | article, id and property | `article`, `construct`, `property`, `inArticle`, `inModel`, `elements` |
+| `several-values` | a `check` property that is not in `split` holds more than one value within one link, no value counting as one. Not where the values all satisfy the `<=` or `>=` of the article | link and property | `link`, `article`, `construct`, `property`, `inModel`, `elements` |
+| `counted-twice` | one article gets a zone and an element that is no zone on the same storey of one model, or where neither has a storey that can be read | article, model and storey | `article`, `model`, `storey`, `elements` |
+| `decision-open` | the article has no answer yet; the values of the model are a proposal | article, id and property | `article`, `construct`, `property`, `inModel`, `elements` |
+| `not-comparable` | the two sides cannot be compared | article, id and property | `article`, `construct`, `property`, `reason`, `elements` |
 
-The reports stand in this order, and within a kind in the order of the outline, of the file and of the list. Each has the field `kind`, and those of the following that apply:
+The reports stand in this order, and within a kind in the order of the outline, of the file and of the list. Each has the field `kind`, and those of its row. `id` is left out for zones and where there is no Element ID, `material`, `model` and `storey` where there is none.
 
-| Meaning | Field |
-|---|---|
-| id of the article | `article` |
-| key of the link, or the place of a limit in the file, counted from 0 | `link`, `limit` |
-| the property, and the id in the article | `property`, `construct` |
-| the kind and Element ID of the elements | `elementKind`, `id` |
-| the material of a layer, or an unknown value | `material`, `value` |
-| the model and storey | `model`, `storey` |
-| what the article has that the model lacks, and the reverse | `inArticle`, `inModel` |
-| why two sides cannot be compared | `reason` |
-| the elements: `guid`, with `model` when the file has several models | `elements` |
+- `limit`: the place of the limit in the file, counted from 0.
+- `construct`: the id in the article.
+- `elements`: each element as `guid`, with `model` when the file has several models. In `values-differ`, those that hold a value of `inModel`, or all that were compared when that is empty.
+- `inArticle`: what the article selects, or its value with `=`, that no element has; nothing when a value cannot be read. With `<=` or `>=`, the limit with its sign, also then.
+- `inModel`: in `values-differ`, the values of the model that do not agree. In `several-values`, all its values, `''` for none. In `decision-open`, the values that the list of the property knows, an empty one only as the option that says "no value".
 
 **Example.** The file is that of chapter 2, the list that of chapter 11. The project holds the four articles that the file names, and `demo:55-10` has `{choice#c1 sel=o1: o1=EI₁ 30 | o2=EI₁ 60}`. The program gives `demo:55-10` two sub-posts, `A` (`EI₁ 30 · 930 mm`) and `B` (`EI₁ 60 · 1030 mm`), and two reports:
 
@@ -489,6 +492,7 @@ The list is JSON, and is the border between the reader of a model and ElementSpe
 | `parts[].thickness` | number or `null` | yes | in mm |
 
 - A property that `values` leaves out cannot be read. `null` is empty.
+- A material left out or `null` is empty; a thickness left out or `null` cannot be read.
 - `width`, `height` and `thickness` are numbers in mm or `null`. `renovation` is exactly `new`, `existing`, `demolish`, `""` or `null`.
 - `model` and `kind` are read from the element, not from `values`.
 - A name that the file does not declare may hold anything, and a key that this text does not name is passed over.
@@ -502,14 +506,14 @@ The format of the list does not carry quantities: a later version adds them.
 |---|---|---|---|
 | `E-ELEM` | error | the file is not well formed: a wrong kind of value, a key given twice, an unknown property, a spelling under two values, a condition that could never match | the file is not read |
 | `E-ELEM-FORMAT` | error | no `spec_format`, or another major version | the file is not read |
-| `E-ELEM-ARTICLE` | error | a link names an article that is not in the project, once for each such article | the rest is read and compared |
+| `E-ELEM-ARTICLE` | error | a link names an article that is not in the project, once for each link and article | the rest is read and compared |
 | `E-ELEM-CHECK` | error | `check` names an id that is no choice, fill or property of the article that can be read | that pair is not compared |
 
 The messages name the place in the file. None of these codes makes an article or a project less than *ready*. In a mother specification they are given as in a project.
 
 ## 13. What a mother specification holds
 
-A mother specification is a folder from which an office copies articles into new projects. Its `_elements.yaml` is the same file, with general rules by kind, SfB class and property, and without `models`:
+A mother specification is a folder from which an office copies articles into new projects. Its `_elements.yaml` is the same file, with general links by kind, SfB class and property, and without `models`:
 
 - `properties` and `limits`, common to all libraries, with the spellings of the office's country;
 - `defaults` and `without_model`;
@@ -517,4 +521,4 @@ A mother specification is a folder from which an office copies articles into new
 
 A library package holds no such file.
 
-Bringing the rules along with an article that is copied is a later step, which no program does yet. It is meant to work so that properties, limits, defaults and `without_model` come to a new project, an article brings the links that name it, in the order that they have in the mother, and what the project already has under the same key stays as it is.
+Bringing the links along with an article that is copied is a later step, which no program does yet. It is meant to work so that properties, limits, defaults and `without_model` come to a new project, an article brings the links that name it, in the order that they have in the mother, and what the project already has under the same key stays as it is.
