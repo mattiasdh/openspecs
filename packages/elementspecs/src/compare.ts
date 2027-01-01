@@ -14,7 +14,7 @@ import type { ModelElement } from './list.ts';
 import type { Reach } from './match.ts';
 import { reachValues } from './posts.ts';
 import type { ElementRef, Report } from './report.ts';
-import { fold, SIZES, type PropertyValue } from './values.ts';
+import { fold, unitOf, type PropertyValue } from './values.ts';
 
 /** The links of a project with what they reach. */
 export interface Linked {
@@ -53,8 +53,6 @@ export function entry<K, V>(map: Map<K, V>, key: K, make: () => V): V {
 export function refsOf(file: Elements, elements: Iterable<ModelElement>): ElementRef[] {
   return [...new Set(elements)].map(({ guid, model }) => ({ guid, ...(file.models.length > 1 && model && { model }) }));
 }
-
-const unitOf = (file: Elements, property: string): string | null => (SIZES.includes(property) ? 'mm' : (file.properties.get(property)?.unit ?? null));
 
 const propertyOf = (file: Elements, property: string) => file.properties.get(property) ?? null;
 

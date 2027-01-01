@@ -97,6 +97,13 @@ function names(elements: readonly ElementRef[], name: Name): string {
   return shown.map(([of, count]) => (count > 1 ? `${of} ×${count}` : of)).join(', ') + (rest ? ` and ${plural(rest, 'more element')}` : '');
 }
 
+/** The number of elements; behind it their models, where the report gives any, as an Element ID may stand in several. */
+function counted(elements: readonly ElementRef[]): string {
+  const count = plural(elements.length, 'element');
+  if (!elements.some((e) => e.model)) return count;
+  return `${count} (${names(elements, ({ model }) => (model ? `[${model}]` : 'no model'))})`;
+}
+
 /** What the report is about, and what it says of it. */
 function parts(r: Report, name: Name, heading: Heading): [about: (string | undefined)[], says?: string] {
   const elements = r.elements ?? [];
@@ -107,11 +114,11 @@ function parts(r: Report, name: Name, heading: Heading): [about: (string | undef
   const kind = [r.elementKind, r.id].filter(Boolean).join(' ');
   switch (r.kind) {
     // without an Element ID, as a zone is, only the names say which elements these are
-    case 'element-without-article': return [[kind], r.id === undefined ? `${count} (${named})` : count];
+    case 'element-without-article': return [[kind], r.id === undefined ? `${count} (${named})` : counted(elements)];
     case 'layer-without-article': return [[r.material ?? 'no material'], `${count} (${named})`];
     case 'article-without-element': return [[heading(r.article!)]];
     case 'unknown-value': return [[`${r.property} ${quoted(r.value ?? '')}`], named];
-    case 'no-value': return [[r.property, kind], r.id === undefined ? `${count} (${named})` : count];
+    case 'no-value': return [[r.property, kind], r.id === undefined ? `${count} (${named})` : counted(elements)];
     case 'not-readable': return [[link ?? `limits[${r.limit}]`, r.property], named];
     case 'rule-without-elements': return [[link]];
     case 'values-differ': {
@@ -212,7 +219,7 @@ what is left out, the sub-posts of each article that elements reach, and what mo
 specification do not agree on. Articles are read in their main language. Nothing is written.
 
 A report is no error in a text and does not change the exit code: 1 is for E-ELEM-ARTICLE,
-E-ELEM-CHECK and an article that cannot be read.`,
+E-ELEM-CHECK and an article that cannot be read. A key that is not read (W-ELEM-KEY) is a warning.`,
   options: {},
   takes: [1, 2],
   run([root, list]) {

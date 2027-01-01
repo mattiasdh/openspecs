@@ -148,7 +148,7 @@ A property without the key of a program cannot be read by that program. Nothing 
 
 Spellings are compared without regard to capitals and blanks; accents count, however the program that wrote them encodes them. So `EI30`, `ei 30` and `EI1 30` may all be spellings of `EI₁ 30`. Since blanks are ignored, `EI1 20` and `EI 120` are the same spelling: one list should not hold both. A spelling that stands under two values of a property is an error.
 
-Spellings carry local practice, so they belong in the file and not in the format. That a door marked `EI30` means EI₁ 30 is a Belgian rule; the office writes it as above, and a file for another country writes other spellings. A property of another kind of element may read the same model property with other values: on a wall, `EI30` means EI 30.
+Spellings carry local practice, so they belong in the file and not in the format. That a door marked `EI30` means EI₁ 30 is a Belgian rule; this text writes it EI₁ 30, and a file for another country writes other spellings. A property of another kind of element may read the same model property with other values: on a wall, `EI30` means EI 30.
 
 With `values`, any other text is an unknown value. It is no spelling of any value, and it is reported (chapter 10).
 

@@ -12,11 +12,11 @@ It is written in TypeScript and compiled to ES modules with types. It depends on
 ```js
 import { checkElements, compareModel, matchElements, parseElements, readElementList, valueOf } from 'elementspecs';
 
-const rules = parseElements(text);                                    // throws ElementsError: code, place, message
+const rules = parseElements(text);                                    // throws ElementsError: code, place, line, message
 const elements = readElementList(json, rules);                        // throws ElementListError
 valueOf(rules, elements[0], 'width');                                 // a value, empty, unreadable or none
 matchElements(rules, elements, (id) => ids.has(id));                  // which rule reaches which element
-checkElements(rules, articles);                                       // E-ELEM-ARTICLE and E-ELEM-CHECK
+checkElements(rules, articles);                                       // E-ELEM-ARTICLE, E-ELEM-CHECK and W-ELEM-KEY
 compareModel(rules, articles, elements);                              // the match, the sub-posts and the reports
 ```
 

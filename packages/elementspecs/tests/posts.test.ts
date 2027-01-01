@@ -7,7 +7,8 @@
 
 // How an article is divided into sub-posts by the properties of `split`.
 import { describe, expect, it } from 'vitest';
-import { letterAt, matchElements, parseElements, readElementList, subPosts, type PostWords, type SubPost } from '../src/index.ts';
+import { matchElements, parseElements, readElementList, subPosts, type PostWords, type SubPost } from '../src/index.ts';
+import { letterAt } from '../src/posts.ts';
 
 const HEAD = `spec_format: '1.0'
 properties:

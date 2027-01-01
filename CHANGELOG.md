@@ -7,14 +7,15 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 ### Added
 
 - **ElementSpecs 0.1.0**: an optional extension of the format, [`format/elementspecs.md`](format/elementspecs.md), and a new TypeScript package, `elementspecs`: it reads `_elements.yaml` and a list of model elements, says which article describes which element, divides an article into sub-posts, and reports what model and specification do not agree on. Conformance cases in `elements/`.
-- **openspecs 0.2.0** (command line): `openspecs elements` checks `_elements.yaml` against a project and compares a list of model elements with it.
+- **openspecs 0.2.0** (command line): `openspecs elements` checks `_elements.yaml` against a project and compares a list of model elements with it. A key of `_elements.yaml` that is not read gets the warning `W-ELEM-KEY`.
 - **openspecs-core 0.3.0**: `printedBlocks` (`openspecs-core/measure`), the blocks that a project prints.
 - **Examples**: `_elements.yaml` in `examples/project`, and a list of model elements, `project-elements.json`.
 
 ### Changed
 
 - **Format 1.0**: programs write the YAML files of a project in block style, without `{…}` and `[…]`, and a reader accepts both; the examples follow.
-- **openspecs-project 0.2.0**: `YamlReader` takes from its caller the way to refuse a file.
+- **openspecs-project 0.2.0**: `YamlReader` takes from its caller the way to refuse a file, and says where a place stands (`find`). It tells keys apart by their text: `1.1` and `1.10` are two, `1` and `'1'` one.
+- **openspecs 0.2.0**: every command prints its issues and refusals without control characters.
 
 ### Removed
 

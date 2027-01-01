@@ -132,11 +132,12 @@ which model elements, and, when it is given one, a JSON list of the elements of 
 ([`examples/`](../../examples/) has both). It prints what the limits of the file leave out, the sub-posts of each
 article that elements reach, and a line for each thing on which model and specification do not agree. The letters of
 the sub-posts are provisional. Such a line is no error in a text and does not change the exit code; `E-ELEM-ARTICLE`,
-`E-ELEM-CHECK` and an article that cannot be read give 1. Without `_elements.yaml`, with a file or a list that is not
+`E-ELEM-CHECK` and an article that cannot be read give 1. A key of the file that is not read is a warning,
+`W-ELEM-KEY`. Without `_elements.yaml`, with a file or a list that is not
 read, the command is refused. The other commands do not look at the file.
 
 A report names elements by their Element ID (a zone by its number), else by their guid, with the model where the file
-has several. Control characters from a file never reach the terminal: a line break is printed as a blank, others as U+FFFD.
+has several; where elements are only counted by their Element ID, the line then names the models. Control characters from a file never reach the terminal: a line break is printed as a blank, others as U+FFFD.
 
 ## Locks
 

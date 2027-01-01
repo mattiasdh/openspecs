@@ -39,6 +39,9 @@ const APPLIES = new Map<string, readonly Kind[]>([
 /** The built-in properties that hold a number of mm. */
 export const SIZES: readonly string[] = ['width', 'height', 'thickness'];
 
+/** The unit of the numbers of a property: mm for a built-in size, else the declared one. */
+export const unitOf = (file: Elements, property: string): string | null => (SIZES.includes(property) ? 'mm' : (file.properties.get(property)?.unit ?? null));
+
 /** A text as spellings are compared: without regard to capitals and blanks; accents count, however they are typed. */
 export const fold = (s: string): string => s.normalize('NFC').toLowerCase().replace(/\s+/gu, '');
 

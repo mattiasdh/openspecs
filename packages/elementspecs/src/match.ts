@@ -29,8 +29,8 @@ export interface Match {
 }
 
 /** What an element or a layer holds for a property, ready to be tested. */
-type Held = { state: 'value'; text: string; known: boolean } | { state: 'empty' | 'none' | 'unreadable' };
-type Holder = (property: string) => Held;
+type Tested = { state: 'value'; text: string; known: boolean } | { state: 'empty' | 'none' | 'unreadable' };
+type Holds = (property: string) => Tested;
 
 interface Condition {
   property: string;
@@ -38,7 +38,7 @@ interface Condition {
   byDefault: boolean;
   /** Asks for a stated value: an element without one is reported. */
   asks: boolean;
-  test: (held: Held) => boolean;
+  test: (held: Tested) => boolean;
 }
 
 interface Rule {
@@ -49,7 +49,7 @@ interface Rule {
   part: readonly Condition[] | null;
 }
 
-interface Verdict {
+interface Judgement {
   holds: 'yes' | 'no' | 'undecided';
   unread: readonly string[];
   /** The properties that are empty where a value is asked; none where another condition is no, or unread. */
@@ -93,10 +93,10 @@ function rule(file: Elements, link: Link, at: number): Rule {
   };
 }
 
-const NO: Verdict = { holds: 'no', unread: [], missing: [], unknown: [] };
+const NO: Judgement = { holds: 'no', unread: [], missing: [], unknown: [] };
 
 /** No as soon as one condition is; else undecided as soon as one is; else yes. */
-function judge(list: readonly Condition[], held: Holder): Verdict {
+function judge(list: readonly Condition[], held: Holds): Judgement {
   const unread: string[] = [];
   const missing: string[] = [];
   const unknown: string[] = [];
@@ -122,8 +122,8 @@ function judge(list: readonly Condition[], held: Holder): Verdict {
 }
 
 /** The values of an element, each read once. */
-function holder(file: Elements, e: ModelElement): Holder {
-  const seen = new Map<string, Held>();
+function holder(file: Elements, e: ModelElement): Holds {
+  const seen = new Map<string, Tested>();
   return (property) => {
     let held = seen.get(property);
     if (!held) {
@@ -139,7 +139,7 @@ function holder(file: Elements, e: ModelElement): Holder {
 function layersFor(part: readonly Condition[], parts: NonNullable<ModelElement['parts']>): number[] {
   return parts.flatMap(({ material }, i) => {
     const text = fold(material ?? '');
-    const held: Held = text ? { state: 'value', text, known: true } : { state: 'empty' };
+    const held: Tested = text ? { state: 'value', text, known: true } : { state: 'empty' };
     return judge(part, () => held).holds === 'yes' ? [i] : [];
   });
 }
@@ -157,7 +157,7 @@ interface Found {
 }
 
 /** The rules of one group, in the order of the file; a rule without group is a group of its own. */
-function judgeGroup(group: readonly Rule[], e: ModelElement, held: Holder, found: Found): void {
+function judgeGroup(group: readonly Rule[], e: ModelElement, held: Holds, found: Found): void {
   /** The layers that an earlier rule of the group took, or may take. */
   const taken = new Set<number>();
   const missing: [string, Rule][] = [];

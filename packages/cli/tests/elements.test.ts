@@ -230,6 +230,14 @@ describe('wordReport', () => {
     expect(word({ kind: 'layer-without-article', elements: of('a') })).toContain('no material: 1 element (W1)');
   });
 
+  it('names the models behind an Element ID where the file has several', () => {
+    const in_ = (model: string, n: number) => Array.from({ length: n }, (_, i) => ({ guid: `${model}-${i}`, ...(model && { model }) }));
+    const many = [...in_('m02', 9), ...in_('m19', 7), ...in_('m3', 1), ...in_('m4', 1), ...in_('', 2), ...in_('m6', 3)];
+    expect(word({ kind: 'element-without-article', elementKind: 'door', id: '32_Pi_27', elements: many }))
+      .toBe(`${'element-without-article'.padEnd(26)}door 32_Pi_27: 23 elements ([m02] ×9, [m19] ×7, [m3], [m4], no model ×2 and 3 more elements)`);
+    expect(word({ kind: 'no-value', property: 'p', elementKind: 'door', id: 'a', elements: in_('m02', 2) })).toContain('p, door a: 2 elements ([m02] ×2)');
+  });
+
   it('names nothing behind what only the article says', () => {
     const report: Report = { kind: 'values-differ', article: 'demo:1', construct: 'c1', property: 'p', inArticle: ['x'], inModel: [], elements: of('a') };
     expect(word(report)).toBe(`${'values-differ'.padEnd(26)}demo:1 c1, p: only in the article « x »`);

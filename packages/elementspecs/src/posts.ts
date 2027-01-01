@@ -8,7 +8,7 @@
 // How the elements of an article divide into sub-posts (design of ElementSpecs, section 6).
 import type { Elements } from './file.ts';
 import type { Match, Reach } from './match.ts';
-import { fold, SIZES, sizeValue, valueOf, type PropertyValue } from './values.ts';
+import { fold, sizeValue, unitOf, valueOf, type PropertyValue } from './values.ts';
 
 /** The words of a label where there is no value to show. */
 export interface PostWords { empty: string; unreadable: string }
@@ -33,9 +33,6 @@ interface Combination {
   values: Map<string, PropertyValue>;
   reached: Reach[];
 }
-
-const unitOf = (file: Elements, property: string): string | null =>
-  SIZES.includes(property) ? 'mm' : (file.properties.get(property)?.unit ?? null);
 
 /** The number that a value stands for. Without a unit, digits may be a code: '01' is not '1'. */
 const quantity = (file: Elements, property: string, v: PropertyValue): number | null =>
