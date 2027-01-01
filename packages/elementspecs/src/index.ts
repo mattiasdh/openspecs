@@ -10,9 +10,9 @@
 export { ElementListError, ElementsError, type ElementsCode } from './errors.ts';
 export { parseElements, QUANTITIES, type Conditions, type Elements, type Limit, type Link, type Model, type Property } from './file.ts';
 export { readElementList, type ModelElement, type Part } from './list.ts';
-export { answerOf, articleDoc, compareAnswer, type Answer, type Verdict } from './article.ts';
+export { answerOf, articleDoc, compareAnswer, differentValues, type Answer, type Verdict } from './article.ts';
 export { matchElements, type Match, type Reach } from './match.ts';
 export { BUILT_IN, fold, KINDS, matchesText, numberIn, spelled, valueOf, type Kind, type PropertyValue } from './values.ts';
-export { letterAt, subPosts, WORDS, type PostWords, type SubPost } from './posts.ts';
+export { letterAt, reachValues, subPosts, WORDS, type PostWords, type SubPost } from './posts.ts';
 export { checkElements, type ElementIssue, type ProjectArticle } from './checks.ts';
-export { compareModel, type Comparison, type Report, type ReportKind } from './report.ts';
+export { compareModel, type CompareOptions, type Comparison, type ElementRef, type Report, type ReportKind } from './report.ts';

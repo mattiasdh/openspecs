@@ -8,6 +8,7 @@
 // The checks against a project and the reports: the shared cases (conformance/elements, 2xx), and what they do not show.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { codesWith } from 'openspecs-core/office';
 import { indexArticles, lotArticles, parseOutline } from 'openspecs-project';
 import { describe, expect, it } from 'vitest';
 import {
@@ -30,14 +31,16 @@ function articlesOf(name: string): ProjectArticle[] {
   });
 }
 
-const guids = (elements: readonly ModelElement[]): number => new Set(elements.map((e) => e.guid)).size;
+const count = (elements: readonly ModelElement[]): number => new Set(elements).size;
+
+const refs = (...ids: string[]) => ids.map((guid) => ({ guid }));
 
 /** The sub-posts as `expected.json` writes them: letter, label and number of elements. */
 const posts = (c: Comparison, ids: readonly string[]) =>
-  Object.fromEntries(ids.map((id) => [id, c.posts.get(id)!.map((p) => [p.letter, p.label, guids(p.reached.map((r) => r.element))])]));
+  Object.fromEntries(ids.map((id) => [id, c.posts.get(id)!.map((p) => [p.letter, p.label, count(p.reached.map((r) => r.element))])]));
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(12));
+  it('are there', () => expect(CASES.length).toBe(23));
   it.each(CASES)('%s', (name) => {
     const file = parseElements(read(name, '_elements.yaml'));
     const articles = articlesOf(name);
@@ -110,8 +113,11 @@ describe('checkElements', () => {
 });
 
 describe('compareModel', () => {
-  it('leaves out an article that is counted as a lump sum, and one whose code is named', () => {
-    expect(run('', [], [article('x', text('T', 'EUR', 'PG'))]).reports).toEqual([]);
+  it('leaves out an article whose code is named, and reads the natures of the project', () => {
+    const file = parseElements(HEAD);
+    const noted = [article('x', text('T', 'pc', 'memo'))];
+    expect(compareModel(file, noted, []).reports).toHaveLength(1);
+    expect(compareModel(file, noted, [], { codes: codesWith({}, { memo: 'PM' }) }).reports).toEqual([]);
     expect(run("without_model:\n- code: '10.*'\n", []).reports).toEqual([]);
     expect(run('without_model:\n- article: demo:X\n', []).reports).toHaveLength(1);
   });
@@ -119,8 +125,8 @@ describe('compareModel', () => {
   it('reports no value by property and Element ID', () => {
     const { reports } = run(`links:\n${link('k', '', 'fire: EI30')}`, [door('1', { fire: null }), door('2', { fire: '' }), door('3', { fire: null, id: 'b' })]);
     expect(of(reports, 'no-value')).toEqual([
-      { kind: 'no-value', property: 'fire', id: 'a', elements: ['1', '2'] },
-      { kind: 'no-value', property: 'fire', id: 'b', elements: ['3'] },
+      { kind: 'no-value', property: 'fire', elementKind: 'door', id: 'a', elements: refs('1', '2') },
+      { kind: 'no-value', property: 'fire', elementKind: 'door', id: 'b', elements: refs('3') },
     ]);
   });
 
@@ -128,18 +134,18 @@ describe('compareModel', () => {
     const wall = (guid: string, ...materials: (string | null)[]) => ({ guid, kind: 'wall', values: { id: 'a' }, parts: materials.map((material) => ({ material })) });
     const { reports } = run(`links:\n${link('k', '  part:\n    material: tile\n')}`, [wall('1', 'tile', 'glue', 'glue'), wall('2', 'tile', 'Glue', null)]);
     expect(of(reports, 'layer-without-article')).toEqual([
-      { kind: 'layer-without-article', material: 'glue', elements: ['1', '2'] },
-      { kind: 'layer-without-article', elements: ['2'] },
+      { kind: 'layer-without-article', material: 'glue', elements: refs('1', '2') },
+      { kind: 'layer-without-article', elements: refs('2') },
     ]);
   });
 
-  it('reports an unknown value only for a property that a link uses, on what no limit takes out, each guid once', () => {
+  it('reports an unknown value only for a property that a link uses, on what no limit takes out, each model apart', () => {
     const limits = 'limits:\n- exclude:\n    id: out\n';
     const elements = [
       door('1', { fire: 'EI90' }, { model: 'a' }), door('1', { fire: 'ei 90' }, { model: 'b' }), door('2', { fire: 'EI90', id: 'out' }),
     ];
     expect(of(run(`${limits}links:\n${link('k', CHECK)}`, elements).reports, 'unknown-value'))
-      .toEqual([{ kind: 'unknown-value', property: 'fire', value: 'EI90', elements: ['1'] }]);
+      .toEqual([{ kind: 'unknown-value', property: 'fire', value: 'EI90', elements: [{ guid: '1', model: 'a' }, { guid: '1', model: 'b' }] }]);
     expect(of(run(`${limits}links:\n${link('k')}`, elements).reports, 'unknown-value')).toEqual([]);
   });
 
@@ -147,9 +153,9 @@ describe('compareModel', () => {
     const rules = `limits:\n- exclude:\n    finish: none\nlinks:\n${link('k', '  split:\n  - fire\n', "id: 'a*'\n    fire: '*'")}${link('l', '  split:\n  - fire\n')}`;
     const { reports } = run(rules, [door('1'), door('2', { fire: 'EI30' })]);
     expect(of(reports, 'not-readable')).toEqual([
-      { kind: 'not-readable', property: 'finish', elements: ['1', '2'] },
-      { kind: 'not-readable', property: 'fire', link: 'k', elements: ['1'] },
-      { kind: 'not-readable', property: 'fire', link: 'l', elements: ['1'] },
+      { kind: 'not-readable', property: 'finish', limit: 0, elements: refs('1', '2') },
+      { kind: 'not-readable', property: 'fire', link: 'k', elements: refs('1') },
+      { kind: 'not-readable', property: 'fire', link: 'l', elements: refs('1') },
     ]);
   });
 
@@ -162,17 +168,17 @@ describe('compareModel', () => {
 
   it('compares with an empty value, and gives several values and a difference together', () => {
     const { reports } = run(`links:\n${link('k', CHECK)}`, [door('1', { fire: 'EI60' }), door('2', { fire: null })]);
-    const about = { article: 'demo:x', construct: 'c1', property: 'fire', elements: ['1', '2'] };
+    const about = { article: 'demo:x', construct: 'c1', property: 'fire' };
     expect(reports).toEqual([
-      { kind: 'values-differ', ...about, inArticle: ['EI₁ 30'], inModel: ['EI₁ 60'] },
-      { kind: 'several-values', link: 'k', ...about, inModel: ['EI₁ 60', ''] },
+      { kind: 'values-differ', ...about, inArticle: ['EI₁ 30'], inModel: ['EI₁ 60'], elements: refs('1') },
+      { kind: 'several-values', link: 'k', ...about, inModel: ['EI₁ 60', ''], elements: refs('1', '2') },
     ]);
   });
 
   it('says what cannot be compared, and why', () => {
     const { reports } = run(`links:\n${link('k', CHECK)}`, [door('1', { fire: 'EI60' })], [article('x', text('{fill#c1=30: rf | op=~}'))]);
     expect(reports).toEqual([{
-      kind: 'not-comparable', article: 'demo:x', construct: 'c1', property: 'fire', elements: ['1'], reason: "has the op '~', which is not read",
+      kind: 'not-comparable', article: 'demo:x', construct: 'c1', property: 'fire', elements: refs('1'), reason: "has the op '~', which is not read",
     }]);
   });
 
@@ -180,17 +186,17 @@ describe('compareModel', () => {
     const at = (guid: string, kind: string, model: string, storey: string | null) => ({ guid, kind, model, values: { id: 'a', storey } });
     const twice = (...elements: unknown[]) => of(run(`links:\n${link('k')}`, elements).reports, 'counted-twice');
     expect(twice(at('1', 'zone', 'a', '00'), at('2', 'wall', 'b', '00'), at('3', 'wall', 'a', '01'))).toEqual([]);
-    expect(twice(at('1', 'zone', 'a', null), at('2', 'wall', 'a', null))).toEqual([]);
+    expect(twice(at('1', 'zone', 'a', null), at('2', 'wall', 'a', '00'))).toEqual([]);
     expect(twice(at('1', 'zone', 'b', '00'), at('2', 'wall', 'b', '00'), at('3', 'zone', 'a', '00'), at('4', 'slab', 'a', '00'))).toEqual([
-      { kind: 'counted-twice', article: 'demo:x', model: 'a', storey: '00', elements: ['3', '4'] },
-      { kind: 'counted-twice', article: 'demo:x', model: 'b', storey: '00', elements: ['1', '2'] },
+      { kind: 'counted-twice', article: 'demo:x', model: 'a', storey: '00', elements: [{ guid: '3', model: 'a' }, { guid: '4', model: 'a' }] },
+      { kind: 'counted-twice', article: 'demo:x', model: 'b', storey: '00', elements: [{ guid: '1', model: 'b' }, { guid: '2', model: 'b' }] },
     ]);
   });
 
   it('gives the sub-posts of the articles that are reached, with the words of the caller', () => {
     const file = parseElements(`${HEAD}links:\n${link('k', '  split:\n  - fire\n')}`);
     const list = readElementList(JSON.stringify({ spec_format: '1.0', elements: [door('1')] }), file);
-    const { posts: found } = compareModel(file, [article('y'), article('x')], list, { empty: 'geen', unreadable: 'onleesbaar' });
+    const { posts: found } = compareModel(file, [article('y'), article('x')], list, { words: { empty: 'geen', unreadable: 'onleesbaar' } });
     expect([...found].map(([id, p]) => [id, p.map((x) => x.label)])).toEqual([['demo:x', ['onleesbaar']]]);
   });
 });

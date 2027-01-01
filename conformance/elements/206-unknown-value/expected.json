@@ -6,7 +6,9 @@
       "property": "door_fire",
       "value": "EI₂ 30",
       "elements": [
-        "D2"
+        {
+          "guid": "D2"
+        }
       ]
     }
   ]

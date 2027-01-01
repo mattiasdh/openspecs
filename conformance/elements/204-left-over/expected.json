@@ -3,23 +3,34 @@
   "reports": [
     {
       "kind": "element-without-article",
+      "elementKind": "door",
       "id": "99_X",
       "elements": [
-        "D2",
-        "D4"
+        {
+          "guid": "D2"
+        },
+        {
+          "guid": "D4"
+        }
       ]
     },
     {
       "kind": "element-without-article",
+      "elementKind": "door",
       "id": "98_Y",
       "elements": [
-        "D3"
+        {
+          "guid": "D3"
+        }
       ]
     },
     {
       "kind": "element-without-article",
+      "elementKind": "door",
       "elements": [
-        "D5"
+        {
+          "guid": "D5"
+        }
       ]
     },
     {
@@ -29,8 +40,11 @@
     {
       "kind": "no-value",
       "property": "id",
+      "elementKind": "door",
       "elements": [
-        "D5"
+        {
+          "guid": "D5"
+        }
       ]
     },
     {

@@ -124,8 +124,8 @@ function articleTerm(p: Property | null, raw: string, unit: string | null, model
 }
 
 /** What the model has to say. Where the article offers an option for "no value", an element without one stands for it. */
-function modelTerms(a: Answer, p: Property | null, unit: string | null, values: readonly PropertyValue[]): Term[] {
-  const none = a.kind === 'options' || a.kind === 'open' ? a.offered.find((label) => meansEmpty(p ?? undefined, plainValue(label))) : undefined;
+function modelTerms(a: Answer | null, p: Property | null, unit: string | null, values: readonly PropertyValue[]): Term[] {
+  const none = a?.kind === 'options' || a?.kind === 'open' ? a.offered.find((label) => meansEmpty(p ?? undefined, plainValue(label))) : undefined;
   return values.flatMap((v) => {
     if (v.state === 'empty') return none === undefined ? [] : [{ ...articleTerm(p, none, null, unit), empty: true }];
     // a value that the list lacks has its own report
@@ -153,6 +153,13 @@ function inOrder(p: Property | null, terms: readonly Term[]): string[] {
   const once = new Map<string, string>();
   for (const t of [...terms].sort((a, b) => place(a) - place(b) || ascending(a, b))) once.set(fold(t.shown), t.shown);
   return [...once.values()];
+}
+
+/** The different values of the model, written and ordered as a comparison does; '' last for none. A value that the list lacks is one too. */
+export function differentValues(p: Property | null, unit: string | null, values: readonly PropertyValue[]): string[] {
+  const listed = values.map((v) => (v.state === 'value' ? { ...v, known: true } : v));
+  const shown = inOrder(p, modelTerms(null, p, unit, listed));
+  return values.some((v) => v.state === 'empty') ? [...shown, ''] : shown;
 }
 
 /** Numbers agree within the noise of a conversion. */

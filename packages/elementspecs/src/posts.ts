@@ -8,7 +8,7 @@
 // How the elements of an article divide into sub-posts (design of ElementSpecs, section 6).
 import type { Elements } from './file.ts';
 import type { Match, Reach } from './match.ts';
-import { fold, SIZES, valueOf, type PropertyValue } from './values.ts';
+import { fold, SIZES, sizeValue, valueOf, type PropertyValue } from './values.ts';
 
 /** The words of a label where there is no value to show. */
 export interface PostWords { empty: string; unreadable: string }
@@ -41,12 +41,32 @@ const unitOf = (file: Elements, property: string): string | null =>
 const quantity = (file: Elements, property: string, v: PropertyValue): number | null =>
   v.state === 'value' && unitOf(file, property) ? v.number : null;
 
+/**
+ * What a reach holds for a property. Through `part`, the thickness is that of the layers that are taken: where
+ * they differ, the reach is divided, each piece with the layers of one thickness.
+ */
+export function reachValues(file: Elements, reach: Reach, property: string): { value: PropertyValue; reach: Reach }[] {
+  const { element, parts } = reach;
+  if (property !== 'thickness' || !parts) return [{ value: valueOf(file, element, property), reach }];
+  const found = new Map<string, { value: PropertyValue; parts: number[] }>();
+  for (const i of parts) {
+    const mm = element.parts![i]!.thickness;
+    const value: PropertyValue = mm === null ? { state: 'unreadable' } : sizeValue(mm);
+    const key = value.state === 'value' ? value.text : '';
+    const same = found.get(key);
+    if (same) same.parts.push(i);
+    else found.set(key, { value, parts: [i] });
+  }
+  return [...found.values()].map((f) => ({ value: f.value, reach: found.size > 1 ? { ...reach, parts: f.parts } : reach }));
+}
+
 /** The reaches by what they hold for the properties of their link's `split`, which are taken in the order of `properties`. */
 function combine(file: Elements, reached: readonly Reach[], properties: readonly string[]): Combination[] {
   const out = new Map<string, Combination>();
-  for (const reach of reached) {
+  const pieces = reached.flatMap((reach) => (reach.link.split.includes('thickness') ? reachValues(file, reach, 'thickness') : [{ reach, value: { state: 'none' } as const }]));
+  for (const { reach, value: thickness } of pieces) {
     const values = new Map(properties.filter((p) => reach.link.split.includes(p)).map((p) => {
-      const v = valueOf(file, reach.element, p);
+      const v = p === 'thickness' ? thickness : valueOf(file, reach.element, p);
       return [p, v.state === 'none' ? ({ state: 'empty' } as const) : v];
     }));
     // one value: a quantity however it is written, and any other text however it is spaced

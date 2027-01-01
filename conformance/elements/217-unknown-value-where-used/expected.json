@@ -1,0 +1,25 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "element-without-article",
+      "elementKind": "wall",
+      "id": "21",
+      "elements": [
+        {
+          "guid": "W1"
+        }
+      ]
+    },
+    {
+      "kind": "unknown-value",
+      "property": "door_fire",
+      "value": "EI₂ 30",
+      "elements": [
+        {
+          "guid": "D2"
+        }
+      ]
+    }
+  ]
+}

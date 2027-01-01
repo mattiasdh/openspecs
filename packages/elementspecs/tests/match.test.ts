@@ -195,3 +195,25 @@ describe('layers', () => {
     expect(shape(match(rules, wall('w', {}, 'Tile', null)))).toEqual({ reached: { a: ['w#0'], b: ['w#1'], c: ['w#0'] } });
   });
 });
+
+describe('a value that the list lacks', () => {
+  const unknown = (rules: string, ...elements: unknown[]): string[] => match(rules, ...elements).unknown.map((u) => `${u.element.guid} ${u.property}`);
+  const odd = { id: 'a', fire: 'EI90' };
+
+  it('is told where a link could use it: no other condition is no', () => {
+    expect(unknown(`links:\n${link('k', "id: a\n    fire: EI30")}`, door('1', odd), door('2', { id: 'b', fire: 'EI90' }))).toEqual(['1 fire']);
+    expect(unknown(`links:\n${link('k', "fire: '*'\n    id: b")}`, door('1', odd))).toEqual([]);
+    expect(unknown(`links:\n${link('k', "fire: EI30\n    access: 'x'")}`, door('1', { fire: 'EI90', access: '' }), door('2', { fire: 'EI90' })))
+      .toEqual(['1 fire', '2 fire']);
+  });
+
+  it('is told once, also for a rule behind the one of the group that takes the element', () => {
+    const rules = `links:\n${link('plain', 'id: a', '  group: g\n')}${link('k', 'fire: EI30', '  group: g\n')}${link('l', 'fire: EI60')}`;
+    expect(unknown(rules, door('1', odd))).toEqual(['1 fire']);
+  });
+
+  it('is not told through a part that takes no layer of the element', () => {
+    const rules = `links:\n${part('k', 'fire: EI30', 'tile')}`;
+    expect(unknown(rules, wall('1', odd, 'tile'), wall('2', odd, 'brick'), door('3', odd))).toEqual(['1 fire']);
+  });
+});

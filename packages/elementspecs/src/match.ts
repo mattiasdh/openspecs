@@ -20,6 +20,8 @@ export interface Match {
   reached: readonly Reach[];
   undecided: readonly { element: ModelElement; property: string; link: Link | null; limit: number | null }[];
   noValue: readonly { element: ModelElement; property: string }[];
+  /** A value that the list lacks, where a condition of a link could use it: no other condition is no. Each pair once. */
+  unknown: readonly { element: ModelElement; property: string }[];
   /** Not excluded, no link, and nothing undecided. */
   alone: readonly ModelElement[];
   /** The layers that no link takes, of elements that are linked by layer only. */
@@ -27,7 +29,7 @@ export interface Match {
 }
 
 /** What an element or a layer holds for a property, ready to be tested. */
-type Held = { state: 'value'; text: string } | { state: 'empty' | 'none' | 'unreadable' };
+type Held = { state: 'value'; text: string; known: boolean } | { state: 'empty' | 'none' | 'unreadable' };
 type Holder = (property: string) => Held;
 
 interface Condition {
@@ -52,6 +54,8 @@ interface Verdict {
   unread: readonly string[];
   /** The properties that are empty where a value is asked; none where another condition is no, or unread. */
   missing: readonly string[];
+  /** The properties with a value that the list lacks; none where another condition is no. */
+  unknown: readonly string[];
 }
 
 /** The test of a text of a condition on a folded value; a text without `*` may use any spelling of a value. */
@@ -89,23 +93,32 @@ function rule(file: Elements, link: Link, at: number): Rule {
   };
 }
 
-const NO: Verdict = { holds: 'no', unread: [], missing: [] };
+const NO: Verdict = { holds: 'no', unread: [], missing: [], unknown: [] };
 
 /** No as soon as one condition is; else undecided as soon as one is; else yes. */
 function judge(list: readonly Condition[], held: Holder): Verdict {
   const unread: string[] = [];
   const missing: string[] = [];
+  const unknown: string[] = [];
+  /** A value that the list lacks does not match: that is no reason not to tell of another one. */
+  let failed = false;
   for (const c of list) {
     const h = held(c.property);
     if (c.byDefault && h.state === 'none') continue;
-    if (h.state === 'unreadable') unread.push(c.property);
-    else if (!c.test(h)) {
-      if (!c.asks || h.state !== 'empty') return NO;
-      missing.push(c.property);
+    if (h.state === 'unreadable') {
+      unread.push(c.property);
+      continue;
     }
+    const odd = h.state === 'value' && !h.known;
+    if (odd) unknown.push(c.property);
+    if (c.test(h)) continue;
+    if (c.asks && h.state === 'empty') missing.push(c.property);
+    else if (odd) failed = true;
+    else return NO;
   }
-  if (missing.length) return unread.length ? NO : { holds: 'no', unread, missing };
-  return { holds: unread.length ? 'undecided' : 'yes', unread, missing };
+  if (failed || (missing.length && unread.length)) return { ...NO, unknown };
+  if (missing.length) return { holds: 'no', unread, missing, unknown };
+  return { holds: unread.length ? 'undecided' : 'yes', unread, missing, unknown };
 }
 
 /** The values of an element, each read once. */
@@ -115,7 +128,7 @@ function holder(file: Elements, e: ModelElement): Holder {
     let held = seen.get(property);
     if (!held) {
       const v = valueOf(file, e, property);
-      held = v.state === 'value' ? { state: 'value', text: fold(v.text) } : v;
+      held = v.state === 'value' ? { state: 'value', text: fold(v.text), known: v.known } : v;
       seen.set(property, held);
     }
     return held;
@@ -126,7 +139,7 @@ function holder(file: Elements, e: ModelElement): Holder {
 function layersFor(part: readonly Condition[], parts: NonNullable<ModelElement['parts']>): number[] {
   return parts.flatMap(({ material }, i) => {
     const text = fold(material ?? '');
-    const held: Held = text ? { state: 'value', text } : { state: 'empty' };
+    const held: Held = text ? { state: 'value', text, known: true } : { state: 'empty' };
     return judge(part, () => held).holds === 'yes' ? [i] : [];
   });
 }
@@ -137,6 +150,8 @@ interface Found {
   undecided: { rule: Rule; property: string }[];
   /** Property to the first rule that asked a value for it. */
   missing: Map<string, Rule>;
+  /** The properties with a value that the list lacks and that a rule could use. */
+  unknown: Set<string>;
   /** The layers that an undecided rule may take; 'all' where it may take the whole element. */
   open: Set<number> | 'all';
 }
@@ -147,6 +162,8 @@ function judgeGroup(group: readonly Rule[], e: ModelElement, held: Holder, found
   const taken = new Set<number>();
   const missing: [string, Rule][] = [];
   let reached = false;
+  /** A rule took the element, or may have: what comes after it in the group takes nothing. */
+  let stopped = false;
   const unread = (rule: Rule, properties: readonly string[]): void => {
     for (const property of properties) found.undecided.push({ rule, property });
   };
@@ -154,6 +171,11 @@ function judgeGroup(group: readonly Rule[], e: ModelElement, held: Holder, found
     // what has no build-up has no layer to link, whatever the list holds
     if (r.part && !hasBuildUp(e.kind)) continue;
     const verdict = judge(r.conditions, held);
+    // told wherever a rule could use the value, also behind the one that takes the element
+    if (verdict.unknown.length && (!r.part || e.parts === null || layersFor(r.part, e.parts).length)) {
+      for (const property of verdict.unknown) found.unknown.add(property);
+    }
+    if (stopped) continue;
     // through `part`, a value is asked only where a layer may be linked
     if (verdict.missing.length && (!r.part || e.parts === null || layersFor(r.part, e.parts).some((i) => !taken.has(i)))) {
       for (const property of verdict.missing) missing.push([property, r]);
@@ -170,12 +192,14 @@ function judgeGroup(group: readonly Rule[], e: ModelElement, held: Holder, found
         unread(r, verdict.unread);
         found.open = 'all';
       }
-      break;
+      stopped = true;
+      continue;
     }
     if (e.parts === null) {
       unread(r, [...verdict.unread, 'material']);
       found.open = 'all';
-      break;
+      stopped = true;
+      continue;
     }
     const free = layersFor(r.part, e.parts).filter((i) => !taken.has(i));
     if (!free.length) continue;
@@ -227,6 +251,7 @@ export function matchElements(file: Elements, elements: readonly ModelElement[],
   const byLimit: Match['undecided'][number][][] = limits.map(() => []);
   const byLink: Match['undecided'][number][][] = file.links.map(() => []);
   const noValue: Match['noValue'][number][][] = file.links.map(() => []);
+  const unknown: Match['unknown'][number][] = [];
   const alone: ModelElement[] = [];
   const partsAlone: Match['partsAlone'][number][] = [];
 
@@ -244,15 +269,16 @@ export function matchElements(file: Elements, elements: readonly ModelElement[],
       continue;
     }
     for (const { property, limit } of unsure) byLimit[limit]!.push({ element, property, link: null, limit });
-    const found: Found = { reached: [], undecided: [], missing: new Map(), open: new Set() };
+    const found: Found = { reached: [], undecided: [], missing: new Map(), unknown: new Set(), open: new Set() };
     for (const group of groups) judgeGroup(group, element, held, found);
     for (const { rule: r, parts } of found.reached) reached[r.at]!.push({ link: r.link, element, parts });
     for (const { rule: r, property } of found.undecided) byLink[r.at]!.push({ element, property, link: r.link, limit: null });
     for (const [property, r] of found.missing) noValue[r.at]!.push({ element, property });
+    for (const property of found.unknown) unknown.push({ element, property });
     if (!found.reached.length && !found.undecided.length && !unsure.length) alone.push(element);
     const parts = layersAlone(element, found);
     if (parts.length) partsAlone.push({ element, parts });
   }
 
-  return { excluded, reached: reached.flat(), undecided: [...byLimit.flat(), ...byLink.flat()], noValue: noValue.flat(), alone, partsAlone };
+  return { excluded, reached: reached.flat(), undecided: [...byLimit.flat(), ...byLink.flat()], noValue: noValue.flat(), unknown, alone, partsAlone };
 }

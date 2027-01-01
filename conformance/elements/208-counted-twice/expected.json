@@ -7,8 +7,12 @@
       "model": "nq",
       "storey": "00",
       "elements": [
-        "Z1",
-        "W1"
+        {
+          "guid": "Z1"
+        },
+        {
+          "guid": "W1"
+        }
       ]
     }
   ]

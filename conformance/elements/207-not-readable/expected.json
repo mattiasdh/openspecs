@@ -6,8 +6,12 @@
       "property": "door_fire",
       "link": "door",
       "elements": [
-        "D1",
-        "D2"
+        {
+          "guid": "D1"
+        },
+        {
+          "guid": "D2"
+        }
       ]
     }
   ],

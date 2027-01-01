@@ -110,6 +110,12 @@ function declared(p: Property | undefined, given: string | number | boolean): Pr
   return value(text, number);
 }
 
+/** A size in mm, as it is compared: rounded to 0.1. */
+export function sizeValue(given: number): PropertyValue {
+  const mm = Math.round(given * 10) / 10;
+  return value(String(mm), mm);
+}
+
 /** What the element holds for the property. `material` belongs to a layer and is not asked here. */
 export function valueOf(file: Elements, e: ModelElement, property: string): PropertyValue {
   if (property === 'kind') return value(e.kind);
@@ -118,10 +124,7 @@ export function valueOf(file: Elements, e: ModelElement, property: string): Prop
   const raw = e.values.get(property);
   if (raw === undefined) return { state: 'unreadable' };
   if (raw === null || (typeof raw === 'string' && !fold(raw))) return { state: 'empty' };
-  if (SIZES.includes(property) && typeof raw === 'number') {
-    const mm = Math.round(raw * 10) / 10;
-    return value(String(mm), mm);
-  }
+  if (SIZES.includes(property) && typeof raw === 'number') return sizeValue(raw);
   // a built-in text is as the model writes it
   return BUILT_IN.includes(property) ? value(String(raw)) : declared(file.properties.get(property), raw);
 }

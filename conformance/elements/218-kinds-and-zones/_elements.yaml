@@ -1,0 +1,8 @@
+spec_format: '1.0'
+properties:
+  floor_finish:
+links:
+- key: tiles
+  article: demo:43-10
+  elements:
+    floor_finish: 43_FS_02

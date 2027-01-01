@@ -7,7 +7,7 @@
 
 // What an article answers, and how that compares with the values of the model.
 import { describe, expect, it } from 'vitest';
-import { answerOf, articleDoc, compareAnswer, type Answer } from '../src/article.ts';
+import { answerOf, articleDoc, compareAnswer, differentValues, type Answer } from '../src/article.ts';
 import { parseElements } from '../src/file.ts';
 import type { ModelElement } from '../src/list.ts';
 import { valueOf, type PropertyValue } from '../src/values.ts';
@@ -313,5 +313,13 @@ describe('labels that hold a number, or look as if they do', () => {
       notComparable: "the article says '930 mm' and the model '93 cm', which is not read as a number without a unit of the property",
     });
     expect(compare(choice1('930 mm'), 'wood', 'chêne')).toEqual(differs(['930 mm'], ['chêne']));
+  });
+});
+
+describe('differentValues', () => {
+  it('writes and orders them as a comparison does, with one that the list lacks, and none last', () => {
+    const fire = F.properties.get('fire')!;
+    expect(differentValues(fire, null, values('fire', 'EI90', null, 'EI60', 'EI30', 'EI1 30', undefined))).toEqual(['EI₁ 30', 'EI₁ 60', 'EI90', '']);
+    expect(differentValues(null, 'mm', values('width', 1030, 930, 930.0000001))).toEqual(['930 mm', '1030 mm']);
   });
 });

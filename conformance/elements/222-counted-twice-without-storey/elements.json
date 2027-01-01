@@ -1,0 +1,20 @@
+{
+  "spec_format": "1.0",
+  "elements": [
+    {
+      "guid": "Z1",
+      "kind": "zone",
+      "values": {
+        "id": "43"
+      }
+    },
+    {
+      "guid": "W1",
+      "kind": "wall",
+      "values": {
+        "id": "43",
+        "storey": null
+      }
+    }
+  ]
+}

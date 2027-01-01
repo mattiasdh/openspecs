@@ -6,64 +6,75 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 // What model and specification do not agree on (design of ElementSpecs, sections 4.3 to 4.5 and 5).
-import { isLumpSum, keysOf, measureUse } from 'openspecs-core/measure';
-import type { Doc } from 'openspecs-core/model/doc';
-import { answerOf, compareAnswer, type Verdict } from './article.ts';
+import { keysOf, measureUse } from 'openspecs-core/measure';
+import type { Codes } from 'openspecs-core/office';
 import { docReader, type ProjectArticle } from './checks.ts';
+import { compare, decisionsOpen, entry, notComparables, refsOf, severalValues, valuesDiffer, type Comparing } from './compare.ts';
 import type { Elements, Link } from './file.ts';
 import type { ModelElement } from './list.ts';
 import { matchElements, type Match, type Reach } from './match.ts';
-import { subPosts, type PostWords, type SubPost } from './posts.ts';
-import { fold, matchesText, SIZES, valueOf, type PropertyValue } from './values.ts';
+import { reachValues, subPosts, type PostWords, type SubPost } from './posts.ts';
+import { fold, matchesText, valueOf, type Kind } from './values.ts';
 
 export type ReportKind = 'element-without-article' | 'layer-without-article' | 'article-without-element' | 'unknown-value' | 'no-value' | 'not-readable'
   | 'rule-without-elements' | 'values-differ' | 'several-values' | 'counted-twice' | 'decision-open' | 'not-comparable';
 
-/** Data only, for a program to word; `reason` alone is a sentence. `elements`: guids, each once. */
+/** An element as a report names it; `model` is left out where the file has one model. */
+export interface ElementRef { guid: string; model?: string }
+
+/** Data only, for a program to word; `reason` alone is a sentence. `limit`: the place of a limit in the file. */
 export interface Report {
-  kind: ReportKind; article?: string; link?: string; property?: string; construct?: string;
-  id?: string; material?: string; value?: string; model?: string; storey?: string; reason?: string;
-  inArticle?: string[]; inModel?: string[]; elements?: string[];
+  kind: ReportKind; article?: string; link?: string; limit?: number; property?: string; construct?: string;
+  elementKind?: Kind; id?: string; material?: string; value?: string; model?: string; storey?: string; reason?: string;
+  inArticle?: string[]; inModel?: string[]; elements?: readonly ElementRef[];
 }
 
 export interface Comparison { match: Match; posts: ReadonlyMap<string, SubPost[]>; reports: Report[] }
 
-// ------------------------------------------------------------------ what the reports are made of
+/** `words` of the sub-posts; `codes` of the units and natures of the project. */
+export interface CompareOptions { words?: PostWords; codes?: Codes }
 
-/** One property that `check` compares, with the elements of the links that name it. */
-interface Checked { article: string; construct: string; property: string; elements: readonly ModelElement[] }
-
-interface Context {
-  file: Elements;
-  articles: readonly ProjectArticle[];
+interface Context extends Comparing {
   elements: readonly ModelElement[];
   match: Match;
-  doc: (id: string) => Doc | null;
-  /** The links that have an article in the project. */
-  links: readonly Link[];
+  codes: Codes | undefined;
   /** By article, what its links reach. */
   byArticle: ReadonlyMap<string, readonly Reach[]>;
-  byLink: ReadonlyMap<Link, readonly ModelElement[]>;
-  compared: readonly (Checked & { verdict: Verdict })[];
+  /** The rules that are undecided for an element, and those behind them in their group: nothing definite is said of them. */
+  unsure: ReadonlySet<Link>;
 }
 
-const guids = (elements: Iterable<ModelElement>): string[] => [...new Set(Array.from(elements, (e) => e.guid))];
+function unsureLinks(file: Elements, undecided: ReadonlyMap<Link, unknown>): Set<Link> {
+  const groups = new Set<string>();
+  return new Set(file.links.filter((link) => {
+    if (link.group !== null && undecided.has(link)) groups.add(link.group);
+    return undecided.has(link) || (link.group !== null && groups.has(link.group));
+  }));
+}
 
-/** The value under `key`, made the first time. */
-function entry<K, V>(map: Map<K, V>, key: K, make: () => V): V {
-  let found = map.get(key);
-  if (found === undefined) map.set(key, (found = make()));
-  return found;
+function context(file: Elements, articles: readonly ProjectArticle[], elements: readonly ModelElement[], codes: Codes | undefined): Context {
+  const ids = new Set(articles.map((a) => a.id));
+  const match = matchElements(file, elements, (id) => ids.has(id));
+  const byArticle = new Map<string, Reach[]>();
+  const byLink = new Map<Link, Reach[]>();
+  const undecided = new Map<Link, ModelElement[]>();
+  for (const reach of match.reached) {
+    entry(byLink, reach.link, () => []).push(reach);
+    for (const id of new Set(reach.link.articles)) entry(byArticle, id, () => []).push(reach);
+  }
+  for (const { link, element } of match.undecided) if (link) entry(undecided, link, () => []).push(element);
+  const linked = { file, articles, doc: docReader(articles), links: file.links.filter((l) => l.articles.some((a) => ids.has(a))), byLink, undecided };
+  return { ...linked, compared: compare(linked), elements, match, codes, byArticle, unsure: unsureLinks(file, undecided) };
 }
 
 /** Reports that gather elements: one for each key, in the order in which the keys come. `at` sorts them where that is not the order wanted. */
-function gathering() {
-  const found = new Map<string, { report: Report; at: number; elements: Set<string> }>();
+function gathering(file: Elements) {
+  const found = new Map<string, { report: Report; at: number; elements: Set<ModelElement> }>();
   return {
     add(at: number, key: readonly unknown[], report: Report, element: ModelElement): void {
-      entry(found, JSON.stringify([at, ...key]), () => ({ report, at, elements: new Set<string>() })).elements.add(element.guid);
+      entry(found, JSON.stringify([at, ...key]), () => ({ report, at, elements: new Set<ModelElement>() })).elements.add(element);
     },
-    reports: (): Report[] => [...found.values()].sort((a, b) => a.at - b.at).map(({ report, elements }) => ({ ...report, elements: [...elements] })),
+    reports: (): Report[] => [...found.values()].sort((a, b) => a.at - b.at).map(({ report, elements }) => ({ ...report, elements: refsOf(file, elements) })),
   };
 }
 
@@ -73,72 +84,25 @@ function textOf(file: Elements, e: ModelElement, property: string): string | und
   return v.state === 'value' ? v.text.normalize('NFC') : undefined;
 }
 
-/** What the elements hold for the property, without those to which it does not apply. */
-function held(file: Elements, elements: readonly ModelElement[], property: string): { elements: ModelElement[]; values: PropertyValue[] } {
-  const all = elements.map((e) => ({ e, v: valueOf(file, e, property) })).filter(({ v }) => v.state !== 'none');
-  return { elements: all.map(({ e }) => e), values: all.map(({ v }) => v) };
-}
-
-const unitOf = (file: Elements, property: string): string | null => (SIZES.includes(property) ? 'mm' : (file.properties.get(property)?.unit ?? null));
-
-/** The different values, as a comparison writes and orders them; '' for none. A value that the list lacks is one too. */
-function different(file: Elements, property: string, values: readonly PropertyValue[]): string[] {
-  const known = values.map((v) => (v.state === 'value' ? { ...v, known: true } : v));
-  const shown = compareAnswer({ kind: 'open', offered: [] }, file.properties.get(property) ?? null, unitOf(file, property), known) as { open: string[] };
-  return values.some((v) => v.state === 'empty') ? [...shown.open, ''] : shown.open;
-}
-
-const reachedBy = (ctx: Pick<Context, 'byLink'>, links: readonly Link[]): ModelElement[] => [...new Set(links.flatMap((l) => ctx.byLink.get(l) ?? []))];
-
-const checking = (ctx: Pick<Context, 'links'>, article: string): Link[] => ctx.links.filter((l) => l.check.size && l.articles.includes(article));
-
-/** By article in the order of the outline, then by what is checked in the order of the file. */
-function compare(ctx: Omit<Context, 'compared'>): Context['compared'] {
-  return ctx.articles.flatMap(({ id }) => {
-    const doc = ctx.doc(id);
-    if (!doc) return [];
-    const checked = new Map<string, { construct: string; property: string; links: Link[] }>();
-    for (const link of checking(ctx, id)) {
-      for (const [property, construct] of link.check) entry(checked, JSON.stringify([construct, property]), () => ({ construct, property, links: [] })).links.push(link);
-    }
-    return [...checked.values()].flatMap(({ construct, property, links }) => {
-      const { elements, values } = held(ctx.file, reachedBy(ctx, links), property);
-      // without a value to hold against it, `not-readable` or `unknown-value` says what is wrong
-      if (!values.some((v) => v.state === 'empty' || (v.state === 'value' && v.known))) return [];
-      const answer = answerOf(doc, construct);
-      if (!answer) return [];
-      const verdict = compareAnswer(answer, ctx.file.properties.get(property) ?? null, unitOf(ctx.file, property), values);
-      return [{ article: id, construct, property, elements, verdict }];
-    });
-  });
-}
-
-function context(file: Elements, articles: readonly ProjectArticle[], elements: readonly ModelElement[]): Context {
-  const ids = new Set(articles.map((a) => a.id));
-  const match = matchElements(file, elements, (id) => ids.has(id));
-  const byArticle = new Map<string, Reach[]>();
-  const byLink = new Map<Link, ModelElement[]>();
-  for (const reach of match.reached) {
-    entry(byLink, reach.link, () => []).push(reach.element);
-    for (const id of new Set(reach.link.articles)) entry(byArticle, id, () => []).push(reach);
-  }
-  const ctx = { file, articles, elements, match, doc: docReader(articles), links: file.links.filter((l) => l.articles.some((a) => ids.has(a))), byArticle, byLink };
-  return { ...ctx, compared: compare(ctx) };
+/** What tells elements apart in a report: the kind and the Element ID. The id of a zone is the number of its room. */
+function named(file: Elements, e: ModelElement): { elementKind: Kind; id?: string } {
+  const id = e.kind === 'zone' ? undefined : textOf(file, e, 'id');
+  return { elementKind: e.kind, ...(id !== undefined && { id }) };
 }
 
 // ------------------------------------------------------------------ reports
 
 function elementsWithoutArticle({ file, match }: Context): Report[] {
-  const out = gathering();
+  const out = gathering(file);
   for (const e of match.alone) {
-    const id = textOf(file, e, 'id');
-    out.add(0, [id], { kind: 'element-without-article', ...(id !== undefined && { id }) }, e);
+    const of = named(file, e);
+    out.add(0, [of.elementKind, of.id], { kind: 'element-without-article', ...of }, e);
   }
   return out.reports();
 }
 
-function layersWithoutArticle({ match }: Context): Report[] {
-  const out = gathering();
+function layersWithoutArticle({ file, match }: Context): Report[] {
+  const out = gathering(file);
   for (const { element, parts } of match.partsAlone) {
     for (const i of parts) {
       const material = element.parts?.[i]?.material?.normalize('NFC') ?? '';
@@ -148,96 +112,88 @@ function layersWithoutArticle({ match }: Context): Report[] {
   return out.reports();
 }
 
-/** Whether the article asks for no element: it is named in `without_model`, or nothing of it is measured on a model. */
-function needsNone({ file, doc }: Context, { id, code }: ProjectArticle): boolean {
+/** Whether the article asks for no element: it is named in `without_model`, has no measurement, or is for memory (PM). */
+function needsNone({ file, doc, codes }: Context, { id, code }: ProjectArticle): boolean {
   if (file.withoutModel.some((w) => ('article' in w ? w.article === id : matchesText(w.code, code)))) return true;
   const d = doc(id);
   // of an article that cannot be read, nothing says that it is not measured
   if (!d) return false;
-  const { used } = measureUse(d);
-  return !used || keysOf(used).nature === 'PM' || isLumpSum(used);
+  const { list, used } = measureUse(d);
+  return !list.length || (used !== null && keysOf(used, codes).nature === 'PM');
 }
 
-const articlesWithoutElement = (ctx: Context): Report[] =>
-  ctx.articles.filter((a) => !ctx.byArticle.has(a.id) && !needsNone(ctx, a)).map((a) => ({ kind: 'article-without-element', article: a.id }));
+function articlesWithoutElement(ctx: Context): Report[] {
+  const unsure = new Set([...ctx.unsure].flatMap((l) => l.articles));
+  return ctx.articles.filter((a) => !ctx.byArticle.has(a.id) && !unsure.has(a.id) && !needsNone(ctx, a)).map((a) => ({ kind: 'article-without-element', article: a.id }));
+}
 
-/** The properties that a condition, `split` or `check` of a link names. */
-const namedBy = (file: Elements, link: Link): string[] => [...file.defaults.keys(), ...link.elements.keys(), ...link.split, ...link.check.keys()];
-
-/** On the elements that no limit takes out. */
-function unknownValues({ file, elements, match, links }: Context): Report[] {
-  const listed = [...file.properties].filter(([, p]) => p.values).map(([name]) => name);
-  const named = new Set(links.flatMap((l) => namedBy(file, l)));
-  const used = new Map(listed.flatMap((name, at) => (named.has(name) ? [[name, at] as const] : [])));
-  const excluded = new Set(match.excluded.flat());
-  const out = gathering();
+/** Of the conditions, as the match found them, and of `split` and `check` on what the link reaches. */
+function unknownValues({ file, elements, match, byLink }: Context): Report[] {
+  const places = new Map([...file.properties].flatMap(([name, p], at) => (p.values ? [[name, at] as const] : [])));
+  const lacking = new Map<ModelElement, Set<string>>();
+  const add = (e: ModelElement, property: string): void => void entry(lacking, e, () => new Set<string>()).add(property);
+  for (const { element, property } of match.unknown) add(element, property);
+  for (const [link, reaches] of byLink) {
+    for (const property of [...link.split, ...link.check.keys()].filter((p) => places.has(p))) {
+      for (const { element } of reaches) {
+        const v = valueOf(file, element, property);
+        if (v.state === 'value' && !v.known) add(element, property);
+      }
+    }
+  }
+  const out = gathering(file);
   for (const e of elements) {
-    if (excluded.has(e)) continue;
-    // by what the element holds, not by all that the links name
-    for (const property of e.values.keys()) {
-      const at = used.get(property);
-      if (at === undefined) continue;
-      const v = valueOf(file, e, property);
-      if (v.state === 'value' && !v.known) out.add(at, [fold(v.text)], { kind: 'unknown-value', property, value: v.text.normalize('NFC') }, e);
+    for (const property of lacking.get(e) ?? []) {
+      const value = textOf(file, e, property)!;
+      out.add(places.get(property)!, [fold(value)], { kind: 'unknown-value', property, value }, e);
     }
   }
   return out.reports();
 }
 
 function noValues({ file, match }: Context): Report[] {
-  const out = gathering();
+  const out = gathering(file);
   for (const { element, property } of match.noValue) {
-    const id = textOf(file, element, 'id');
-    out.add(0, [property, id], { kind: 'no-value', property, ...(id !== undefined && { id }) }, element);
+    const of = named(file, element);
+    out.add(0, [property, of.elementKind, of.id], { kind: 'no-value', property, ...of }, element);
   }
   return out.reports();
 }
 
 /** The rules that the match could not decide, and what `split` and `check` cannot read on linked elements. */
 function notReadable({ file, match, byLink }: Context): Report[] {
-  const out = gathering();
+  const out = gathering(file);
   const places = new Map(file.links.map((l, i) => [l, file.limits.length + i]));
   const add = (link: Link | null, limit: number | null, property: string, element: ModelElement): void => {
-    out.add(link ? places.get(link)! : limit!, [property], { kind: 'not-readable', property, ...(link && { link: link.key }) }, element);
+    const rule = link ? { link: link.key } : { limit: limit! };
+    out.add(link ? places.get(link)! : limit!, [property], { kind: 'not-readable', property, ...rule }, element);
   };
   for (const { element, property, link, limit } of match.undecided) add(link, limit, property, element);
-  for (const [link, elements] of byLink) {
+  for (const [link, reaches] of byLink) {
     for (const property of new Set([...link.split, ...link.check.keys()])) {
-      for (const e of elements) if (valueOf(file, e, property).state === 'unreadable') add(link, null, property, e);
+      for (const reach of reaches) {
+        if (reachValues(file, reach, property).some(({ value }) => value.state === 'unreadable')) add(link, null, property, reach.element);
+      }
     }
   }
   return out.reports();
 }
 
-const rulesWithoutElements = ({ links, byLink }: Context): Report[] =>
-  links.filter((l) => !byLink.has(l)).map((l) => ({ kind: 'rule-without-elements', link: l.key }));
+const rulesWithoutElements = ({ links, byLink, unsure }: Context): Report[] =>
+  links.filter((l) => !byLink.has(l) && !unsure.has(l)).map((l) => ({ kind: 'rule-without-elements', link: l.key }));
 
-const about = ({ article, construct, property, elements }: Checked) => ({ article, construct, property, elements: guids(elements) });
-
-const valuesDiffer = ({ compared }: Context): Report[] => compared.flatMap((c) =>
-  ('agrees' in c.verdict && !c.verdict.agrees ? [{ kind: 'values-differ', ...about(c), inArticle: c.verdict.inArticle, inModel: c.verdict.inModel }] : []));
-
-/** By rule: a `check` property that does not divide the article, and holds more than one value. */
-function severalValues(ctx: Context): Report[] {
-  return ctx.articles.flatMap(({ id }) => checking(ctx, id).flatMap((link) => [...link.check].flatMap(([property, construct]): Report[] => {
-    if (link.split.includes(property)) return [];
-    const { elements, values } = held(ctx.file, reachedBy(ctx, [link]), property);
-    const inModel = different(ctx.file, property, values);
-    return inModel.length > 1 ? [{ kind: 'several-values', link: link.key, ...about({ article: id, construct, property, elements }), inModel }] : [];
-  })));
-}
-
-/** An article that gets a zone and another element on one storey of a model. */
+/** An article that gets a zone and another element on one storey of a model, or where neither has a storey that can be read. */
 function countedTwice({ file, articles, elements, byArticle }: Context): Report[] {
   const reached = new Map<ModelElement, Set<string>>();
   for (const [article, reaches] of byArticle) for (const { element } of reaches) entry(reached, element, () => new Set<string>()).add(article);
   const places = new Map(articles.map((a, i) => [a.id, i]));
   const models = new Map(file.models.map((m, i) => [m.key, i]));
-  const found = new Map<string, { article: string; model: string; storey: string; zones: number; elements: ModelElement[] }>();
+  const found = new Map<string, { article: string; model: string; storey: string | undefined; zones: number; elements: ModelElement[] }>();
   for (const e of elements) {
-    const storey = reached.has(e) ? textOf(file, e, 'storey') : undefined;
-    if (storey === undefined) continue;
-    for (const article of reached.get(e)!) {
+    const of = reached.get(e);
+    if (!of) continue;
+    const storey = textOf(file, e, 'storey');
+    for (const article of of) {
       if (!places.has(article)) continue;
       const at = entry(found, JSON.stringify([article, e.model, storey]), () => ({ article, model: e.model, storey, zones: 0, elements: [] }));
       at.elements.push(e);
@@ -247,14 +203,9 @@ function countedTwice({ file, articles, elements, byArticle }: Context): Report[
   return [...found.values()]
     .filter((f) => f.zones && f.zones < f.elements.length)
     .sort((a, b) => places.get(a.article)! - places.get(b.article)! || (models.get(a.model) ?? 0) - (models.get(b.model) ?? 0))
-    .map(({ article, model, storey, elements: of }) => ({ kind: 'counted-twice', article, ...(model && { model }), storey, elements: guids(of) }));
+    .map(({ article, model, storey, elements: of }) =>
+      ({ kind: 'counted-twice', article, ...(model && { model }), ...(storey !== undefined && { storey }), elements: refsOf(file, of) }));
 }
-
-const decisionsOpen = ({ compared }: Context): Report[] =>
-  compared.flatMap((c) => ('open' in c.verdict ? [{ kind: 'decision-open', ...about(c), inModel: c.verdict.open }] : []));
-
-const notComparables = ({ compared }: Context): Report[] =>
-  compared.flatMap((c) => ('notComparable' in c.verdict ? [{ kind: 'not-comparable', ...about(c), reason: c.verdict.notComparable }] : []));
 
 /** In the order of `ReportKind`. */
 const REPORTS: readonly ((ctx: Context) => Report[])[] = [
@@ -263,12 +214,12 @@ const REPORTS: readonly ((ctx: Context) => Report[])[] = [
 ];
 
 /** `articles`: those of the project, in the order of its outline. */
-export function compareModel(file: Elements, articles: readonly ProjectArticle[], elements: readonly ModelElement[], words?: PostWords): Comparison {
-  const ctx = context(file, articles, elements);
+export function compareModel(file: Elements, articles: readonly ProjectArticle[], elements: readonly ModelElement[], options: CompareOptions = {}): Comparison {
+  const ctx = context(file, articles, elements, options.codes);
   const posts = new Map(articles.flatMap(({ id }) => {
     const reached = ctx.byArticle.get(id);
     // only what reaches this article: `subPosts` would look through all of it again
-    return reached ? [[id, subPosts(file, { ...ctx.match, reached }, id, words)] as const] : [];
+    return reached ? [[id, subPosts(file, { ...ctx.match, reached }, id, options.words)] as const] : [];
   }));
   return { match: ctx.match, posts, reports: REPORTS.flatMap((report) => report(ctx)) };
 }

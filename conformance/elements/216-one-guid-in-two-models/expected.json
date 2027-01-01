@@ -1,0 +1,20 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "element-without-article",
+      "elementKind": "door",
+      "id": "99_X",
+      "elements": [
+        {
+          "guid": "D1",
+          "model": "n"
+        },
+        {
+          "guid": "D1",
+          "model": "z"
+        }
+      ]
+    }
+  ]
+}

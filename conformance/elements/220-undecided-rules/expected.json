@@ -1,0 +1,15 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "not-readable",
+      "property": "door_fire",
+      "link": "rated",
+      "elements": [
+        {
+          "guid": "D1"
+        }
+      ]
+    }
+  ]
+}

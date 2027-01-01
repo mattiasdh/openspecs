@@ -1,0 +1,12 @@
+spec_format: '1.0'
+code: DEMO
+languages:
+- fr
+lots:
+- key: lot-01
+  title:
+    fr: Lot
+  children:
+  - title:
+      fr: Articles
+    children:

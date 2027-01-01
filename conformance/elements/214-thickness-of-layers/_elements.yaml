@@ -1,0 +1,12 @@
+spec_format: '1.0'
+links:
+- key: pir
+  article: demo:36-10
+  elements:
+    id: '21'
+  part:
+    material: PIR*
+  split:
+  - thickness
+  check:
+    thickness: p1

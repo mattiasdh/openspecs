@@ -141,3 +141,26 @@ describe('subPosts', () => {
     }
   });
 });
+
+describe('the thickness through part', () => {
+  const file = parseElements(`spec_format: '1.0'
+links:
+- key: pir
+  article: demo:55-10
+  elements:
+    id: w
+  part:
+    material: PIR
+  split:
+  - thickness
+`);
+  const wall = (guid: string, ...layers: (number | null)[]) =>
+    ({ guid, kind: 'wall', values: { id: 'w', thickness: 340 }, parts: layers.map((thickness) => ({ material: 'PIR', thickness })) });
+
+  it('is that of the layers, and divides a wall that has two of them', () => {
+    const match = matchElements(file, readElementList(JSON.stringify({ spec_format: '1.0', elements: [wall('1', 120, 60, 120), wall('2', null)] }), file), () => true);
+    const posts = subPosts(file, match, 'demo:55-10');
+    expect(posts.map((p) => [p.label, p.reached.map((r) => [r.element.guid, r.parts])]))
+      .toEqual([['60 mm', [['1', [1]]]], ['120 mm', [['1', [0, 2]]]], ['not readable', [['2', [0]]]]]);
+  });
+});

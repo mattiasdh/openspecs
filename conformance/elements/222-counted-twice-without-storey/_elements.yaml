@@ -1,0 +1,6 @@
+spec_format: '1.0'
+links:
+- key: rooms
+  article: demo:43-10
+  elements:
+    id: '43'

@@ -1,0 +1,13 @@
+{
+  "issues": [],
+  "reports": [
+    {
+      "kind": "article-without-element",
+      "article": "demo:00-50"
+    },
+    {
+      "kind": "article-without-element",
+      "article": "demo:00-60"
+    }
+  ]
+}

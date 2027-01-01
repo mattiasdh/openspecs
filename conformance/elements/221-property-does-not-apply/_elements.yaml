@@ -1,0 +1,8 @@
+spec_format: '1.0'
+links:
+- key: rooms
+  article: demo:43-10
+  elements:
+    kind: zone
+  check:
+    width: f1
