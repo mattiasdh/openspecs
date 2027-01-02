@@ -12,6 +12,7 @@ import { notationText } from 'openspecs-core/model/blocks';
 import { allBlocks, constructIds, parseDoc, type Doc, type DocBlock } from 'openspecs-core/model/doc';
 import { parseConstruct, type Construct } from 'openspecs-core/notation/constructs';
 import { NotationError } from 'openspecs-core/notation/notation';
+import { joinThousands, NUMBER, readNumber } from 'openspecs-core/number';
 import { plainValue } from 'openspecs-core/notation/script';
 import type { Property } from './file.ts';
 import { fold, meansEmpty, spelled, type PropertyValue } from './values.ts';
@@ -101,9 +102,9 @@ const withUnit = (number: number, unit: string | null): string => (unit ? `${num
 const LENGTHS = new Map([['mm', 1], ['cm', 10], ['m', 1000]]);
 
 /** A number, and what may be its unit behind it: `93 cm`, `35dB`. */
-const QUANTITY = /^(-?\d+(?:[.,]\d+)?)(\s*)([\p{L}%°€]\S*)?$/u;
-/** A text that may be a number, as '1.000' is one or a thousand. */
-const MAY_BE_NUMBER = /^-?\d+(?:[.,]\d+)*$/;
+const QUANTITY = new RegExp(`^(-?${NUMBER})(\\s*)([\\p{L}%°€]\\S*)?$`, 'u');
+/** A text of the model that may be a number, as '1.000' is one or a thousand there. */
+const MAY_BE_NUMBER = new RegExp(`^-?${NUMBER}$`);
 
 /**
  * A text of the article, in the spelling of the list of the property. `unit`: what a number without one of its own is
@@ -114,13 +115,14 @@ function articleTerm(p: Property | null, raw: string, unit: string | null, model
   const text = plainValue(spelled(p ?? undefined, plain).text).normalize('NFC');
   // codes are texts: the values of a list, and what has a superscript, which the plain text loses
   const code = p?.values || /<sup[ \t]*>/i.test(raw) || meansEmpty(p ?? undefined, plain);
-  const [, digits, blank, own] = (!code && QUANTITY.exec(plain)) || [];
+  const [, digits, blank, own] = (!code && QUANTITY.exec(joinThousands(plain))) || [];
   // against the digits, only a length or the unit that is asked for is a unit: '930x2115' and '3M' are texts. A length is written exactly
   const asked = (u: string | null): boolean => own === u || (u !== null && !LENGTHS.has(fold(u)) && fold(own!) === fold(u));
   const isUnit = own === undefined || !!blank || LENGTHS.has(own) || asked(unit) || asked(model);
   const beside = own ?? unit;
-  // a number of the article is written with a decimal point (format 1.0, section 6.6): '1.125' is no thousand there
-  const number = digits !== undefined && isUnit && (beside !== null || bare) ? Number(digits.replace(',', '.')) : null;
+  // a number of the article is read as the format says (section 6.6): '1.125' is a thousand and more
+  const read = digits !== undefined && isUnit && (beside !== null || bare) ? readNumber(digits) : null;
+  const number = read && Number(`${read.sign}${read.whole}.${read.decimals}`);
   return { text, number, unit: beside, shown: number === null ? text : withUnit(number, beside) };
 }
 

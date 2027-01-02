@@ -188,8 +188,9 @@ describe('compareAnswer, a fill or property', () => {
     expect(compare(p1, 'u', '1.000')).toEqual({ notComparable: "the article says '0.24' and the model '1.000': one is a number, the other is not" });
     expect(compare(answer('{fill#f1=épais: x}', 'f1'), 'length', 50)).toHaveProperty('notComparable');
   });
-  it('reads a number of the article with its decimal point', () => {
-    expect(compare(answer('{fill#f1=1.125: x | unit=m}', 'f1'), 'length', 1125)).toEqual(AGREES);
+  it('reads a number of the article as the format says', () => {
+    expect(compare(answer('{fill#f1=1,125: x | unit=m}', 'f1'), 'length', 1125)).toEqual(AGREES);
+    for (const thousand of ['1.000', '1 000', '1000', '1.000,0']) expect(compare(answer(`{fill#f1=${thousand}: x | unit=mm}`, 'f1'), 'length', 1000)).toEqual(AGREES);
   });
   it('compares a text through its spellings', () => {
     const oak = answer('{fill#f1=chêne: essence}', 'f1');
@@ -220,7 +221,8 @@ describe('numbers and codes', () => {
     const cm = answer('{choice#c1 sel=o1: o1=93 cm | o2=103 cm}', 'c1');
     expect(compare(cm, 'width', 930)).toEqual(AGREES);
     expect(compare(cm, 'width', 830)).toEqual(differs(['93 cm'], ['830 mm']));
-    expect(compare(answer('{choice#c1 sel=o1: o1=1.125 m}', 'c1'), 'width', 1125)).toEqual(AGREES);
+    expect(compare(answer('{choice#c1 sel=o1: o1=1,125 m}', 'c1'), 'width', 1125)).toEqual(AGREES);
+    expect(compare(answer('{choice#c1 sel=o1: o1=1.125 mm}', 'c1'), 'width', 1125)).toEqual(AGREES);
     expect(compare(cm, 'length', '1.000')).toEqual({ notComparable: "the article says '93 cm' and the model '1.000': one is a number, the other is not" });
     expect(compare(cm, 'wood', 93)).toEqual({ notComparable: 'the article is in cm and the model in no unit' });
     // in ascending order, whatever the unit

@@ -20,6 +20,11 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 
 ### Changed
 
+- **Format 1.0**: a value of a construct is read as a number in one way, as French and Dutch write it: a comma is a decimal sign, a dot before exactly three digits parts thousands, except after a lone `0`, and any other dot is a decimal sign. So `1.000` is a thousand, with a unit too, and `1.125` is 1125. Section 6.6 says this, and section 11 compares the languages by it.
+- **openspecs-core 0.4.0**: `readNumber` (`openspecs-core/number`) reads such a number, and `formatNumber` prints every form of it in the Belgian way: `1 000` and `1.000` print 1.000, `2.5` prints 2,5. A program that writes a value with three decimals writes a decimal comma.
+- **openspecs-import 0.3.0**, **openspecs-export 0.4.0**: a value with a unit or `type=number` prints, and is compared, by that reading.
+- **elementspecs 0.3.0**: a number of an article is read in the same way: `1.125` in a label is 1125, and `1 000 mm` and `1.000 mm` are a thousand.
+- **openspecs 0.4.0** (command line): prints and compares numbers by that reading.
 - **Format 1.0**: programs write the YAML files of a project in block style, without `{…}` and `[…]`, and a reader accepts both; the examples follow.
 - **openspecs-project 0.2.0**: `YamlReader` takes from its caller the way to refuse a file, and says where a place stands (`find`). It tells keys apart by their text: `1.1` and `1.10` are two, `1` and `'1'` or `yes` and `Yes` one.
 - **openspecs 0.2.0**: every command prints its issues and refusals without control characters.

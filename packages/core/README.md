@@ -33,6 +33,7 @@ Every module can be imported by its path:
 | `measure` | the measurements of an article and the one in use |
 | `rubrics`, `office` | the Belgian profile: rubrics, units and contract types in French and Dutch. The rubrics also hold `environment`, the extra rubric of the profile `aa` |
 | `render/runs`, `render/format` | the text of a block as it prints, numbers as 1.000,5 |
+| `number` | how a value of a construct is read as a number |
 | `frontmatter`, `yaml/schema`, `yaml/pyyaml` | the properties at the top of a file |
 
 The library holds no projects, no comparison of articles, no export to Word or PDF and no editor.

@@ -132,9 +132,8 @@ against none differs. They are matched by id; what only one file has is not repo
 measurements (`E-MEASURE-LANG`). Pending marks are read as rejected.
 
 Two values are compared by their numbers, in order (`numbersIn`), and two without any number are not compared,
-so words alone never differ. `1 000`, `1.000` and `1000` are equal, except in a fill or property with a unit or
-`type=number`, where a value that is wholly a number is read as section 6.6 of the format writes it: `1.000` is
-one. Section 11 of the format says how a number is read. Not compared: signs such as ≥ and ≤, units typed in a
+so words alone never differ. `1 000`, `1.000` and `1000` are equal, and `2,5` is `2.5`: section 6.6 of the format
+says how a number is read, and section 11 how values are compared. Not compared: signs such as ≥ and ≤, units typed in a
 value, and the texts of options.
 
 `copyAnswers` takes the first text, that of the main language, as right. It copies answers and never removes one:

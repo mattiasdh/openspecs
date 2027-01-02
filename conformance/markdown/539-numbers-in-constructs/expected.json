@@ -1,0 +1,20 @@
+{
+  "rubrics": [
+    {"key": "scope", "title": "Dimensions", "level": 2, "classes": []}
+  ],
+  "blocks": [
+    {"id": "b1", "kind": "para", "raw": "Valeurs {prop#p1: h1 | value=1000 | unit=mm}, {prop#p2: h2 | value=1.000 | unit=mm}, {prop#p3: h3 | value=1 000 | unit=mm}, {prop#p4: h4 | value=2.5 | unit=mm}, {prop#p5: h5 | value=1000,5 | unit=mm}, {prop#p6: h6 | value=0.035 | unit=mm}, {prop#p7: h7 | value=1,125 | unit=mm}, {prop#p8: h8 | value=1.000.000 | unit=mm}, {prop#p9: h9 | value=1.2.3 | unit=mm}, {prop#p10: h10 | value=1.000}.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+  ],
+  "quotes": [],
+  "titles": [
+    [["Dimensions", ""]]
+  ],
+  "callouts": [],
+  "runs": [
+    [["Valeurs h1 1.000 mm, h2 1.000 mm, h3 1.000 mm, h4 2,5 mm, h5 1.000,5 mm, h6 0,035 mm, h7 1,125 mm, h8 1.000.000 mm, h9 1.2.3 mm, h10 1.000.", ""]]
+  ],
+  "gaps": [],
+  "error": null,
+  "readable": [],
+  "ready": []
+}

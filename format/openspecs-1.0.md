@@ -501,7 +501,15 @@ A property is a requirement with a name, so that a program can collect it.
 
 ### 6.6 Numbers
 
-A number in a construct is written with a decimal point and without separators: `0.25`, `1000`. The reference implementations print it in the Belgian way, 0,25 and 1.000.
+A number in a construct is written as French and Dutch write it: with a comma as decimal sign, and with its thousands parted by a dot or a blank, or not at all: `1000`, `1.000` and `1 000` are a thousand. A point is a decimal sign too. It is read as follows:
+
+- A comma is a decimal sign.
+- A dot before exactly three digits parts thousands, except after a lone `0` (`0.035`) and behind a comma. Any other dot is a decimal sign: `2.5`, `0.25`, `1.25`.
+- A blank, also a no-break or thin one and `&nbsp;`, parts thousands before exactly three digits and behind a group of one to three digits that no letter leads (`EI1 120` holds 1 and 120) and that stands behind no point or comma.
+
+So `1.000,5` is 1000,5 and `1.125` is 1125. A program that writes a number uses a decimal comma or point and does not part thousands: `0,25`, `1000`. Before exactly three decimals it uses the comma, as in `1,125`.
+
+The reference implementations print a value of a fill or property with `unit` or `type=number` that is wholly such a number, with an optional `-` before it, in the Belgian way: `1000` prints 1.000, `1000,5` prints 1.000,5 and `0.25` prints 0,25. Decimals stay as written, and are left out where all are zero. Every other value prints as typed.
 
 ## 7. Measurements
 
@@ -703,10 +711,8 @@ The answers of a translation are those of the original: the same options, parts 
 
 - An answer is a selected option of a choice or property, the `sel` of a variant, the `keep` or `drop` of an optional part, or the value of a fill or property. A default that is not selected is no answer, and neither is `sel=` with nothing after it, nor a value that is empty or only blanks and line breaks.
 - Answers are matched by id. A given answer against none differs. Pending marks (section 8) are read as rejected. What only one file has is the matter of `E-TRANSL-IDS`, and a measurement that of `E-MEASURE-LANG`.
-- Two values are compared by their numbers, in order. Two values without any number are not compared, so words alone never differ.
-- In a fill or property with `unit` or `type=number`, a value that is wholly a number as section 6.6 writes it, with an optional `-` before it, is read as such: `1.000` is one. Every other value is read as follows.
-    - A comma is a decimal sign. A dot before exactly three digits parts thousands, except after a lone `0`; any other dot is a decimal sign. A blank, also a no-break or thin one and `&nbsp;`, parts thousands before exactly three digits and behind a group of one to three digits that no letter leads (`EI1 120` holds 1 and 120).
-    - A number with two separators or more after this, such as a date, is read as its parts: `02.01.2027` gives 2, 1 and 2027.
+- Two values are compared by their numbers, in order, each read as section 6.6 says. Two values without any number are not compared, so words alone never differ.
+    - A number with two separators or more that are no separators of thousands, such as a date, is read as its parts: `02.01.2027` gives 2, 1 and 2027.
     - Digits in superscript or subscript are a number of their own.
     - A `-` counts as a minus when it does not stand directly behind a digit, a letter or `+/`. A hyphen or dash at the start of a value counts too, also with one blank behind it.
     - Zeros before a whole part and after the decimals do not count.
