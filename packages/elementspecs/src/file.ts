@@ -68,7 +68,7 @@ export const QUANTITIES = ['count', 'length', 'area', 'volume', 'perimeter', 'wa
 /** The keys of a property that are not the name of it in a program. */
 const PROPERTY_KEYS: readonly string[] = ['title', 'values', 'empty', 'unit', 'data_type'];
 
-const TOP_KEYS: readonly string[] = ['spec_format', 'models', 'properties', 'limits', 'defaults', 'links', 'without_model'];
+export const TOP_KEYS: readonly string[] = ['spec_format', 'models', 'properties', 'limits', 'defaults', 'links', 'without_model'];
 
 /** The keys that are read in the entries of each list. A property may hold any other, for a program. */
 const ENTRY_KEYS: readonly (readonly [string, readonly string[]])[] = [

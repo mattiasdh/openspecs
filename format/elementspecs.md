@@ -552,4 +552,13 @@ A mother specification is a folder from which an office copies articles into new
 
 A library package holds no such file.
 
-Bringing the links along with an article that is copied is a later step, which no program does yet. It is meant to work so that properties, limits, defaults and `without_model` come to a new project, an article brings the links that name it, in the order that they have in the mother, and what the project already has under the same key stays as it is.
+When an article is copied into a project, its rules come along:
+
+- The links that name the article come along, each as a whole, also when it names other articles; `E-ELEM-ARTICLE` then tells of those that the project lacks.
+- A project without `_elements.yaml` gets one, as the mother has it, without `models` and with these links only.
+- A project that has the file gets these links, and the properties that their `elements`, `split` and `check` name. Its `limits`, `defaults` and `without_model` are not touched.
+- What the project already has under the same key stays as it is. A program says so where the mother says otherwise.
+- A link goes before the first link of the project that the mother has later; else behind the last one that the mother has earlier; else at the end. Properties follow the same rule. So the order of copying makes no difference to the links of the mother, whose order counts in a group, and the links that the project added stay where they are.
+- Links and properties are taken over as they are written, with their comments: the one right above, and those below that are indented deeper. A comment between blank lines is a heading, and stays behind.
+
+A program that cannot add to the file without rewriting it, as where the links stand in `[…]`, leaves it as it is and says so.

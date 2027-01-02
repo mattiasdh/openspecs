@@ -10,7 +10,7 @@ It is written in TypeScript and compiled to ES modules with types. It depends on
 `openspecs-project`, reads no files and uses no network: the program that uses it passes the text.
 
 ```js
-import { checkElements, compareModel, matchElements, parseElements, readElementList, valueOf } from 'elementspecs';
+import { bringRules, checkElements, compareModel, matchElements, parseElements, readElementList, valueOf } from 'elementspecs';
 
 const rules = parseElements(text);                                    // throws ElementsError: code, place, line, message
 const elements = readElementList(json, rules);                        // throws ElementListError
@@ -19,6 +19,7 @@ matchElements(rules, elements, (id) => ids.has(id));                  // which r
 checkElements(rules, articles);                                       // E-ELEM-ARTICLE, E-ELEM-CHECK and W-ELEM-KEY
 compareModel(rules, articles, elements, { letters: knownPosts(files) }); // the match, the sub-posts and the reports
 elementTypes(rules, elements, comparison);                            // the specification by element
+bringRules(motherText, text, ['demo:55-10']);                         // the rules of an article that is copied
 ```
 
 `articles` are those of the project, in the order of its outline: `id`, `code`, `title`, `file` and `text`, the
@@ -28,6 +29,12 @@ article in its main language, or `null` where it cannot be read. The command lin
 Sub-posts run from general to specific: empty first, then the values in the order of their list, then numbers,
 ascending. A sub-post keeps the letter that the quantity files give its label: pass them as `letters`, by article, as
 `knownPosts` of `openspecs-project` reads them. `kept` of a sub-post is false for a letter that no file holds.
+
+`bringRules` takes the rules of an article from the `_elements.yaml` of a mother specification to that of the project, `null`
+when it has none: the links that name the article, with the properties that they name, as they are written. It gives the
+new `text` of the project, `null` when nothing changes, the keys of the `links` that came along, and what was `kept`
+since the project had it under the same key and the mother says otherwise. The project's own text stays. An `ElementsError`
+says with `of` whose file is not read, or is written in a form that it cannot cut or add to.
 
 Every module can be imported by its path:
 
@@ -40,6 +47,7 @@ Every module can be imported by its path:
 | `posts` | the sub-posts of an article |
 | `types` | the types of element, each with the articles that describe it, layer by layer |
 | `article` | what an article answers, and how that compares with the values of the model |
+| `bring` | the rules that come along when an article is copied |
 | `checks` | what is wrong in `_elements.yaml` against the articles of the project |
 | `compare`, `report` | what model and specification do not agree on |
 | `errors` | why a file or a list of elements is not read |

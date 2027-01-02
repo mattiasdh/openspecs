@@ -115,6 +115,10 @@ of the lot in `_project.yaml`; its place within the lot can be changed there, an
 - **Images**, `![…](…)`, go to `_media/` of the project, and the links follow. One that cannot come along keeps its link
   and gives `W-FIGURE-MISSING`. So does a file that is linked in another way: `<img src>`, `![…][name]` or
   `[text](file)`. What stands in code or in a comment is left alone.
+- **Rules:** when the library has an `_elements.yaml`, the links that name the article go to that of the project, with the
+  properties that they name; a project without the file gets one. `rules: <keys>` names them. What the project has stays,
+  and is told where the library says otherwise: `kept as it is in the project: link <key>`. When one of the two files is not
+  read, the article is copied without rules, and `no rules:` says why.
 - **An article that the project has** is never copied over.
 
 ## Quantities

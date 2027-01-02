@@ -105,6 +105,33 @@ describe('copy', () => {
     expect(read('p/lot-01/demo-26-41.nl.md')).toContain('![x](../_media/Detail-1.png)');
   });
 
+  const MOTHER = "spec_format: '1.0'\nproperties:\n  fire:\n    archicad: Doors/Fire\nlinks:\n- key: roof   # of wood\n  article: demo:26-41\n  elements:\n    kind: roof\n    fire: 01*\n- key: other\n  article: demo:x\n  elements:\n    kind: wall\n";
+
+  it('brings the rules of the article along, and keeps those of the project', () => {
+    library();
+    file('lib/_elements.yaml', MOTHER);
+    const copied = (to: string, ...more: string[]) => run('copy', 'lib/26-41.fr.md', to, '--lot', 'lot-01', ...more);
+    expect(copied('p', '--code', 'P1')).toEqual({ status: 0, stdout: 'copied to p/lot-01/demo-26-41.fr.md\nrules: roof\n0 errors, 0 warnings\n', stderr: '' });
+    expect(read('p/_elements.yaml')).toBe(MOTHER.slice(0, MOTHER.indexOf('- key: other')));
+    const own = MOTHER.slice(0, MOTHER.indexOf('- key: other')).replace('01*', '02*  # ours').replace('Doors/Fire', 'Mine/Fire');
+    file('q/_elements.yaml', own);
+    expect(copied('q', '--code', 'P1').stdout).toBe('copied to q/lot-01/demo-26-41.fr.md\nkept as it is in the project: link roof\nkept as it is in the project: property fire\n0 errors, 0 warnings\n');
+    expect(read('q/_elements.yaml')).toBe(own);
+  });
+
+  it('copies the article without rules when a file of rules is not read, and says which and why', () => {
+    library();
+    const copied = (to: string) => run('copy', 'lib/26-41.fr.md', to, '--lot', 'lot-01', '--code', 'P1');
+    file('lib/_elements.yaml', 'links: 3\n');
+    expect(copied('p')).toEqual({ status: 0, stdout: `copied to p/lot-01/demo-26-41.fr.md\nno rules: E-ELEM-FORMAT ${at('lib/_elements.yaml')}: has no 'spec_format'\n0 errors, 0 warnings\n`, stderr: '' });
+    expect(existsSync(at('p/_elements.yaml'))).toBe(false);
+    file('lib/_elements.yaml', MOTHER);
+    file('q/_elements.yaml', "spec_format: '2.0'\n");
+    expect(copied('q').stdout).toContain("\nno rules: E-ELEM-FORMAT q/_elements.yaml:1: spec_format '2.0' is not read, only 1.x\n");
+    expect(read('q/_elements.yaml')).toBe("spec_format: '2.0'\n");
+    expect(existsSync(at(ARTICLE.replace('p/', 'q/')))).toBe(true);
+  });
+
   it('goes to the end of its lot and leaves the rest of the project file as it is', () => {
     library();
     project();

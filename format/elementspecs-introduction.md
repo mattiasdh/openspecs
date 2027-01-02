@@ -65,7 +65,7 @@ An article may also supplement another. Access control, for example, is added to
 
 ## Use in a project
 
-1. The office maintains an element file with its usual properties, limits and links alongside its standard specification. A project starts from a copy, which is made by hand for the time being.
+1. The office maintains an element file with its usual properties, limits and links alongside its standard specification. When an article is copied into a project, the links that name it come along, with the properties that they use; what the project already has stays as it is.
 2. The BIM coordinator adapts the file to the structure of the project model.
 3. The specification writer selects the articles and completes their options, as in any OpenSpecs project.
 4. Both review the findings and correct the model, the specification or the element file.

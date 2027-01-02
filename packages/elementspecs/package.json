@@ -1,6 +1,6 @@
 {
   "name": "elementspecs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reads the rules of _elements.yaml, which say what article of an OpenSpecs project describes which model elements",
   "author": "Mattias D'Hooghe",
   "license": "MPL-2.0",
