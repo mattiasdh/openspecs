@@ -19,6 +19,7 @@ Comments and link definitions never print. What cannot be printed (OpenSpecs 1.0
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -28,6 +29,7 @@ from .article import Article, Block, Div, Quote
 from .critic import has_opener
 from .inline import Choice, Critic, Fill, Measure, Option, Prop, PropRef, Raw, Ref, Segment, write_inline
 from .measures import clashing, in_use, render_measure
+from .number_text import read_number
 from .runs import Reading, Run, link_label, md_plain, md_runs, merge_runs, plain_address, read_runs, value_text
 from .scan import cell_text, table_cells
 from .writer import block_text
@@ -35,7 +37,6 @@ from .writer import block_text
 __all__ = ["Gap", "Printed", "RenderContext", "Run", "code_text", "fmt_number", "gaps", "md_plain", "md_runs", "plain", "printed_lines",
            "render_article", "render_article_runs", "render_inline", "render_prop", "shown_variants", "variant_groups"]
 
-_NUM = re.compile(r"^-?\d+(\.\d+)?$")
 _DEFAULT_MARK = {"fr": "par défaut", "nl": "standaard"}
 _OPS = {"<=": "≤", ">=": "≥", "&lt;=": "≤", "&gt;=": "≥"}
 ELLIPSIS = "…"
@@ -106,22 +107,26 @@ def _value(v, attrs: dict) -> str:
     return fmt_number(v) if _is_number(attrs) else str(v)
 
 
+def _of_number(x: int | float) -> tuple[str, str, str]:
+    """A Python number keeps its exact value: its point is the decimal sign."""
+    s = repr(x) if isinstance(x, float) else str(x)
+    if "e" in s.lower():
+        s = format(Decimal(s), "f")
+    whole, _, decimals = s.lstrip("-").partition(".")
+    return "-" if s.startswith("-") else "", whole, decimals
+
+
 def fmt_number(x) -> str:
     """Belgian format: 1.000 and 0,25. Non-numeric strings are returned unchanged."""
-    s = str(x).strip()
     if isinstance(x, (int, float)) and not isinstance(x, bool):
-        s = repr(x) if isinstance(x, float) else str(x)
-        if "e" in s.lower():
-            s = format(Decimal(s), "f")
-    if not _NUM.match(s):
+        n = _of_number(x) if math.isfinite(x) else None
+    else:
+        n = read_number(str(x))
+    if n is None:
         return str(x)
-    neg = s.startswith("-")
-    s = s.lstrip("-")
-    whole, _, frac = s.partition(".")
-    if frac and set(frac) == {"0"}:
-        frac = ""
+    sign, whole, decimals = n
     whole = f"{int(whole):,}".replace(",", ".")
-    return ("-" if neg else "") + whole + ("," + frac if frac else "")
+    return sign + whole + ("," + decimals if decimals.strip("0") else "")
 
 
 def _unit(key: str, ctx: RenderContext) -> str:

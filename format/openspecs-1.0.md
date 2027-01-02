@@ -501,7 +501,20 @@ A property is a requirement with a name, so that a program can collect it.
 
 ### 6.6 Numbers
 
-A number in a construct is written with a decimal point and without separators: `0.25`, `1000`. The reference implementations print it in the Belgian way, 0,25 and 1.000.
+A number in a construct is written as French and Dutch write it: with a comma as decimal sign, and with its thousands parted by a dot or a blank, or not at all: `1000`, `1.000` and `1 000` are a thousand. A point is a decimal sign too. It is read as follows:
+
+- A comma is a decimal sign.
+- A dot or a blank before exactly three digits parts thousands when everything before it is the start of such a number: a first group of one to three digits that does not begin with `0`, then any number of groups of three. So `1.000`, `1 000` and `1.234.567`.
+- Any other dot is a decimal sign: `2.5`, `1.25`, `0.035`, `00.035`, `1234.567`.
+- A blank may also be a no-break or thin one, or `&nbsp;`. It parts no thousands when a letter leads the first group (`EI1 120` holds 1 and 120) or when that group stands behind a point or comma (`2,5 000`).
+- Blanks are read before dots: `1 000,5` is 1000,5, and `1 234.567` is 1234,567.
+- A number has at most one decimal sign. With two or more, a text is no number: `1.5.000`, `1,5.000`, `1234.567.890`.
+
+A program that writes a number uses a decimal comma or point and does not part thousands: `0,25`, `1000`. Before exactly three decimals it uses the comma, as in `1,125`, since `1.125` is a thousand and more.
+
+The reference implementations print a value of a fill or property with `unit` or `type=number` that is wholly such a number, with an optional `-` before it, in the Belgian way: `1000` prints 1.000, `1000,5` prints 1.000,5 and `0.25` prints 0,25. Blanks around the value are trimmed and zeros before the whole part are dropped: `007` prints 7 and `00.035` prints 0,035. Decimals stay as written, and are left out where all are zero. Every other value prints as typed.
+
+This rule is for the values in an article; a text from a model or a quantity file follows the program that writes it.
 
 ## 7. Measurements
 
@@ -605,7 +618,7 @@ The plugin gives no decision on `{=+text+=}`: there it only colours the text. Op
 | Text: links, scripts, callouts | `W-LINK`, `E-SCRIPT`, `W-SCRIPT-OLD`, `E-CALLOUT`, `W-CALLOUT`, `W-CALLOUT-KIND` |
 | Text that contradicts the measurement in use, in a project | `E-MEASURE-TEXT` |
 | Marks to review | `W-CRITIC` |
-| Translations: other ids than the original, out of date | `E-TRANSL-IDS`, `W-TRANSL-STALE` |
+| Translations: other ids than the original, other answers, out of date | `E-TRANSL-IDS`, `W-ANSWER-LANG`, `W-TRANSL-STALE` |
 | Language files that disagree on a number set by hand (`project_number_manual`) | `W-MANUAL` |
 | A file in the folder of a lot whose name is not `<name>.<lang>.md`, such as a copy that a shared folder makes of a conflict; not a README, nor a name that starts with `_` or `.` | `W-ARTICLE-FILE` |
 | Decisions still open in a project | `W-OPEN` |
@@ -698,6 +711,17 @@ An article can stand alone. Programs that work on many expect:
 | `<name>.<lang>.md` | the articles. The language files of one article share their `id` |
 
 In a translation the ids of constructs, variants and measurements are those of the original. So are those of its blocks: they are written in both files when the translation is made. The quantity files that the reference implementation reads are outside this version of the text.
+
+The answers of a translation are those of the original: the same options, parts and numbers. Otherwise `W-ANSWER-LANG`.
+
+- An answer is a selected option of a choice or property, the `sel` of a variant, the `keep` or `drop` of an optional part, or the value of a fill or property. A default that is not selected is no answer, and neither is `sel=` with nothing after it, nor a value that is empty or only blanks and line breaks.
+- Answers are matched by id. A given answer against none differs. Pending marks (section 8) are read as rejected. What only one file has is the matter of `E-TRANSL-IDS`, and a measurement that of `E-MEASURE-LANG`.
+- Two values are compared by their numbers, in order, each read as section 6.6 says. Two values without any number are not compared, so words alone never differ.
+    - A number with two separators or more that are no separators of thousands, such as a date, is read as its parts: `02.01.2027` gives 2, 1 and 2027.
+    - Digits in superscript or subscript are a number of their own.
+    - A `-` counts as a minus when it does not stand directly behind a digit, a letter or `+/`. A hyphen or dash at the start of a value counts too, also with one blank behind it.
+    - Zeros before a whole part and after the decimals do not count.
+- Not compared: signs such as ≥ and ≤, units typed in a value, and the texts of options.
 
 `_scheme.yaml` may hold `order`: the list of the codes of the top level, the articles without a parent, in the order in which the publisher prints them. Codes that are not in the list follow, in code order. Below the top level, and without `order`, articles stand in code order: part by part, the parts being separated by dots, numbers by value, digits before letters, the shorter code first. A program that prints a library follows this order. Where two numbers have the same value, the one with fewer leading zeros comes first (`0` before `00`); letters compare by code point, so upper case comes before lower case.
 

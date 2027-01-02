@@ -17,6 +17,7 @@ import { constructSpans } from 'openspecs-core/notation/scan';
 import { NATURES, OFFICE_CODES, type Codes } from 'openspecs-core/office';
 import type { ArticleIndex } from './index-articles.ts';
 import { issue, type Issue, type IssueCode } from './issues.ts';
+import type { AnswerDiff } from './languages.ts';
 import { lotArticles } from './nodes.ts';
 import type { Tree } from './outline.ts';
 
@@ -312,6 +313,8 @@ export interface ProjectIssue extends Issue {
   measures?: MeasureModel[];
   /** E-MEASURE-LANG: per language the measurement in use. */
   used?: { lang: string; measure: MeasureModel | null }[];
+  /** W-ANSWER-LANG: per language what is answered differently from the main file. */
+  answers?: { lang: string; diffs: AnswerDiff[] }[];
   /** E-QTY-POST and W-QTY-POST. */
   posts?: PostProblem;
 }

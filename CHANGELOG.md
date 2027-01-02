@@ -6,6 +6,9 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 
 ### Added
 
+- **Format 1.0**: the answers of a translation are those of the original: the same options, parts and numbers. `openspecs-import validate` and the checks of a project warn with `W-ANSWER-LANG`, once for an article. Section 11 of the format says what an answer is and how values are compared: by their numbers, so words alone never differ. Conformance cases in `answers/`.
+- **openspecs-import 0.3.0**: `validate` gives `W-ANSWER-LANG`.
+- **openspecs-project 0.4.0**: `compareAnswers` gives the answers that differ between two language files of an article, `copyAnswers` carries those of the main file over to a translation without removing any, and `numbersIn` reads the numbers of a value.
 - **ElementSpecs 0.1.0**: an optional extension of the format that adds the building element to a specification ordered by work section, [`format/elementspecs.md`](format/elementspecs.md), and a new TypeScript package, `elementspecs`: it reads `_elements.yaml` and a list of model elements, says which article describes which element, and which only comes on top of it (`supplement`), divides an article into sub-posts, shows the specification by element, each type with the articles of its layers, and reports what model and specification do not agree on. Conformance cases in `elements/`. An [introduction](format/elementspecs-introduction.md) explains it without technical detail.
 - **openspecs 0.2.0** (command line): `openspecs elements` checks `_elements.yaml` against a project and compares a list of model elements with it, by article or, with `--by-element`, by element. A key of `_elements.yaml` that is not read gets the warning `W-ELEM-KEY`.
 - **openspecs-core 0.3.0**: `printedBlocks` (`openspecs-core/measure`), the blocks that a project prints.
@@ -17,6 +20,11 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 
 ### Changed
 
+- **Format 1.0**: a value of a construct is read as a number in one way, as French and Dutch write it: a comma is a decimal sign, a dot before exactly three digits parts thousands only behind a group of one to three digits, as a blank does (the first group does not begin with `0`), and any other dot is a decimal sign. So `1.000` is a thousand, with a unit too, and `1.125` is 1125. Section 6.6 says this, and section 11 compares the languages by it.
+- **openspecs-core 0.4.0**: `readNumber` (`openspecs-core/number`) reads such a number, and `formatNumber` prints every form of it in the Belgian way: `1 000` and `1.000` print 1.000, `2.5` prints 2,5. A program that writes a value with three decimals writes a decimal comma.
+- **openspecs-import 0.3.0**, **openspecs-export 0.4.0**: a value with a unit or `type=number` prints, and is compared, by that reading.
+- **elementspecs 0.3.0**: a number of an article is read in the same way: `1.125` in a label is 1125, and `1 000 mm` and `1.000 mm` are a thousand.
+- **openspecs 0.4.0** (command line): prints and compares numbers by that reading.
 - **Format 1.0**: programs write the YAML files of a project in block style, without `{…}` and `[…]`, and a reader accepts both; the examples follow.
 - **openspecs-project 0.2.0**: `YamlReader` takes from its caller the way to refuse a file, and says where a place stands (`find`). It tells keys apart by their text: `1.1` and `1.10` are two, `1` and `'1'` or `yes` and `Yes` one.
 - **openspecs 0.2.0**: every command prints its issues and refusals without control characters.

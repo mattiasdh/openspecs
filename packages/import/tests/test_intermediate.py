@@ -25,7 +25,7 @@ FIXED = {
     "subsup.py": "48f909afbdddf8988889a9fb4ab0c097a9068b79a9daa1728eebd6802261a664",
     "critic.py": "aa130d72552aec5e839b1572f6cd2af0c012650f043d09eb0420880f394e8ec8",
     "callouts.py": "e827a515a7cb6aa81971e7fae67080713eaf0518f81d05da041eef5aafb69a8d",
-    "render.py": "6c3a2e76d3b139ef7ebaa4df82cf060110d4809a0e2df32ed27986662b9f5f12",
+    "render.py": "53134f993eb562c08cf6377b0cd44c5b0760b4d47b04240ef60c355bd74d5a13",
 }
 
 

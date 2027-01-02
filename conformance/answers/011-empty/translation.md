@@ -1,0 +1,11 @@
+---
+spec_format: "1.0"
+id: "demo:1"
+title: T
+lang: nl
+main_lang: fr
+---
+
+## M {#materials}
+
+{choice#c1: o1=a | o2=b} {prop#p1: N | o1=a | fill} {fill#f1: h} {fill#f2= : h} {fill#f3: h} ^b1

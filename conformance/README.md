@@ -113,6 +113,8 @@ codes `E-PARSE`, `E-CRITIC`, `E-FORMAT` and `E-RUBRIC` of `readable` in `markdow
   `{==text==}` is none: `critic/005`.
 - `616`: a variant whose label starts with the number of the item that it stands before (`1. fft`): the number prints
   once, before the label.
+- `539`: the values of a property with a unit, typed in several ways, print in one form; one without a unit or
+  `type=number` prints as typed.
 - Numbers: `0xx` blocks and ids, `1xx` lists, `2xx` headings, `3xx` quotes and callouts, `4xx`
   tables, `5xx` inline text, `6xx` variants, errors and marks, `7xx` whole notes. No case holds a
   `{measure#…}`: see `measure/`.
@@ -205,6 +207,22 @@ codes `E-PARSE`, `E-CRITIC`, `E-FORMAT` and `E-RUBRIC` of `readable` in `markdow
   two units, a unit for a part of the work, a word that is not known.
 - A measurement prints its own data and is not compared with itself.
 - `openspecs-import` gives `E-MEASURE-TEXT` for an article of a project where `differs` is not empty.
+
+## `answers/`: the answers of two languages
+
+- `<NNN-slug>/main.md` and `translation.md`: the main-language file of an article and a translation of it.
+- `<NNN-slug>/expected.json`: the answers that differ, `[{"kind": "choice", "id": "c1"}]`, in the order of the main file.
+  `kind`: `choice`, `prop`, `fill`, `variant` or `optional`. `openspecs-project` and `openspecs-import` run these cases;
+  `openspecs-import` gives `W-ANSWER-LANG` where the list is not empty.
+- An answer is the selection of a choice, property or variant, `keep` or `drop` of an optional part, and the value of a fill or
+  property. A default that is not selected is no answer, and neither is `sel=` without an option, or a value that is empty or
+  only blanks and line breaks (`011`). A given answer against none differs. Pending marks are read as
+  rejected (`008`). What only one file has is not listed, and neither is a measurement (`010`).
+- Two given values are compared by their numbers, in order, so words alone never differ (`005`, `013`). The rules for
+  reading a number are those of section 6.6 of the format. `1 000`, `1.000` and `1000` are one number, without a unit
+  (`004`) and with one (`012`), where `1.125` is `1125` and differs from `1,125`.
+- A minus counts when not directly behind a digit, letter or `+/`, and digits in superscript or subscript are numbers of
+  their own (`009`, `014`). A number with two separators or more is read as its parts (`013`).
 
 ## `critic/`: CriticMarkup « à relire » marks
 

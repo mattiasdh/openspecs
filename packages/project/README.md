@@ -3,8 +3,9 @@
 The project library of [OpenSpecs](https://github.com/mattiasdh/openspecs), the Open Construction
 Specifications format. It reads, writes and changes the outline of a project, `_project.yaml`
 (section 11.2 of the format), and the front matter that ties an article to it; it checks quantities,
-compares an article with a new edition of its base, and locks an article in a shared folder. By Mattias
-D'Hooghe, under the Mozilla Public License 2.0 (`LICENSE`).
+compares an article with a new edition of its base, compares the answers of its languages, and locks
+an article in a shared folder. By Mattias D'Hooghe, under the Mozilla Public License 2.0
+(`LICENSE`).
 
 It is written in TypeScript and compiled to ES modules with types. It depends on `openspecs-core` and
 `yaml`, has no DOM, reads no files and uses no network: the program that uses it passes the text. Only
@@ -35,6 +36,7 @@ Every module can be imported by its path:
 | `quantities` | the quantity files of a project, their latest lines, and the check of these |
 | `checks`, `outline-issues`, `issues` | what does not fit between the outline, the articles and the quantities; the codes and their levels |
 | `compare` | an article of a project against the old and the new edition of its base, and a report in Markdown |
+| `languages` | the answers that two language files of an article give: what differs, and carrying them over from the main one |
 | `locks` | taking, reading and releasing the lock of an article; by its path only (`openspecs-project/locks`) |
 | `keys`, `names`, `yaml` | the place of a key among others; the name of a language file; YAML as typed values, where the caller says how a file is refused |
 
@@ -114,6 +116,31 @@ reportMarkdown(changes, '26.41');
 Blocks belong together by `id`, else by their text. What a project selects or fills in is no change. The
 statuses: `same`; `base_only` (offer it), `project_only` (keep it), `both` (decide); `new_in_base`,
 `removed_in_base`, `new_in_project`.
+
+## Answers in two languages
+
+```js
+import { compareAnswers, copyAnswers } from 'openspecs-project';
+
+compareAnswers(french, dutch);              // [{ kind: 'choice', id: 'c1' }]
+const { text, left } = copyAnswers(french, dutch); // dutch with the answers of french
+```
+
+An answer is the selection of a choice, property or variant, what is kept or dropped of an optional part, and
+the value of a fill or property. A default that is not selected and an empty answer are none; a given answer
+against none differs. They are matched by id; what only one file has is not reported, and neither are
+measurements (`E-MEASURE-LANG`). Pending marks are read as rejected.
+
+Two values are compared by their numbers, in order (`numbersIn`), and two without any number are not compared,
+so words alone never differ. `1 000`, `1.000` and `1000` are equal, and `2,5` is `2.5`: section 6.6 of the format
+says how a number is read, and section 11 how values are compared. Not compared: signs such as ≥ and ≤, units typed in a
+value, and the texts of options.
+
+`copyAnswers` takes the first text, that of the main language, as right. It copies answers and never removes one:
+where the main file gives none, and where one of two values is in words, the translation keeps its own. A group
+of variants changes only when the main file selects one of it. What stands in a pending mark is left alone.
+`left` names every difference that was not copied. `projectChecks` gives `W-ANSWER-LANG`, once for an article, on
+its main file, with `answers` per language.
 
 ## Locks
 
