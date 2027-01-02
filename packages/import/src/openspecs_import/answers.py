@@ -77,7 +77,8 @@ def _one_line(value: str | None) -> str | None:
 
 def _answers(a: Article) -> dict[tuple[str, str], tuple[list[str] | None, str | None]]:
     """``(kind, id) -> (selection, value)``, None where not answered, in the order of the text. Of two with one id
-    the first counts. The selection of a variant is ``sel``, that of an optional part ``keep`` or ``drop``."""
+    the first counts. The selection of a variant is ``sel``, that of an optional part ``keep`` or ``drop``. An empty
+    selection or value is no answer."""
     out: dict = {}
     for item in (it for r in a.rubrics for it in r.items):
         if isinstance(item, Div):
@@ -88,11 +89,11 @@ def _answers(a: Article) -> dict[tuple[str, str], tuple[list[str] | None, str | 
                 continue
             for s in iter_segments(segments_of(b)):
                 if isinstance(s, Choice):
-                    out.setdefault(("choice", s.id), (s.sel, None))
+                    out.setdefault(("choice", s.id), (s.sel or None, None))
                 elif isinstance(s, Prop):
-                    out.setdefault(("prop", s.id), (s.sel, _one_line(s.value)))
+                    out.setdefault(("prop", s.id), (s.sel or None, _one_line(s.value) or None))
                 elif isinstance(s, Fill):
-                    out.setdefault(("fill", s.id), (None, _one_line(s.value)))
+                    out.setdefault(("fill", s.id), (None, _one_line(s.value) or None))
     return out
 
 

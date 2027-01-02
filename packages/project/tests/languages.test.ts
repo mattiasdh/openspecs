@@ -163,6 +163,11 @@ describe('copyAnswers', () => {
     copied(optional(' keep'), part, part);
   });
 
+  it('keeps an empty answer as it is written when it copies the other', () => {
+    copied(prop('=5'), prop('= sel='), prop('=5 sel='));
+    copied(prop(' sel=o2'), prop('= sel='), prop('= sel=o2'));
+  });
+
   it('does not select an option that the translation does not have', () => {
     copied('{choice#c1 sel=o3: o1=a | o2=b | o3+=c}', choice(''), choice(''), ['choice c1']);
   });

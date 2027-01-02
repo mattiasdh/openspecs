@@ -213,7 +213,8 @@ codes `E-PARSE`, `E-CRITIC`, `E-FORMAT` and `E-RUBRIC` of `readable` in `markdow
   `kind`: `choice`, `prop`, `fill`, `variant` or `optional`. `openspecs-project` and `openspecs-import` run these cases;
   `openspecs-import` gives `W-ANSWER-LANG` where the list is not empty.
 - An answer is the selection of a choice, property or variant, `keep` or `drop` of an optional part, and the value of a fill or
-  property. A default that is not selected is no answer. A given answer against none differs. Pending marks are read as
+  property. A default that is not selected is no answer, and neither is `sel=` without an option, or a value that is empty or
+  only blanks and line breaks (`011`). A given answer against none differs. Pending marks are read as
   rejected (`008`). What only one file has is not listed, and neither is a measurement (`010`).
 - Two given values are compared by their numbers, so words alone never differ (`005`). `1 000`, `1.000` and `1000` are one
   number, and `2,50` and `2.5` (`004`). A minus counts when not directly behind a digit or letter, and digits in

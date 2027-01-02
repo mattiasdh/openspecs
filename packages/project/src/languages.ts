@@ -60,11 +60,14 @@ const keyOf = (a: AnswerDiff): string => `${a.kind}:${a.id}`;
 /** A value without its line breaks: written into a table, a list or a quote, one would break it. */
 const oneLine = (v: string | null): string | null => v && v.replace(/\s*[\r\n]\s*/g, ' ').trim();
 
+/** An empty selection or value is no answer. */
+const given = (sel: string[] | null): string[] | null => (sel?.length ? sel : null);
+
 function answerOf(c: Construct): Answer | null {
   switch (c.type) {
-    case 'choice': return { kind: 'choice', id: c.model.id, sel: c.model.sel, value: null };
-    case 'prop': return { kind: 'prop', id: c.model.id, sel: c.model.sel, value: oneLine(c.model.value) };
-    case 'fill': return { kind: 'fill', id: c.model.id, sel: null, value: oneLine(c.model.value) };
+    case 'choice': return { kind: 'choice', id: c.model.id, sel: given(c.model.sel), value: null };
+    case 'prop': return { kind: 'prop', id: c.model.id, sel: given(c.model.sel), value: oneLine(c.model.value) || null };
+    case 'fill': return { kind: 'fill', id: c.model.id, sel: null, value: oneLine(c.model.value) || null };
     default: return null;
   }
 }
@@ -167,9 +170,12 @@ function withAnswer(source: string, from: Answer, c: Construct): string | null {
   if (c.type !== 'choice' && c.type !== 'prop' && c.type !== 'fill') return null;
   const own = answerOf(c)!;
   const keys = c.type === 'fill' ? [] : c.model.options.map((o) => o.key);
-  const sel = from.sel?.length && !sameSel(own.sel, from.sel) && from.sel.every((k) => keys.includes(k)) ? from.sel : own.sel;
-  const value = !sameNumbers(own.value, from.value) && isWordless(from.value) && (!own.value || isWordless(own.value)) ? from.value : own.value;
-  if (sameSel(sel, own.sel) && value === own.value) return null;
+  const takesSel = !!from.sel && !sameSel(own.sel, from.sel) && from.sel.every((k) => keys.includes(k));
+  const takesValue = !sameNumbers(own.value, from.value) && isWordless(from.value) && (!own.value || isWordless(own.value));
+  if (!takesSel && !takesValue) return null;
+  // what is not taken over is written as it is, an empty answer too
+  const sel = takesSel ? from.sel : c.type === 'fill' ? null : c.model.sel;
+  const value = takesValue ? from.value : c.type === 'choice' ? null : oneLine(c.model.value);
   const head = c.type === 'choice'
     ? `${c.model.id}${c.model.multi ? ' multi' : ''}${writeSel(sel)}`
     : `${c.model.id}${value === null ? '' : `=${escHead(value)}`}${writeSel(sel)}`;
