@@ -18,8 +18,9 @@ export interface Brought {
   /** The keys of the links that came along. */
   links: string[];
   /**
-   * What the project had under the same key and the mother says otherwise: it stays. `without`: the kept link names
-   * none of the articles; these are those that no link of the project then names.
+   * What the project had under the same key and the mother says otherwise: it stays. `without`: the articles of the
+   * mother's link that no link of the project then names. Given where there are any, and, empty or not, where the kept
+   * link names none of the articles.
    */
   kept: { what: 'link' | 'property'; key: string; without?: string[] }[];
 }
@@ -253,7 +254,8 @@ export function bringRules(mother: string, project: string | null, articles: rea
   const kept: Brought['kept'] = [
     ...wanted.filter((key) => differs(`link ${key}`)).map((key) => {
       const named = to.rules.links.find((l) => l.key === key)!.articles.some((id) => articles.includes(id));
-      return { what: 'link' as const, key, ...(!named && { without }) };
+      const left = without.filter((id) => from.rules.links.some((l) => l.key === key && l.articles.includes(id)));
+      return { what: 'link' as const, key, ...((!named || left.length) && { without: left }) };
     }),
     ...[...from.rules.properties.keys()].filter((name) => named.has(name) && differs(`property ${name}`)).map((key) => ({ what: 'property' as const, key })),
   ];

@@ -146,6 +146,15 @@ describe('the sub-posts of an article', () => {
     expect(said([null], ['B', 'y'], [null], ['A', 'x'])).toEqual([error('quantity lines with and without a letter of a sub-post (A, B)')]);
   });
 
+  it('gives the letters and labels, for a program that says it in its own words', () => {
+    const posts = (...lines: [string | null, string?][]) => one.quantities(lines.map(([post, postLabel = '']) => line({ post, postLabel }))).map((i) => i.posts);
+    expect(posts([null], ['B', 'y'], ['A', 'x'], ['A', 'z'])).toEqual([{ what: 'mixed', letters: ['A', 'B'] }, { what: 'two-labels', letter: 'A', labels: ['x', 'z'] }]);
+    expect(posts(['A', 'x'], ['B', 'x'], ['C'])).toEqual([{ what: 'no-label', letter: 'C' }, { what: 'same-label', letters: ['A', 'B'], label: 'x' }]);
+    const file = (name: string, postLabel: string) => ({ name, lines: [line({ post: 'A', postLabel })] });
+    expect(relabelledPosts([file('2026-10-01_m.csv', 'x'), file('2026-12-01_m.csv', 'y')])[0]!.posts)
+      .toEqual({ what: 'relabelled', changes: [{ letter: 'A', label: 'y', before: 'x', file: '2026-10-01_m.csv' }] });
+  });
+
   it('two labels for one letter', () => {
     expect(said(['A', 'EI 30'], ['A', 'ei30'], ['A', 'EI 60'])).toEqual([error("sub-post A has two labels: 'EI 30', 'EI 60'")]);
   });

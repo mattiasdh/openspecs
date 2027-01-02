@@ -247,7 +247,8 @@ export function relabelledPosts(files: readonly { name: string; lines: readonly 
     if (!changed.length) return [];
     const said = changed.map(({ letter, label, old }) => `sub-post ${letter} was '${old.label}' in ${old.name}, and is '${label}' now`).join('; ');
     const file = dated.findLast((f) => counting.has(f.name) && f.lines.some((l) => l.articleId === id && l.post === changed[0]!.letter))!.name;
-    return [issue('W-QTY-POST', `${id}: ${said}: a letter that was sent out keeps its meaning`, { article: id, file: `quantities/${file}` })];
+    const changes = changed.map(({ letter, label, old }) => ({ letter, label, before: old.label, file: old.name }));
+    return [{ ...issue('W-QTY-POST', `${id}: ${said}: a letter that was sent out keeps its meaning`, { article: id, file: `quantities/${file}` }), posts: { what: 'relabelled' as const, changes } }];
   });
 }
 
@@ -267,17 +268,17 @@ function postIssues(id: string, lines: readonly QtyLine[], file: string): Projec
   }
   if (!labels.size) return [];
   const out: ProjectIssue[] = [];
-  const add = (code: IssueCode, message: string): void => {
-    out.push(issue(code, `${id}: ${message}`, { article: id, file }));
+  const add = (code: IssueCode, message: string, posts: PostProblem): void => {
+    out.push({ ...issue(code, `${id}: ${message}`, { article: id, file }), posts });
   };
   const letters = [...labels.keys()].sort((a, b) => letterPlace(a) - letterPlace(b));
-  if (lines.some((l) => l.post === null)) add('E-QTY-POST', `quantity lines with and without a letter of a sub-post (${letters.join(', ')})`);
+  if (lines.some((l) => l.post === null)) add('E-QTY-POST', `quantity lines with and without a letter of a sub-post (${letters.join(', ')})`, { what: 'mixed', letters });
   /** Per label the letters that have it. */
   const shared = new Map<string, { label: string; letters: string[] }>();
   for (const letter of letters) {
     const own = [...labels.get(letter)!];
-    if (own.length > 1) add('E-QTY-POST', `sub-post ${letter} has two labels: ${own.map(([, label]) => `'${label}'`).join(', ')}`);
-    if (!own.length) add('W-QTY-POST', `sub-post ${letter} has no label`);
+    if (own.length > 1) add('E-QTY-POST', `sub-post ${letter} has two labels: ${own.map(([, label]) => `'${label}'`).join(', ')}`, { what: 'two-labels', letter, labels: own.map(([, label]) => label) });
+    if (!own.length) add('W-QTY-POST', `sub-post ${letter} has no label`, { what: 'no-label', letter });
     for (const [key, label] of own) {
       const found = shared.get(key);
       if (found) found.letters.push(letter);
@@ -285,12 +286,21 @@ function postIssues(id: string, lines: readonly QtyLine[], file: string): Projec
     }
   }
   for (const { label, letters: both } of shared.values()) {
-    if (both.length > 1) add('W-QTY-POST', `sub-posts ${both.join(', ')} have the same label, '${label}'`);
+    if (both.length > 1) add('W-QTY-POST', `sub-posts ${both.join(', ')} have the same label, '${label}'`, { what: 'same-label', letters: both, label });
   }
   return out;
 }
 
 // ------------------------------------------------------------------ checks
+
+/** What is wrong with the sub-posts of an article. */
+export type PostProblem =
+  | { what: 'mixed'; letters: string[] }
+  | { what: 'two-labels'; letter: string; labels: string[] }
+  | { what: 'no-label'; letter: string }
+  | { what: 'same-label'; letters: string[]; label: string }
+  /** `file`: the older one, where the letter was `before`. */
+  | { what: 'relabelled'; changes: { letter: string; label: string; before: string; file: string }[] };
 
 /** An issue with its data, for a program that says it in its own words. */
 export interface ProjectIssue extends Issue {
@@ -302,6 +312,8 @@ export interface ProjectIssue extends Issue {
   measures?: MeasureModel[];
   /** E-MEASURE-LANG: per language the measurement in use. */
   used?: { lang: string; measure: MeasureModel | null }[];
+  /** E-QTY-POST and W-QTY-POST. */
+  posts?: PostProblem;
 }
 
 /** The measurements of an article: all, and what `measureUse` says of them. */

@@ -35,7 +35,7 @@ export { pairBlocks, readRejected, reportMarkdown, STATUSES, threeWay, type Chan
 export { issue, LEVELS, type Issue, type IssueCode, type IssueLevel } from './issues.ts';
 export {
   checkQuantities, isQuantityFile, knownPosts, labelKey, latestFiles, latestQuantities, letterPlace, POST_COLUMNS, QUANTITY_HEADER, QuantityFileError, readQuantityFile, relabelledPosts, whyExcluded,
-  type KnownPost, type ProjectIssue, type QtyLine,
+  type KnownPost, type PostProblem, type ProjectIssue, type QtyLine,
 } from './quantities.ts';
 export { projectChecks } from './checks.ts';
 export { outlineIssues } from './outline-issues.ts';
