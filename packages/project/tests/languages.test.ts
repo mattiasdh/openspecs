@@ -59,7 +59,11 @@ describe('compareAnswers', () => {
     expect(numbersIn('13501-1')).toEqual(['13501', '1']);
     for (const range of ['10-20', '10 – 20', '10 à 20']) expect(numbersIn(range)).toEqual(['10', '20']);
     expect(numbersIn('-20 °C')).toEqual(['-20']);
-    expect(diff(fill('=1 000'), fill('=1.000'))).toEqual([]);
+    // `fill` has a unit, so `1.000` is the number one, as it prints
+    expect(diff(fill('=1 000'), fill('=1.000'))).toEqual(['fill f1']);
+    expect(diff('{fill#f1=1 000: e}', '{fill#f1=1.000: e}')).toEqual([]);
+    expect(numbersIn('1\u2009000 · 1&nbsp;000 · 02.01.2027 · 1.2.3 · +/-5')).toEqual(['1000', '1000', '2', '1', '2027', '1', '2', '3', '5']);
+    for (const cold of ['– 20 °C', '- 20 °C', '–20 °C', '-20 °C']) expect(numbersIn(cold)).toEqual(['-20']);
     expect(diff(fill('=0,035'), fill('=0,35'))).toEqual(['fill f1']);
     expect(diff(fill('=chêne'), fill('=eik'))).toEqual([]);
     expect(diff(fill('=120'), fill(''))).toEqual(['fill f1']);

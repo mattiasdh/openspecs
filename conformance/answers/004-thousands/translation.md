@@ -8,4 +8,4 @@ main_lang: fr
 
 ## M {#materials}
 
-Minstens {fill#f1=1.000: lengte | unit=mm} en {fill#f2=2.5: hoogte | unit=m}. ^b1
+Minstens {fill#f1=1.000: aantal} en {fill#f2=2.5: hoogte | unit=m}. ^b1

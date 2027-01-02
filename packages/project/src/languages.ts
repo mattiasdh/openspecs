@@ -23,29 +23,47 @@ export interface AnswerDiff { kind: 'choice' | 'prop' | 'fill' | 'variant' | 'op
 
 // ------------------------------------------------------------------ numbers
 
+/** A number in its one form: no zeros before the whole part, nor after the decimals. */
+function oneForm(sign: string, whole: string, part = ''): string {
+  const decimals = part.replace(/0+$/, '');
+  return `${sign}${whole.replace(/^0+(?=\d)/, '')}${decimals && `.${decimals}`}`;
+}
+
 /** The numbers in a text, each in one form: `1 000` and `1.000` give `1000`, `2,5` gives `2.5`. */
 export function numbersIn(text: string): string[] {
-  // digits in super- or subscript are a number of their own: a sign parts them from what is around them
   const parted = text
+    .replaceAll('&nbsp;', '\u00a0')
+    // a hyphen or dash that starts the text is a minus, also with a blank behind it: `– 20 °C`
+    .replace(/^\s*[-–−][ \u00a0\u2009\u202f]?(?=\d)/, '-')
+    // digits in super- or subscript are a number of their own: a sign parts them from what is around them
     .replace(/<\/?su[bp][ \t]*>/gi, '|')
     .replace(/[⁰¹²³⁴-⁹]+|[₀-₉]+/g, (digits) => `|${digits.normalize('NFKC')}|`);
   // a blank parts thousands behind a group of at most three digits, which a letter does not lead (`EI1 120`)
-  const joined = parted.replace(/(?<=(?<![\p{L}\d])\d{1,3}(?:[ \u00a0\u202f]\d{3})*)[ \u00a0\u202f](?=\d{3}(?!\d))/gu, '');
-  // a minus sign counts where it does not join two words or numbers, as in `13501-1`
-  return (joined.match(/(?:(?<![\p{L}\p{N}])[-−])?\d+(?:[.,]\d+)*/gu) ?? []).map((token) => {
+  const joined = parted.replace(/(?<=(?<![\p{L}\d])\d{1,3}(?:[ \u00a0\u2009\u202f]\d{3})*)[ \u00a0\u2009\u202f](?=\d{3}(?!\d))/gu, '');
+  // a minus sign counts where it does not join two words or numbers, as in `13501-1`, and is not that of `+/-`
+  return (joined.match(/(?:(?<![\p{L}\p{N}]|\+\/)[-−])?\d+(?:[.,]\d+)*/gu) ?? []).flatMap((token) => {
     const sign = /^\D/.test(token) ? '-' : '';
-    const digits = token.slice(sign.length)
+    const parts = token.slice(sign.length)
       .replace(/\.(?=\d{3}(?!\d))/g, (dot, at: number, all: string) => (all.slice(0, at) === '0' ? dot : ''))
-      .replaceAll(',', '.');
-    if (digits.split('.').length > 2) return sign + digits; // no number, such as a version
-    const [whole, part = ''] = digits.split('.') as [string, string?];
-    const decimals = part.replace(/0+$/, '');
-    return `${sign}${whole.replace(/^0+(?=\d)/, '')}${decimals && `.${decimals}`}`;
+      .replaceAll(',', '.')
+      .split('.');
+    // two separators or more make no number, such as a date or a version: its parts are numbers
+    if (parts.length > 2) return parts.map((part, i) => oneForm(i ? '' : sign, part));
+    return [oneForm(sign, parts[0]!, parts[1])];
   });
 }
 
-const sameNumbers = (a: string | null, b: string | null): boolean =>
-  (a === null || b === null ? a === b : numbersIn(a).join(' ') === numbersIn(b).join(' '));
+/**
+ * The numbers of a value. In a fill or property with a unit or `type=number`, a value that is wholly a number is
+ * read as the format writes it there (section 6.6): the dot is the decimal sign.
+ */
+function numbersOf({ value, exact }: Answer): string[] {
+  const m = exact ? /^(-?)(\d+)(?:\.(\d+))?$/.exec(value!) : null;
+  return m ? [oneForm(m[1]!, m[2]!, m[3])] : numbersIn(value!);
+}
+
+const sameNumbers = (a: Answer, b: Answer): boolean =>
+  (a.value === null || b.value === null ? a.value === b.value : numbersOf(a).join(' ') === numbersOf(b).join(' '));
 
 // ------------------------------------------------------------------ reading
 
@@ -53,6 +71,8 @@ interface Answer extends AnswerDiff {
   /** The selected options; `sel` of a variant, `keep` or `drop` of an optional part. Null: not answered. */
   sel: string[] | null;
   value: string | null;
+  /** The value is that of a number: its fill or property has a unit or `type=number`. */
+  exact: boolean;
 }
 
 const keyOf = (a: AnswerDiff): string => `${a.kind}:${a.id}`;
@@ -63,11 +83,17 @@ const oneLine = (v: string | null): string | null => v && v.replace(/\s*[\r\n]\s
 /** An empty selection or value is no answer. */
 const given = (sel: string[] | null): string[] | null => (sel?.length ? sel : null);
 
+/** As the printers tell a number (format, section 6.6). */
+const isNumber = (attrs: [string, string][]): boolean => {
+  const at = new Map(attrs);
+  return !!at.get('unit') || at.get('type') === 'number';
+};
+
 function answerOf(c: Construct): Answer | null {
   switch (c.type) {
-    case 'choice': return { kind: 'choice', id: c.model.id, sel: given(c.model.sel), value: null };
-    case 'prop': return { kind: 'prop', id: c.model.id, sel: given(c.model.sel), value: oneLine(c.model.value) || null };
-    case 'fill': return { kind: 'fill', id: c.model.id, sel: null, value: oneLine(c.model.value) || null };
+    case 'choice': return { kind: 'choice', id: c.model.id, sel: given(c.model.sel), value: null, exact: false };
+    case 'prop': return { kind: 'prop', id: c.model.id, sel: given(c.model.sel), value: oneLine(c.model.value) || null, exact: isNumber(c.model.attrs) };
+    case 'fill': return { kind: 'fill', id: c.model.id, sel: null, value: oneLine(c.model.value) || null, exact: isNumber(c.model.attrs) };
     default: return null;
   }
 }
@@ -76,7 +102,7 @@ function answerOf(c: Construct): Answer | null {
 const FLAGS = { variant: ['sel'], optional: ['keep', 'drop'] } as const;
 const partAnswer = (d: DocDiv): Answer => {
   const flag = d.attrs.find((a) => a.value === true && (FLAGS[d.kind] as readonly string[]).includes(a.key));
-  return { kind: d.kind, id: d.id, sel: flag ? [flag.key] : null, value: null };
+  return { kind: d.kind, id: d.id, sel: flag ? [flag.key] : null, value: null, exact: false };
 };
 
 /** A construct; null for a malformed one, which is text. */
@@ -116,7 +142,7 @@ export function compareAnswers(main: string, translation: string): AnswerDiff[] 
   const other = answersOf(readRejected(translation));
   return [...answersOf(readRejected(main))].flatMap(([key, a]) => {
     const b = other.get(key);
-    return b && !(sameSel(a.sel, b.sel) && sameNumbers(a.value, b.value)) ? [{ kind: a.kind, id: a.id }] : [];
+    return b && !(sameSel(a.sel, b.sel) && sameNumbers(a, b)) ? [{ kind: a.kind, id: a.id }] : [];
   });
 }
 
@@ -171,7 +197,7 @@ function withAnswer(source: string, from: Answer, c: Construct): string | null {
   const own = answerOf(c)!;
   const keys = c.type === 'fill' ? [] : c.model.options.map((o) => o.key);
   const takesSel = !!from.sel && !sameSel(own.sel, from.sel) && from.sel.every((k) => keys.includes(k));
-  const takesValue = !sameNumbers(own.value, from.value) && isWordless(from.value) && (!own.value || isWordless(own.value));
+  const takesValue = !sameNumbers(own, from) && isWordless(from.value) && (!own.value || isWordless(own.value));
   if (!takesSel && !takesValue) return null;
   // what is not taken over is written as it is, an empty answer too
   const sel = takesSel ? from.sel : c.type === 'fill' ? null : c.model.sel;

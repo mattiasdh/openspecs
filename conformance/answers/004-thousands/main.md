@@ -8,4 +8,4 @@ main_lang: fr
 
 ## M {#materials}
 
-Au moins {fill#f1=1 000: longueur | unit=mm} et {fill#f2=2,50: hauteur | unit=m}. ^b1
+Au moins {fill#f1=1 000: nombre} et {fill#f2=2,50: hauteur | unit=m}. ^b1

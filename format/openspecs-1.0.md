@@ -697,7 +697,20 @@ An article can stand alone. Programs that work on many expect:
 | `_elements.yaml` | optional, in a project or a mother specification: which article describes which model elements, see [ElementSpecs](elementspecs.md) |
 | `<name>.<lang>.md` | the articles. The language files of one article share their `id` |
 
-In a translation the ids of constructs, variants and measurements are those of the original. So are those of its blocks: they are written in both files when the translation is made. The answers of a translation are those of the original: the same options, parts and numbers. Otherwise `W-ANSWER-LANG`. An answer in words is not compared. The quantity files that the reference implementation reads are outside this version of the text.
+In a translation the ids of constructs, variants and measurements are those of the original. So are those of its blocks: they are written in both files when the translation is made. The quantity files that the reference implementation reads are outside this version of the text.
+
+The answers of a translation are those of the original: the same options, parts and numbers. Otherwise `W-ANSWER-LANG`.
+
+- An answer is a selected option of a choice or property, the `sel` of a variant, the `keep` or `drop` of an optional part, or the value of a fill or property. A default that is not selected is no answer, and neither is `sel=` with nothing after it, nor a value that is empty or only blanks and line breaks.
+- Answers are matched by id. A given answer against none differs. Pending marks (section 8) are read as rejected. What only one file has is the matter of `E-TRANSL-IDS`, and a measurement that of `E-MEASURE-LANG`.
+- Two values are compared by their numbers, in order. Two values without any number are not compared, so words alone never differ.
+- In a fill or property with `unit` or `type=number`, a value that is wholly a number as section 6.6 writes it, with an optional `-` before it, is read as such: `1.000` is one. Every other value is read as follows.
+    - A comma is a decimal sign. A dot before exactly three digits parts thousands, except after a lone `0`; any other dot is a decimal sign. A blank, also a no-break or thin one and `&nbsp;`, parts thousands before exactly three digits and behind a group of one to three digits that no letter leads (`EI1 120` holds 1 and 120).
+    - A number with two separators or more after this, such as a date, is read as its parts: `02.01.2027` gives 2, 1 and 2027.
+    - Digits in superscript or subscript are a number of their own.
+    - A `-` counts as a minus when it does not stand directly behind a digit, a letter or `+/`. A hyphen or dash at the start of a value counts too, also with one blank behind it.
+    - Zeros before a whole part and after the decimals do not count.
+- Not compared: signs such as ≥ and ≤, units typed in a value, and the texts of options.
 
 `_scheme.yaml` may hold `order`: the list of the codes of the top level, the articles without a parent, in the order in which the publisher prints them. Codes that are not in the list follow, in code order. Below the top level, and without `order`, articles stand in code order: part by part, the parts being separated by dots, numbers by value, digits before letters, the shorter code first. A program that prints a library follows this order. Where two numbers have the same value, the one with fewer leading zeros comes first (`0` before `00`); letters compare by code point, so upper case comes before lower case.
 

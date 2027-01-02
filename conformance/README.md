@@ -216,9 +216,11 @@ codes `E-PARSE`, `E-CRITIC`, `E-FORMAT` and `E-RUBRIC` of `readable` in `markdow
   property. A default that is not selected is no answer, and neither is `sel=` without an option, or a value that is empty or
   only blanks and line breaks (`011`). A given answer against none differs. Pending marks are read as
   rejected (`008`). What only one file has is not listed, and neither is a measurement (`010`).
-- Two given values are compared by their numbers, so words alone never differ (`005`). `1 000`, `1.000` and `1000` are one
-  number, and `2,50` and `2.5` (`004`). A minus counts when not directly behind a digit or letter, and digits in
-  superscript or subscript are numbers of their own (`009`).
+- Two given values are compared by their numbers, in order, so words alone never differ (`005`, `013`). The rules for
+  reading a number are those of section 11 of the format. Without a unit `1 000`, `1.000` and `1000` are one number
+  (`004`); in a fill or property with `unit` or `type=number`, `1.000` is one, as section 6.6 writes it (`012`).
+- A minus counts when not directly behind a digit, letter or `+/`, and digits in superscript or subscript are numbers of
+  their own (`009`, `014`). A number with two separators or more is read as its parts (`013`).
 
 ## `critic/`: CriticMarkup « à relire » marks
 
