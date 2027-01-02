@@ -3,7 +3,7 @@
     {"key": "scope", "title": "Dimensions", "level": 2, "classes": []}
   ],
   "blocks": [
-    {"id": "b1", "kind": "para", "raw": "Valeurs {prop#p1: h1 | value=1000 | unit=mm}, {prop#p2: h2 | value=1.000 | unit=mm}, {prop#p3: h3 | value=1 000 | unit=mm}, {prop#p4: h4 | value=2.5 | unit=mm}, {prop#p5: h5 | value=1000,5 | unit=mm}, {prop#p6: h6 | value=0.035 | unit=mm}, {prop#p7: h7 | value=1,125 | unit=mm}, {prop#p8: h8 | value=1.000.000 | unit=mm}, {prop#p9: h9 | value=1.2.3 | unit=mm}, {prop#p10: h10 | value=1.000}, {prop#p11: h11 | value=1234.567 | unit=mm}, {prop#p12: h12 | value=1.234.567 | unit=mm}.", "rubric": 0, "div": null, "depth": 0, "quote": []}
+    {"id": "b1", "kind": "para", "raw": "Valeurs {prop#p1: h1 | value=1000 | unit=mm}, {prop#p2: h2 | value=1.000 | unit=mm}, {prop#p3: h3 | value=1 000 | unit=mm}, {prop#p4: h4 | value=2.5 | unit=mm}, {prop#p5: h5 | value=1000,5 | unit=mm}, {prop#p6: h6 | value=0.035 | unit=mm}, {prop#p7: h7 | value=1,125 | unit=mm}, {prop#p8: h8 | value=1.000.000 | unit=mm}, {prop#p9: h9 | value=1.2.3 | unit=mm}, {prop#p10: h10 | value=1.000}, {prop#p11: h11 | value=1234.567 | unit=mm}, {prop#p12: h12 | value=1.234.567 | unit=mm}, {prop#p13: h13 | value=1,5.000 | unit=mm}, {prop#p14: h14 | value=1234.567.890 | unit=mm}, {prop#p15: h15 | value=00.035 | unit=mm}.", "rubric": 0, "div": null, "depth": 0, "quote": []}
   ],
   "quotes": [],
   "titles": [
@@ -11,7 +11,7 @@
   ],
   "callouts": [],
   "runs": [
-    [["Valeurs h1 1.000 mm, h2 1.000 mm, h3 1.000 mm, h4 2,5 mm, h5 1.000,5 mm, h6 0,035 mm, h7 1,125 mm, h8 1.000.000 mm, h9 1.2.3 mm, h10 1.000, h11 1.234,567 mm, h12 1.234.567 mm.", ""]]
+    [["Valeurs h1 1.000 mm, h2 1.000 mm, h3 1.000 mm, h4 2,5 mm, h5 1.000,5 mm, h6 0,035 mm, h7 1,125 mm, h8 1.000.000 mm, h9 1.2.3 mm, h10 1.000, h11 1.234,567 mm, h12 1.234.567 mm, h13 1,5.000 mm, h14 1234.567.890 mm, h15 0,035 mm.", ""]]
   ],
   "gaps": [],
   "error": null,

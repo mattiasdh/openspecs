@@ -11,22 +11,37 @@ import { pyTrim } from './render/runs.ts';
 /** The digits, points and commas of a number, as the source of a pattern. */
 export const NUMBER = '\\d+(?:[.,]\\d+)*';
 
-/** Digits, and a blank that may part thousands behind them: three digits follow. */
-const BLANK = /(\d+)[ \u00a0\u2009\u202f](?=\d{3}(?!\d))/g;
+/** Digits with the groups of three that blanks part off behind them. */
+const BLANKED = /\d+(?:[ \u00a0\u2009\u202f]\d{3}(?!\d))+/g;
+const BLANK = /([ \u00a0\u2009\u202f])/;
+
+/** Whether digits can be the first group of thousands: one to three, not beginning with `0`. */
+const isFirst = (digits: string): boolean => digits.length <= 3 && !digits.startsWith('0');
 
 /**
- * The text without the blanks that part thousands; `&nbsp;` is a blank. Such a blank stands behind a group of one to
- * three digits, which no letter leads (`EI1 120`) and which is not behind a point or a comma of a number (`2,5 000`).
+ * The text without the blanks that part thousands; `&nbsp;` is a blank. Such a blank stands behind a first group of one
+ * to three digits that does not begin with `0`, or behind the groups of three that follow it. No letter leads the first
+ * group (`EI1 120`), and it is not behind a point or a comma of a number (`2,5 000`).
  */
 export const joinThousands = (text: string): string =>
-  text.replaceAll('&nbsp;', '\u00a0').replace(BLANK, (match, digits: string, at: number, all: string) => {
+  text.replaceAll('&nbsp;', '\u00a0').replace(BLANKED, (match, at: number, all: string) => {
     // no look-behind, which old devices cannot read
     const before = all.slice(Math.max(at - 2, 0), at);
-    return digits.length > 3 || /\p{L}$/u.test(before) || /\d[.,]$/.test(before) ? match : digits;
+    // digits and blanks, in turn
+    const [out = '', ...rest] = match.split(BLANK);
+    let grouped = isFirst(out) && !/\p{L}$/u.test(before) && !/\d[.,]$/.test(before);
+    let joined = out;
+    for (let i = 0; i < rest.length; i += 2) {
+      const [blank, digits] = [rest[i]!, rest[i + 1]!];
+      joined += grouped ? digits : blank + digits;
+      // a group that was not joined may itself be the first one
+      grouped ||= isFirst(digits);
+    }
+    return joined;
   });
 
-/** What stands before a dot that parts thousands: groups, the first of one to three digits and not a lone `0`. */
-const GROUPS = /^(?!0(?:\.|$))\d{1,3}(?:\.\d{3})*$/;
+/** What stands before a dot that parts thousands: groups, the first of one to three digits that does not begin with `0`. */
+const GROUPS = /^(?!0)\d{1,3}(?:\.\d{3})*$/;
 
 /**
  * The parts of a `NUMBER`, its blanks joined: whole and decimals. A dot before exactly three digits parts thousands

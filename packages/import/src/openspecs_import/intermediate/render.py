@@ -284,6 +284,7 @@ def _value(v, attrs: dict) -> str:
     return fmt_number(v) if _is_number(attrs) else str(v)
 
 
+# frozen on purpose, as this whole printer: it does not follow the reading of `number_text`
 def fmt_number(x) -> str:
     """Belgian format: 1.000 and 0,25. Non-numeric strings are returned unchanged."""
     s = str(x).strip()
