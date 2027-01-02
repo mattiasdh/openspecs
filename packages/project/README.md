@@ -3,7 +3,7 @@
 The project library of [OpenSpecs](https://github.com/mattiasdh/openspecs), the Open Construction
 Specifications format. It reads, writes and changes the outline of a project, `_project.yaml`
 (section 11.2 of the format), and the front matter that ties an article to it; it checks quantities,
-compares an article with a new edition of its base, and locks an article in a shared folder. By Mattias
+compares an article with a new edition of its base, compares the answers of its languages, and locks an article in a shared folder. By Mattias
 D'Hooghe, under the Mozilla Public License 2.0 (`LICENSE`).
 
 It is written in TypeScript and compiled to ES modules with types. It depends on `openspecs-core` and
@@ -35,6 +35,7 @@ Every module can be imported by its path:
 | `quantities` | the quantity files of a project, their latest lines, and the check of these |
 | `checks`, `outline-issues`, `issues` | what does not fit between the outline, the articles and the quantities; the codes and their levels |
 | `compare` | an article of a project against the old and the new edition of its base, and a report in Markdown |
+| `languages` | the answers that two language files of an article give: what differs, and carrying them over from the main one |
 | `locks` | taking, reading and releasing the lock of an article; by its path only (`openspecs-project/locks`) |
 | `keys`, `names`, `yaml` | the place of a key among others; the name of a language file; YAML as typed values, where the caller says how a file is refused |
 
@@ -115,6 +116,23 @@ Blocks belong together by `id`, else by their text. What a project selects or fi
 statuses: `same`; `base_only` (offer it), `project_only` (keep it), `both` (decide); `new_in_base`,
 `removed_in_base`, `new_in_project`.
 
+## Answers in two languages
+
+```js
+import { compareAnswers, copyAnswers } from 'openspecs-project';
+
+compareAnswers(french, dutch);              // [{ kind: 'choice', id: 'c1' }]
+const { text, left } = copyAnswers(french, dutch); // dutch with the answers of french
+```
+
+An answer is the selection of a choice, property or variant, what is kept or dropped of an optional part, and
+the value of a fill or property. They are matched by id; what only one file has is not reported, and neither are
+measurements (`E-MEASURE-LANG`). Values are compared by their numbers (`numbersIn`): `1 000`, `1.000` and `1000`
+are equal, and words are not compared. `copyAnswers` takes the first text, that of the main language, as right:
+it changes only the answers, and removes one that the main file does not give. A value with a letter is not
+copied, and what stands in a pending mark is left alone: `left` names what still differs. `projectChecks` gives
+`W-ANSWER-LANG`, once for an article, on its main file, with `answers` per language.
+
 ## Locks
 
 ```js
@@ -141,6 +159,7 @@ all in `LEVELS`:
 | `W-ARTICLE-UNLISTED` | warning | an article file whose article is not in the outline |
 | `W-ARTICLE-DUPLICATE` | warning | a second file of one article and language; the first is used |
 | `W-LANG-MISSING` | warning | a title or article without one of the languages of the project |
+| `W-ANSWER-LANG` | warning | the languages of an article do not give the same answers |
 | `W-VARIANT-UNSELECTED` | warning | variants of which none is selected or the default |
 | `W-UNCONFIRMED` | warning | defaults, and optional parts neither kept nor dropped, that print though nobody confirmed them; once for each article |
 | `W-PROP-UNFILLED` | warning | a property or choice in the description of the bill that prints « … » |

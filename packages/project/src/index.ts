@@ -37,5 +37,6 @@ export {
   checkQuantities, isQuantityFile, knownPosts, labelKey, latestFiles, latestQuantities, letterPlace, POST_COLUMNS, QUANTITY_HEADER, QuantityFileError, readQuantityFile, relabelledPosts, whyExcluded,
   type KnownPost, type PostProblem, type ProjectIssue, type QtyLine,
 } from './quantities.ts';
+export { compareAnswers, copyAnswers, numbersIn, type AnswerDiff } from './languages.ts';
 export { projectChecks } from './checks.ts';
 export { outlineIssues } from './outline-issues.ts';

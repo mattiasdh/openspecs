@@ -9,10 +9,13 @@
 // measurements in this project, and the quantity lines (`quantities.ts`). Whether a clause is complete, and
 // whether its text contradicts its measurement, is the work of `openspecs-import validate`.
 import { keysOf } from 'openspecs-core/measure';
+import { ArticleError } from 'openspecs-core/model/blocks';
 import { OFFICE_CODES, type Codes } from 'openspecs-core/office';
 import { readableError } from 'openspecs-core/readable';
 import type { ArticleIndex } from './index-articles.ts';
 import { issue } from './issues.ts';
+import { compareAnswers, type AnswerDiff } from './languages.ts';
+import { ArticleFormatError } from './meta.ts';
 import { lotArticles } from './nodes.ts';
 import type { Tree } from './outline.ts';
 import { checkQuantities, measureReader, type ProjectIssue, type QtyLine } from './quantities.ts';
@@ -21,11 +24,22 @@ import { checkQuantities, measureReader, type ProjectIssue, type QtyLine } from 
 const HELD = String.raw`\{(?:choice|fill|prop|ref|measure)#`;
 const HEADING = new RegExp(`^ {0,3}#{1,6}[ \\t].*${HELD}|^.*${HELD}.*\\r?\\n {0,3}(?:-+|=+)[ \\t]*$`, 'm');
 
+/** What `compareAnswers` finds; nothing for a file that is not read, which is reported elsewhere. */
+function answerDiffs(main: string, translation: string): AnswerDiff[] {
+  try {
+    return compareAnswers(main, translation);
+  } catch (e) {
+    if (e instanceof ArticleError || e instanceof ArticleFormatError) return [];
+    throw e;
+  }
+}
+
 /**
  * The issues of a project. A measurement in the text of a level 1 node (E-PROJECT-LEVEL1); notation in the title
  * of a rubric (E-RUBRIC); several measurements to which the selections lead (E-MEASURE), or of which nothing says
  * which counts, so that the first does (W-MEASURE-OPEN); languages that
- * lead to different ones (E-MEASURE-LANG); and `checkQuantities`. `read` gives the text of an article
+ * lead to different ones (E-MEASURE-LANG); languages that give different answers (W-ANSWER-LANG); and
+ * `checkQuantities`. `read` gives the text of an article
  * file, null when it cannot be read.
  */
 export function projectChecks(p: Tree, index: ArticleIndex, read: (rel: string) => string | null, lines: readonly QtyLine[], codes: Codes = OFFICE_CODES): ProjectIssue[] {
@@ -39,6 +53,19 @@ export function projectChecks(p: Tree, index: ArticleIndex, read: (rel: string) 
       const text = read(file) ?? '';
       const error = HEADING.test(text) ? readableError(text) : null;
       if (error?.code === 'E-RUBRIC') out.push({ ...issue('E-RUBRIC', error.message, { article, file }), line: error.line });
+    }
+    const { mainRel } = entry;
+    const main = mainRel && entry.files.length > 1 ? read(mainRel) : null;
+    if (main !== null) {
+      const answers = entry.files.filter(({ rel }) => rel !== mainRel).flatMap(({ rel, lang }) => {
+        const text = read(rel);
+        const diffs = text === null ? [] : answerDiffs(main, text);
+        return diffs.length ? [{ lang, diffs }] : [];
+      });
+      if (answers.length) {
+        const said = answers.map(({ lang, diffs }) => `${lang}: ${diffs.map((d) => `${d.kind} ${d.id}`).join(', ')}`).join('; ');
+        out.push({ ...issue('W-ANSWER-LANG', `${article}: the languages do not give the same answers (${said})`, { article, file: mainRel! }), answers });
+      }
     }
     const lot = level1.get(article);
     if (lot !== undefined) {
