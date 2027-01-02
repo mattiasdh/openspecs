@@ -145,6 +145,12 @@ describe('a project with the file', () => {
     expect(text).not.toMatch(/\[\]|\{\}|~/);
     if (rest.includes('#')) expect(text).toMatch(/^links: +# none yet\n/m);
   });
+  it.each(['links: # none yet\nproperties: # none\n', 'properties:   # none\nlinks:  # none yet\n'])('fills what holds only a comment, which stays: %j', (rest) => {
+    const text = after(`spec_format: '1.0'\n${rest}`, 'ba')!;
+    expect(keys(text)).toEqual(['a', 'b']);
+    expect(text).toMatch(/^links: +# none yet\n/m);
+    expect(text).toMatch(/^properties: +# none\n/m);
+  });
   it('goes before the key and the comment that follow the links', () => {
     const own = `${OWN}# not drawn\nwithout_model:\n- article: demo:z\n`;
     expect(bring(own, 'b').text).toContain(`kind: slab\n\n${B}# not drawn\nwithout_model:\n`);
@@ -183,6 +189,13 @@ describe('what the project has', () => {
     const more = bring(text, 'a', 'b');
     expect(more).toMatchObject({ links: ['b'], kept: [{ what: 'link', key: 'a' }] });
     expect(more.text!.replace(`\n${B}`, '')).toBe(text);
+  });
+  it('tells a kept link that names none of the articles, and what that leaves without a rule', () => {
+    const other = after(null, 'a')!.replace('article: demo:a', 'article: demo:z');
+    expect(bring(other, 'a').kept).toEqual([{ what: 'link', key: 'a', without: ['demo:a'] }]);
+    // another link of the project names the article
+    const also = other.replace(/links:.*\n/, '$&- key: mine\n  article: demo:a\n  elements:\n    kind: slab\n');
+    expect(bring(also, 'a').kept).toEqual([{ what: 'link', key: 'a', without: [] }]);
   });
   it('tells a key that the format does not name', () => {
     expect(bring(after(null, 'a')!.replace('  article: demo:a\n', '  article: demo:a\n  note: x\n'), 'a').kept).toEqual([{ what: 'link', key: 'a' }]);

@@ -360,14 +360,15 @@ D   EI₁ 60 · 930 mm         4 elements
 
 A combination with an empty value is a sub-post as well. It gives no `no-value` report, since `split` asks for nothing.
 
-**Order.** New sub-posts run from general to specific: no requirement first, then the more demanding ones, then the larger sizes. This is a convention of this library, no part of the format: another program may order otherwise. The library takes the properties in turn: empty first; then the values of the list of the property in its order, which its author therefore writes from the least to the most demanding; then other texts by character code, among them a text that is not read as a number; then numbers, ascending; then unreadable. On a property, a combination whose link does not split on it comes after all others.
+**Order.** New sub-posts run from general to specific: no requirement first, then the more demanding ones, then the larger sizes. This is a convention of this library, no part of the format: another program may order otherwise. The library takes the properties in turn: empty first; then the values of the list of the property in its order, which its author therefore writes from the least to the most demanding, also when they are numbers (for a thermal transmittance, a U-value, from high to low); then other texts by character code, among them every value that such a list lacks, also digits, and a text that is not read as a number; then numbers, ascending; then unreadable. On a property, a combination whose link does not split on it comes after all others.
 
 **Letters stay.** The quantity files of a project hold the letters, each with the label of its sub-post (the columns `post` and `post_label` of [openspecs-project](../packages/project/README.md)). All of them are read, also those that no longer count.
 
-- A sub-post whose label is that of a letter in these files, without regard to capitals and blanks, has that letter. Of two such letters the first counts, and one letter goes to one sub-post only, the first in order.
+- A sub-post whose label is that of a letter in these files, without regard to capitals and blanks, has that letter. One letter goes to one sub-post only: of two such letters, the first goes to the first sub-post with that label, the second to the next.
 - Every other sub-post takes the next letter after the highest one in the files, in the order above. A letter that fell out is not used again.
 - A letter that no quantity file holds may still change with the list of elements.
-- The label is what is compared. A change of `split`, or of a spelling that a label shows, gives a new letter. So does another language for the words of an empty or unreadable value.
+- The label is what is compared. A change of `split`, or of a spelling that a label shows, gives a new letter. So does another language for the words of an empty or unreadable value. A label that is typed by hand must therefore be written as the program writes it, as `82.5 mm`, not `82,5 mm`.
+- Until a specification is sent out, a program may letter anew, without the quantity files (`openspecs elements --new-letters`); afterwards letters stay.
 
 An article answers with every value that occurs: both `EI₁ 30` and `EI₁ 60` selected in one choice. The format allows several options in `sel`.
 
@@ -554,6 +555,7 @@ A library package holds no such file.
 
 When an article is copied into a project, its rules come along:
 
+- A program takes the nearest `_elements.yaml` from the folder of the article upwards, so one file may lie above several libraries.
 - The links that name the article come along, each as a whole, also when it names other articles; `E-ELEM-ARTICLE` then tells of those that the project lacks.
 - A project without `_elements.yaml` gets one, as the mother has it, without `models` and with these links only.
 - A project that has the file gets these links, and the properties that their `elements`, `split` and `check` name. Its `limits`, `defaults` and `without_model` are not touched.

@@ -92,9 +92,9 @@ const WHOLE = /^[+-]?\d+$/;
 
 /**
  * The lines of one file, with commas or semicolons, and a point or a comma for decimals. Throws
- * QuantityFileError for another header, and for a row that is cut short, holds more cells than the header or whose
- * quantity or line is no number, whose `post` is no letter, or that has a `post_label` without one. The header may end
- * with `POST_COLUMNS`.
+ * QuantityFileError for another header, and for a row with fewer cells than `QUANTITY_HEADER`, with more cells than the
+ * header, whose quantity or line is no number, whose `post` is no letter, or that has a `post_label` without one. The
+ * header may end with `POST_COLUMNS`, whose cells a row may leave out.
  */
 export function readQuantityFile(name: string, text: string): QtyLine[] {
   const t = text.replace(/^\uFEFF/, '');
@@ -111,8 +111,9 @@ export function readQuantityFile(name: string, text: string): QtyLine[] {
     const [post, postLabel] = [row[QUANTITY_HEADER.length]?.trim() ?? '', row[QUANTITY_HEADER.length + 1]?.trim() ?? ''];
     // a decimal comma without quotes in a file with commas: the quantity would be cut in two
     if (row.slice(width).some((c) => c.trim())) throw new QuantityFileError(`${name}:${i + 2}: more cells than the header; a number with a decimal comma stands between quotes`);
-    const [n, q] = [line?.trim(), quantity?.trim().replace(',', '.')];
-    if (row.length < width || !WHOLE.test(n) || !NUMBER.test(q) || !Number.isFinite(Number(q))) throw new QuantityFileError(`${name}:${i + 2}: bad quantity or line number`);
+    if (row.length < QUANTITY_HEADER.length) throw new QuantityFileError(`${name}:${i + 2}: fewer cells than the header`);
+    const [n, q] = [line!.trim(), quantity!.trim().replace(',', '.')];
+    if (!WHOLE.test(n) || !NUMBER.test(q) || !Number.isFinite(Number(q))) throw new QuantityFileError(`${name}:${i + 2}: bad quantity or line number`);
     // before the capitals: 'ß' would become 'SS'
     if (post && !/^[a-z]{1,2}$/i.test(post)) throw new QuantityFileError(`${name}:${i + 2}: '${post}' is no letter of a sub-post`);
     if (postLabel && !post) throw new QuantityFileError(`${name}:${i + 2}: a label of a sub-post without its letter`);
@@ -121,6 +122,15 @@ export function readQuantityFile(name: string, text: string): QtyLine[] {
 }
 
 const FILE = /^(\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))_(.+)\.csv$/i;
+
+/** Whether a name is that of a quantity file, `<YYYY-MM-DD>_<source>.csv`. */
+export const isQuantityFile = (name: string): boolean => FILE.test(name);
+
+/** Oldest first, by date and name; a file without a date in its name counts as the oldest. */
+const byAge = (a: { name: string }, b: { name: string }): number => {
+  const age = (name: string): string => `${FILE.exec(name)?.[1] ?? ''} ${name}`;
+  return age(a.name) < age(b.name) ? -1 : 1;
+};
 
 /**
  * Of the names in the folder `quantities`, those of the files that count: of each source the latest, as its name says
@@ -199,10 +209,8 @@ export const letterPlace = (letter: string): number => [...letter].reduce((n, c)
  * gives one. Give it every file, also those that no longer count: a letter is never used twice.
  */
 export function knownPosts(files: readonly { name: string; lines: readonly QtyLine[] }[]): Map<string, KnownPost[]> {
-  /** Date and name; a file without a date in its name counts as the oldest. */
-  const age = (name: string): string => `${FILE.exec(name)?.[1] ?? ''} ${name}`;
   const found = new Map<string, Map<string, string>>();
-  for (const { lines } of [...files].sort((a, b) => (age(a.name) < age(b.name) ? -1 : 1))) {
+  for (const { lines } of [...files].sort(byAge)) {
     for (const { articleId, post, postLabel } of lines) {
       if (post === null) continue;
       const letters = found.get(articleId) ?? new Map<string, string>();
@@ -214,6 +222,34 @@ export function knownPosts(files: readonly { name: string; lines: readonly QtyLi
 
 /** What labels are compared by: without capitals and blanks. */
 export const labelKey = (label: string): string => label.normalize('NFC').toLowerCase().replace(/\s+/g, '');
+
+/**
+ * W-QTY-POST, once for each article: a letter of a file that counts has another label than in the newest older file
+ * that gives it one, so that a letter that was sent out may now stand for other work. Give it every file that can be
+ * read; a file with another name takes no part.
+ */
+export function relabelledPosts(files: readonly { name: string; lines: readonly QtyLine[] }[]): ProjectIssue[] {
+  const dated = files.filter((f) => isQuantityFile(f.name)).sort(byAge);
+  const counting = new Set(latestFiles(dated.map((f) => f.name)).names);
+  /** By article and letter, the newest label of an older file, and that file. */
+  const before = new Map<string, { label: string; name: string }>();
+  const key = (article: string, letter: string): string => JSON.stringify([article, letter]);
+  for (const { name, lines } of dated.filter((f) => !counting.has(f.name))) {
+    for (const { articleId, post, postLabel } of lines) {
+      if (post !== null && labelKey(postLabel)) before.set(key(articleId, post), { label: postLabel, name });
+    }
+  }
+  return [...knownPosts(dated.filter((f) => counting.has(f.name)))].flatMap(([id, posts]) => {
+    const changed = posts.flatMap(({ letter, label }) => {
+      const old = before.get(key(id, letter));
+      return old && labelKey(label) && labelKey(label) !== labelKey(old.label) ? [{ letter, label, old }] : [];
+    });
+    if (!changed.length) return [];
+    const said = changed.map(({ letter, label, old }) => `sub-post ${letter} was '${old.label}' in ${old.name}, and is '${label}' now`).join('; ');
+    const file = dated.findLast((f) => counting.has(f.name) && f.lines.some((l) => l.articleId === id && l.post === changed[0]!.letter))!.name;
+    return [issue('W-QTY-POST', `${id}: ${said}: a letter that was sent out keeps its meaning`, { article: id, file: `quantities/${file}` })];
+  });
+}
 
 /**
  * What is wrong with the sub-posts of one article, of its lines that count: E-QTY-POST for lines with and without a

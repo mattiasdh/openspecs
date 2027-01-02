@@ -119,6 +119,25 @@ describe('copy', () => {
     expect(read('q/_elements.yaml')).toBe(own);
   });
 
+  it('takes the nearest rules from the folder of the article upwards, also above the library', () => {
+    library();
+    rmSync(at('lib/_elements.yaml'), { force: true });
+    file('lib/_elements.yaml', MOTHER);
+    for (const name of ['_scheme.yaml', '26-41.fr.md', '26-41.nl.md']) file(`lib/sub/${name}`, read(`lib/${name}`));
+    expect(run('copy', 'lib/sub/26-41.fr.md', 'p', '--lot', 'lot-01', '--code', 'P1').stdout).toContain('\nrules: roof\n');
+    // a nearer file, beside an article in a folder below that of the library
+    for (const name of ['26-41.fr.md', '26-41.nl.md']) file(`lib/part/${name}`, read(`lib/${name}`));
+    file('lib/part/_elements.yaml', MOTHER.replace('key: roof', 'key: near'));
+    expect(run('copy', 'lib/part/26-41.fr.md', 'q', '--lot', 'lot-01', '--code', 'P1').stdout).toContain('\nrules: near\n');
+  });
+
+  it('says so when the kept link of the project names no copied article', () => {
+    library();
+    file('lib/_elements.yaml', MOTHER);
+    file('q/_elements.yaml', MOTHER.slice(0, MOTHER.indexOf('- key: other')).replace('demo:26-41', 'demo:z'));
+    expect(run('copy', 'lib/26-41.fr.md', 'q', '--lot', 'lot-01', '--code', 'P1').stdout).toContain('\nkept as it is in the project: link roof; it names no article copied here, so demo:26-41 has no rule\n');
+  });
+
   it('copies the article without rules when a file of rules is not read, and says which and why', () => {
     library();
     const copied = (to: string) => run('copy', 'lib/26-41.fr.md', to, '--lot', 'lot-01', '--code', 'P1');
@@ -335,6 +354,18 @@ describe('eprocurement', () => {
     edit('ex/quantities/2026-12-01_manual.csv', /,B,.*/, ',,');
     const r = run('eprocurement', 'ex', '-o', 'o.xlsx');
     expect([r.status, r.stdout.match(/E-QTY-POST/g)?.length]).toEqual([1, 1]);
+  });
+
+  it('warns of a letter with another label than in an older file, and passes over one that cannot be read', () => {
+    example();
+    const csv = read('ex/quantities/2026-12-01_manual.csv');
+    file('ex/quantities/2026-10-01_manual.csv', csv.replace('laine minérale', 'fibres de bois 200'));
+    file('ex/quantities/2026-09-01_manual.csv', 'foo;bar\n');
+    for (const args of [['quantities', 'ex'], ['eprocurement', 'ex', '-o', 'o.xlsx']]) {
+      const r = run(...args);
+      expect([r.status, r.stderr]).toEqual([0, '']);
+      expect(r.stdout).toContain(": sub-post B was 'de panneaux en fibres de bois 200' in 2026-10-01_manual.csv, and is 'de panneaux en laine minérale' now: a letter that was sent out keeps its meaning\n0 errors, 1 warnings\n");
+    }
   });
 
   it('says which article has a text that no cell holds', () => {

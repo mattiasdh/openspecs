@@ -17,8 +17,11 @@ export interface Brought {
   text: string | null;
   /** The keys of the links that came along. */
   links: string[];
-  /** What the project had under the same key and the mother says otherwise: it stays. */
-  kept: { what: 'link' | 'property'; key: string }[];
+  /**
+   * What the project had under the same key and the mother says otherwise: it stays. `without`: the kept link names
+   * none of the articles; these are those that no link of the project then names.
+   */
+  kept: { what: 'link' | 'property'; key: string; without?: string[] }[];
 }
 
 type Whose = 'mother' | 'project';
@@ -150,7 +153,9 @@ function withEntry(project: string, mother: File, section: Section, key: string)
     // `links:`, `links: ~` or `links: []`, the empty list, which has no other form
     const [, value, end] = own.r.find(section).range!;
     const head = text.slice(0, value).trimEnd();
-    const bare = head + text.slice(end);
+    const rest = text.slice(end);
+    // a comment right behind the colon needs its blank
+    const bare = head + (rest.startsWith('#') ? ' ' : '') + rest;
     const at = lineEnd(bare, head.length);
     return `${bare.slice(0, at)}${bare[at - 1] === '\n' ? '' : eol}${lines(entry.indent)}${bare.slice(at)}`;
   }
@@ -243,8 +248,13 @@ export function bringRules(mother: string, project: string | null, articles: rea
   const properties = [...from.rules.properties.keys()].filter((name) => names.has(name) && !own.has(`property ${name}`));
   const named = namedBy(from.rules, wanted);
   const differs = (place: string): boolean => own.has(place) && own.get(place) !== theirs.get(place);
+  const ruled = new Set([...to.rules.links, ...from.rules.links.filter((l) => links.includes(l.key))].flatMap((l) => l.articles));
+  const without = articles.filter((id) => !ruled.has(id));
   const kept: Brought['kept'] = [
-    ...wanted.filter((key) => differs(`link ${key}`)).map((key) => ({ what: 'link' as const, key })),
+    ...wanted.filter((key) => differs(`link ${key}`)).map((key) => {
+      const named = to.rules.links.find((l) => l.key === key)!.articles.some((id) => articles.includes(id));
+      return { what: 'link' as const, key, ...(!named && { without }) };
+    }),
     ...[...from.rules.properties.keys()].filter((name) => named.has(name) && differs(`property ${name}`)).map((key) => ({ what: 'property' as const, key })),
   ];
   if (!links.length) return { text: null, links, kept };

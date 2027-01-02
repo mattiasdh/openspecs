@@ -35,7 +35,7 @@ Below, `openspecs` stands for `node <path>/openspecs.mjs`.
 | `copy <library article> <project> --lot <key> [--code] [--commit]` | an article of a library, in all its languages, into a lot |
 | `renumber <project>` | the number of each article into its files |
 | `quantities <project>` | the check of the measurements and the quantity files; an article that cannot be read is an error |
-| `elements <project> [<elements.json> [--by-element]]` | `_elements.yaml` checked against the project; with a list of model elements, what model and specification do not agree on |
+| `elements <project> [<elements.json> [--by-element] [--new-letters]]` | `_elements.yaml` checked against the project; with a list of model elements, what model and specification do not agree on |
 | `compare <old base> <new base> <project article> [-o report.md]` | an article against two editions of its base; `-o` writes a new file only. The order of paragraphs is not compared |
 | `marks <article or folder>` | the review marks |
 | `resolve <article or folder> --accept \| --reject [--author]` | accepting or rejecting them |
@@ -115,9 +115,10 @@ of the lot in `_project.yaml`; its place within the lot can be changed there, an
 - **Images**, `![…](…)`, go to `_media/` of the project, and the links follow. One that cannot come along keeps its link
   and gives `W-FIGURE-MISSING`. So does a file that is linked in another way: `<img src>`, `![…][name]` or
   `[text](file)`. What stands in code or in a comment is left alone.
-- **Rules:** when the library has an `_elements.yaml`, the links that name the article go to that of the project, with the
+- **Rules:** the nearest `_elements.yaml` from the folder of the article upwards, also above the library, gives them. The links that name the article go to that of the project, with the
   properties that they name; a project without the file gets one. `rules: <keys>` names them. What the project has stays,
-  and is told where the library says otherwise: `kept as it is in the project: link <key>`. When one of the two files is not
+  and is told where the library says otherwise: `kept as it is in the project: link <key>`; when that link names none of the copied articles, the line says so,
+  and which article then has no rule. When one of the two files is not
   read, the article is copied without rules, and `no rules:` says why.
 - **An article that the project has** is never copied over.
 
@@ -132,7 +133,8 @@ name, would count twice: that is the error `E-QTY-SOURCE`, and no Excel file is 
 With the columns `post` and `post_label`, the lines of one article can be priced apart, as sub-posts `A`, `B`, ...:
 the row of the article then has no nature, unit or quantity, and a row follows for each letter, such as `1.1.1.A`,
 with the title and the label. Lines with and without a letter of one article, and a letter with two labels, are the
-error `E-QTY-POST`: the quantities of its sub-posts stay empty.
+error `E-QTY-POST`: the quantities of its sub-posts stay empty. A letter that has another label than in an older file
+gets the warning `W-QTY-POST`: a letter that was sent out keeps its meaning.
 
 ## Model elements
 
@@ -142,8 +144,9 @@ which model elements, and, when it is given one, a JSON list of the elements of 
 article that elements reach, and a line for each thing on which model and specification do not agree. With
 `--by-element` it prints each type of element with the articles that describe it, layer by layer, instead of each
 article; `+` marks an article that comes on top of another. A sub-post keeps the letter
-that a CSV file in `quantities/` gives its label, also a file that no longer counts; `*` marks a letter that no file
-holds yet. A quantity file that cannot be read refuses the command. A report is no error in a text and does not change the exit code; `E-ELEM-ARTICLE`,
+that a quantity file gives its label, also a file that no longer counts; `*` marks a letter that no file
+holds yet. A quantity file that cannot be read refuses the command; another CSV file is passed over. `--new-letters`
+sorts and letters all sub-posts anew, without looking at the quantity files, for use until the specification is sent out. A report is no error in a text and does not change the exit code; `E-ELEM-ARTICLE`,
 `E-ELEM-CHECK` and an article that cannot be read give 1. A key of the file that is not read is a warning,
 `W-ELEM-KEY`. Without `_elements.yaml`, with a file or a list that is not
 read, the command is refused. The other commands do not look at the file.

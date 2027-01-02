@@ -156,6 +156,16 @@ describe('the order, from general to specific', () => {
   });
 });
 
+describe('the order of listed numbers', () => {
+  it('is that of the list, also with a unit: a U-value from high to low', () => {
+    const file = parseElements(`spec_format: '1.0'\nproperties:\n  u:\n    unit: W/m2K\n    values:\n      '0.8':\n      '0.24':\n      '0.15':\nlinks:\n${link('a', ['u'])}`);
+    const elements = [0.15, '0.8', 0.24, 0.5, 0.3].map((u) => door('a', { u }));
+    const match = matchElements(file, readElementList(JSON.stringify({ spec_format: '1.0', elements }), file), () => true);
+    // a property with a list has texts only, no numbers: what the list lacks comes after it, by character code
+    expect(labels(subPosts(file, match, 'demo:55-10'))).toEqual(['0.8', '0.24', '0.15', '0.3', '0.5']);
+  });
+});
+
 describe('the letters that quantity files hold', () => {
   const fire = (...ratings: (string | null)[]) => ratings.map((door_fire) => door('a', { door_fire }));
   const lettered = (elements: unknown[], known: KnownPost[], property = 'door_fire') =>
@@ -180,6 +190,13 @@ describe('the letters that quantity files hold', () => {
     const doors = [door('a'), door('a', { finish: 'not readable' })];
     expect(lettered(doors, [{ letter: 'C', label: 'not readable' }], 'finish'))
       .toEqual([['C', 'not readable', true], ['D', 'not readable', false]]);
+  });
+
+  it('gives the letters of one label in their order to the sub-posts with it', () => {
+    const links = link('a', ['width']) + link('b', ['height']);
+    const known = [{ letter: 'B', label: '900 mm' }, { letter: 'A', label: '900 mm' }];
+    expect(divide(links, [door('a', { width: 900 }), door('b', { height: 900 })], undefined, known).map((p) => [p.letter, p.kept, [...p.values.keys()]]))
+      .toEqual([['A', true, ['width']], ['B', true, ['height']]]);
   });
 
   it('gives no letter to what is not divided', () => {

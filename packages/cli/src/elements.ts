@@ -219,10 +219,11 @@ function typeLines(file: Elements, elements: readonly ModelElement[], found: Com
 }
 
 function comparisonText(
-  file: Elements, articles: readonly Read[], elements: readonly ModelElement[], found: Comparison, language: string, byElement: boolean,
+  file: Elements, articles: readonly Read[], elements: readonly ModelElement[], found: Comparison, language: string, byElement: boolean, anew: boolean,
 ): string {
   const unkept = [...found.posts.values()].some((list) => list.some((p) => p.letter && !p.kept));
-  const head = [headLine(file, elements.length, found, language), ...(unkept ? ['* a letter that no quantity file holds yet'] : [])];
+  const note = anew ? 'new letters, in order: for use until the specification is sent out' : '* a letter that no quantity file holds yet';
+  const head = [headLine(file, elements.length, found, language), ...(anew || unkept ? [note] : [])];
   const name = namer(file, elements);
   const heading = headings(articles);
   const reports = found.reports.map((r) => wordReport(r, name, heading));
@@ -231,8 +232,10 @@ function comparisonText(
   return blocks.filter((b) => b.length).map((b) => b.map(safe).join('\n')).join('\n\n');
 }
 
-function check(root: string, list: string | undefined, byElement: boolean): ExitCode {
-  if (byElement && list === undefined) throw new Refused('--by-element needs a list of model elements');
+function check(root: string, list: string | undefined, byElement: boolean, anew: boolean): ExitCode {
+  for (const [option, given] of [['--by-element', byElement], ['--new-letters', anew]] as const) {
+    if (given && list === undefined) throw new Refused(`${option} needs a list of model elements`);
+  }
   const project = loadProject(root);
   const file = readElements(root);
   const elements = list === undefined ? null : readList(list, file);
@@ -244,13 +247,15 @@ function check(root: string, list: string | undefined, byElement: boolean): Exit
     code = printIssues(root, all);
     console.log('');
   }
-  const found = compareModel(file, articles, elements, { codes: schemeCodes([root]), letters: loadKnownPosts(root) });
-  console.log(comparisonText(file, articles, elements, found, project.outline.languages[0] ?? 'fr', byElement));
+  const found = compareModel(file, articles, elements, { codes: schemeCodes([root]), ...(!anew && { letters: loadKnownPosts(root) }) });
+  // letters that are given anew are printed without `*`
+  if (anew) for (const list of found.posts.values()) for (const post of list) post.kept = true;
+  console.log(comparisonText(file, articles, elements, found, project.outline.languages[0] ?? 'fr', byElement, anew));
   return code;
 }
 
 export const elements: Command = {
-  usage: '<project> [<elements.json> [--by-element]]',
+  usage: '<project> [<elements.json> [--by-element] [--new-letters]]',
   about: 'check _elements.yaml, and compare a list of model elements with the project',
   help: `Without a list, only _elements.yaml is checked against the project. With one, the program prints
 what is left out, the sub-posts of each article that elements reach, and what model and
@@ -258,15 +263,17 @@ specification do not agree on. Articles are read in their main language. Nothing
 
   --by-element   print each type of element with the articles that describe it, layer by layer,
                  instead of each article with its sub-posts. "+" is an article that comes on top.
+  --new-letters  sort and letter all sub-posts anew, without looking at the quantity files: for use
+                 until the specification is sent out. Afterwards letters stay.
 
-A sub-post keeps the letter that a file in quantities/ gives its label; "*" marks a letter that no
-file holds yet.
+A sub-post keeps the letter that a quantity file gives its label; "*" marks a letter that no file
+holds yet.
 
 A report is no error in a text and does not change the exit code: 1 is for E-ELEM-ARTICLE,
 E-ELEM-CHECK and an article that cannot be read. A key that is not read (W-ELEM-KEY) is a warning.`,
-  options: { 'by-element': { type: 'boolean' } },
+  options: { 'by-element': { type: 'boolean' }, 'new-letters': { type: 'boolean' } },
   takes: [1, 2],
   run([root, list], values) {
-    return check(root!, list, values['by-element'] === true);
+    return check(root!, list, values['by-element'] === true, values['new-letters'] === true);
   },
 };

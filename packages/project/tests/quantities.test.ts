@@ -12,7 +12,7 @@ import { codesWith } from 'openspecs-core/office';
 import { projectChecks } from '../src/checks.ts';
 import { indexArticles } from '../src/index-articles.ts';
 import { parseOutline } from '../src/outline.ts';
-import { checkQuantities, knownPosts, latestFiles, latestQuantities, letterPlace, POST_COLUMNS, QuantityFileError, readQuantityFile, whyExcluded, type QtyLine } from '../src/quantities.ts';
+import { checkQuantities, knownPosts, latestFiles, latestQuantities, letterPlace, POST_COLUMNS, QuantityFileError, readQuantityFile, relabelledPosts, whyExcluded, type QtyLine } from '../src/quantities.ts';
 
 const HEADER = 'article_id,line,label,quantity,unit,measure,source,element_ref,date\n';
 const OUTLINE = parseOutline(`spec_format: '1.0'
@@ -63,7 +63,7 @@ describe('readQuantityFile', () => {
     ['no finite number', `${HEADER}x:1,1,B,1e999,m2,,s,e,d\n`, 'c.csv:2: bad'],
     ['no line number', `${HEADER}x:1,a,B,1,m2,,s,e,d\n`, 'c.csv:2: bad'],
     ['a row with too many cells', `${HEADER}x:1,1,B,12,5,m2,,s,e,d\n`, 'c.csv:2: more cells than the header'],
-    ['a row that is cut short', `${HEADER}x:1,1\n`, 'c.csv:2: bad'],
+    ['a row that is cut short', `${HEADER}x:1,1\n`, 'c.csv:2: fewer cells than the header'],
   ])('refuses %s', (_what, text, message) => {
     expect(() => readQuantityFile('c.csv', text)).toThrow(QuantityFileError);
     expect(() => readQuantityFile('c.csv', text)).toThrow(message);
@@ -94,7 +94,27 @@ describe('the columns of a sub-post', () => {
     expect(() => readQuantityFile('a.csv', `${HEADER.trim()},post\n`)).toThrow('header must be');
     expect(() => readQuantityFile('a.csv', `${HEADER.trim()},post_label\n`)).toThrow('header must be');
     expect(() => readQuantityFile('a.csv', `${HEADER}x:1,1,,12,pc,,s,,,A\n`)).toThrow('a.csv:2: more cells than the header');
-    expect(() => readQuantityFile('a.csv', `${WITH}x:1,1,,12,pc,,s,,\n`)).toThrow('a.csv:2: bad');
+  });
+
+  it('reads a row that stops after the date or the letter, and names a row that is too short', () => {
+    const [a, b] = readQuantityFile('a.csv', `${WITH}x:1,1,,12,pc,,s,,2026-12-01\nx:1,2,,4,pc,,s,,,B\n`);
+    expect([a!.post, a!.postLabel, b!.post, b!.postLabel]).toEqual([null, '', 'B', '']);
+    for (const head of [HEADER, WITH]) expect(() => readQuantityFile('a.csv', `${head}x:1,1,,12,pc,,s,\n`)).toThrow('a.csv:2: fewer cells than the header');
+  });
+
+  it('says which letter has another label than in the newest older file that gives one', () => {
+    const file = (name: string, ...posts: [string, string][]) => ({ name, lines: posts.map(([post, postLabel]) => line({ post, postLabel })) });
+    const said = (...files: ReturnType<typeof file>[]) => relabelledPosts(files).map((i) => [i.code, i.article, i.file, i.message]);
+    const now = file('2026-12-01_m.csv', ['A', 'EI 30'], ['B', 'wood']);
+    // without capitals and blanks; the newest older label counts, and a file without one is passed over
+    expect(said(file('2026-10-01_m.csv', ['A', 'other'], ['B', 'wool']), file('2026-11-01_m.csv', ['A', 'ei30'], ['B', '']), now)).toEqual([
+      ['W-QTY-POST', 'demo:1', 'quantities/2026-12-01_m.csv', "demo:1: sub-post B was 'wool' in 2026-10-01_m.csv, and is 'wood' now: a letter that was sent out keeps its meaning"],
+    ]);
+    expect(said(file('2026-10-01_m.csv', ['A', 'x'], ['B', 'y']), now)[0]![3]).toBe(
+      "demo:1: sub-post A was 'x' in 2026-10-01_m.csv, and is 'EI 30' now; sub-post B was 'y' in 2026-10-01_m.csv, and is 'wood' now: a letter that was sent out keeps its meaning");
+    // no older label, a letter that no longer counts, a file that is no quantity file
+    expect(said(file('2026-10-01_m.csv', ['A', ''], ['C', 'gone']), file('export.csv', ['A', 'x']), now)).toEqual([]);
+    expect(said(now)).toEqual([]);
   });
 
   it('keeps every letter that a file ever held, with its newest label', () => {

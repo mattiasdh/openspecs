@@ -86,7 +86,8 @@ function combine(file: Elements, reached: readonly Reach[], properties: readonly
 }
 
 /**
- * Where a value stands among those of its property, from general to specific: empty, by list, other text, number,
+ * Where a value stands among those of its property, from general to specific: empty, by list (also digits: a property
+ * with `values` has no numbers, see `valueOf`), other text, number,
  * unreadable; last where there is none. The order of this library, no part of the format.
  */
 function place(file: Elements, property: string, v: PropertyValue | undefined): [number, number, string] {
@@ -119,21 +120,23 @@ function word(file: Elements, property: string, v: PropertyValue, words: PostWor
 }
 
 /**
- * The letters of combinations that are in order, by their labels: that of the first known letter with the label, else
- * the next after the highest known one. A label holds the words of the caller: with other words than those of the
- * quantity files, a combination with an empty or unreadable value gets a new letter.
+ * The letters of combinations that are in order, by their labels: the known letters of a label go in their order to
+ * the combinations with it; else the next after the highest known one. A label holds the words of the caller: with other
+ * words than those of the quantity files, a combination with an empty or unreadable value gets a new letter.
  */
 function letters(labels: readonly (string | null)[], known: readonly KnownPost[]): { letter: string | null; kept: boolean }[] {
   const byPlace = [...known].sort((a, b) => letterPlace(a.letter) - letterPlace(b.letter));
-  const byLabel = new Map<string, string>();
-  for (const { letter, label } of byPlace) if (!byLabel.has(labelKey(label))) byLabel.set(labelKey(label), letter);
+  const byLabel = new Map<string, string[]>();
+  for (const { letter, label } of byPlace) {
+    const same = byLabel.get(labelKey(label));
+    if (same) same.push(letter);
+    else byLabel.set(labelKey(label), [letter]);
+  }
   let next = byPlace.length ? letterPlace(byPlace.at(-1)!.letter) + 1 : 0;
   return labels.map((label) => {
     if (label === null) return { letter: null, kept: false };
-    const key = labelKey(label);
-    const letter = byLabel.get(key);
-    // one letter, one sub-post: the first in order has taken it
-    byLabel.delete(key);
+    // one letter, one sub-post: it is taken off the list
+    const letter = byLabel.get(labelKey(label))?.shift();
     return letter === undefined ? { letter: letterAt(next++), kept: false } : { letter, kept: true };
   });
 }

@@ -51,9 +51,17 @@ function referencesOf(folder: string, library: string): string | null {
   }
 }
 
+/** The rules of a mother for an article: the nearest file from its folder up, also above that of the library. */
+function motherOf(folder: string): string {
+  for (let at = folder; ; at = dirname(at)) {
+    if (isFile(join(at, ELEMENTS))) return join(at, ELEMENTS);
+    if (dirname(at) === at) return join(folder, ELEMENTS);
+  }
+}
+
 /** The rules that come along with the article `id`; `lines` is what is told. A file that is not read keeps the rules away, not the article. */
-function rulesOf(library: string, root: string, id: string): { change: Change | null; lines: string[] } {
-  const paths = { mother: join(library, ELEMENTS), project: join(root, ELEMENTS) };
+function rulesOf(folder: string, root: string, id: string): { change: Change | null; lines: string[] } {
+  const paths = { mother: motherOf(folder), project: join(root, ELEMENTS) };
   let was: string | null;
   let brought: Brought;
   try {
@@ -69,7 +77,10 @@ function rulesOf(library: string, root: string, id: string): { change: Change | 
   const { text: now, links, kept } = brought;
   return {
     change: now === null ? null : { path: paths.project, was, now },
-    lines: [...(links.length ? [`rules: ${links.join(', ')}`] : []), ...kept.map(({ what, key }) => `kept as it is in the project: ${what} ${key}`)],
+    lines: [...(links.length ? [`rules: ${links.join(', ')}`] : []), ...kept.map(({ what, key, without }) => {
+      const other = without ? `; it names no article copied here${without.length ? `, so ${without.join(', ')} has no rule` : ''}` : '';
+      return `kept as it is in the project: ${what} ${key}${other}`;
+    })],
   };
 }
 
@@ -139,9 +150,9 @@ export const copy: Command = {
 ${WHO_HELP}
 
 The copies are <project>/<lot>/<scheme>-<name>.<lang>.md. The documents that the article cites go to the
-_references.yaml of the project, where an entry that is there stays, and its images to _media/. When the
-library has an _elements.yaml, the rules that name the article go to that of the project. An article
-that the project has is not copied again. Its number comes with renumber.`,
+_references.yaml of the project, where an entry that is there stays, and its images to _media/. The rules
+that name the article, in the nearest _elements.yaml from its folder upwards, go to that of the
+project. An article that the project has is not copied again. Its number comes with renumber.`,
   options: { lot: { type: 'string' }, code: { type: 'string' }, commit: { type: 'string' }, ...WHO },
   takes: [2, 2],
   run([base, root], values) {
@@ -209,7 +220,7 @@ that the project has is not copied again. Its number comes with renumber.`,
     } catch (e) {
       throw e instanceof ReferencesError ? new Refused(e.message) : e;
     }
-    const rules = rulesOf(library, root!, id);
+    const rules = rulesOf(folder, root!, id);
 
     // the outline last: until then nobody sees the files
     const changes: Change[] = [

@@ -26,8 +26,8 @@ bringRules(motherText, text, ['demo:55-10']);                         // the rul
 article in its main language, or `null` where it cannot be read. The command line program does this as
 `openspecs elements`.
 
-Sub-posts run from general to specific: empty first, then the values in the order of their list, then numbers,
-ascending. A sub-post keeps the letter that the quantity files give its label: pass them as `letters`, by article, as
+Sub-posts run from general to specific: empty first, then the values in the order of their list (also digits),
+then numbers, ascending. A sub-post keeps the letter that the quantity files give its label: pass them as `letters`, by article, as
 `knownPosts` of `openspecs-project` reads them. `kept` of a sub-post is false for a letter that no file holds.
 
 `bringRules` takes the rules of an article from the `_elements.yaml` of a mother specification to that of the project, `null`

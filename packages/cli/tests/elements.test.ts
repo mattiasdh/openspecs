@@ -57,6 +57,27 @@ describe('elements', () => {
     expect(by).toContain('[A* de panneaux en fibres de bois]');
   });
 
+  it('passes over a CSV file that is no quantity file', () => {
+    withList();
+    file('ex/quantities/export-archicad.csv', 'foo;bar\n');
+    expect(compare()).toEqual({ status: 0, stderr: '', stdout: EXPECTED });
+  });
+
+  it('letters anew with --new-letters, without looking at the quantity files', () => {
+    withList();
+    // letters in the files that are not in order, and a file that would refuse
+    edit(QTY, /,A,(?=.)/g, ',Q,');
+    file('ex/quantities/2026-10-01_manual.csv', 'foo;bar\n');
+    for (const view of [[], ['--by-element']]) {
+      const r = run('elements', 'ex', 'elements.json', '--new-letters', ...view);
+      expect([r.status, r.stderr]).toEqual([0, '']);
+      expect(r.stdout).toContain('1 Existant conservé\nnew letters, in order: for use until the specification is sent out\n');
+      expect(r.stdout).not.toMatch(/[A-Z]\*|Q/);
+    }
+    expect(run('elements', 'ex', 'elements.json', '--new-letters').stdout).toContain('       A  de panneaux en fibres de bois: 2 elements\n       B  de panneaux en laine minérale: 1 element\n');
+    expect(run('elements', 'ex', '--new-letters').stderr).toBe('error: --new-letters needs a list of model elements\n');
+  });
+
   it('takes the letters of all quantity files, also of those that no longer count', () => {
     withList();
     // the newer file of the source holds no letter
