@@ -25,15 +25,16 @@ export const joinThousands = (text: string): string =>
     return digits.length > 3 || /\p{L}$/u.test(before) || /\d[.,]$/.test(before) ? match : digits;
   });
 
+/** What stands before a dot that parts thousands: groups, the first of one to three digits and not a lone `0`. */
+const GROUPS = /^(?!0(?:\.|$))\d{1,3}(?:\.\d{3})*$/;
+
 /**
  * The parts of a `NUMBER`, its blanks joined: whole and decimals. A dot before exactly three digits parts thousands
- * and is left out, except after a lone `0` or a comma. More than two parts are no number, as in a date.
+ * and is left out when only groups of thousands stand before it: `1234.567` and `0.035` are decimals. More than two
+ * parts are no number, as in a date.
  */
 export function numberParts(token: string): string[] {
-  const grouped = token.replace(/\.(?=\d{3}(?!\d))/g, (dot, at: number, all: string) => {
-    const before = all.slice(0, at);
-    return before === '0' || before.includes(',') ? dot : '';
-  });
+  const grouped = token.replace(/\.(?=\d{3}(?!\d))/g, (dot, at: number, all: string) => (GROUPS.test(all.slice(0, at)) ? '' : dot));
   return grouped.replaceAll(',', '.').split('.');
 }
 

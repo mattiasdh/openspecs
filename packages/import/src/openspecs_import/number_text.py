@@ -18,6 +18,8 @@ NUMBER = r"[0-9]+(?:[.,][0-9]+)*"
 # a blank that parts thousands, behind a group of at most three digits
 _BLANK = re.compile(rf"(?<![0-9])([0-9]{{1,3}}){BLANKS}(?=[0-9]{{3}}(?![0-9]))")
 _THOUSANDS = re.compile(r"\.(?=[0-9]{3}(?![0-9]))")
+# what stands before a dot that parts thousands: groups, the first of one to three digits and not a lone `0`
+_GROUPS = re.compile(r"(?!0(?:\.|\Z))[0-9]{1,3}(?:\.[0-9]{3})*")
 _WHOLE = re.compile(rf"(-?)({NUMBER})")
 _DECIMALS_BEFORE = re.compile(r"[0-9][.,]\Z")
 
@@ -36,10 +38,10 @@ def join_thousands(text: str) -> str:
 
 def number_parts(token: str) -> list[str]:
     """The parts of a ``NUMBER``, its blanks joined: whole and decimals. A dot before exactly three digits parts
-    thousands and is left out, except after a lone ``0`` or a comma. More than two parts are no number, as in a date."""
+    thousands and is left out when only groups of thousands stand before it: ``1234.567`` and ``0.035`` are decimals.
+    More than two parts are no number, as in a date."""
     def thousands(m: re.Match) -> str:
-        before = m.string[: m.start()]
-        return "." if before == "0" or "," in before else ""
+        return "" if _GROUPS.fullmatch(m.string, 0, m.start()) else "."
 
     return _THOUSANDS.sub(thousands, token).replace(",", ".").split(".")
 

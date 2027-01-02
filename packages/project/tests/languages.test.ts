@@ -63,6 +63,7 @@ describe('compareAnswers', () => {
     for (const thousand of ['=1000', '=1 000', '=1.000,0']) expect(diff(fill(thousand), fill('=1.000'))).toEqual([]);
     expect(diff(fill('=1.125'), fill('=1125'))).toEqual([]);
     expect(diff(fill('=1.125'), fill('=1,125'))).toEqual(['fill f1']);
+    expect(numbersIn('1234.567 · 1.234.567 · 0.035.000')).toEqual(['1234.567', '1234567', '0', '35', '0']);
     expect(numbersIn('2,5 000 · 1.000 000')).toEqual(['2.5', '0', '1000', '0']);
     expect(diff('{fill#f1=1 000: e}', '{fill#f1=1.000: e}')).toEqual([]);
     expect(numbersIn('1\u2009000 · 1&nbsp;000 · 02.01.2027 · 1.2.3 · +/-5')).toEqual(['1000', '1000', '2', '1', '2027', '1', '2', '3', '5']);

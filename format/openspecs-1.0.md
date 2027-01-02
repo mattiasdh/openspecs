@@ -504,12 +504,14 @@ A property is a requirement with a name, so that a program can collect it.
 A number in a construct is written as French and Dutch write it: with a comma as decimal sign, and with its thousands parted by a dot or a blank, or not at all: `1000`, `1.000` and `1 000` are a thousand. A point is a decimal sign too. It is read as follows:
 
 - A comma is a decimal sign.
-- A dot before exactly three digits parts thousands, except after a lone `0` (`0.035`) and behind a comma. Any other dot is a decimal sign: `2.5`, `0.25`, `1.25`.
+- A dot before exactly three digits parts thousands, as a blank does, only behind a group of one to three digits: `1.000`, `1.234.567`. A lone `0` is no such group. Any other dot is a decimal sign: `2.5`, `0.035`, `1.25`, `1234.567`.
 - A blank, also a no-break or thin one and `&nbsp;`, parts thousands before exactly three digits and behind a group of one to three digits that no letter leads (`EI1 120` holds 1 and 120) and that stands behind no point or comma.
 
-So `1.000,5` is 1000,5 and `1.125` is 1125. A program that writes a number uses a decimal comma or point and does not part thousands: `0,25`, `1000`. Before exactly three decimals it uses the comma, as in `1,125`.
+Blanks are read before dots, so `1 000,5` and `1.000,5` are both 1000,5, and `1.125` is 1125. A program that writes a number uses a decimal comma or point and does not part thousands: `0,25`, `1000`. Before exactly three decimals it uses the comma, as in `1,125`.
 
 The reference implementations print a value of a fill or property with `unit` or `type=number` that is wholly such a number, with an optional `-` before it, in the Belgian way: `1000` prints 1.000, `1000,5` prints 1.000,5 and `0.25` prints 0,25. Decimals stay as written, and are left out where all are zero. Every other value prints as typed.
+
+This rule is for the values in an article; a text from a model or a quantity file follows the program that writes it.
 
 ## 7. Measurements
 
