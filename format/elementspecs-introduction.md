@@ -20,7 +20,7 @@ ElementSpecs combines both orders without duplicating text. The work sections ho
 ## Principles
 
 - **Each article occurs once.** An element refers to one or more articles, and an article may describe several elements.
-- **Differences become sub-posts.** Doors that differ only in dimensions or fire resistance can be listed as sub-posts of a single article.
+- **Differences become sub-posts.** Doors that differ only in dimensions or fire resistance can be listed as sub-posts of a single article. They run from the general to the specific: no fire rating first, then the higher ratings, then the larger widths.
 - **The codes remain separate.** The element keeps its own code, for example an SfB code, and the article its own number.
 - **The project decides.** The program reports findings. It does not modify the model or the specification.
 
@@ -75,6 +75,7 @@ An article may also supplement another. Access control, for example, is added to
 - ElementSpecs does not replace the work sections, and it does not affect pricing or the division into lots.
 - It compares the model with the specification, on the points that the element file names, but does not assess whether either meets the applicable requirements. An error that occurs in both is not detected.
 - A value that cannot be read from the model is reported as such. It is not treated as the absence of a requirement.
+- A sub-post keeps its letter once a quantity has been entered for it, as long as its description stays the same. Until then the letter may change with the model.
 - Elements are counted. Areas, lengths and volumes are not yet calculated.
 
 ## Status

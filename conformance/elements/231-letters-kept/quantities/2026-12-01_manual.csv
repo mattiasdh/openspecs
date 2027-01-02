@@ -1,0 +1,3 @@
+article_id,line,label,quantity,unit,measure,source,element_ref,date,post,post_label
+demo:door,1,Rez,2,pc,,manual,,2026-12-01,A,EI₁ 60 · 930 mm
+demo:door,2,Étage,2,pc,,manual,,2026-12-01,C,Sans exigence · 830 mm

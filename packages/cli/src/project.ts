@@ -10,7 +10,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { projectMarks, type OpenMarks } from 'openspecs-export';
 import {
-  articleFileLang, indexArticles, isMisnamed, latestFiles, latestQuantities, OutlineError, parseOutline, QuantityFileError, readQuantityFile, type ArticleIndex, type Issue, type Outline, type QtyLine,
+  articleFileLang, indexArticles, isMisnamed, knownPosts, latestFiles, latestQuantities, OutlineError, parseOutline, QuantityFileError, readQuantityFile, type ArticleIndex, type Issue, type KnownPost, type Outline, type QtyLine,
 } from 'openspecs-project';
 import { safe, type ExitCode } from './command.ts';
 import { isFile, isFolder, readText, Refused } from './files.ts';
@@ -53,16 +53,32 @@ export function loadProject(root: string): Project {
   return { root, text, outline, files, index: indexArticles([...files].map(([rel, text]) => ({ rel, text }))) };
 }
 
-/** The lines of the files in `quantities/` that count, and what is wrong with the files. */
-export function loadQuantities(root: string): { lines: QtyLine[]; issues: Issue[] } {
-  const folder = join(root, 'quantities');
-  const { names, issues } = latestFiles(isFolder(folder) ? readdirSync(folder).filter((name) => isFile(join(folder, name))) : []);
+const quantityFolder = (root: string): string => join(root, 'quantities');
+
+const quantityNames = (folder: string): string[] => (isFolder(folder) ? readdirSync(folder).filter((name) => isFile(join(folder, name))) : []);
+
+/** The files of `folder` by these names, each with its lines. */
+function readQuantities(folder: string, names: readonly string[]): { name: string; lines: QtyLine[] }[] {
   try {
-    const read = latestQuantities(names.map((name) => ({ name, lines: readQuantityFile(name, readText(join(folder, name))) })));
-    return { lines: read.lines, issues: [...issues, ...read.issues] };
+    return names.map((name) => ({ name, lines: readQuantityFile(name, readText(join(folder, name))) }));
   } catch (e) {
     throw e instanceof QuantityFileError ? new Refused(join(folder, e.message)) : e;
   }
+}
+
+/** The lines of the files in `quantities/` that count, and what is wrong with the files. */
+export function loadQuantities(root: string): { lines: QtyLine[]; issues: Issue[] } {
+  const folder = quantityFolder(root);
+  const { names, issues } = latestFiles(quantityNames(folder));
+  const read = latestQuantities(readQuantities(folder, names));
+  return { lines: read.lines, issues: [...issues, ...read.issues] };
+}
+
+/** By article, the letters of sub-posts that the CSV files in `quantities/` hold, also those that no longer count. */
+export function loadKnownPosts(root: string): Map<string, KnownPost[]> {
+  const folder = quantityFolder(root);
+  // the names that `latestFiles` looks at
+  return knownPosts(readQuantities(folder, quantityNames(folder).filter((name) => /^[^.].*\.csv$/i.test(name))));
 }
 
 /** An issue of a project, or of another library that reads one. */

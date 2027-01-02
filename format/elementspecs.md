@@ -138,7 +138,7 @@ Every other property is declared under `properties`, by a name of your choice. A
 | `archicad` | text `Group/Name` | where Archicad holds the property |
 | `ifc` | text `Set.Property` | where an IFC file holds it; `*` may stand for a part of the set name |
 | other key, such as `revit` | text | where another program holds it |
-| `values` | mapping of value to list of spellings | the accepted values. Without it every value is accepted |
+| `values` | mapping of value to list of spellings | the accepted values, listed from the least to the most demanding (chapter 9). Without it every value is accepted |
 | `empty` | list of texts | texts that mean "no value"; the first one labels a sub-post without a value |
 | `unit` | text | the unit of a number that the model gives |
 | `data_type` | text: an IFC type in capital letters only, such as `IFCLABEL` | for a program that writes an IDS (section 3.6) |
@@ -344,23 +344,30 @@ split:
 ```
 
 ```text
-A   EI₁ 30 · 930 mm        12 elements
-B   EI₁ 60 · 930 mm         4 elements
-C   sans exigence · 830 mm 21 elements
-D   sans exigence · not readable  1 element
+A   sans exigence · 830 mm 21 elements
+B   sans exigence · not readable  1 element
+C   EI₁ 30 · 930 mm        12 elements
+D   EI₁ 60 · 930 mm         4 elements
 ```
 
 - The properties are those of all links that name the article, in the order of the first link and then of the next ones. Each element is divided by those in the `split` of the link that reaches it.
 - One sub-post holds the elements with the same values. With a unit (a size, or a declared `unit`) values are compared as numbers; without, as texts, so that the codes `01` and `1` stay apart. Of several spellings of one value of a property without `values`, the lowest by character code is shown. An empty value and one that does not apply are the same; an unreadable one is its own.
 - With `part`, `thickness` is that of the layer. An element whose linked layers differ in thickness stands in more than one sub-post.
 - The label joins the values with `·`. A number has its unit. An empty value reads as the first text of `empty`, else as "no value".
-- Sub-posts are ordered by the properties in turn: the values of the list of the property in its order; then other texts by character code, among them a text that is not read as a number; then numbers, ascending; then empty; then unreadable. On a property, a combination whose link does not split on it comes after all others. The sub-posts are lettered `A`, `B`, ..., `Z`, `AA`.
+- Sub-posts are lettered `A`, `B`, ..., `Z`, `AA`, and stand in the order of their letters; those without a letter come last.
 - Elements that are reached by links without `split` only are not divided, and have no letter.
 - A count is of elements: one that two links reach counts once.
 
 A combination with an empty value is a sub-post as well. It gives no `no-value` report, since `split` asks for nothing.
 
-The letters are provisional: they follow the values of the list of elements. A later version records them in the quantity file, where a combination keeps its letter.
+**Order.** New sub-posts run from general to specific: no requirement first, then the more demanding ones, then the larger sizes. This is a convention of this library, no part of the format: another program may order otherwise. The library takes the properties in turn: empty first; then the values of the list of the property in its order, which its author therefore writes from the least to the most demanding; then other texts by character code, among them a text that is not read as a number; then numbers, ascending; then unreadable. On a property, a combination whose link does not split on it comes after all others.
+
+**Letters stay.** The quantity files of a project hold the letters, each with the label of its sub-post (the columns `post` and `post_label` of [openspecs-project](../packages/project/README.md)). All of them are read, also those that no longer count.
+
+- A sub-post whose label is that of a letter in these files, without regard to capitals and blanks, has that letter. Of two such letters the first counts, and one letter goes to one sub-post only, the first in order.
+- Every other sub-post takes the next letter after the highest one in the files, in the order above. A letter that fell out is not used again.
+- A letter that no quantity file holds may still change with the list of elements.
+- The label is what is compared. A change of `split`, or of a spelling that a label shows, gives a new letter. So does another language for the words of an empty or unreadable value.
 
 An article answers with every value that occurs: both `EI₁ 30` and `EI₁ 60` selected in one choice. The format allows several options in `sel`.
 

@@ -9,7 +9,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { codesWith } from 'openspecs-core/office';
-import { indexArticles, lotArticles, parseOutline } from 'openspecs-project';
+import { indexArticles, lotArticles, parseOutline, knownPosts, readQuantityFile } from 'openspecs-project';
 import { describe, expect, it } from 'vitest';
 import {
   checkElements, compareModel, elementTypes, parseElements, readElementList, type Comparison, type Described, type ElementType, type ModelElement, type ProjectArticle, type Report, type ReportKind,
@@ -29,6 +29,13 @@ function articlesOf(name: string): ProjectArticle[] {
     const file = e.mainRel!;
     return { id, code: String(e.meta.code), title: e.title.fr!, file, text: read(name, file) };
   });
+}
+
+/** The letters of the quantity files of a case, where it has any. */
+function lettersOf(name: string) {
+  const folder = join(DIR, name, 'quantities');
+  const files = existsSync(folder) ? readdirSync(folder) : [];
+  return knownPosts(files.map((f) => ({ name: f, lines: readQuantityFile(f, read(name, `quantities/${f}`)) })));
 }
 
 const count = (elements: readonly ModelElement[]): number => new Set(elements).size;
@@ -53,13 +60,13 @@ const types = (list: readonly ElementType[]) => {
 };
 
 describe('the shared cases', () => {
-  it('are there', () => expect(CASES.length).toBe(30));
+  it('are there', () => expect(CASES.length).toBe(31));
   it.each(CASES)('%s', (name) => {
     const file = parseElements(read(name, '_elements.yaml'));
     const articles = articlesOf(name);
     const expected = JSON.parse(read(name, 'expected.json')) as { issues: unknown[]; reports: Report[]; posts?: Record<string, unknown>; types?: unknown };
     const elements = readElementList(read(name, 'elements.json'), file);
-    const comparison = compareModel(file, articles, elements);
+    const comparison = compareModel(file, articles, elements, { letters: lettersOf(name) });
     expect(checkElements(file, articles).map(({ code, link, article }) => ({ code, link, article }))).toEqual(expected.issues);
     expect(comparison.reports).toEqual(expected.reports);
     if (expected.posts) expect(posts(comparison, Object.keys(expected.posts))).toEqual(expected.posts);

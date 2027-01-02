@@ -137,7 +137,9 @@ which model elements, and, when it is given one, a JSON list of the elements of 
 ([`examples/`](../../examples/) has both). It prints what the limits of the file leave out, the sub-posts of each
 article that elements reach, and a line for each thing on which model and specification do not agree. With
 `--by-element` it prints each type of element with the articles that describe it, layer by layer, instead of each
-article; `+` marks an article that comes on top of another. The letters of the sub-posts are provisional. Such a line is no error in a text and does not change the exit code; `E-ELEM-ARTICLE`,
+article; `+` marks an article that comes on top of another. A sub-post keeps the letter
+that a CSV file in `quantities/` gives its label, also a file that no longer counts; `*` marks a letter that no file
+holds yet. A quantity file that cannot be read refuses the command. A report is no error in a text and does not change the exit code; `E-ELEM-ARTICLE`,
 `E-ELEM-CHECK` and an article that cannot be read give 1. A key of the file that is not read is a warning,
 `W-ELEM-KEY`. Without `_elements.yaml`, with a file or a list that is not
 read, the command is refused. The other commands do not look at the file.

@@ -17,13 +17,17 @@ const elements = readElementList(json, rules);                        // throws 
 valueOf(rules, elements[0], 'width');                                 // a value, empty, unreadable or none
 matchElements(rules, elements, (id) => ids.has(id));                  // which rule reaches which element
 checkElements(rules, articles);                                       // E-ELEM-ARTICLE, E-ELEM-CHECK and W-ELEM-KEY
-compareModel(rules, articles, elements);                              // the match, the sub-posts and the reports
+compareModel(rules, articles, elements, { letters: knownPosts(files) }); // the match, the sub-posts and the reports
 elementTypes(rules, elements, comparison);                            // the specification by element
 ```
 
 `articles` are those of the project, in the order of its outline: `id`, `code`, `title`, `file` and `text`, the
 article in its main language, or `null` where it cannot be read. The command line program does this as
 `openspecs elements`.
+
+Sub-posts run from general to specific: empty first, then the values in the order of their list, then numbers,
+ascending. A sub-post keeps the letter that the quantity files give its label: pass them as `letters`, by article, as
+`knownPosts` of `openspecs-project` reads them. `kept` of a sub-post is false for a letter that no file holds.
 
 Every module can be imported by its path:
 

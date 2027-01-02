@@ -8,6 +8,7 @@
 // What model and specification do not agree on (design of ElementSpecs, sections 4.3 to 4.5 and 5).
 import { keysOf, measureUse } from 'openspecs-core/measure';
 import type { Codes } from 'openspecs-core/office';
+import type { KnownPost } from 'openspecs-project/quantities';
 import { docReader, type ProjectArticle } from './checks.ts';
 import { compare, decisionsOpen, entry, notComparables, refsOf, severalValues, valuesDiffer, type Comparing } from './compare.ts';
 import type { Elements, Link } from './file.ts';
@@ -31,8 +32,11 @@ export interface Report {
 
 export interface Comparison { match: Match; posts: ReadonlyMap<string, SubPost[]>; reports: Report[] }
 
-/** `words` of the sub-posts; `codes` of the units and natures of the project. */
-export interface CompareOptions { words?: PostWords; codes?: Codes }
+/**
+ * `words` of the sub-posts; `codes` of the units and natures of the project; `letters`, by article, those that its
+ * quantity files hold (`knownPosts` of openspecs-project).
+ */
+export interface CompareOptions { words?: PostWords; codes?: Codes; letters?: ReadonlyMap<string, readonly KnownPost[]> }
 
 interface Context extends Comparing {
   elements: readonly ModelElement[];
@@ -226,7 +230,7 @@ export function compareModel(file: Elements, articles: readonly ProjectArticle[]
   const posts = new Map(articles.flatMap(({ id }) => {
     const reached = ctx.byArticle.get(id);
     // only what reaches this article: `subPosts` would look through all of it again
-    return reached ? [[id, subPosts(file, { ...ctx.match, reached }, id, options.words)] as const] : [];
+    return reached ? [[id, subPosts(file, { ...ctx.match, reached }, id, options.words, options.letters?.get(id))] as const] : [];
   }));
   return { match: ctx.match, posts, reports: REPORTS.flatMap((report) => report(ctx)) };
 }

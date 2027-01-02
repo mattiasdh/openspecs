@@ -1,0 +1,12 @@
+{
+  "issues": [],
+  "reports": [],
+  "posts": {
+    "demo:door": [
+      ["A", "EI₁ 60 · 930 mm", 1],
+      ["C", "sans exigence · 830 mm", 2],
+      ["D", "sans exigence · 1030 mm", 1],
+      ["E", "EI₁ 30 · 930 mm", 1]
+    ]
+  }
+}

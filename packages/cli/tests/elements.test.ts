@@ -16,7 +16,6 @@ const LIST = join(import.meta.dirname, '..', '..', '..', 'examples', 'project-el
 const MAIN = 'ex/lot-01/demo-26-41.fr.md';
 
 const EXPECTED = `8 elements, 2 left out: 1 Calques de travail, 1 Existant conservé
-The letters are provisional.
 
 1.1.1  demo:26-41  Isolation entre éléments d'ossature
        A  de panneaux en fibres de bois: 2 elements
@@ -44,11 +43,45 @@ describe('elements', () => {
     expect(all()).toEqual(before);
   });
 
-  it('marks the letters as provisional only where a letter is printed', () => {
+  const NEW = '* a letter that no quantity file holds yet';
+  const QTY = 'ex/quantities/2026-12-01_manual.csv';
+
+  it('marks a letter that no quantity file holds, in both views', () => {
     withList();
+    rmSync(at('ex/quantities'), { recursive: true });
+    const { stdout } = compare();
+    expect(stdout).toContain(`1 Existant conservé\n${NEW}\n`);
+    expect(stdout).toContain('       A* de panneaux en fibres de bois: 2 elements\n       B* de panneaux en laine minérale: 1 element\n');
+    const by = run('elements', 'ex', 'elements.json', '--by-element').stdout;
+    expect(by).toContain(`${NEW}\n`);
+    expect(by).toContain('[A* de panneaux en fibres de bois]');
+  });
+
+  it('takes the letters of all quantity files, also of those that no longer count', () => {
+    withList();
+    // the newer file of the source holds no letter
+    file('ex/quantities/2026-12-15_manual.csv', 'article_id,line,label,quantity,unit,measure,source,element_ref,date\n');
+    expect(compare().stdout).toBe(EXPECTED);
+    edit(QTY, 'B,de panneaux en laine minérale', 'D,de panneaux en laine minérale');
+    const { stdout } = compare();
+    expect(stdout).toContain('       D  de panneaux en laine minérale: 1 element\n');
+    expect(stdout).not.toContain(NEW);
+  });
+
+  it('refuses a quantity file that cannot be read', () => {
+    withList();
+    file('ex/quantities/2026-11-01_other.csv', 'nothing\n');
+    const r = compare();
+    expect([r.status, r.stdout]).toEqual([2, '']);
+    expect(r.stderr).toContain('ex/quantities/2026-11-01_other.csv');
+  });
+
+  it('says nothing of letters where none is printed', () => {
+    withList();
+    rmSync(at('ex/quantities'), { recursive: true });
     edit('ex/_elements.yaml', '  split:\n  - insulation\n', '');
     const r = compare();
-    expect(r.stdout).not.toContain('provisional');
+    expect(r.stdout).not.toContain('*');
     expect(r.stdout).toContain("1.1.1  demo:26-41  Isolation entre éléments d'ossature\n       3 elements\n");
   });
 
@@ -96,7 +129,7 @@ zone: 2 elements
     edit('ex/_elements.yaml', 'links:\n', 'links:\n- key: first\n  group: g\n  article: example:1\n  elements:\n    kind: zone\n    id: 0.01\n  split:\n  - id\n');
     edit('ex/_elements.yaml', '- key: paint\n', '- key: paint\n  group: g\n');
     const { stdout } = run('elements', 'ex', 'elements.json', '--by-element');
-    expect(stdout).toContain('zone: 2 elements\n       2.1.1  example:1  Peinture des parois intérieures [A, not divided]\n');
+    expect(stdout).toContain('zone: 2 elements\n       2.1.1  example:1  Peinture des parois intérieures [A*, not divided]\n');
   });
 
   it('refuses --by-element without a list', () => {

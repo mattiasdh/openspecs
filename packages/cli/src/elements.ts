@@ -9,7 +9,7 @@
 import { join } from 'node:path';
 import {
   articleDoc, checkElements, compareModel, ElementListError, ElementsError, elementTypes, parseElements, readElementList, valueOf,
-  type Comparison, type Described, type ElementRef, type Elements, type Layer, type MakeUp, type ModelElement, type ProjectArticle, type Report,
+  type Comparison, type Described, type ElementRef, type Elements, type Layer, type MakeUp, type ModelElement, type ProjectArticle, type Report, type SubPost,
 } from 'elementspecs';
 import { textOf } from 'openspecs-core/meta';
 import { ArticleError } from 'openspecs-core/model/blocks';
@@ -17,7 +17,7 @@ import { computeNumbers, flatNodes, issue, manualNumbers, outlineIssues, type Is
 import { safe, type Command, type ExitCode } from './command.ts';
 import { isFile, readText, Refused } from './files.ts';
 import { schemeCodes } from './folder.ts';
-import { loadProject, printIssues, type Project } from './project.ts';
+import { loadKnownPosts, loadProject, printIssues, type Project } from './project.ts';
 
 const FILE = '_elements.yaml';
 /** The names on one line of a report. */
@@ -168,6 +168,9 @@ function headings(articles: readonly Read[]): Heading {
   return (id) => lines.get(id)!;
 }
 
+/** The letter of a sub-post, with `*` where no quantity file holds it. */
+const lettered = ({ letter, kept }: SubPost): string => `${letter}${kept ? '' : '*'}`;
+
 /** Each article that an element reaches, with its sub-posts. Counts are of different elements. */
 function postLines(articles: readonly Read[], { posts }: Comparison, heading: Heading): string[] {
   const numbers = new Map(articles.map((a) => [a.id, a.number]));
@@ -176,9 +179,9 @@ function postLines(articles: readonly Read[], { posts }: Comparison, heading: He
     const undivided = list.some((p) => p.letter) ? 'not divided: ' : '';
     return [
       heading(id),
-      ...list.map(({ letter, label, reached }) => {
-        const count = plural(new Set(reached.map((r) => r.element)).size, 'element');
-        return `${indent}${letter ? `${letter}  ${label}: ` : undivided}${count}`;
+      ...list.map((post) => {
+        const count = plural(new Set(post.reached.map((r) => r.element)).size, 'element');
+        return `${indent}${post.letter ? `${lettered(post).padEnd(post.letter.length + 2)}${post.label}: ` : undivided}${count}`;
       }),
     ];
   });
@@ -187,7 +190,7 @@ function postLines(articles: readonly Read[], { posts }: Comparison, heading: He
 /** An article as one of an element: `+` where it comes on top, and behind it the sub-posts. */
 function describedLine({ article, supplement, posts }: Described, heading: Heading): string {
   const one = posts.length === 1;
-  const where = one && !posts[0]!.letter ? '' : posts.map(({ letter, label }) => (letter ? `${letter}${one ? ` ${label}` : ''}` : 'not divided')).join(', ');
+  const where = one && !posts[0]!.letter ? '' : posts.map((p) => (p.letter ? `${lettered(p)}${one ? ` ${p.label}` : ''}` : 'not divided')).join(', ');
   return `${supplement ? '+ ' : ''}${heading(article)}${where ? ` [${where}]` : ''}`;
 }
 
@@ -218,8 +221,8 @@ function typeLines(file: Elements, elements: readonly ModelElement[], found: Com
 function comparisonText(
   file: Elements, articles: readonly Read[], elements: readonly ModelElement[], found: Comparison, language: string, byElement: boolean,
 ): string {
-  const lettered = [...found.posts.values()].some((list) => list.some((p) => p.letter));
-  const head = [headLine(file, elements.length, found, language), ...(lettered ? ['The letters are provisional.'] : [])];
+  const unkept = [...found.posts.values()].some((list) => list.some((p) => p.letter && !p.kept));
+  const head = [headLine(file, elements.length, found, language), ...(unkept ? ['* a letter that no quantity file holds yet'] : [])];
   const name = namer(file, elements);
   const heading = headings(articles);
   const reports = found.reports.map((r) => wordReport(r, name, heading));
@@ -241,7 +244,7 @@ function check(root: string, list: string | undefined, byElement: boolean): Exit
     code = printIssues(root, all);
     console.log('');
   }
-  const found = compareModel(file, articles, elements, { codes: schemeCodes([root]) });
+  const found = compareModel(file, articles, elements, { codes: schemeCodes([root]), letters: loadKnownPosts(root) });
   console.log(comparisonText(file, articles, elements, found, project.outline.languages[0] ?? 'fr', byElement));
   return code;
 }
@@ -255,6 +258,9 @@ specification do not agree on. Articles are read in their main language. Nothing
 
   --by-element   print each type of element with the articles that describe it, layer by layer,
                  instead of each article with its sub-posts. "+" is an article that comes on top.
+
+A sub-post keeps the letter that a file in quantities/ gives its label; "*" marks a letter that no
+file holds yet.
 
 A report is no error in a text and does not change the exit code: 1 is for E-ELEM-ARTICLE,
 E-ELEM-CHECK and an article that cannot be read. A key that is not read (W-ELEM-KEY) is a warning.`,
