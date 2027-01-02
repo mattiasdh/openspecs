@@ -206,6 +206,19 @@ codes `E-PARSE`, `E-CRITIC`, `E-FORMAT` and `E-RUBRIC` of `readable` in `markdow
 - A measurement prints its own data and is not compared with itself.
 - `openspecs-import` gives `E-MEASURE-TEXT` for an article of a project where `differs` is not empty.
 
+## `answers/`: the answers of two languages
+
+- `<NNN-slug>/main.md` and `translation.md`: the main-language file of an article and a translation of it.
+- `<NNN-slug>/expected.json`: the answers that differ, `[{"kind": "choice", "id": "c1"}]`, in the order of the main file.
+  `kind`: `choice`, `prop`, `fill`, `variant` or `optional`. `openspecs-project` and `openspecs-import` run these cases;
+  `openspecs-import` gives `W-ANSWER-LANG` where the list is not empty.
+- An answer is the selection of a choice, property or variant, `keep` or `drop` of an optional part, and the value of a fill or
+  property. A default that is not selected is no answer. A given answer against none differs. Pending marks are read as
+  rejected (`008`). What only one file has is not listed, and neither is a measurement (`010`).
+- Two given values are compared by their numbers, so words alone never differ (`005`). `1 000`, `1.000` and `1000` are one
+  number, and `2,50` and `2.5` (`004`). A minus counts when not directly behind a digit or letter, and digits in
+  superscript or subscript are numbers of their own (`009`).
+
 ## `critic/`: CriticMarkup « à relire » marks
 
 Grammar and resolution: the marks of the Track Changes plugin for Obsidian 2.4.0, compared with its

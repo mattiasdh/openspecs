@@ -27,6 +27,7 @@ from typing import Iterator
 
 import yaml
 
+from .answers import compare_answers
 from .article import (KNOWN_KEYS, Article, ArticleError, Block, Quote, format_error, is_nested, parse_article, segments_of,
                       split_article)
 from .blocks import _BLOCK_ID
@@ -556,6 +557,15 @@ def measure_languages(arts: list[Article], scheme: Scheme) -> list[Issue]:
     return [Issue(arts[0].path, "E-MEASURE-LANG", f"the languages lead to different measurements in use ({said})")]
 
 
+def answer_languages(arts: list[Article]) -> list[Issue]:
+    """W-ANSWER-LANG, once: the translations of one article (the main-language file first) that do not give the answers
+    of the main file."""
+    main, *translations = arts
+    said = "; ".join(f"{a.meta.get('lang') or '?'}: {', '.join(f'{kind} {i}' for kind, i in diffs)}"
+                     for a in translations if (diffs := compare_answers(main, a)))
+    return [Issue(main.path, "W-ANSWER-LANG", f"the languages do not give the same answers ({said})")] if said else []
+
+
 def _root_of(path: Path) -> Path:
     """The library or project folder that an article file stands in; its own folder without one."""
     for d in path.resolve().parents:
@@ -616,6 +626,11 @@ def validate_tree(root: Path, check: str = "ready", profile: str | Path | None =
         for i in measure_languages([rejected.get(a.path, a) for a in first], scheme):
             i.path = first[0].path
             issues.append(i)
+        if mains := [a for a in arts if a.meta.get("lang") == main_lang(a)]:
+            compared = [mains[0], *(a for a in arts if a.meta.get("lang") != main_lang(a))]
+            for i in answer_languages([rejected.get(a.path, a) for a in compared]):
+                i.path = first[0].path
+                issues.append(i)
         for a in arts:
             lang = a.meta.get("lang")
             if lang == main_lang(a) or len(arts) == 1:

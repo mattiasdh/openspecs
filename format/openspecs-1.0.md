@@ -605,7 +605,7 @@ The plugin gives no decision on `{=+text+=}`: there it only colours the text. Op
 | Text: links, scripts, callouts | `W-LINK`, `E-SCRIPT`, `W-SCRIPT-OLD`, `E-CALLOUT`, `W-CALLOUT`, `W-CALLOUT-KIND` |
 | Text that contradicts the measurement in use, in a project | `E-MEASURE-TEXT` |
 | Marks to review | `W-CRITIC` |
-| Translations: other ids than the original, out of date | `E-TRANSL-IDS`, `W-TRANSL-STALE` |
+| Translations: other ids than the original, other answers, out of date | `E-TRANSL-IDS`, `W-ANSWER-LANG`, `W-TRANSL-STALE` |
 | Language files that disagree on a number set by hand (`project_number_manual`) | `W-MANUAL` |
 | A file in the folder of a lot whose name is not `<name>.<lang>.md`, such as a copy that a shared folder makes of a conflict; not a README, nor a name that starts with `_` or `.` | `W-ARTICLE-FILE` |
 | Decisions still open in a project | `W-OPEN` |
@@ -697,7 +697,7 @@ An article can stand alone. Programs that work on many expect:
 | `_elements.yaml` | optional, in a project or a mother specification: which article describes which model elements, see [ElementSpecs](elementspecs.md) |
 | `<name>.<lang>.md` | the articles. The language files of one article share their `id` |
 
-In a translation the ids of constructs, variants and measurements are those of the original. So are those of its blocks: they are written in both files when the translation is made. The quantity files that the reference implementation reads are outside this version of the text.
+In a translation the ids of constructs, variants and measurements are those of the original. So are those of its blocks: they are written in both files when the translation is made. The answers of a translation are those of the original: the same options, parts and numbers. Otherwise `W-ANSWER-LANG`. An answer in words is not compared. The quantity files that the reference implementation reads are outside this version of the text.
 
 `_scheme.yaml` may hold `order`: the list of the codes of the top level, the articles without a parent, in the order in which the publisher prints them. Codes that are not in the list follow, in code order. Below the top level, and without `order`, articles stand in code order: part by part, the parts being separated by dots, numbers by value, digits before letters, the shorter code first. A program that prints a library follows this order. Where two numbers have the same value, the one with fewer leading zeros comes first (`0` before `00`); letters compare by code point, so upper case comes before lower case.
 

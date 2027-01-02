@@ -27,6 +27,7 @@
 | `W-ARTICLE-FILE` | ready | warning |
 | `E-TRANSL-IDS` | ready | error |
 | `W-TRANSL-STALE` | ready | warning |
+| `W-ANSWER-LANG` | ready | warning |
 | `W-MANUAL` | ready | warning |
 | `E-MEASURE` | ready | error |
 | `E-MEASURE-LANG` | ready | error |

@@ -31,7 +31,7 @@ _READY = {
     "E-SCRIPT": "error", "W-SCRIPT-OLD": "warning",
     "E-CALLOUT": "error", "W-CALLOUT": "warning", "W-CALLOUT-KIND": "warning",
     "W-CRITIC": "warning", "W-OPEN": "warning", "W-ARTICLE-FILE": "warning",
-    "E-TRANSL-IDS": "error", "W-TRANSL-STALE": "warning", "W-MANUAL": "warning",
+    "E-TRANSL-IDS": "error", "W-TRANSL-STALE": "warning", "W-ANSWER-LANG": "warning", "W-MANUAL": "warning",
     "E-MEASURE": "error", "E-MEASURE-LANG": "error", "E-UNIT": "error", "E-NATURE": "error",
     "E-MEASURE-TEXT": "error",
     "W-VARIANT-UNSELECTED": "warning",

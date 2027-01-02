@@ -160,7 +160,6 @@ all in `LEVELS`:
 | `W-ARTICLE-UNLISTED` | warning | an article file whose article is not in the outline |
 | `W-ARTICLE-DUPLICATE` | warning | a second file of one article and language; the first is used |
 | `W-LANG-MISSING` | warning | a title or article without one of the languages of the project |
-| `W-ANSWER-LANG` | warning | the languages of an article do not give the same answers |
 | `W-VARIANT-UNSELECTED` | warning | variants of which none is selected or the default |
 | `W-UNCONFIRMED` | warning | defaults, and optional parts neither kept nor dropped, that print though nobody confirmed them; once for each article |
 | `W-PROP-UNFILLED` | warning | a property or choice in the description of the bill that prints « … » |

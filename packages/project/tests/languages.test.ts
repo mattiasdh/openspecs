@@ -6,6 +6,8 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 // The answers of two language files of an article: comparing them and carrying them over.
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { projectChecks } from '../src/checks.ts';
 import { indexArticles } from '../src/index-articles.ts';
@@ -28,6 +30,16 @@ function copied(fr: string, nl: string, want: string, left: string[] = []): void
   expect(r.text).toBe(art('nl', want));
   expect(r.left.map((d) => `${d.kind} ${d.id}`)).toEqual(left);
 }
+
+describe('answers/', () => {
+  const dir = join(import.meta.dirname, '../../../conformance/answers');
+  const cases = readdirSync(dir).sort();
+  const text = (name: string, file: string) => readFileSync(join(dir, name, file), 'utf8');
+  it('holds the cases', () => expect(cases.length).toBeGreaterThanOrEqual(8));
+  it.each(cases)('%s', (name) => {
+    expect(compareAnswers(text(name, 'main.md'), text(name, 'translation.md'))).toEqual(JSON.parse(text(name, 'expected.json')));
+  });
+});
 
 describe('compareAnswers', () => {
   it('reports a given answer that differs, also one that equals the default of the other', () => {

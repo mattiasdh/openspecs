@@ -6,6 +6,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 import hashlib
+import json
 import subprocess
 import sys
 import time
@@ -13,7 +14,10 @@ from pathlib import Path
 
 import pytest
 
-from openspecs_import.validate import article_files, check_readable, validate_tree
+from openspecs_import.answers import numbers_in
+from openspecs_import.article import parse_article
+from openspecs_import.critic import resolve_body
+from openspecs_import.validate import answer_languages, article_files, check_readable, validate_tree
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -582,3 +586,60 @@ def test_a_long_file_takes_time_in_proportion(tmp_path, unit):
     start = time.perf_counter()
     validate_tree(tmp_path)
     assert time.perf_counter() - start < 10  # quadratic: a minute and more
+
+
+ANSWERS = Path(__file__).parents[3] / "conformance" / "answers"
+
+
+def _article(path):
+    return parse_article(resolve_body(path.read_text(encoding="utf-8"), "reject")[0])
+
+
+def test_answers_cases_are_there():
+    assert len(list(ANSWERS.iterdir())) >= 8
+
+
+@pytest.mark.parametrize("case", sorted(p.name for p in ANSWERS.iterdir()))
+def test_answers_cases(case):
+    d = ANSWERS / case
+    want = json.loads((d / "expected.json").read_text(encoding="utf-8"))
+    found = answer_languages([_article(d / "main.md"), _article(d / "translation.md")])
+    said = ", ".join(f"{x['kind']} {x['id']}" for x in want)
+    assert [(i.code, i.message) for i in found] == (
+        [("W-ANSWER-LANG", f"the languages do not give the same answers (nl: {said})")] if want else [])
+
+
+def test_answers_of_the_languages(tmp_path):
+    def choice(sel):
+        return f"## Materials {{#materials}}\n\n{{choice#c1{sel}: o1=a | o2=b}} ^b1\n"
+
+    def found(files, name=None):
+        for old in tmp_path.glob("*.md"):
+            old.unlink()
+        for lang, body in files.items():
+            (tmp_path / f"a.{lang}.md").write_text(art(body, lang=lang), encoding="utf-8")
+        issues = validate_tree(tmp_path / name if name else tmp_path)
+        return [(i.level, i.path.name, i.message.partition("(")[2]) for i in issues if i.code == "W-ANSWER-LANG"]
+
+    two = {"de": choice(" sel=o1"), "fr": choice(" sel=o2"), "nl": choice(" sel=o1")}
+    # once for the article, on its main file
+    assert found(two) == [("warning", "a.fr.md", "de: choice c1; nl: choice c1)")]
+    assert found(two, "a.nl.md") == [("warning", "a.nl.md", "de: choice c1; nl: choice c1)")]  # the file asked about
+    assert found({"fr": choice(" sel=o2"), "nl": choice(" sel=o2")}) == []
+    assert found({"nl": choice(" sel=o1"), "de": choice(" sel=o2")}) == []  # no main-language file
+    # a pending mark is read as rejected
+    assert found({"fr": choice(" sel=o2"), "nl": choice(" sel=o2").replace("^b1", "{++{choice#c9 sel=o1: o1=a}++} ^b1")}) == []
+    marked = "## Materials {#materials}\n\n{--{choice#c1 sel=o2: o1=a | o2=b}--} ^b1\n"
+    assert found({"fr": choice(" sel=o2"), "nl": marked}) == []
+
+
+@pytest.mark.parametrize("text, numbers", [
+    ("1 000 · 1.000 · 1000 · 2,5 · 2.5 · 0.035", ["1000", "1000", "1000", "2.5", "2.5", "0.035"]),
+    ("1\u00a0000 · 1\u202f000,50 · 1.000.000 · -20 · EN 13501-1", ["1000", "1000.5", "1000000", "-20", "13501", "1"]),
+    ("10<sup>3</sup> 10³ 12 m²", ["10", "3", "10", "3", "12", "2"]),
+    ("EI₁ 30 · EI<sub>1</sub> 120 · EI1 120", ["1", "30", "1", "120", "1", "120"]),
+    ("10 – 20 · -20 °C · −5 · 1 000 000", ["10", "20", "-20", "-5", "1000000"]),
+    ("007 · 2,50 · 0,0 · 1.2.3 · 12.345,6 · 0.500", ["7", "2.5", "0", "1.2.3", "12345.6", "0.5"]),
+])
+def test_numbers_in(text, numbers):
+    assert numbers_in(text) == numbers
