@@ -6,7 +6,7 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 // The bill of quantities as the e-Procurement platform of the Belgian government reads it from Excel: one sheet with
-// 11 columns, a row for each lot, section and article, in French and Dutch side by side. The layout, the codes
+// 11 columns, a row for each lot, section, article and sub-post, in French and Dutch side by side. The layout, the codes
 // of units and those of natures follow the manual of the platform of 2009 (« Manuel pour l'établissement des métrés »).
 import { NATURES, UNITS, type TableEntry } from 'openspecs-core/office';
 import type { BillRow } from '../bill.ts';

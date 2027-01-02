@@ -34,7 +34,7 @@ export { pairArticles, pairFor, type Link, type SideArticle } from './pairing.ts
 export { pairBlocks, readRejected, reportMarkdown, STATUSES, threeWay, type Change, type ChangeStatus } from './compare.ts';
 export { issue, LEVELS, type Issue, type IssueCode, type IssueLevel } from './issues.ts';
 export {
-  checkQuantities, knownPosts, latestFiles, latestQuantities, letterPlace, POST_COLUMNS, QUANTITY_HEADER, QuantityFileError, readQuantityFile, whyExcluded,
+  checkQuantities, knownPosts, labelKey, latestFiles, latestQuantities, letterPlace, POST_COLUMNS, QUANTITY_HEADER, QuantityFileError, readQuantityFile, whyExcluded,
   type KnownPost, type ProjectIssue, type QtyLine,
 } from './quantities.ts';
 export { projectChecks } from './checks.ts';

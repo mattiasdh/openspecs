@@ -7,6 +7,7 @@
 
 import { strFromU8, unzipSync } from 'fflate';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { all, ARTICLE, at, edit, example, file, library, lockedBy, OUTLINE, project, quantity, read, run } from './program.ts';
 
@@ -287,6 +288,26 @@ describe('eprocurement', () => {
     expect([r.status, r.stderr]).toEqual([1, '']);
     expect(r.stdout.match(/E-QTY-UNIT/g)).toHaveLength(1);
     expect(cells('o.xlsx')).not.toHaveProperty('J4');
+  });
+
+  it('gives each sub-post of the example its row; a project without letters gets the file of before', () => {
+    example();
+    expect(run('eprocurement', 'ex', '-o', 'o.xlsx').stdout).toBe('o.xlsx written\n0 errors, 0 warnings\n');
+    const c = cells('o.xlsx');
+    expect([c.A4, c.H4, c.J4]).toEqual(['1.1.1', undefined, undefined]);
+    expect([c.A5, c.E5, c.J5]).toEqual(['1.1.1.A', "Isolation entre éléments d'ossature (de panneaux en fibres de bois)", 42.5]);
+    expect([c.A6, c.E6, c.J6]).toEqual(['1.1.1.B', "Isolation entre éléments d'ossature (de panneaux en laine minérale)", 68]);
+    const csv = 'ex/quantities/2026-12-01_manual.csv';
+    file(csv, read(csv).split('\n').map((l) => l.split(',').slice(0, 9).join(',')).join('\n'));
+    run('eprocurement', 'ex', '-o', 'o.xlsx');
+    expect(readFileSync(at('o.xlsx'))).toEqual(readFileSync(join(import.meta.dirname, 'fixtures', 'example-eprocurement.xlsx')));
+  });
+
+  it('tells lines with and without a letter once', () => {
+    example();
+    edit('ex/quantities/2026-12-01_manual.csv', /,B,.*/, ',,');
+    const r = run('eprocurement', 'ex', '-o', 'o.xlsx');
+    expect([r.status, r.stdout.match(/E-QTY-POST/g)?.length]).toEqual([1, 1]);
   });
 
   it('says which article has a text that no cell holds', () => {

@@ -125,6 +125,11 @@ says what they hold. Of each source the latest file counts, whole. A CSV file wi
 without that line would look complete. Two files that hold lines of one `source`, or a file and a copy of it by its
 name, would count twice: that is the error `E-QTY-SOURCE`, and no Excel file is written.
 
+With the columns `post` and `post_label`, the lines of one article can be priced apart, as sub-posts `A`, `B`, ...:
+the row of the article then has no nature, unit or quantity, and a row follows for each letter, such as `1.1.1.A`,
+with the title and the label. Lines with and without a letter of one article, and a letter with two labels, are the
+error `E-QTY-POST`: the quantities of its sub-posts stay empty.
+
 ## Model elements
 
 `openspecs elements` reads `_elements.yaml` of a project, the rules of ElementSpecs that say which article describes

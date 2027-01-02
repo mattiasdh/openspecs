@@ -213,7 +213,7 @@ export function knownPosts(files: readonly { name: string; lines: readonly QtyLi
 }
 
 /** What labels are compared by: without capitals and blanks. */
-const labelKey = (label: string): string => label.normalize('NFC').toLowerCase().replace(/\s+/g, '');
+export const labelKey = (label: string): string => label.normalize('NFC').toLowerCase().replace(/\s+/g, '');
 
 /**
  * What is wrong with the sub-posts of one article, of its lines that count: E-QTY-POST for lines with and without a

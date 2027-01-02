@@ -1,4 +1,4 @@
-article_id,line,label,quantity,unit,measure,source,element_ref,date
-demo:26-41,1,Façade nord,42.5,m2,,manual,21_Me-01,2026-12-01
-demo:26-41,2,Toiture,68,m2,,manual,27_To-03,2026-12-01
-example:1,1,Rez-de-chaussée,130,m2,,manual,,2026-12-01
+article_id,line,label,quantity,unit,measure,source,element_ref,date,post,post_label
+demo:26-41,1,Façade nord,42.5,m2,,manual,21_Me-01,2026-12-01,A,de panneaux en fibres de bois
+demo:26-41,2,Toiture,68,m2,,manual,27_To-03,2026-12-01,B,de panneaux en laine minérale
+example:1,1,Rez-de-chaussée,130,m2,,manual,,2026-12-01,,
