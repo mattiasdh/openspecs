@@ -7,7 +7,8 @@
 
 // How an article is divided into sub-posts by the properties of `split`.
 import { describe, expect, it } from 'vitest';
-import { matchElements, parseElements, readElementList, subPosts, type PostWords, type SubPost } from '../src/index.ts';
+import type { KnownPost } from 'openspecs-project';
+import { compareModel, elementTypes, matchElements, parseElements, readElementList, subPosts, type PostWords, type SubPost } from '../src/index.ts';
 import { letterAt } from '../src/posts.ts';
 
 const HEAD = `spec_format: '1.0'
@@ -33,10 +34,10 @@ const link = (key: string, split: string[], article = 'demo:55-10'): string =>
 let n = 0;
 const door = (id: string, values: Record<string, unknown> = {}) => ({ guid: `d${++n}`, kind: 'door', values: { id, ...values } });
 
-function divide(links: string, elements: unknown[], words?: PostWords): SubPost[] {
+function divide(links: string, elements: unknown[], words?: PostWords, known?: KnownPost[]): SubPost[] {
   const file = parseElements(`${HEAD}links:\n${links}`);
   const match = matchElements(file, readElementList(JSON.stringify({ spec_format: '1.0', elements }), file), () => true);
-  return subPosts(file, match, 'demo:55-10', words);
+  return subPosts(file, match, 'demo:55-10', words, known);
 }
 
 const rows = (posts: SubPost[]) => posts.map((p) => [p.letter, p.label, p.reached.length]);
@@ -57,10 +58,11 @@ describe('subPosts', () => {
       rated('', 830),
     ]);
     expect(rows(posts)).toEqual([
-      ['A', 'EI₁ 30 · 930 mm', 2], ['B', 'EI₁ 30 · 1030 mm', 1], ['C', 'EI₁ 60 · 930 mm', 1], ['D', 'sans exigence · 830 mm', 3],
+      ['A', 'sans exigence · 830 mm', 3], ['B', 'EI₁ 30 · 930 mm', 2], ['C', 'EI₁ 30 · 1030 mm', 1], ['D', 'EI₁ 60 · 930 mm', 1],
     ]);
-    expect([...posts[0]!.values.keys()]).toEqual(['door_fire', 'width']);
-    expect(posts[0]!.values.get('width')).toMatchObject({ state: 'value', number: 930 });
+    expect([...posts[1]!.values.keys()]).toEqual(['door_fire', 'width']);
+    expect(posts[1]!.values.get('width')).toMatchObject({ state: 'value', number: 930 });
+    expect(posts.map((p) => p.kept)).toEqual([false, false, false, false]);
   });
 
   it('gives nothing for an article that no link reaches', () => {
@@ -96,12 +98,12 @@ describe('subPosts', () => {
     expect(posts.at(-1)!.values.size).toBe(0);
   });
 
-  it('shows a value that cannot be read after the empty one, and does not apply as empty', () => {
+  it('shows the empty value first and one that cannot be read last, and does not apply as empty', () => {
     const posts = divide(link('a', ['door_fire']), [
       door('a'), door('a', { door_fire: null }), { ...door('a'), not_applicable: ['door_fire'] }, door('a', { door_fire: 'EI60' }),
     ]);
-    expect(rows(posts)).toEqual([['A', 'EI₁ 60', 1], ['B', 'sans exigence', 2], ['C', 'not readable', 1]]);
-    expect(posts[1]!.values.get('door_fire')).toEqual({ state: 'empty' });
+    expect(rows(posts)).toEqual([['A', 'sans exigence', 2], ['B', 'EI₁ 60', 1], ['C', 'not readable', 1]]);
+    expect(posts[0]!.values.get('door_fire')).toEqual({ state: 'empty' });
   });
 
   it('takes the words of the caller where the property has none', () => {
@@ -130,7 +132,7 @@ describe('subPosts', () => {
   it('orders numbers ascending, each with its unit, and one number with a unit as one sub-post', () => {
     const acoustic = (a: unknown) => door('a', { acoustic: a });
     expect(rows(divide(link('a', ['acoustic']), [acoustic('100 dB'), acoustic(35), acoustic('35 dB'), acoustic('about 30'), acoustic(null)]))).toEqual([
-      ['A', 'about 30', 1], ['B', '35 dB', 2], ['C', '100 dB', 1], ['D', 'no value', 1],
+      ['A', 'no value', 1], ['B', 'about 30', 1], ['C', '35 dB', 2], ['D', '100 dB', 1],
     ]);
   });
 
@@ -140,6 +142,75 @@ describe('subPosts', () => {
     for (const list of [given, [...given].reverse()]) {
       expect(labels(divide(link('a', ['ratio']), list))).toEqual(['0,24', '0.24', '01', '1', '1.1', '1.10', '2', '10']);
     }
+  });
+});
+
+describe('the order, from general to specific', () => {
+  it('puts no rating first, then the ratings as listed, each by increasing width, and what cannot be read last', () => {
+    const doors = [null, 'EI60', 'EI30'].flatMap((door_fire) => [1660, 930, 730].map((width) => door('a', { door_fire, width })));
+    const posts = divide(link('a', ['door_fire', 'width']), [door('a', { width: 930 }), ...doors]);
+    expect(labels(posts)).toEqual([
+      ...['sans exigence', 'EI₁ 30', 'EI₁ 60'].flatMap((fire) => [730, 930, 1660].map((width) => `${fire} · ${width} mm`)),
+      'not readable · 930 mm',
+    ]);
+  });
+});
+
+describe('the order of listed numbers', () => {
+  it('is that of the list, also with a unit: a U-value from high to low', () => {
+    const file = parseElements(`spec_format: '1.0'\nproperties:\n  u:\n    unit: W/m2K\n    values:\n      '0.8':\n      '0.24':\n      '0.15':\nlinks:\n${link('a', ['u'])}`);
+    const elements = [0.15, '0.8', 0.24, 0.5, 0.3].map((u) => door('a', { u }));
+    const match = matchElements(file, readElementList(JSON.stringify({ spec_format: '1.0', elements }), file), () => true);
+    // a property with a list has texts only, no numbers: what the list lacks comes after it, by character code
+    expect(labels(subPosts(file, match, 'demo:55-10'))).toEqual(['0.8', '0.24', '0.15', '0.3', '0.5']);
+  });
+});
+
+describe('the letters that quantity files hold', () => {
+  const fire = (...ratings: (string | null)[]) => ratings.map((door_fire) => door('a', { door_fire }));
+  const lettered = (elements: unknown[], known: KnownPost[], property = 'door_fire') =>
+    divide(link('a', [property]), elements, undefined, known).map((p) => [p.letter, p.label, p.kept]);
+
+  it('keeps the letter of a label, and never gives one that fell out to another', () => {
+    expect(lettered(fire('EI30', 'EI60', null), [{ letter: 'A', label: 'ei₁ 60' }, { letter: 'C', label: 'gone' }]))
+      .toEqual([['A', 'EI₁ 60', true], ['D', 'sans exigence', false], ['E', 'EI₁ 30', false]]);
+  });
+
+  it('compares labels without capitals and blanks, and takes the first of two letters that have one', () => {
+    expect(lettered(fire('EI30'), [{ letter: 'AA', label: 'EI₁ 30' }, { letter: 'B', label: ' ei₁30 ' }]))
+      .toEqual([['B', 'EI₁ 30', true]]);
+  });
+
+  it('orders by the place of the letters, not as texts', () => {
+    expect(lettered(fire(null, 'EI30', 'EI60'), [{ letter: 'AA', label: 'sans exigence' }, { letter: 'Z', label: 'EI₁ 60' }]))
+      .toEqual([['Z', 'EI₁ 60', true], ['AA', 'sans exigence', true], ['AB', 'EI₁ 30', false]]);
+  });
+
+  it('gives one letter to one sub-post only, the first in order', () => {
+    const doors = [door('a'), door('a', { finish: 'not readable' })];
+    expect(lettered(doors, [{ letter: 'C', label: 'not readable' }], 'finish'))
+      .toEqual([['C', 'not readable', true], ['D', 'not readable', false]]);
+  });
+
+  it('gives the letters of one label in their order to the sub-posts with it', () => {
+    const links = link('a', ['width']) + link('b', ['height']);
+    const known = [{ letter: 'B', label: '900 mm' }, { letter: 'A', label: '900 mm' }];
+    expect(divide(links, [door('a', { width: 900 }), door('b', { height: 900 })], undefined, known).map((p) => [p.letter, p.kept, [...p.values.keys()]]))
+      .toEqual([['A', true, ['width']], ['B', true, ['height']]]);
+  });
+
+  it('gives no letter to what is not divided', () => {
+    const posts = divide(link('a', []) + link('b', ['width']), [door('a'), door('b', { width: 930 })], undefined, [{ letter: 'B', label: '' }]);
+    expect(posts.map((p) => [p.letter, p.label, p.kept])).toEqual([['C', '930 mm', false], [null, '', false]]);
+  });
+
+  it('reaches the sub-posts of a comparison, and with them the view by element', () => {
+    const file = parseElements(`${HEAD}links:\n${link('a', ['width'])}`);
+    const elements = readElementList(JSON.stringify({ spec_format: '1.0', elements: [door('a', { width: 930 })] }), file);
+    const articles = [{ id: 'demo:55-10', code: '55.10', title: 'Doors', file: '', text: null }];
+    const found = compareModel(file, articles, elements, { letters: new Map([['demo:55-10', [{ letter: 'F', label: '930 mm' }]]]) });
+    expect(found.posts.get('demo:55-10')!.map((p) => p.letter)).toEqual(['F']);
+    expect(elementTypes(file, elements, found)[0]!.makeUps[0]!.articles[0]!.posts.map((p) => p.letter)).toEqual(['F']);
   });
 });
 

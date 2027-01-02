@@ -10,12 +10,21 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 - **openspecs 0.2.0** (command line): `openspecs elements` checks `_elements.yaml` against a project and compares a list of model elements with it, by article or, with `--by-element`, by element. A key of `_elements.yaml` that is not read gets the warning `W-ELEM-KEY`.
 - **openspecs-core 0.3.0**: `printedBlocks` (`openspecs-core/measure`), the blocks that a project prints.
 - **Examples**: `_elements.yaml` in `examples/project`, and a list of model elements, `project-elements.json`.
+- **openspecs-project 0.3.0**: sub-posts. A quantity file may hold two more columns, `post` and `post_label`, which divide an article into sub-posts A, B, C, with the codes `E-QTY-POST` and `W-QTY-POST`. `relabelledPosts` warns of a letter that has another label than in an older file. `knownPosts` gives the letters of all quantity files, also older ones, and `letterPlace` the place of a letter.
+- **openspecs-export 0.4.0**: the bill of quantities gives each sub-post its own row, with its letter and description; the row of the article becomes a heading, without quantity. An article without letters keeps its one row.
+- **elementspecs 0.2.0**: `bringRules` brings the links of an article, with the properties that they name, from the `_elements.yaml` of a mother specification to that of a project, as they are written. What the project has stays, and a kept link that names none of the articles is told.
+- **openspecs 0.3.0** (command line): `openspecs copy` brings the rules of the article along from the nearest `_elements.yaml`, from the folder of the article upwards, and tells what the project keeps.
 
 ### Changed
 
 - **Format 1.0**: programs write the YAML files of a project in block style, without `{…}` and `[…]`, and a reader accepts both; the examples follow.
 - **openspecs-project 0.2.0**: `YamlReader` takes from its caller the way to refuse a file, and says where a place stands (`find`). It tells keys apart by their text: `1.1` and `1.10` are two, `1` and `'1'` or `yes` and `Yes` one.
 - **openspecs 0.2.0**: every command prints its issues and refusals without control characters.
+- **elementspecs 0.2.0**: new sub-posts run from general to specific, those without a value first, and a value of a list stands at its place in the list, also when it is a number; a sub-post keeps the letter that the quantity files give its label, two with one label their two letters (`letters` of `compareModel`; `kept` of a sub-post).
+- **openspecs 0.3.0**: `openspecs elements` takes the letters of sub-posts from the quantity files and marks with `*` a letter that no file holds; `--new-letters` letters all sub-posts anew, for use until the specification is sent out.
+- **openspecs-project 0.3.0**: a row of a quantity file may leave out the cells of `post` and `post_label`; a row that is too short is told as such.
+- **openspecs 0.3.0**: `openspecs quantities` and `eprocurement` warn of a letter that has another label than in an older file.
+- **openspecs-project 0.3.0**: `find` of `YamlReader` also gives the `range` of a place in the text.
 
 ### Removed
 

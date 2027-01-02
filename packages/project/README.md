@@ -71,7 +71,22 @@ demo:4711,1,Roof zone A,412.30,m2,m1,model,zone:A-R1,2026-12-11
 may be the `id` of a variant or option that leads to it. Of each source, the one in the name of the file, the latest file
 counts, whole: it replaces the older ones, also when it holds no line. A CSV file with another name does not
 count, and is told (`W-QTY-FILE`). **Two files that both count may not hold lines of one source** in the column `source`, nor may one have the
-name of the other with the mark of a copy, such as ` (1)` or ` - Copie`: that is the error `E-QTY-SOURCE`. A line without `source` takes that of its file. A row with fewer or more cells than the header refuses the file. The form of these files is not part of the format and may still change.
+name of the other with the mark of a copy, such as ` (1)` or ` - Copie`: that is the error `E-QTY-SOURCE`. A line without `source` takes that of its file. A row with more cells than the header, or fewer than the nine columns up to `date`, refuses the file; the cells of `post` and `post_label` may be left out. The form of these files is not part of the format and may still change.
+
+Two more columns, `post` and `post_label`, may follow `date`, both or neither. They divide an article into sub-posts:
+
+```csv
+article_id,line,label,quantity,unit,measure,source,element_ref,date,post,post_label
+demo:26-41,1,Ground floor,12,pc,,manual,,2026-12-11,A,830 mm
+demo:26-41,2,First floor,4,pc,,manual,,2026-12-11,B,930 mm
+```
+
+`post` is one or two letters, `A` to `Z`, then `AA`; blanks around it are left out and small letters become capitals.
+`post_label` is one text for all languages; it may stand on one line of the letter only, and only beside a letter.
+Of the lines of an article that count, all have a letter or none, and a letter has one label (`E-QTY-POST`). A letter
+without a label, and one label for two letters, are warnings (`W-QTY-POST`). A letter of a file that counts that has another label than in the newest older file that gives one is also
+`W-QTY-POST`: `relabelledPosts` takes the files that can be read. `knownPosts` gives the letters of all
+files, also older ones, so that a letter is not used twice; `letterPlace` gives the place of a letter.
 
 ```js
 import { indexArticles, latestFiles, latestQuantities, projectChecks, readQuantityFile } from 'openspecs-project';
@@ -134,6 +149,8 @@ all in `LEVELS`:
 | `E-QTY-ORPHAN` | error | a quantity line for an article that is not in the project |
 | `E-QTY-WHEN` | error | a quantity line that does not say for which measurement it is, or names one that is not there |
 | `E-QTY-UNIT` | error | a quantity line in another unit than its measurement |
+| `E-QTY-POST` | error | an article with quantity lines with and without a letter of a sub-post, or a letter with two labels |
+| `W-QTY-POST` | warning | a sub-post without a label, two sub-posts of an article with the same one, or a letter with another label than in an older file |
 | `W-QTY-MISSING` | warning | a measured article without a quantity line; not for memory (`PM`) or a lump sum |
 | `I-QTY-UNSELECTED` | info | a quantity line for what is not in use, or for memory (`PM`); left out |
 | `W-EPROC-NOMEASURE` | warning | e-Procurement: an article without a measurement |

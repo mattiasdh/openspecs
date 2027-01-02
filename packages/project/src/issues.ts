@@ -13,7 +13,7 @@ export type IssueLevel = 'error' | 'warning' | 'info';
 export const LEVELS = {
   'E-PROJECT': 'error', 'E-PROJECT-DEPTH': 'error', 'E-PROJECT-FORMAT': 'error', 'E-PROJECT-LEVEL1': 'error',
   'E-RUBRIC': 'error', 'E-MEASURE': 'error', 'E-MEASURE-LANG': 'error', 'W-MEASURE-OPEN': 'warning',
-  'W-QTY-FILE': 'warning', 'E-QTY-SOURCE': 'error', 'E-QTY-ORPHAN': 'error', 'E-QTY-WHEN': 'error', 'E-QTY-UNIT': 'error', 'W-QTY-MISSING': 'warning', 'I-QTY-UNSELECTED': 'info',
+  'W-QTY-FILE': 'warning', 'E-QTY-SOURCE': 'error', 'E-QTY-ORPHAN': 'error', 'E-QTY-WHEN': 'error', 'E-QTY-UNIT': 'error', 'E-QTY-POST': 'error', 'W-QTY-POST': 'warning', 'W-QTY-MISSING': 'warning', 'I-QTY-UNSELECTED': 'info',
   'E-ARTICLE-MISSING': 'error', 'W-LANG-MISSING': 'warning', 'W-PROP-UNFILLED': 'warning', 'W-VARIANT-UNSELECTED': 'warning', 'W-UNCONFIRMED': 'warning',
   'E-FRONT': 'error', 'E-FORMAT': 'error', 'W-ARTICLE-FILE': 'warning', 'W-ARTICLE-UNLISTED': 'warning', 'W-ARTICLE-DUPLICATE': 'warning',
   'W-REF-NOTFOUND': 'warning', 'W-REF-CONFLICT': 'warning', 'W-FIGURE-MISSING': 'warning',

@@ -133,7 +133,7 @@ what is printed before its title in place of its code.
 
 ## The bill of quantities
 
-`billOfQuantities` gives a row for each lot, section and article, with number, level, code of the base
+`billOfQuantities` gives a row for each lot, section, article and sub-post, with number, level, code of the base
 article, title and description per language, and nature, unit, quantity and unit price. The description of an
 article is its title, then the properties and choices that the project prints: nothing of another variant, a dropped part
 or a rubric that does not print. The bill knows nothing of Excel: the layout of
@@ -141,6 +141,15 @@ another country or platform is another function on the same rows.
 
 An article counts by its measurement in use (section 7 of the format). The quantity is the sum of its lines,
 to 4 decimals; a lump sum (`PG` in `EUR`) without lines counts as 1. What is not certain is left empty.
+
+An article of which a counted line has the letter of a sub-post ([quantity files](../project/README.md#quantities))
+is a heading: its row has no nature, unit, quantity or unit price. One row follows per letter, in the order of the
+letters: `number` is `<number>.<letter>`, `level` one more, `post` the letter (null in every other row), `code` empty,
+and title and description are `<title> (<label>)`, with the letter when there is no label. Its quantity is the sum of
+the lines of the letter, and a lump sum with letters takes its lines. A refused line empties the quantity of its
+sub-post. Lines with and without a letter, a letter with two labels (`E-QTY-POST`), a refused line without a letter
+and two files of one source empty those of every sub-post of the article. A line for a measurement that is not in use
+takes no part, and an article for memory keeps its one row.
 
 `issues` holds everything that is wrong or missing in the project, each once: those of `projectChecks` of
 `openspecs-project`, and those of the bill itself. The codes are in section 9 of the

@@ -1,0 +1,18 @@
+spec_format: '1.0'
+properties:
+  door_fire:
+    values:
+      EI₁ 30:
+      - EI30
+      EI₁ 60:
+      - EI60
+    empty:
+    - sans exigence
+links:
+- key: door
+  article: demo:door
+  elements:
+    kind: door
+  split:
+  - door_fire
+  - width

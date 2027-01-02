@@ -6,6 +6,7 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 // How the elements of an article divide into sub-posts (design of ElementSpecs, section 6).
+import { labelKey, letterPlace, type KnownPost } from 'openspecs-project/quantities';
 import type { Elements } from './file.ts';
 import type { Match, Reach } from './match.ts';
 import { fold, sizeValue, unitOf, valueOf, type PropertyValue } from './values.ts';
@@ -15,10 +16,11 @@ export interface PostWords { empty: string; unreadable: string }
 
 export const WORDS: PostWords = { empty: 'no value', unreadable: 'not readable' };
 
-/** The letters are provisional: they follow the values of this list of elements, and a quantity file will keep them. */
 export interface SubPost {
   /** Null: the links of the article that reach these elements have no `split`. */
   letter: string | null;
+  /** A known letter, of a quantity file; false for one that is new and may still change, and without a letter. */
+  kept: boolean;
   /** The values in the order of `values`, as `EI₁ 30 · 930 mm`. */
   label: string;
   values: ReadonlyMap<string, PropertyValue>;
@@ -83,15 +85,19 @@ function combine(file: Elements, reached: readonly Reach[], properties: readonly
   return [...out.values()];
 }
 
-/** Where a value stands among those of its property: by list, other text, number, empty, unreadable; last where there is none. */
+/**
+ * Where a value stands among those of its property, from general to specific: empty, by list (also digits: a property
+ * with `values` has no numbers, see `valueOf`), other text, number,
+ * unreadable; last where there is none. The order of this library, no part of the format.
+ */
 function place(file: Elements, property: string, v: PropertyValue | undefined): [number, number, string] {
   if (!v) return [5, 0, ''];
-  if (v.state !== 'value') return [v.state === 'unreadable' ? 4 : 3, 0, ''];
+  if (v.state !== 'value') return [v.state === 'unreadable' ? 4 : 0, 0, ''];
   const text = v.text.normalize('NFC');
   // with or without a unit, '2' comes before '10'
-  if (v.number !== null) return [2, v.number, text];
+  if (v.number !== null) return [3, v.number, text];
   const listed = [...(file.properties.get(property)?.values?.keys() ?? [])].indexOf(v.text);
-  return listed < 0 ? [1, 0, text] : [0, listed, ''];
+  return listed < 0 ? [2, 0, text] : [1, listed, ''];
 }
 
 const order = (file: Elements, properties: readonly string[]) => (a: Combination, b: Combination): number => {
@@ -113,17 +119,43 @@ function word(file: Elements, property: string, v: PropertyValue, words: PostWor
   return number === null ? v.text.normalize('NFC') : `${number} ${unitOf(file, property)}`;
 }
 
-/** The sub-posts of an article, from all the links that name it. None where no element is reached. */
-export function subPosts(file: Elements, match: Match, article: string, words: PostWords = WORDS): SubPost[] {
+/**
+ * The letters of combinations that are in order, by their labels: the known letters of a label go in their order to
+ * the combinations with it; else the next after the highest known one. A label holds the words of the caller: with other
+ * words than those of the quantity files, a combination with an empty or unreadable value gets a new letter.
+ */
+function letters(labels: readonly (string | null)[], known: readonly KnownPost[]): { letter: string | null; kept: boolean }[] {
+  const byPlace = [...known].sort((a, b) => letterPlace(a.letter) - letterPlace(b.letter));
+  const byLabel = new Map<string, string[]>();
+  for (const { letter, label } of byPlace) {
+    const same = byLabel.get(labelKey(label));
+    if (same) same.push(letter);
+    else byLabel.set(labelKey(label), [letter]);
+  }
+  let next = byPlace.length ? letterPlace(byPlace.at(-1)!.letter) + 1 : 0;
+  return labels.map((label) => {
+    if (label === null) return { letter: null, kept: false };
+    // one letter, one sub-post: it is taken off the list
+    const letter = byLabel.get(labelKey(label))?.shift();
+    return letter === undefined ? { letter: letterAt(next++), kept: false } : { letter, kept: true };
+  });
+}
+
+const last = (letter: string | null): number => (letter === null ? Infinity : letterPlace(letter));
+
+/**
+ * The sub-posts of an article, from all the links that name it, in the order of their letters. None where no element is
+ * reached. `known`: the letters that the quantity files hold for the article.
+ */
+export function subPosts(file: Elements, match: Match, article: string, words: PostWords = WORDS, known: readonly KnownPost[] = []): SubPost[] {
   const names = (r: { articles: readonly string[] }): boolean => r.articles.includes(article);
   // the split of the first link of the file, then what the next ones add
   const properties = [...new Set(file.links.filter(names).flatMap((link) => link.split))];
   const combinations = combine(file, match.reached.filter((r) => names(r.link)), properties).sort(order(file, properties));
-  // a combination of no property sorts last, so it leaves no gap in the letters
-  return combinations.map(({ values, reached }, i) => ({
-    letter: values.size ? letterAt(i) : null,
-    label: [...values].map(([property, v]) => word(file, property, v, words)).join(' · '),
-    values,
-    reached,
-  }));
+  const labels = combinations.map(({ values }) => [...values].map(([property, v]) => word(file, property, v, words)).join(' · '));
+  // a combination of no property sorts last, and has no letter
+  const given = letters(combinations.map(({ values }, i) => (values.size ? labels[i]! : null)), known);
+  return combinations
+    .map(({ values, reached }, i) => ({ ...given[i]!, label: labels[i]!, values, reached }))
+    .sort((a, b) => (a.letter === b.letter ? 0 : last(a.letter) - last(b.letter)));
 }

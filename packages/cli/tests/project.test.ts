@@ -7,6 +7,7 @@
 
 import { strFromU8, unzipSync } from 'fflate';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { all, ARTICLE, at, edit, example, file, library, lockedBy, OUTLINE, project, quantity, read, run } from './program.ts';
 
@@ -102,6 +103,52 @@ describe('copy', () => {
     expect(copy).toContain('![x](../_media/Detail-1.png) ^b9');
     expect(copy.replace(/project: P1\n(?:project|base)_[\s\S]*?---\n/, '---\n').replace('../_media/Detail-1.png', 'img/D%C3%A9tail%201.png')).toBe(source);
     expect(read('p/lot-01/demo-26-41.nl.md')).toContain('![x](../_media/Detail-1.png)');
+  });
+
+  const MOTHER = "spec_format: '1.0'\nproperties:\n  fire:\n    archicad: Doors/Fire\nlinks:\n- key: roof   # of wood\n  article: demo:26-41\n  elements:\n    kind: roof\n    fire: 01*\n- key: other\n  article: demo:x\n  elements:\n    kind: wall\n";
+
+  it('brings the rules of the article along, and keeps those of the project', () => {
+    library();
+    file('lib/_elements.yaml', MOTHER);
+    const copied = (to: string, ...more: string[]) => run('copy', 'lib/26-41.fr.md', to, '--lot', 'lot-01', ...more);
+    expect(copied('p', '--code', 'P1')).toEqual({ status: 0, stdout: 'copied to p/lot-01/demo-26-41.fr.md\nrules: roof\n0 errors, 0 warnings\n', stderr: '' });
+    expect(read('p/_elements.yaml')).toBe(MOTHER.slice(0, MOTHER.indexOf('- key: other')));
+    const own = MOTHER.slice(0, MOTHER.indexOf('- key: other')).replace('01*', '02*  # ours').replace('Doors/Fire', 'Mine/Fire');
+    file('q/_elements.yaml', own);
+    expect(copied('q', '--code', 'P1').stdout).toBe('copied to q/lot-01/demo-26-41.fr.md\nkept as it is in the project: link roof\nkept as it is in the project: property fire\n0 errors, 0 warnings\n');
+    expect(read('q/_elements.yaml')).toBe(own);
+  });
+
+  it('takes the nearest rules from the folder of the article upwards, also above the library', () => {
+    library();
+    rmSync(at('lib/_elements.yaml'), { force: true });
+    file('lib/_elements.yaml', MOTHER);
+    for (const name of ['_scheme.yaml', '26-41.fr.md', '26-41.nl.md']) file(`lib/sub/${name}`, read(`lib/${name}`));
+    expect(run('copy', 'lib/sub/26-41.fr.md', 'p', '--lot', 'lot-01', '--code', 'P1').stdout).toContain('\nrules: roof\n');
+    // a nearer file, beside an article in a folder below that of the library
+    for (const name of ['26-41.fr.md', '26-41.nl.md']) file(`lib/part/${name}`, read(`lib/${name}`));
+    file('lib/part/_elements.yaml', MOTHER.replace('key: roof', 'key: near'));
+    expect(run('copy', 'lib/part/26-41.fr.md', 'q', '--lot', 'lot-01', '--code', 'P1').stdout).toContain('\nrules: near\n');
+  });
+
+  it('says so when the kept link of the project names no copied article', () => {
+    library();
+    file('lib/_elements.yaml', MOTHER);
+    file('q/_elements.yaml', MOTHER.slice(0, MOTHER.indexOf('- key: other')).replace('demo:26-41', 'demo:z'));
+    expect(run('copy', 'lib/26-41.fr.md', 'q', '--lot', 'lot-01', '--code', 'P1').stdout).toContain('\nkept as it is in the project: link roof; it names no article copied here, so demo:26-41 has no rule\n');
+  });
+
+  it('copies the article without rules when a file of rules is not read, and says which and why', () => {
+    library();
+    const copied = (to: string) => run('copy', 'lib/26-41.fr.md', to, '--lot', 'lot-01', '--code', 'P1');
+    file('lib/_elements.yaml', 'links: 3\n');
+    expect(copied('p')).toEqual({ status: 0, stdout: `copied to p/lot-01/demo-26-41.fr.md\nno rules: E-ELEM-FORMAT ${at('lib/_elements.yaml')}: has no 'spec_format'\n0 errors, 0 warnings\n`, stderr: '' });
+    expect(existsSync(at('p/_elements.yaml'))).toBe(false);
+    file('lib/_elements.yaml', MOTHER);
+    file('q/_elements.yaml', "spec_format: '2.0'\n");
+    expect(copied('q').stdout).toContain("\nno rules: E-ELEM-FORMAT q/_elements.yaml:1: spec_format '2.0' is not read, only 1.x\n");
+    expect(read('q/_elements.yaml')).toBe("spec_format: '2.0'\n");
+    expect(existsSync(at(ARTICLE.replace('p/', 'q/')))).toBe(true);
   });
 
   it('goes to the end of its lot and leaves the rest of the project file as it is', () => {
@@ -287,6 +334,38 @@ describe('eprocurement', () => {
     expect([r.status, r.stderr]).toEqual([1, '']);
     expect(r.stdout.match(/E-QTY-UNIT/g)).toHaveLength(1);
     expect(cells('o.xlsx')).not.toHaveProperty('J4');
+  });
+
+  it('gives each sub-post of the example its row; a project without letters gets the file of before', () => {
+    example();
+    expect(run('eprocurement', 'ex', '-o', 'o.xlsx').stdout).toBe('o.xlsx written\n0 errors, 0 warnings\n');
+    const c = cells('o.xlsx');
+    expect([c.A4, c.H4, c.J4]).toEqual(['1.1.1', undefined, undefined]);
+    expect([c.A5, c.E5, c.J5]).toEqual(['1.1.1.A', "Isolation entre éléments d'ossature (de panneaux en fibres de bois)", 42.5]);
+    expect([c.A6, c.E6, c.J6]).toEqual(['1.1.1.B', "Isolation entre éléments d'ossature (de panneaux en laine minérale)", 68]);
+    const csv = 'ex/quantities/2026-12-01_manual.csv';
+    file(csv, read(csv).split('\n').map((l) => l.split(',').slice(0, 9).join(',')).join('\n'));
+    run('eprocurement', 'ex', '-o', 'o.xlsx');
+    expect(readFileSync(at('o.xlsx'))).toEqual(readFileSync(join(import.meta.dirname, 'fixtures', 'example-eprocurement.xlsx')));
+  });
+
+  it('tells lines with and without a letter once', () => {
+    example();
+    edit('ex/quantities/2026-12-01_manual.csv', /,B,.*/, ',,');
+    const r = run('eprocurement', 'ex', '-o', 'o.xlsx');
+    expect([r.status, r.stdout.match(/E-QTY-POST/g)?.length]).toEqual([1, 1]);
+  });
+
+  it('warns of a letter with another label than in an older file, and passes over one that cannot be read', () => {
+    example();
+    const csv = read('ex/quantities/2026-12-01_manual.csv');
+    file('ex/quantities/2026-10-01_manual.csv', csv.replace('laine minérale', 'fibres de bois 200'));
+    file('ex/quantities/2026-09-01_manual.csv', 'foo;bar\n');
+    for (const args of [['quantities', 'ex'], ['eprocurement', 'ex', '-o', 'o.xlsx']]) {
+      const r = run(...args);
+      expect([r.status, r.stderr]).toEqual([0, '']);
+      expect(r.stdout).toContain(": sub-post B was 'de panneaux en fibres de bois 200' in 2026-10-01_manual.csv, and is 'de panneaux en laine minérale' now: a letter that was sent out keeps its meaning\n0 errors, 1 warnings\n");
+    }
   });
 
   it('says which article has a text that no cell holds', () => {

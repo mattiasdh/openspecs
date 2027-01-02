@@ -12,7 +12,7 @@ import { codesWith } from 'openspecs-core/office';
 import { projectChecks } from '../src/checks.ts';
 import { indexArticles } from '../src/index-articles.ts';
 import { parseOutline } from '../src/outline.ts';
-import { checkQuantities, latestFiles, latestQuantities, QuantityFileError, readQuantityFile, whyExcluded, type QtyLine } from '../src/quantities.ts';
+import { checkQuantities, knownPosts, latestFiles, latestQuantities, letterPlace, POST_COLUMNS, QuantityFileError, readQuantityFile, relabelledPosts, whyExcluded, type QtyLine } from '../src/quantities.ts';
 
 const HEADER = 'article_id,line,label,quantity,unit,measure,source,element_ref,date\n';
 const OUTLINE = parseOutline(`spec_format: '1.0'
@@ -29,7 +29,7 @@ lots:
 `);
 const md = (id: string, lang: string, ...body: string[]): string => `---\nspec_format: '1.0'\nid: ${id}\ntitle: T\nlang: ${lang}\nmain_lang: fr\n---\n\n${body.join('\n\n')}\n`;
 const measures = (...items: string[]): string => `## Mesurage {#measure}\n\n${items.map((x) => `- {measure#${x}}`).join('\n')}`;
-const line = (fields: Partial<QtyLine> = {}): QtyLine => ({ articleId: 'demo:1', line: 1, label: '', quantity: 1, unit: 'm2', measure: null, source: 's', elementRef: '', date: '', ...fields });
+const line = (fields: Partial<QtyLine> = {}): QtyLine => ({ articleId: 'demo:1', line: 1, label: '', quantity: 1, unit: 'm2', measure: null, source: 's', elementRef: '', date: '', post: null, postLabel: '', ...fields });
 
 /** A project with this body for `demo:1`, by language, and for the level 1 text. */
 function project({ fr, nl, top = 'Texte.' }: { fr: string; nl?: string; top?: string }) {
@@ -49,7 +49,7 @@ const codes = (issues: { code: string }[]): string[] => issues.map((i) => i.code
 describe('readQuantityFile', () => {
   it('reads either delimiter, quotes, a decimal comma, a byte order mark and blank lines', () => {
     expect(readQuantityFile('a.csv', `\uFEFF${HEADER.trim().replaceAll(',', ';')}\r\nx:1;1;"A; ""b""";"1,5";m2;;s;e;d\r\n\r\n`)).toEqual([
-      { articleId: 'x:1', line: 1, label: 'A; "b"', quantity: 1.5, unit: 'm2', measure: null, source: 's', elementRef: 'e', date: 'd' },
+      { articleId: 'x:1', line: 1, label: 'A; "b"', quantity: 1.5, unit: 'm2', measure: null, source: 's', elementRef: 'e', date: 'd', post: null, postLabel: '' },
     ]);
   });
   it('takes a quote within a cell as text', () => {
@@ -63,7 +63,7 @@ describe('readQuantityFile', () => {
     ['no finite number', `${HEADER}x:1,1,B,1e999,m2,,s,e,d\n`, 'c.csv:2: bad'],
     ['no line number', `${HEADER}x:1,a,B,1,m2,,s,e,d\n`, 'c.csv:2: bad'],
     ['a row with too many cells', `${HEADER}x:1,1,B,12,5,m2,,s,e,d\n`, 'c.csv:2: more cells than the header'],
-    ['a row that is cut short', `${HEADER}x:1,1\n`, 'c.csv:2: bad'],
+    ['a row that is cut short', `${HEADER}x:1,1\n`, 'c.csv:2: fewer cells than the header'],
   ])('refuses %s', (_what, text, message) => {
     expect(() => readQuantityFile('c.csv', text)).toThrow(QuantityFileError);
     expect(() => readQuantityFile('c.csv', text)).toThrow(message);
@@ -72,6 +72,104 @@ describe('readQuantityFile', () => {
 
 it('readQuantityFile takes empty cells behind the last column', () => {
   expect(readQuantityFile('c.csv', `${HEADER.trim()},,\nx:1,1,B,1,m2,,s,e,d,, \n`)).toHaveLength(1);
+});
+
+const WITH = `${HEADER.trim()},post,post_label\n`;
+
+describe('the columns of a sub-post', () => {
+  it('reads the letter of a sub-post and its label', () => {
+    const [a, b, c] = readQuantityFile('a.csv', `${WITH}x:1,1,,12,pc,,s,,,a ,EI₁ 30\nx:1,2,,4,pc,,s,,,B,\nx:2,1,,4,pc,,s,,,,\n`);
+    expect([a!.post, a!.postLabel, b!.post, b!.postLabel, c!.post]).toEqual(['A', 'EI₁ 30', 'B', '', null]);
+  });
+
+  it('reads a sheet as a colleague saves it: blanks, small letters, semicolons, empty columns behind', () => {
+    const header = [...HEADER.trim().split(','), ...POST_COLUMNS].join(';');
+    const [a, b] = readQuantityFile('a.csv', `${header};;\r\nx:1;1;;12;pc;;s;;; aa ; 930 mm ;;\r\nx:1;2;;4;pc;;s;;;;;;\r\n`);
+    expect([a!.post, a!.postLabel, b!.post, b!.postLabel]).toEqual(['AA', '930 mm', null, '']);
+  });
+
+  it('refuses a letter that is none, a label without a letter, and one column of the two', () => {
+    for (const post of ['1', 'ABC', 'A.', 'ß', 'É']) expect(() => readQuantityFile('a.csv', `${WITH}x:1,1,,12,pc,,s,,,${post},\n`)).toThrow(`a.csv:2: '${post}' is no letter of a sub-post`);
+    expect(() => readQuantityFile('a.csv', `${WITH}x:1,1,,12,pc,,s,,,,EI₁ 30\n`)).toThrow('a.csv:2: a label of a sub-post without its letter');
+    expect(() => readQuantityFile('a.csv', `${HEADER.trim()},post\n`)).toThrow('header must be');
+    expect(() => readQuantityFile('a.csv', `${HEADER.trim()},post_label\n`)).toThrow('header must be');
+    expect(() => readQuantityFile('a.csv', `${HEADER}x:1,1,,12,pc,,s,,,A\n`)).toThrow('a.csv:2: more cells than the header');
+  });
+
+  it('reads a row that stops after the date or the letter, and names a row that is too short', () => {
+    const [a, b] = readQuantityFile('a.csv', `${WITH}x:1,1,,12,pc,,s,,2026-12-01\nx:1,2,,4,pc,,s,,,B\n`);
+    expect([a!.post, a!.postLabel, b!.post, b!.postLabel]).toEqual([null, '', 'B', '']);
+    for (const head of [HEADER, WITH]) expect(() => readQuantityFile('a.csv', `${head}x:1,1,,12,pc,,s,\n`)).toThrow('a.csv:2: fewer cells than the header');
+  });
+
+  it('says which letter has another label than in the newest older file that gives one', () => {
+    const file = (name: string, ...posts: [string, string][]) => ({ name, lines: posts.map(([post, postLabel]) => line({ post, postLabel })) });
+    const said = (...files: ReturnType<typeof file>[]) => relabelledPosts(files).map((i) => [i.code, i.article, i.file, i.message]);
+    const now = file('2026-12-01_m.csv', ['A', 'EI 30'], ['B', 'wood']);
+    // without capitals and blanks; the newest older label counts, and a file without one is passed over
+    expect(said(file('2026-10-01_m.csv', ['A', 'other'], ['B', 'wool']), file('2026-11-01_m.csv', ['A', 'ei30'], ['B', '']), now)).toEqual([
+      ['W-QTY-POST', 'demo:1', 'quantities/2026-12-01_m.csv', "demo:1: sub-post B was 'wool' in 2026-10-01_m.csv, and is 'wood' now: a letter that was sent out keeps its meaning"],
+    ]);
+    expect(said(file('2026-10-01_m.csv', ['A', 'x'], ['B', 'y']), now)[0]![3]).toBe(
+      "demo:1: sub-post A was 'x' in 2026-10-01_m.csv, and is 'EI 30' now; sub-post B was 'y' in 2026-10-01_m.csv, and is 'wood' now: a letter that was sent out keeps its meaning");
+    // no older label, a letter that no longer counts, a file that is no quantity file
+    expect(said(file('2026-10-01_m.csv', ['A', ''], ['C', 'gone']), file('export.csv', ['A', 'x']), now)).toEqual([]);
+    expect(said(now)).toEqual([]);
+  });
+
+  it('keeps every letter that a file ever held, with its newest label', () => {
+    const file = (name: string, ...posts: [string, string][]) => ({ name, lines: posts.map(([post, postLabel]) => line({ post, postLabel })) });
+    const known = knownPosts([file('2026-12-02_m.csv', ['A', 'new']), file('2026-12-01_m.csv', ['A', 'old'], ['B', 'gone'])]);
+    expect(known.get('demo:1')).toEqual([{ letter: 'A', label: 'new' }, { letter: 'B', label: 'gone' }]);
+    // by date, not by source; a file without a label keeps the older one; Z before AA
+    const more = knownPosts([file('2026-12-03_a.csv', ['AA', ''], ['A', '']), file('2026-12-01_z.csv', ['A', 'old'], ['Z', 'z'])]);
+    expect(more.get('demo:1')).toEqual([{ letter: 'A', label: 'old' }, { letter: 'Z', label: 'z' }, { letter: 'AA', label: '' }]);
+    expect(knownPosts([{ name: 'a.csv', lines: [line()] }]).size).toBe(0);
+  });
+
+  it('gives the place of a letter', () => expect(['A', 'B', 'Z', 'AA', 'AB', 'BA'].map(letterPlace)).toEqual([0, 1, 25, 26, 27, 52]));
+});
+
+describe('the sub-posts of an article', () => {
+  const one = project({ fr: measures('m1: a | unit=m2 | nature=QF') });
+  const said = (...posts: [string | null, string?][]) =>
+    one.quantities(posts.map(([post, postLabel = '']) => line({ post, postLabel }))).map((i) => [i.code, i.level, i.article, i.file, i.message]);
+  const error = (message: string) => ['E-QTY-POST', 'error', 'demo:1', 'lot-01/1.fr.md', `demo:1: ${message}`];
+  const warning = (message: string) => ['W-QTY-POST', 'warning', 'demo:1', 'lot-01/1.fr.md', `demo:1: ${message}`];
+
+  it('says nothing when each letter has its label on one line or more', () => {
+    expect(said(['A', 'x'], ['A'], ['B', 'y'], ['A', ' X '])).toEqual([]);
+    expect(said([null], [null])).toEqual([]);
+  });
+
+  it('lines with and without a letter, once', () => {
+    expect(said([null], ['B', 'y'], [null], ['A', 'x'])).toEqual([error('quantity lines with and without a letter of a sub-post (A, B)')]);
+  });
+
+  it('two labels for one letter', () => {
+    expect(said(['A', 'EI 30'], ['A', 'ei30'], ['A', 'EI 60'])).toEqual([error("sub-post A has two labels: 'EI 30', 'EI 60'")]);
+  });
+
+  it('a letter without a label, and one label for two letters', () => {
+    expect(said(['A'])).toEqual([warning('sub-post A has no label')]);
+    expect(said(['B', 'EI 30'], ['A', 'ei30'])).toEqual([warning("sub-posts A, B have the same label, 'ei30'")]);
+  });
+
+  it('only of the lines that count', () => {
+    const fr = `{choice#c1 sel=o1: o1=A | o2=B}\n\n${measures('m1: a | unit=m2 | nature=QF')}`;
+    const p = project({ fr });
+    // `checkQuantities` refuses an option that leads to no measurement; only the bill knows that it is not selected
+    expect(codes(p.quantities([line({ measure: 'o2' }), line({ post: 'A', postLabel: 'x' })]))).toEqual(['E-QTY-WHEN']);
+    expect(codes(p.quantities([line({ measure: 'o1' }), line({ post: 'A', postLabel: 'x' })]))).toEqual(['E-QTY-WHEN', 'E-QTY-POST']);
+    // a refused line is one that was meant to count
+    expect(codes(p.quantities([line({ unit: 'm3' }), line({ post: 'A', postLabel: 'x' })]))).toEqual(['E-QTY-UNIT', 'E-QTY-POST']);
+    const memory = project({ fr: measures('m1: | nature=PM') });
+    expect(codes(memory.quantities([line(), line({ post: 'A' })]))).toEqual(['I-QTY-UNSELECTED', 'I-QTY-UNSELECTED']);
+  });
+
+  it('also of an article without a measurement', () => {
+    expect(codes(project({ fr: 'Texte.' }).quantities([line(), line({ post: 'A', postLabel: 'x' })]))).toEqual(['E-QTY-POST']);
+  });
 });
 
 describe('the files that count', () => {

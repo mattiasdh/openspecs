@@ -1,6 +1,6 @@
 {
   "name": "openspecs-project",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Reads, writes and changes the outline of a project in the OpenSpecs 1.0 format",
   "author": "Mattias D'Hooghe",
   "license": "MPL-2.0",

@@ -62,11 +62,13 @@ export class YamlReader {
 
   /**
    * The node at a place, as `links[2].split[0]`, and its line. Where the file does not go that far, the last node
-   * on the way, with the `rest` of the place; no line where not even its start is there.
+   * on the way, with the `rest` of the place; no line where not even its start is there. `range` of what was found: where its key
+   * or item starts, where its value starts, and the end of the last text in it, before any comment that follows.
    */
-  find(where: string): { node: unknown; line: number | null; rest: string } {
+  find(where: string): { node: unknown; line: number | null; rest: string; range: readonly [start: number, value: number, end: number] | null } {
     let node: unknown = this.doc.contents;
     let line: number | null = null;
+    let start: number | null = null;
     let rest = where;
     for (;;) {
       let at: unknown;
@@ -87,9 +89,18 @@ export class YamlReader {
         node = fits.value;
         rest = path.slice(written(fits.key).length);
       } else break;
-      line = this.lineAt((at as Node).range?.[0]);
+      start = (at as Node).range?.[0] ?? 0;
+      line = this.lineAt(start);
     }
-    return { node, line, rest };
+    return { node, line, rest, range: start === null ? null : [start, (node as Node | null)?.range?.[0] ?? start, this.endOf(node, start)] };
+  }
+
+  /** The end of the last text in a node. The range of a collection in block style takes in the comments behind it. */
+  private endOf(node: unknown, start: number): number {
+    let end = start;
+    const take = (n: Node): void => void (end = Math.max(end, n.range?.[1] ?? 0));
+    if (node) visit(node as Node, { Scalar: (_key, n) => take(n), Collection: (_key, n) => (n.flow ? take(n) : undefined) });
+    return end;
   }
 
   fail(where: string, what: string, detail?: OutlineDetail): never {

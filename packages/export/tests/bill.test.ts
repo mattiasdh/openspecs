@@ -72,7 +72,7 @@ lots:
     - article: demo:1
 `;
 const quantity = ([q, unit, measure]: Quantity, i: number): QtyLine =>
-  ({ articleId: 'demo:1', line: i + 1, label: '', quantity: q, unit, measure: measure ?? null, source: 'manual', elementRef: '', date: '' });
+  ({ articleId: 'demo:1', line: i + 1, label: '', quantity: q, unit, measure: measure ?? null, source: 'manual', elementRef: '', date: '', post: null, postLabel: '' });
 
 function bill({ edit = (t) => t, nl, langs = 'fr', quantities = [[1, 'm2']], outline = OUTLINE, codes }: Project = {}) {
   const text = edit(ARTICLE);
@@ -368,5 +368,93 @@ describe('all issues of the project, each once', () => {
   });
   it('an issue about a line or a measurement carries it, for a program that words it itself', () => {
     expect(bill({ quantities: [[1, 'm3']] }).issues[0]).toMatchObject({ quantity: { unit: 'm3' }, measures: [{ id: 'm1', unit: 'm2' }] });
+  });
+});
+
+describe('sub-posts', () => {
+  type Post = [post: string | null, quantity: number, label?: string, unit?: string, measure?: string];
+  const lines = (given: Post[]): QtyLine[] => given.map(([post, q, postLabel = '', unit = 'm2', measure], i) => ({ ...quantity([q, unit, measure], i), post, postLabel }));
+  function posted(given: QtyLine[], edit: Edit = (t) => t) {
+    const text = edit(ARTICLE);
+    const files = [{ rel: 'lot-01/1.fr.md', text }];
+    const out = billOfQuantities(parseOutline(OUTLINE.replace('LANGS', 'fr')), indexArticles(files), () => text, given);
+    return { ...out, subs: out.rows.slice(3), codes: out.issues.map((i) => i.code), cells: eprocurementRows(out, 'fr') };
+  }
+  const posts = (...given: Post[]) => posted(lines(given));
+  const quantities = (out: ReturnType<typeof posted>) => out.subs.map((r) => [r.post, r.quantity]);
+  const two: Edit = instead('m1 sel: A | unit=m2 | nature=QF', 'm2: B | unit=m3 | nature=QF');
+
+  it('gives each sub-post its own row under the article', () => {
+    const { rows, issues } = posts(['A', 12, 'EI₁ 30'], ['B', 4, 'EI₁ 60'], ['A', 3, '']);
+    expect(rows.slice(2).map((r) => [r.number, r.post, r.title.fr, r.nature, r.unit, r.quantity])).toEqual([
+      ['1.1.1', null, 'Béton de pente', null, null, null],
+      ['1.1.1.A', 'A', 'Béton de pente (EI₁ 30)', 'QF', 'm2', 15],
+      ['1.1.1.B', 'B', 'Béton de pente (EI₁ 60)', 'QF', 'm2', 4],
+    ]);
+    expect(rows[2]).toMatchObject({ code: '26.41', unitPrice: null, description: { fr: expect.stringMatching(/^Béton de pente; Conductivité/) } });
+    expect(rows[3]).toMatchObject({ level: rows[2]!.level + 1, article: 'demo:1', code: '', unitPrice: null, description: { fr: 'Béton de pente (EI₁ 30)' } });
+    expect(rows.slice(0, 2).map((r) => r.post)).toEqual([null, null]);
+    expect(issues).toEqual([]);
+  });
+  it('are in the order of their letters, AA after Z; without a label the letter says which', () => {
+    const { subs } = posts(['AA', 1, 'c'], ['Z', 1, 'b'], ['B', 2], ['A', 1, 'a']);
+    expect(subs.map((r) => [r.number, r.title.fr])).toEqual([
+      ['1.1.1.A', 'Béton de pente (a)'], ['1.1.1.B', 'Béton de pente (B)'], ['1.1.1.Z', 'Béton de pente (b)'], ['1.1.1.AA', 'Béton de pente (c)'],
+    ]);
+  });
+  it('a label is one line, and two spellings of one are one', () => {
+    const out = posts(['A', 1, 'EI₁ 30 ·\n930 mm'], ['A', 2, 'ei₁30 · 930 MM']);
+    expect(out.subs.map((r) => [r.title.fr, r.quantity])).toEqual([['Béton de pente (EI₁ 30 · 930 mm)', 3]]);
+  });
+  it('a refused line empties its own sub-post only', () => {
+    const out = posts(['A', 1], ['B', 2], ['B', 3, '', 'm3'], ['C', 4]);
+    expect(quantities(out)).toEqual([['A', 1], ['B', null], ['C', 4]]);
+  });
+  it.each([
+    ['lines with and without a letter', [['A', 1], ['B', 2], [null, 3]]],
+    ['a refused line without a letter', [['A', 1], ['B', 2], [null, 3, '', 'm3']]],
+    ['a letter with two labels', [['A', 1, 'x'], ['B', 2], ['A', 3, 'y']]],
+  ] as [string, Post[]][])('%s: every sub-post is empty, and E-QTY-POST is told once', (_name, given) => {
+    const out = posts(...given);
+    expect(quantities(out)).toEqual([['A', null], ['B', null]]);
+    expect(out.rows[2]!.quantity).toBeNull();
+    expect(out.codes.filter((c) => c === 'E-QTY-POST')).toHaveLength(1);
+  });
+  it('lines of a file that counts twice empty every sub-post', () => {
+    const given = lines([['A', 1], ['B', 2]]);
+    given[1]!.twice = true;
+    expect(quantities(posted(given))).toEqual([['A', null], ['B', null]]);
+  });
+  it('a line for a measurement that is not in use takes no part', () => {
+    const unused = (post: string | null, label = ''): Post => [post, 9, label, 'm3', 'm2'];
+    const mixed = posted(lines([['A', 1, 'x'], unused(null), unused('A', 'y'), unused('B')]), two);
+    expect(quantities(mixed)).toEqual([['A', 1]]);
+    expect(mixed.codes).toEqual(['I-QTY-UNSELECTED', 'I-QTY-UNSELECTED', 'I-QTY-UNSELECTED']);
+    const none = posted(lines([[null, 5], unused('A')]), two);
+    expect(none.rows).toHaveLength(3);
+    expect(none.rows[2]).toMatchObject({ nature: 'QF', unit: 'm2', quantity: 5 });
+  });
+  it('a lump sum takes its lines; without lines of a letter it stays 1', () => {
+    const lump = measured('PG', 'EUR');
+    expect(quantities(posted(lines([['A', 300, '', 'EUR'], ['B', 0, '', 'EUR']]), lump))).toEqual([['A', 300], ['B', 0]]);
+    expect(quantities(posted(lines([['A', 300, '', 'EUR'], ['B', 2]]), lump))).toEqual([['A', 300], ['B', null]]);
+    const unused = posted(lines([['A', 9, '', 'm3', 'm2']]), instead('m1 sel: A | unit=EUR | nature=PG', 'm2: B | unit=m3 | nature=QF'));
+    expect(unused.rows.slice(2).map((r) => r.quantity)).toEqual([1]);
+  });
+  it('an article for memory keeps its one row with dashes', () => {
+    const out = posted(lines([['A', 1], ['B', 2]]), measured('PM'));
+    expect(out.rows).toHaveLength(3);
+    expect(out.cells[3]!.slice(7)).toEqual(['PM', '-', '-', '-']);
+  });
+  it('the cells of the Excel file: nothing to price in the row of the article', () => {
+    const { cells, rows } = posts(['A', 12.5, 'EI₁ 30']);
+    expect(cells[3]!.slice(0, 2)).toEqual(['1.1.1', '26.41']);
+    expect(cells[3]!.slice(7)).toEqual([null, null, null, null]);
+    expect(cells[4]).toEqual(['1.1.1.A', null, null, null, 'Béton de pente (EI₁ 30)', 'Béton de pente (EI₁ 30)', null, 'QF', 'm²', 12.5, null]);
+    expect(cellsOf(eprocurementXlsx({ rows }, 'fr')).J5).toBe(12.5);
+  });
+  it('a label that no cell holds: the error names the row of the sub-post', () => {
+    const { rows } = posts(['A', 1, 'x'.repeat(40_000)]);
+    expect(() => eprocurementXlsx({ rows }, 'fr')).toThrow(/^1\.1\.1\.A demo:1: cell E5: /);
   });
 });

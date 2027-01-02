@@ -6,22 +6,24 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 // `openspecs copy`: an article of a library, in all its languages, into a project, with the references that it
-// cites and the images that it links to.
+// cites, the images that it links to, and the rules of ElementSpecs that name it.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
+import { bringRules, ElementsError, type Brought } from 'elementspecs';
 import { ArticleMetaError, frontText } from 'openspecs-core/meta';
 import { ArticleError } from 'openspecs-core/model/blocks';
 import {
   addReferences, appendArticle, articleCopy, citedReferences, imageName, imagePath, issue, languageFile, linksLeft, locate, projectFileName, ReferencesError, relinkImages, writeOutline, type Issue, type Outline,
 } from 'openspecs-project';
-import { text, type Command } from './command.ts';
+import { safe, text, type Command } from './command.ts';
 import { isFile, isFolder, readIfThere, readText, Refused, withFolders, writeAll, type Change } from './files.ts';
 import { leadsOutside } from './folder.ts';
 import { holding, refuseHeld, WHO, WHO_HELP, whoIs } from './locking.ts';
 import { isProject, loadProject, printIssues, PROJECT, readOutline } from './project.ts';
 
 const REFERENCES = '_references.yaml';
+const ELEMENTS = '_elements.yaml';
 
 /** The files of an article in each language, by name. */
 function languageFiles(path: string): string[] {
@@ -47,6 +49,39 @@ function referencesOf(folder: string, library: string): string | null {
     const found = readIfThere(join(at, REFERENCES));
     if (found !== null || at === library || dirname(at) === at) return found;
   }
+}
+
+/** The rules of a mother for an article: the nearest file from its folder up, also above that of the library. */
+function motherOf(folder: string): string {
+  for (let at = folder; ; at = dirname(at)) {
+    if (isFile(join(at, ELEMENTS))) return join(at, ELEMENTS);
+    if (dirname(at) === at) return join(folder, ELEMENTS);
+  }
+}
+
+/** The rules that come along with the article `id`; `lines` is what is told. A file that is not read keeps the rules away, not the article. */
+function rulesOf(folder: string, root: string, id: string): { change: Change | null; lines: string[] } {
+  const paths = { mother: motherOf(folder), project: join(root, ELEMENTS) };
+  let was: string | null;
+  let brought: Brought;
+  try {
+    const mother = readIfThere(paths.mother);
+    if (mother === null) return { change: null, lines: [] };
+    was = readIfThere(paths.project);
+    brought = bringRules(mother, was, [id]);
+  } catch (e) {
+    if (e instanceof Refused) return { change: null, lines: [`no rules: ${e.message}`] };
+    if (!(e instanceof ElementsError)) throw e;
+    return { change: null, lines: [`no rules: ${e.code} ${paths[e.of ?? 'mother']}${e.line === null ? '' : `:${e.line}`}: ${e.message.replace(`${ELEMENTS}: `, '')}`] };
+  }
+  const { text: now, links, kept } = brought;
+  return {
+    change: now === null ? null : { path: paths.project, was, now },
+    lines: [...(links.length ? [`rules: ${links.join(', ')}`] : []), ...kept.map(({ what, key, without }) => {
+      const other = without ? `; it names no article copied here${without.length ? `, so ${without.join(', ')} has no rule` : ''}` : '';
+      return `kept as it is in the project: ${what} ${key}${other}`;
+    })],
+  };
 }
 
 /** The commit that a folder is at, '' when it is in no repository of git. */
@@ -115,8 +150,9 @@ export const copy: Command = {
 ${WHO_HELP}
 
 The copies are <project>/<lot>/<scheme>-<name>.<lang>.md. The documents that the article cites go to the
-_references.yaml of the project, where an entry that is there stays, and its images to _media/. An article
-that the project has is not copied again. Its number comes with renumber.`,
+_references.yaml of the project, where an entry that is there stays, and its images to _media/. The rules
+that name the article, in the nearest _elements.yaml from its folder upwards, go to that of the
+project. An article that the project has is not copied again. Its number comes with renumber.`,
   options: { lot: { type: 'string' }, code: { type: 'string' }, commit: { type: 'string' }, ...WHO },
   takes: [2, 2],
   run([base, root], values) {
@@ -184,11 +220,13 @@ that the project has is not copied again. Its number comes with renumber.`,
     } catch (e) {
       throw e instanceof ReferencesError ? new Refused(e.message) : e;
     }
+    const rules = rulesOf(folder, root!, id);
 
     // the outline last: until then nobody sees the files
     const changes: Change[] = [
       ...images.files, ...copies,
       ...(references.text === null ? [] : [{ path: join(root!, REFERENCES), was: own, now: references.text }]),
+      ...(rules.change ? [rules.change] : []),
       { path: file, was: old?.text ?? null, now: old && place ? old.text : next },
     ];
     if (isFolder(join(root!, lot))) refuseHeld(copies.map((c) => c.path), who);
@@ -196,6 +234,7 @@ that the project has is not copied again. Its number comes with renumber.`,
     withFolders(folders, () => holding([file], who, () => writeAll(changes)));
 
     console.log(`copied to ${copies[sources.findIndex((s) => resolve(s.path) === resolve(base!))]!.path}`);
+    rules.lines.forEach((line) => console.log(safe(line)));
     return printIssues(root!, [...references.issues, ...images.issues]);
   },
 };
