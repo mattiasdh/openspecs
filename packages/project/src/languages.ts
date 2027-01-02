@@ -12,6 +12,7 @@
 import { findCritic } from 'openspecs-core/critic';
 import { notationText } from 'openspecs-core/model/blocks';
 import { isDiv, parseDoc, type Doc, type DocBlock, type DocDiv } from 'openspecs-core/model/doc';
+import { BETWEEN_VARIANTS, variantGroups } from 'openspecs-core/model/variants';
 import { parseConstruct, type Construct } from 'openspecs-core/notation/constructs';
 import { escHead, NotationError, splitHead, writeSel } from 'openspecs-core/notation/notation';
 import { cellSource, cellText, constructSpans, tableCells } from 'openspecs-core/notation/scan';
@@ -110,6 +111,26 @@ export function compareAnswers(main: string, translation: string): AnswerDiff[] 
 
 // ------------------------------------------------------------------ carrying over
 
+/**
+ * The flag, or none, for each variant of the groups that take over a selection: those with a difference, of
+ * which the original selects a variant, and every one that it selects can be written. The groups are those of
+ * the translation as it is read, so that a pending mark parts none.
+ */
+function groupFlags(
+  translation: Doc, main: ReadonlyMap<string, Answer>, wanted: ReadonlySet<string>, canWrite: (id: string) => boolean,
+): Map<string, string | undefined> {
+  const out = new Map<string, string | undefined>();
+  for (const r of translation.rubrics) {
+    const groups = variantGroups(r.items, (it) => isDiv(it) && it.kind === 'variant', (it) => !isDiv(it) && BETWEEN_VARIANTS.has(it.kind));
+    for (const ids of groups.map((g) => (g as DocDiv[]).map((v) => v.id))) {
+      const selected = ids.filter((id) => main.get(`variant:${id}`)?.sel);
+      if (!selected.length || !selected.every(canWrite) || !ids.some((id) => wanted.has(`variant:${id}`))) continue;
+      for (const id of ids) out.set(id, selected.includes(id) ? 'sel' : undefined);
+    }
+  }
+  return out;
+}
+
 interface Edit { start: number; end: number; text: string }
 
 /** The opening line of a part with `flag` for its answer, or without one; the rest as it is written. */
@@ -125,17 +146,21 @@ function withFlag(line: string, kind: DocDiv['kind'], flag: string | undefined):
   return next ? out.replace(/\s*$/, (end) => ` ${next}${end}`) : out;
 }
 
+/** A value that is the same in every language: given, and without a letter. */
+const isWordless = (v: string | null): boolean => !!v && !/\p{L}/u.test(plainValue(v));
+
 /**
  * A construct of the translation with the answer of the original: only its head is written anew. Null when
- * there is nothing to copy. A value with a letter stays, and so does a selection of an option that the
- * translation does not have.
+ * there is nothing to copy. An answer is never removed: where the original gives none, the translation keeps
+ * its own. So does a value where one of the two is in words, and a selection of which the translation does not
+ * have every option.
  */
 function withAnswer(source: string, from: Answer, c: Construct): string | null {
   if (c.type !== 'choice' && c.type !== 'prop' && c.type !== 'fill') return null;
   const own = answerOf(c)!;
   const keys = c.type === 'fill' ? [] : c.model.options.map((o) => o.key);
-  const sel = !sameSel(own.sel, from.sel) && (from.sel ?? []).every((k) => keys.includes(k)) ? from.sel : own.sel;
-  const value = !sameNumbers(own.value, from.value) && !/\p{L}/u.test(plainValue(from.value ?? '')) ? from.value : own.value;
+  const sel = from.sel?.length && !sameSel(own.sel, from.sel) && from.sel.every((k) => keys.includes(k)) ? from.sel : own.sel;
+  const value = !sameNumbers(own.value, from.value) && isWordless(from.value) && (!own.value || isWordless(own.value)) ? from.value : own.value;
   if (sameSel(sel, own.sel) && value === own.value) return null;
   const head = c.type === 'choice'
     ? `${c.model.id}${c.model.multi ? ' multi' : ''}${writeSel(sel)}`
@@ -168,13 +193,14 @@ function blockEdits(b: DocBlock, at: number, answers: ReadonlyMap<string, Answer
 }
 
 /**
- * The translation with the answers of the original, changed in place: every other character stays. What
- * stands in a pending mark is left alone. `left`: what still differs, that is answers in words, which are not
- * copied, and what could not be changed.
+ * The translation with the answers of the original, changed in place: every other character stays. Answers are
+ * copied, never removed, and a group of variants changes only when the original selects one of it. What stands
+ * in a pending mark is left alone. `left`: every difference that was not copied.
  */
 export function copyAnswers(main: string, translation: string): { text: string; left: AnswerDiff[] } {
   const wanted = new Set(compareAnswers(main, translation).map(keyOf));
-  const answers = new Map([...answersOf(readRejected(main))].filter(([key]) => wanted.has(key)));
+  const given = answersOf(readRejected(main));
+  const answers = new Map([...given].filter(([key]) => wanted.has(key)));
 
   // the reader takes line ends as `\n`: offsets are those of that text, and are led back to the file
   const bom = translation.startsWith('\uFEFF') ? 1 : 0;
@@ -184,24 +210,35 @@ export function copyAnswers(main: string, translation: string): { text: string; 
   const inFile = (i: number): number => bom + i + crlf.filter((x) => x < i).length;
   const lines = [0, ...[...lf.matchAll(/\n/g)].map((m) => m.index + 1)];
 
-  const edits: Edit[] = [];
   const doc = parseDoc(lf);
-  for (const it of doc.rubrics.flatMap((r) => r.items)) {
+  const marks = findCritic(lf);
+  const isFree = (e: Edit): boolean => !marks.some((m) => e.start < m.end && e.end > m.start);
+  const items = doc.rubrics.flatMap((r) => r.items);
+
+  /** The opening line of each part. */
+  const openings = new Map(items.filter(isDiv).map((d) => {
+    const { line, rest } = d.src!;
+    const start = lf.indexOf(rest, lines[line - 1]);
+    return [keyOf(partAnswer(d)), { start, end: start + rest.length, text: rest }] as const;
+  }));
+  const flags = groupFlags(readRejected(translation.slice(bom)), given, wanted, (id) => {
+    const opening = openings.get(`variant:${id}`);
+    return !!opening && isFree(opening);
+  });
+
+  const edits: Edit[] = [];
+  for (const it of items) {
     if (isDiv(it)) {
-      const from = answers.get(keyOf(partAnswer(it)));
-      if (from) {
-        const { line, rest } = it.src!;
-        const start = lf.indexOf(rest, lines[line - 1]);
-        edits.push({ start, end: start + rest.length, text: withFlag(rest, it.kind, from.sel?.[0]) });
+      const flag = it.kind === 'variant' ? flags.get(it.id) : answers.get(`optional:${it.id}`)?.sel?.[0];
+      if (it.kind === 'variant' ? flags.has(it.id) : flag) {
+        const opening = openings.get(keyOf(partAnswer(it)))!;
+        edits.push({ ...opening, text: withFlag(opening.text, it.kind, flag) });
       }
     }
     for (const b of isDiv(it) ? it.blocks : [it]) edits.push(...blockEdits(b, lf.indexOf(b.src!.rest, lines[b.src!.line - 1]), answers));
   }
 
-  const marks = findCritic(lf);
   let text = translation;
-  for (const e of edits.filter((x) => !marks.some((m) => x.start < m.end && x.end > m.start)).reverse()) {
-    text = text.slice(0, inFile(e.start)) + e.text + text.slice(inFile(e.end));
-  }
+  for (const e of edits.filter(isFree).reverse()) text = text.slice(0, inFile(e.start)) + e.text + text.slice(inFile(e.end));
   return { text, left: compareAnswers(main, text) };
 }

@@ -41,6 +41,9 @@ describe('compareAnswers', () => {
     expect(numbersIn('1 000 · 1.000 · 1000 · 2,5 · 2.5 · 0.035')).toEqual(['1000', '1000', '1000', '2.5', '2.5', '0.035']);
     expect(numbersIn('1\u00a0000 · 1\u202f000,50 · 1.000.000 · -20 · EN 13501-1')).toEqual(['1000', '1000.5', '1000000', '-20', '13501', '1']);
     expect(numbersIn('10<sup>3</sup>')).toEqual(['103']);
+    expect(numbersIn('13501-1')).toEqual(['13501', '1']);
+    for (const range of ['10-20', '10 – 20', '10 à 20']) expect(numbersIn(range)).toEqual(['10', '20']);
+    expect(numbersIn('-20 °C')).toEqual(['-20']);
     expect(diff(fill('=1 000'), fill('=1.000'))).toEqual([]);
     expect(diff(fill('=0,035'), fill('=0,35'))).toEqual(['fill f1']);
     expect(diff(fill('=chêne'), fill('=eik'))).toEqual([]);
@@ -91,16 +94,43 @@ describe('copyAnswers', () => {
     const both = (a: string, b: string, c: string) => `${variant('v1', a)}\n\n${variant('v2', b)}\n\n${optional(c)}`;
     copied(both('', ' sel', ' keep'), both(' sel', '', ''), both('', ' sel', ' keep'));
     copied(optional(' drop'), optional(' keep'), optional(' drop'));
-    copied(optional(''), optional(' drop'), optional(''));
+    copied(optional(''), optional(' drop'), optional(' drop'), ['optional x1']);
   });
 
-  it('removes an answer that the main file does not give', () => {
-    copied(`${choice('')} ${fill('')}`, `${choice(' sel=o1')} ${fill('=5')}`, `${choice('')} ${fill('')}`);
+  it('never removes an answer that the main file does not give', () => {
+    const own = `${choice(' sel=o1')} ${fill('=5')} ${prop('=5 sel=o1')}\n\n${optional(' keep')}`;
+    copied(`${choice('')} ${fill('')} ${prop('')}\n\n${optional('')}`, own, own, ['choice c1', 'fill f1', 'prop p1', 'optional x1']);
+    const multi = (sel: string) => `{choice#c1 multi${sel}: o1=a | o2=b}`;
+    copied(multi(' sel='), multi(' sel=o1'), multi(' sel=o1'), ['choice c1']);
   });
 
-  it('leaves an answer in words and names it', () => {
+  it('copies no value where one of the two is in words', () => {
     copied(fill('=chêne'), fill(''), fill(''), ['fill f1']);
+    copied(fill('=chêne'), fill('=12'), fill('=12'), ['fill f1']);
+    copied(fill('=120'), fill('=eik'), fill('=eik'), ['fill f1']);
     copied(prop('=chêne sel=o2'), prop(''), prop(' sel=o2'), ['prop p1']);
+  });
+
+  it('moves the selection within a group of variants', () => {
+    const group = (a: string, b: string) => `${variant('v1', a)}\n\n${variant('v2', b)}`;
+    copied(group('', ' sel'), group(' sel', ''), group('', ' sel'));
+  });
+
+  it('leaves a group of variants of which the main file selects none', () => {
+    const two = (a: string, b: string, c: string, d: string) =>
+      `${variant('v1', a)}\n\n${variant('v2', b)}\n\nTekst\n\n${variant('v3', c)}\n\n${variant('v4', d)}`;
+    copied(two('', '', '', ' sel'), two(' sel', '', ' sel', ''), two(' sel', '', '', ' sel'), ['variant v1']);
+    // nor when it selects one that the translation does not have
+    copied(`${variant('v1', '')}\n\n${variant('v2', ' sel')}`, variant('v1', ' sel'), variant('v1', ' sel'), ['variant v1']);
+  });
+
+  it('keeps the selection of a group when the new one is inside a pending mark', () => {
+    const group = (a: string, b: string) => `${variant('v1', a)}\n\n${variant('v2', b)}`;
+    const nl = `${variant('v1', ' sel')}\n\n{--\n\n${variant('v2', '')}\n\n--}`;
+    copied(group('', ' sel'), nl, nl, ['variant v1', 'variant v2']);
+    // and a pending mark between two variants does not make two groups of them
+    const marked = (a: string, c: string) => `${variant('v1', a)}\n\n{++\n\nNieuw\n\n++}\n\n${variant('v3', c)}`;
+    copied(`${variant('v1', '')}\n\n${variant('v3', ' sel')}`, marked(' sel', ''), marked('', ' sel'));
   });
 
   it('leaves a construct inside a pending mark alone', () => {
