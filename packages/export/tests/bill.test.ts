@@ -72,7 +72,7 @@ lots:
     - article: demo:1
 `;
 const quantity = ([q, unit, measure]: Quantity, i: number): QtyLine =>
-  ({ articleId: 'demo:1', line: i + 1, label: '', quantity: q, unit, measure: measure ?? null, source: 'manual', elementRef: '', date: '' });
+  ({ articleId: 'demo:1', line: i + 1, label: '', quantity: q, unit, measure: measure ?? null, source: 'manual', elementRef: '', date: '', post: null, postLabel: '' });
 
 function bill({ edit = (t) => t, nl, langs = 'fr', quantities = [[1, 'm2']], outline = OUTLINE, codes }: Project = {}) {
   const text = edit(ARTICLE);

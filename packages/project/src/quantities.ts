@@ -21,6 +21,8 @@ import { lotArticles } from './nodes.ts';
 import type { Tree } from './outline.ts';
 
 export const QUANTITY_HEADER = ['article_id', 'line', 'label', 'quantity', 'unit', 'measure', 'source', 'element_ref', 'date'] as const;
+/** The columns of a sub-post, behind those of `QUANTITY_HEADER`: a file holds both or neither. */
+export const POST_COLUMNS = ['post', 'post_label'] as const;
 
 /** One line of a quantity file. */
 export interface QtyLine {
@@ -35,6 +37,10 @@ export interface QtyLine {
   source: string;
   elementRef: string;
   date: string;
+  /** The letter of the sub-post of the article, `A` to `ZZ`; null for none. */
+  post: string | null;
+  /** The description of the sub-post, one for all languages; on one line of the letter at least. */
+  postLabel: string;
   /** Its file and another that counts are of one source (E-QTY-SOURCE): no quantity follows from it. */
   twice?: true;
 }
@@ -87,21 +93,30 @@ const WHOLE = /^[+-]?\d+$/;
 /**
  * The lines of one file, with commas or semicolons, and a point or a comma for decimals. Throws
  * QuantityFileError for another header, and for a row that is cut short, holds more cells than the header or whose
- * quantity or line is no number.
+ * quantity or line is no number, whose `post` is no letter, or that has a `post_label` without one. The header may end
+ * with `POST_COLUMNS`.
  */
 export function readQuantityFile(name: string, text: string): QtyLine[] {
   const t = text.replace(/^\uFEFF/, '');
   const first = t.split(/\r\n|\r|\n/, 1)[0]!;
   const [header, ...body] = rows(t, first.split(';').length > first.split(',').length ? ';' : ',');
   while ((header?.length ?? 0) > QUANTITY_HEADER.length && !header!.at(-1)!.trim()) header!.pop(); // of an empty column
-  if (header?.join('\n') !== QUANTITY_HEADER.join('\n')) throw new QuantityFileError(`${name}: header must be ${QUANTITY_HEADER.join(',')}`);
+  const columns = header?.join('\n');
+  if (![QUANTITY_HEADER, [...QUANTITY_HEADER, ...POST_COLUMNS]].some((h) => h.join('\n') === columns)) {
+    throw new QuantityFileError(`${name}: header must be ${QUANTITY_HEADER.join(',')}, with or without ,${POST_COLUMNS.join(',')}`);
+  }
+  const width = header!.length;
   return body.map((row, i) => {
     const [articleId, line, label, quantity, unit, measure, source, elementRef, date] = row as [string, string, string, string, string, string, string, string, string];
+    const [post, postLabel] = [row[QUANTITY_HEADER.length]?.trim() ?? '', row[QUANTITY_HEADER.length + 1]?.trim() ?? ''];
     // a decimal comma without quotes in a file with commas: the quantity would be cut in two
-    if (row.slice(QUANTITY_HEADER.length).some((c) => c.trim())) throw new QuantityFileError(`${name}:${i + 2}: more cells than the header; a number with a decimal comma stands between quotes`);
+    if (row.slice(width).some((c) => c.trim())) throw new QuantityFileError(`${name}:${i + 2}: more cells than the header; a number with a decimal comma stands between quotes`);
     const [n, q] = [line?.trim(), quantity?.trim().replace(',', '.')];
-    if (row.length < QUANTITY_HEADER.length || !WHOLE.test(n) || !NUMBER.test(q) || !Number.isFinite(Number(q))) throw new QuantityFileError(`${name}:${i + 2}: bad quantity or line number`);
-    return { articleId, line: Number(n), label, quantity: Number(q), unit, measure: measure || null, source, elementRef, date };
+    if (row.length < width || !WHOLE.test(n) || !NUMBER.test(q) || !Number.isFinite(Number(q))) throw new QuantityFileError(`${name}:${i + 2}: bad quantity or line number`);
+    // before the capitals: 'ß' would become 'SS'
+    if (post && !/^[a-z]{1,2}$/i.test(post)) throw new QuantityFileError(`${name}:${i + 2}: '${post}' is no letter of a sub-post`);
+    if (postLabel && !post) throw new QuantityFileError(`${name}:${i + 2}: a label of a sub-post without its letter`);
+    return { articleId, line: Number(n), label, quantity: Number(q), unit, measure: measure || null, source, elementRef, date, post: post.toUpperCase() || null, postLabel };
   });
 }
 
@@ -171,6 +186,74 @@ export function latestQuantities(files: readonly { name: string; lines: QtyLine[
   return { lines: counting.flatMap((f) => (twice.has(f.name) ? f.lines.map((l) => ({ ...l, twice: true as const })) : f.lines)), issues };
 }
 
+// ------------------------------------------------------------------ sub-posts
+
+/** A sub-post that the files hold. */
+export interface KnownPost { letter: string; label: string }
+
+/** A, B ... Z, AA: the place of a letter, from 0. */
+export const letterPlace = (letter: string): number => [...letter].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0) - 1;
+
+/**
+ * The sub-posts that the files hold, by article, each letter once and in order; `label` is that of the newest file that
+ * gives one. Give it every file, also those that no longer count: a letter is never used twice.
+ */
+export function knownPosts(files: readonly { name: string; lines: readonly QtyLine[] }[]): Map<string, KnownPost[]> {
+  /** Date and name; a file without a date in its name counts as the oldest. */
+  const age = (name: string): string => `${FILE.exec(name)?.[1] ?? ''} ${name}`;
+  const found = new Map<string, Map<string, string>>();
+  for (const { lines } of [...files].sort((a, b) => (age(a.name) < age(b.name) ? -1 : 1))) {
+    for (const { articleId, post, postLabel } of lines) {
+      if (post === null) continue;
+      const letters = found.get(articleId) ?? new Map<string, string>();
+      found.set(articleId, letters.set(post, postLabel || (letters.get(post) ?? '')));
+    }
+  }
+  return new Map([...found].map(([id, letters]) => [id, [...letters].map(([letter, label]) => ({ letter, label })).sort((a, b) => letterPlace(a.letter) - letterPlace(b.letter))]));
+}
+
+/** What labels are compared by: without capitals and blanks. */
+const labelKey = (label: string): string => label.normalize('NFC').toLowerCase().replace(/\s+/g, '');
+
+/**
+ * What is wrong with the sub-posts of one article, of its lines that count: E-QTY-POST for lines with and without a
+ * letter, and for a letter with two labels; W-QTY-POST for a letter without a label, and for one label of two letters.
+ */
+function postIssues(id: string, lines: readonly QtyLine[], file: string): ProjectIssue[] {
+  /** Per letter its labels, each once, by its first spelling. */
+  const labels = new Map<string, Map<string, string>>();
+  for (const { post, postLabel } of lines) {
+    if (post === null) continue;
+    const own = labels.get(post) ?? new Map<string, string>();
+    labels.set(post, own);
+    const key = labelKey(postLabel);
+    if (key && !own.has(key)) own.set(key, postLabel.trim());
+  }
+  if (!labels.size) return [];
+  const out: ProjectIssue[] = [];
+  const add = (code: IssueCode, message: string): void => {
+    out.push(issue(code, `${id}: ${message}`, { article: id, file }));
+  };
+  const letters = [...labels.keys()].sort((a, b) => letterPlace(a) - letterPlace(b));
+  if (lines.some((l) => l.post === null)) add('E-QTY-POST', `quantity lines with and without a letter of a sub-post (${letters.join(', ')})`);
+  /** Per label the letters that have it. */
+  const shared = new Map<string, { label: string; letters: string[] }>();
+  for (const letter of letters) {
+    const own = [...labels.get(letter)!];
+    if (own.length > 1) add('E-QTY-POST', `sub-post ${letter} has two labels: ${own.map(([, label]) => `'${label}'`).join(', ')}`);
+    if (!own.length) add('W-QTY-POST', `sub-post ${letter} has no label`);
+    for (const [key, label] of own) {
+      const found = shared.get(key);
+      if (found) found.letters.push(letter);
+      else shared.set(key, { label, letters: [letter] });
+    }
+  }
+  for (const { label, letters: both } of shared.values()) {
+    if (both.length > 1) add('W-QTY-POST', `sub-posts ${both.join(', ')} have the same label, '${label}'`);
+  }
+  return out;
+}
+
 // ------------------------------------------------------------------ checks
 
 /** An issue with its data, for a program that says it in its own words. */
@@ -220,8 +303,8 @@ const whereOf = (l: QtyLine): string => `quantity line (${l.source} line ${l.lin
 
 /**
  * The lines of the quantity files against the project: a line for an article that is not in it, for the text of a
- * level 1 node, without its measurement or in another unit; and an article that is measured and has no
- * line. `read` gives the text of an article file, null when it cannot be read; `lines`: `latestQuantities`.
+ * level 1 node, without its measurement or in another unit; an article that is measured and has no
+ * line; and what is wrong with its sub-posts (`postIssues`). `read` gives the text of an article file, null when it cannot be read; `lines`: `latestQuantities`.
  */
 export function checkQuantities(
   p: Tree, index: ArticleIndex, read: (rel: string) => string | null, lines: readonly QtyLine[], codes: Codes = OFFICE_CODES, measured = measureReader(read),
@@ -230,6 +313,8 @@ export function checkQuantities(
   const level1 = new Map(p.lots.flatMap((l) => (l.article ? [[l.article, l.key] as const] : [])));
   const ids = new Set(p.lots.flatMap(lotArticles));
   const seen = new Set<string>();
+  /** The lines of each article, for its sub-posts. */
+  const linesOf = new Map<string, QtyLine[]>();
   for (const quantity of lines) {
     const id = quantity.articleId;
     const add = (code: IssueCode, message: string, file: string, more: Partial<ProjectIssue> = {}): void => {
@@ -244,6 +329,9 @@ export function checkQuantities(
       continue;
     }
     seen.add(id);
+    const own = linesOf.get(id);
+    if (own) own.push(quantity);
+    else linesOf.set(id, [quantity]);
     const file = index.byId.get(id)?.mainRel;
     const { all, list } = measured(file);
     if (!file || !all.length) continue;
@@ -252,6 +340,15 @@ export function checkQuantities(
     else if (m === 'unknown') add('E-QTY-WHEN', `${id}: ${whereOf(quantity)} names '${quantity.measure}', which leads to no measurement, or to several units`, file);
     else if (keysOf(m, codes).nature === 'PM') add('I-QTY-UNSELECTED', `${id}: ${whereOf(quantity)} is for '${m.id}', which is for memory (PM)`, file);
     else if (!isUnitOf(quantity.unit, m, codes)) add('E-QTY-UNIT', `${id}: ${whereOf(quantity)} has unit '${quantity.unit}', measurement '${m.id}' has ${unitText(m, codes)}`, file, { measures: [m] });
+  }
+  for (const [id, own] of linesOf) {
+    if (own.every((l) => l.post === null)) continue;
+    const file = index.byId.get(id)?.mainRel;
+    const { all, used } = measured(file);
+    if (used && keysOf(used, codes).nature === 'PM') continue; // none of its lines counts
+    // a line for what is not selected is in no sum, so in no sub-post either
+    const doc = all.length ? parseDoc(read(file!)!) : null;
+    out.push(...postIssues(id, doc ? own.filter((l) => whyExcluded(doc, l, codes)?.code !== 'I-QTY-UNSELECTED') : own, file ?? '_project.yaml'));
   }
   for (const id of [...ids].filter((x) => !seen.has(x) && !level1.has(x)).sort()) {
     const file = index.byId.get(id)?.mainRel;
