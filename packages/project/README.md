@@ -128,7 +128,7 @@ const { text, left } = copyAnswers(french, dutch); // dutch with the answers of 
 An answer is the selection of a choice, property or variant, what is kept or dropped of an optional part, and
 the value of a fill or property. They are matched by id; what only one file has is not reported, and neither are
 measurements (`E-MEASURE-LANG`). Values are compared by their numbers (`numbersIn`): `1 000`, `1.000` and `1000`
-are equal, and words are not compared. `copyAnswers` takes the first text, that of the main language, as right.
+are equal, digits in superscript or subscript are a number of their own, and words are not compared. `copyAnswers` takes the first text, that of the main language, as right.
 It copies answers and never removes one: where the main file gives none, and where one of two values is in words,
 the translation keeps its own. A group of variants changes only when the main file selects one of it. What stands
 in a pending mark is left alone. `left` names every difference that was not copied. `projectChecks` gives

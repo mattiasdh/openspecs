@@ -40,7 +40,10 @@ describe('compareAnswers', () => {
   it('compares numbers as numbers and does not compare words', () => {
     expect(numbersIn('1 000 · 1.000 · 1000 · 2,5 · 2.5 · 0.035')).toEqual(['1000', '1000', '1000', '2.5', '2.5', '0.035']);
     expect(numbersIn('1\u00a0000 · 1\u202f000,50 · 1.000.000 · -20 · EN 13501-1')).toEqual(['1000', '1000.5', '1000000', '-20', '13501', '1']);
-    expect(numbersIn('10<sup>3</sup>')).toEqual(['103']);
+    for (const power of ['10<sup>3</sup>', '10³']) expect(numbersIn(power)).toEqual(['10', '3']);
+    for (const area of ['12 m²', '12 m<sup>2</sup>']) expect(numbersIn(area)).toEqual(['12', '2']);
+    for (const fire of ['EI₁ 30', 'EI<sub>1</sub> 30', 'EI1 30']) expect(numbersIn(fire)).toEqual(['1', '30']);
+    for (const fire of ['EI₁ 120', 'EI<sub>1</sub> 120', 'EI1 120']) expect(numbersIn(fire)).toEqual(['1', '120']);
     expect(numbersIn('13501-1')).toEqual(['13501', '1']);
     for (const range of ['10-20', '10 – 20', '10 à 20']) expect(numbersIn(range)).toEqual(['10', '20']);
     expect(numbersIn('-20 °C')).toEqual(['-20']);
@@ -109,6 +112,14 @@ describe('copyAnswers', () => {
     copied(fill('=chêne'), fill('=12'), fill('=12'), ['fill f1']);
     copied(fill('=120'), fill('=eik'), fill('=eik'), ['fill f1']);
     copied(prop('=chêne sel=o2'), prop(''), prop(' sel=o2'), ['prop p1']);
+  });
+
+  it('writes a value on one line, so that a table, a list and a callout stay whole', () => {
+    const body = (v: string) => `| A | B |\n|---|---|\n| {fill#f1${v}: h} | z |\n\n- a\n  {fill#f2${v}: h}\n\n> [!note] T\n> {fill#f3${v}: h}`;
+    const fr = ['f1', 'f2', 'f3'].map((id) => `{fill#${id}=\n12\n 500\n: h}`).join(' ');
+    copied(fr, body(''), body('=12 500'));
+    // nothing but a line break is no value
+    copied('{fill#f1=\n: h}', fill('=5'), fill('=5'), ['fill f1']);
   });
 
   it('moves the selection within a group of variants', () => {

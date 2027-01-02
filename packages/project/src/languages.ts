@@ -25,7 +25,12 @@ export interface AnswerDiff { kind: 'choice' | 'prop' | 'fill' | 'variant' | 'op
 
 /** The numbers in a text, each in one form: `1 000` and `1.000` give `1000`, `2,5` gives `2.5`. */
 export function numbersIn(text: string): string[] {
-  const joined = plainValue(text).replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '');
+  // digits in super- or subscript are a number of their own: a sign parts them from what is around them
+  const parted = text
+    .replace(/<\/?su[bp][ \t]*>/gi, '|')
+    .replace(/[⁰¹²³⁴-⁹]+|[₀-₉]+/g, (digits) => `|${digits.normalize('NFKC')}|`);
+  // a blank parts thousands behind a group of at most three digits, which a letter does not lead (`EI1 120`)
+  const joined = parted.replace(/(?<=(?<![\p{L}\d])\d{1,3}(?:[ \u00a0\u202f]\d{3})*)[ \u00a0\u202f](?=\d{3}(?!\d))/gu, '');
   // a minus sign counts where it does not join two words or numbers, as in `13501-1`
   return (joined.match(/(?:(?<![\p{L}\p{N}])[-−])?\d+(?:[.,]\d+)*/gu) ?? []).map((token) => {
     const sign = /^\D/.test(token) ? '-' : '';
@@ -52,11 +57,14 @@ interface Answer extends AnswerDiff {
 
 const keyOf = (a: AnswerDiff): string => `${a.kind}:${a.id}`;
 
+/** A value without its line breaks: written into a table, a list or a quote, one would break it. */
+const oneLine = (v: string | null): string | null => v && v.replace(/\s*[\r\n]\s*/g, ' ').trim();
+
 function answerOf(c: Construct): Answer | null {
   switch (c.type) {
     case 'choice': return { kind: 'choice', id: c.model.id, sel: c.model.sel, value: null };
-    case 'prop': return { kind: 'prop', id: c.model.id, sel: c.model.sel, value: c.model.value };
-    case 'fill': return { kind: 'fill', id: c.model.id, sel: null, value: c.model.value };
+    case 'prop': return { kind: 'prop', id: c.model.id, sel: c.model.sel, value: oneLine(c.model.value) };
+    case 'fill': return { kind: 'fill', id: c.model.id, sel: null, value: oneLine(c.model.value) };
     default: return null;
   }
 }
