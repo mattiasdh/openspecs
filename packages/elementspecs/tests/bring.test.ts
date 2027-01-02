@@ -197,6 +197,11 @@ describe('what the project has', () => {
     const also = other.replace(/links:.*\n/, '$&- key: mine\n  article: demo:a\n  elements:\n    kind: slab\n');
     expect(bring(also, 'a').kept).toEqual([{ what: 'link', key: 'a', without: [] }]);
   });
+  it('tells which article a kept link leaves without a rule, also when it names another one', () => {
+    const fewer = after(null, 'b')!.replace('  - demo:b2\n', '');
+    expect(bring(fewer, 'b', 'b2').kept).toEqual([{ what: 'link', key: 'b', without: ['demo:b2'] }]);
+    expect(bring(fewer, 'b').kept).toEqual([{ what: 'link', key: 'b' }]);
+  });
   it('tells a key that the format does not name', () => {
     expect(bring(after(null, 'a')!.replace('  article: demo:a\n', '  article: demo:a\n  note: x\n'), 'a').kept).toEqual([{ what: 'link', key: 'a' }]);
   });

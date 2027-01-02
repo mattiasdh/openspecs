@@ -12,7 +12,7 @@ All notable changes to OpenSpecs are recorded in this file. Its form follows [Ke
 - **Examples**: `_elements.yaml` in `examples/project`, and a list of model elements, `project-elements.json`.
 - **openspecs-project 0.3.0**: sub-posts. A quantity file may hold two more columns, `post` and `post_label`, which divide an article into sub-posts A, B, C, with the codes `E-QTY-POST` and `W-QTY-POST`. `relabelledPosts` warns of a letter that has another label than in an older file. An issue has the letters and labels as data, in `posts`. `knownPosts` gives the letters of all quantity files, also older ones, and `letterPlace` the place of a letter.
 - **openspecs-export 0.4.0**: the bill of quantities gives each sub-post its own row, with its letter and description; the row of the article becomes a heading, without quantity. An article without letters keeps its one row.
-- **elementspecs 0.2.0**: `bringRules` brings the links of an article, with the properties that they name, from the `_elements.yaml` of a mother specification to that of a project, as they are written. What the project has stays, and a kept link that names none of the articles is told.
+- **elementspecs 0.2.0**: `bringRules` brings the links of an article, with the properties that they name, from the `_elements.yaml` of a mother specification to that of a project, as they are written. What the project has stays, and the articles that a kept link leaves without a rule are told.
 - **openspecs 0.3.0** (command line): `openspecs copy` brings the rules of the article along from the nearest `_elements.yaml`, from the folder of the article upwards, and tells what the project keeps.
 
 ### Changed
